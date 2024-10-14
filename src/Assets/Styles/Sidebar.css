@@ -1,0 +1,124 @@
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    background-color: #67717a;
+    color: #ecf0f1;
+    padding: 15px;
+    transition: width 0.3s;
+    overflow-y: hidden;
+    z-index: 1000; 
+}
+
+.sidebar.collapsed {
+    width: 170px;
+}
+
+.sidebar .toggle-button {
+    background-color: #67717a;
+    color: #ecf0f1;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    text-align: right;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0; 
+}
+
+.sidebar li {
+    margin: 8px 0; 
+}
+
+.menu-item {
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 10%;
+    transition: background-color 0.3s, color 0.3s;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    font-size: large;
+    font-style: oblique;
+    border: 1px solid #172431;;
+    background-color: #315274;
+    margin: 5px;
+}
+
+.menu-item:hover {
+    background-color: #424d58;
+    color: #94e532;
+	border: none;
+    transform: translateX(10px);
+    transition: transform 0.3s ease;
+}
+
+.submenu {
+    margin-left: 15px;
+    margin-top: 8px; 
+}
+
+.submenu li {
+    margin: 5px 0;
+    padding: 5px;
+    border-radius: 4px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.submenu li:hover {
+    background-color: #424d58;
+    color: #68ee50;
+}
+
+.highlighted:hover {
+    background-color: #171476;
+    color: #ffffff;
+}
+
+
+.animated-icon {
+    animation: rotate 10s linear infinite;
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes scale-up-down {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+
+.scroll-content {
+    position: absolute;
+    width: 100%;
+    animation: scroll 10s linear infinite;
+}
+
+@keyframes scroll {
+    0% {
+        top: 0;
+    }
+    50% {
+        top: calc(100% - 200px); 
+    }
+    100% {
+        top: 0;
+    }
+}

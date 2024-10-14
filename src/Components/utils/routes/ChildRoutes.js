@@ -1,0 +1,45 @@
+import React from 'react'
+import { Route } from 'react-router-dom'
+import DownloadFiles from '../../../Services/CommonServices/DownloadFiles'
+import MenuForFinalChilds from '../../../Services/LoginServices/MenuForChilds'
+import SideBarMenu from '../../../Services/LoginServices/SideBarMenu'
+import LoginUsersMaster from '../../../Services/MasterServices/LoginUsersMaster'
+import RoleMaster from '../../../Services/MasterServices/RoleMaster'
+import RoleServiceMap from '../../../Services/MasterServices/RoleServiceMap'
+import ServiceMaster from '../../../Services/MasterServices/ServiceMaster'
+import SmsMaster from '../../../Services/MasterServices/SmsMaster'
+import UserRoleMapping from '../../../Services/MasterServices/UserRoleMapping'
+import HomeScreen from '../../Home/HomeScreen'
+
+const ChildRoutes = ({ AdminRoute }) => {
+
+    return (
+        <>
+            {/* Initial Child Routes */}
+            {/* <AdminRoute path="*"><Redirect to={"/home"} /></AdminRoute> */}
+
+            {/* Master Child Routes */}
+            <Route path="/RoleMaster"><RoleMaster /></Route>
+            <Route path="/ServiceMaster"><ServiceMaster /></Route>
+            <Route path="/LoginUsersMaster"><LoginUsersMaster /></Route>
+            <Route path="/UserRoleMapping"><UserRoleMapping /></Route>
+            <Route path="/RoleServiceMap"><RoleServiceMap /></Route>
+            <Route path="/SmsMaster"><SmsMaster /></Route>
+
+
+            <Route path="/DownloadFiles"><DownloadFiles /></Route>
+
+
+            {/* Side Bar */}
+            <Route path="/MenuForFinalChilds"><MenuForFinalChilds /></Route>
+            <Route path="/SideBarMenu"><SideBarMenu /></Route>
+            <Route path="/home"><HomeScreen /></Route>
+
+
+
+
+        </>
+    )
+}
+
+export default ChildRoutes

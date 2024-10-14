@@ -1,0 +1,38 @@
+.customSerachbar {
+    border-radius: 10px;
+    text-align: center;
+    height: 40px;
+  }
+  
+  .customSerachbar:hover {
+    border: 1px solid lightgreen;
+  }
+  
+  .customSerachbar:focus {
+    border: 1px solid lightgreen;
+  }
+  .customSerachbar:active {
+    border: 1px solid lightgreen !important;
+  }
+  .customSerachbar::after {
+    border: 1px solid lightgreen;
+  }
+  .sticky-header th {
+    position: sticky;
+    top: 0;
+    background-color: white;
+    z-index: 0;
+  }
+  
+  .sticky-column-1,
+  .sticky-column-2 {
+    position: sticky;
+    left: 0;
+    background-color: white;
+    box-shadow: 2px 0 5px -2px #888;
+  }
+  
+  .sticky-column-2 {
+    left: 50px;
+  }
+  
