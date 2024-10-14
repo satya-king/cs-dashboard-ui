@@ -1,6 +1,6 @@
 
 // Local URL's
-export const API_URL = 'http://192.168.175.99:8083/csdash'
+// export const API_URL = 'http://192.168.175.99:8083/csdash'
 // export const API_URL = 'http://192.168.180.99:8083/csdash'
 // export const API_URL = 'http://172.17.206.164:8083/csdash'
 // export const API_URL = 'http://172.17.203.98:8083/csdash'
@@ -12,6 +12,6 @@ export const API_URL = 'http://192.168.175.99:8083/csdash'
 
 // Dev URL's
 export const LOGIN_API_URL = 'https://api.dev.herb.apcfss.in/'
-// export const API_URL = 'https://api.dev.nidhi.apcfss.in/csdash';
+export const API_URL = 'https://api.dev.nidhi.apcfss.in/csdash';
 export const REFRESH_TOKEN_URL = 'https://api.dev.herb.apcfss.in/login/genratetoken'
 export const LOGIN_API = 'https://api.dev.herb.apcfss.in/'
