@@ -32,7 +32,7 @@ const MenuForFinalChilds = () => {
         <>
             <FormHeader formHeading="" />
 
-            <Container className="outer-page-content-container-big-withoutstyle">
+            <Container className="outer-page-content-container-big-large-withoutstyle">
                 <Row className='mb-3'>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing">
                         <div className="inner-herbpage-service-title-menu">

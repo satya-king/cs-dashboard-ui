@@ -10,6 +10,7 @@ import ServiceMaster from '../../../Services/MasterServices/ServiceMaster'
 import SmsMaster from '../../../Services/MasterServices/SmsMaster'
 import UserRoleMapping from '../../../Services/MasterServices/UserRoleMapping'
 import HomeScreen from '../../Home/HomeScreen'
+import DeptPSMapping from '../../../Services/MasterServices/DeptPSMapping'
 
 const ChildRoutes = ({ AdminRoute }) => {
 
@@ -25,6 +26,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/UserRoleMapping"><UserRoleMapping /></Route>
             <Route path="/RoleServiceMap"><RoleServiceMap /></Route>
             <Route path="/SmsMaster"><SmsMaster /></Route>
+            <Route path="/DeptPSMapping"><DeptPSMapping /></Route>
 
 
             <Route path="/DownloadFiles"><DownloadFiles /></Route>
