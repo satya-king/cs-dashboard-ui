@@ -5,7 +5,7 @@ import { Alert, Button, Card, Col, Container, InputGroup, Row } from 'react-boot
 import { HiEye, HiEyeOff } from 'react-icons/hi';
 import { useHistory } from "react-router-dom";
 import * as Yup from 'yup';
-import '../../Assets/Styles/dbt.css'
+import '../../Assets/Styles/csdash.css'
 
 
 import { Popconfirm } from 'antd';
@@ -116,10 +116,10 @@ const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
                                                         <div className="d-flex align-items-center justify-content-center h-100">
                                                             <div className="col-10 col-xl-8 py-3">
                                                                 <img src='../../../indian_emblem.png' alt="EMB" width="40" height="60" className='mx-2' />
-                                                                <img src='../../../dbt_logo.png' alt="DBT" width="60" height="60" />
+                                                                <img src='../../../csdash_logo.png' alt="CSDASH" width="60" height="60" />
                                                                 <hr className="border-primary-subtle mb-4" />
                                                                 <h2 className="h1 mb-4">Cutting out middlemen. Putting more into the hands of beneficiaries</h2>
-                                                                <p className="lead m-0">Amount Transfered to beneficiaries via DBT increasing, Leakages Decreasing.</p>
+                                                                <p className="lead m-0">Amount Transfered to beneficiaries via CSDASH increasing, Leakages Decreasing.</p>
                                                             </div>
                                                         </div>
                                                     </div>*/}
@@ -134,7 +134,7 @@ const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
                                                                         <div className="text-center mb-4">
                                                                             <img src="../../../ap.png" alt="AP_Logo" className='aplogo' />
                                                                         </div>
-                                                                        {/* <h4 className="text-center"> Welcome back to AP-DBT! </h4> */}
+                                                                        {/* <h4 className="text-center"> Welcome back to AP-CSDASH! </h4> */}
                                                                     </Col>
                                                                 </Row>
                                                                 <Row>

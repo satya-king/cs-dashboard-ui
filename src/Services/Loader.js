@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import Spinner from 'react-bootstrap/Spinner';
 import { useSelector } from 'react-redux';
-import '../Assets/Styles/dbt.css';
+import '../Assets/Styles/csdash.css';
 
 const Loader = () => {
 

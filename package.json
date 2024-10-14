@@ -1,5 +1,5 @@
 {
-  "name": "dbts-schemes-ui",
+  "name": "csdashboard-schemes-ui",
   "version": "0.1.0",
   "private": true,
   "dependencies": {
@@ -124,7 +124,7 @@
   "main": "index.js",
   "repository": {
     "type": "git",
-    "url": "codecommit::ap-south-1://apcfss-works-anusha@DBT-Schemes-UI"
+    "url": "codecommit::ap-south-1://apcfss-works-anusha@CSDASH-Schemes-UI"
   },
   "author": "",
   "license": "ISC",

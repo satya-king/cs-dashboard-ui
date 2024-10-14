@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useField, useFormikContext } from "formik";
-import * as DBT from "react-bootstrap";
+import * as CSDASH from "react-bootstrap";
 // import { CALENDAR_ICON } from "./commonFunctions";
 import moment from "moment";
 import 'antd/dist/antd';
@@ -87,9 +87,9 @@ export const CommonDatePicker = ({ ...props }) => {
     const [field] = useField(props);
     return (
 
-        <DBT.FormGroup>
-            <DBT.InputGroup className="mb-3" style={{ flexWrap: 'nowrap' }}>
-                <DBT.InputGroup.Text id="basic-addon1"><CALENDAR_ICON /></DBT.InputGroup.Text>
+        <CSDASH.FormGroup>
+            <CSDASH.InputGroup className="mb-3" style={{ flexWrap: 'nowrap' }}>
+                <CSDASH.InputGroup.Text id="basic-addon1"><CALENDAR_ICON /></CSDASH.InputGroup.Text>
                 <ConfigProvider locale={locale}>
                     <DatePicker
                         {...field}
@@ -105,8 +105,8 @@ export const CommonDatePicker = ({ ...props }) => {
                         }}
                     />
                 </ConfigProvider>
-            </DBT.InputGroup>
-        </DBT.FormGroup>
+            </CSDASH.InputGroup>
+        </CSDASH.FormGroup>
 
     );
 };
@@ -121,9 +121,9 @@ export const CurrentDatePicker = ({ ...props }) => {
     const { setFieldValue } = useFormikContext();
     const [field] = useField(props);
     return (
-        <DBT.FormGroup>
-            <DBT.InputGroup className="mb-3" style={{ flexWrap: 'nowrap' }}>
-                <DBT.InputGroup.Text id="basic-addon1"><CALENDAR_ICON /></DBT.InputGroup.Text>
+        <CSDASH.FormGroup>
+            <CSDASH.InputGroup className="mb-3" style={{ flexWrap: 'nowrap' }}>
+                <CSDASH.InputGroup.Text id="basic-addon1"><CALENDAR_ICON /></CSDASH.InputGroup.Text>
                 <ConfigProvider locale={locale}>
                     <DatePicker
                         {...field}
@@ -140,8 +140,8 @@ export const CurrentDatePicker = ({ ...props }) => {
                         }}
                     />
                 </ConfigProvider>
-            </DBT.InputGroup>
-        </DBT.FormGroup>
+            </CSDASH.InputGroup>
+        </CSDASH.FormGroup>
     );
 };
 
@@ -152,9 +152,9 @@ export const CDP = ({ ...props }) => {
     const [field] = useField(props);
     return (
 
-        <DBT.FormGroup>
-            <DBT.InputGroup className="mb-3" style={{ flexWrap: 'nowrap' }}>
-                <DBT.InputGroup.Text id="basic-addon1"><CALENDAR_ICON /></DBT.InputGroup.Text>
+        <CSDASH.FormGroup>
+            <CSDASH.InputGroup className="mb-3" style={{ flexWrap: 'nowrap' }}>
+                <CSDASH.InputGroup.Text id="basic-addon1"><CALENDAR_ICON /></CSDASH.InputGroup.Text>
                 <ConfigProvider locale={locale}>
                     <DatePicker
                         {...field}
@@ -170,8 +170,8 @@ export const CDP = ({ ...props }) => {
                         style={{ zIndex: 1000 }}
                     />
                 </ConfigProvider>
-            </DBT.InputGroup>
-        </DBT.FormGroup>
+            </CSDASH.InputGroup>
+        </CSDASH.FormGroup>
     );
 };
 
@@ -181,9 +181,9 @@ export const CustomChangeDatePicker = ({ ...props }) => {
     const [field] = useField(props);
     return (
 
-        <DBT.FormGroup>
-            <DBT.InputGroup className="mb-3" style={{ flexWrap: 'nowrap' }}>
-                <DBT.InputGroup.Text id="basic-addon1"><CALENDAR_ICON /></DBT.InputGroup.Text>
+        <CSDASH.FormGroup>
+            <CSDASH.InputGroup className="mb-3" style={{ flexWrap: 'nowrap' }}>
+                <CSDASH.InputGroup.Text id="basic-addon1"><CALENDAR_ICON /></CSDASH.InputGroup.Text>
                 <ConfigProvider locale={locale}>
                     <DatePicker
                         {...field}
@@ -199,8 +199,8 @@ export const CustomChangeDatePicker = ({ ...props }) => {
                         }}
                     />
                 </ConfigProvider>
-            </DBT.InputGroup>
-        </DBT.FormGroup>
+            </CSDASH.InputGroup>
+        </CSDASH.FormGroup>
 
     );
 };
@@ -213,9 +213,9 @@ export const DateRagePicker = ({ ...props }) => {
     const { RangePicker } = DatePicker
     return (
 
-        <DBT.FormGroup>
-            <DBT.InputGroup className="mb-3" style={{ flexWrap: 'nowrap' }}>
-                <DBT.InputGroup.Text id="basic-addon1"><CALENDAR_ICON />{props.namefordate}<span className='text-danger'>{props?.requiredMark}</span></DBT.InputGroup.Text>
+        <CSDASH.FormGroup>
+            <CSDASH.InputGroup className="mb-3" style={{ flexWrap: 'nowrap' }}>
+                <CSDASH.InputGroup.Text id="basic-addon1"><CALENDAR_ICON />{props.namefordate}<span className='text-danger'>{props?.requiredMark}</span></CSDASH.InputGroup.Text>
                 <ConfigProvider locale={locale}>
                     <RangePicker className="form-control"
                         disabledDate={disabledRangePickerDate}
@@ -223,8 +223,8 @@ export const DateRagePicker = ({ ...props }) => {
                         onChange={val => props?.setValue(val)}
                         format="DD-MM-YYYY" />
                 </ConfigProvider>
-            </DBT.InputGroup>
-        </DBT.FormGroup>
+            </CSDASH.InputGroup>
+        </CSDASH.FormGroup>
 
     );
 }

@@ -1,4 +1,4 @@
-import * as DBT from "react-bootstrap";
+import * as CSDASH from "react-bootstrap";
 import { BiArrowBack, BiLock } from "react-icons/bi";
 import { FiHome, FiPower } from "react-icons/fi";
 import { useDispatch } from "react-redux";
@@ -8,7 +8,7 @@ import { errorAlertWithRedirection } from "../../Services/CommonServices/CommonA
 import { ClearLocalStorage, showNotification } from "../../Services/CommonServices/commonFunctions";
 import masterService from "../../Services/CommonServices/masterService";
 import { CHANGE_PASSWORD_UI_URL, LOGIN_DASHBOARD_URL, LOGIN_DOMAIN } from "../utils/URL/UIURLS";
-import '../../Assets/Styles/dbt.css';
+import '../../Assets/Styles/csdash.css';
 
 const Header = () => {
   const history = useHistory()
@@ -55,41 +55,41 @@ const Header = () => {
     window.location.href = CHANGE_PASSWORD_UI_URL
   }
   return (
-    <DBT.Container fluid>
-      <DBT.Row>
-        <DBT.Navbar collapseOnSelect expand="lg" fixed="top" className="HERB-Top-Nav" style={{ posistion: "fixed", top: "0px" }} >
-          <DBT.Navbar.Brand >
+    <CSDASH.Container fluid>
+      <CSDASH.Row>
+        <CSDASH.Navbar collapseOnSelect expand="lg" fixed="top" className="HERB-Top-Nav" style={{ posistion: "fixed", top: "0px" }} >
+          <CSDASH.Navbar.Brand >
             <img
-              src="../DBT.svg"
+              src="../CSDASH.svg"
               width="210"
               height="40"
               className="d-inline-block align-top"
-              alt="AP-DBT"
+              alt="AP-CSDASH"
             />
-          </DBT.Navbar.Brand>
-          <DBT.Navbar.Toggle aria-controls="responsive-navbar-nav" />
-          <DBT.Navbar.Collapse id="responsive-navbar-nav">
-            <DBT.Nav className="me-auto"></DBT.Nav>
-            <DBT.Nav>
-              <DBT.Nav.Link onClick={toGoBack} className="icon-size-header"><BiArrowBack /> </DBT.Nav.Link>
-              <DBT.Nav.Link onClick={toHome} className="icon-size-header text-right"><FiHome /></DBT.Nav.Link>
-              <DBT.NavDropdown
+          </CSDASH.Navbar.Brand>
+          <CSDASH.Navbar.Toggle aria-controls="responsive-navbar-nav" />
+          <CSDASH.Navbar.Collapse id="responsive-navbar-nav">
+            <CSDASH.Nav className="me-auto"></CSDASH.Nav>
+            <CSDASH.Nav>
+              <CSDASH.Nav.Link onClick={toGoBack} className="icon-size-header"><BiArrowBack /> </CSDASH.Nav.Link>
+              <CSDASH.Nav.Link onClick={toHome} className="icon-size-header text-right"><FiHome /></CSDASH.Nav.Link>
+              <CSDASH.NavDropdown
                 className="header-dropdown-setting"
                 title={localStorage.getItem("loginName") || ''}
 
                 id="basic-nav-dropdown">
-                <DBT.NavDropdown.Item onClick={ChangePassword}>
+                <CSDASH.NavDropdown.Item onClick={ChangePassword}>
                   <BiLock size={25} onClick={ChangePassword} /> Change Password
-                </DBT.NavDropdown.Item>
-                <DBT.NavDropdown.Item onClick={signOut}>
+                </CSDASH.NavDropdown.Item>
+                <CSDASH.NavDropdown.Item onClick={signOut}>
                   <FiPower size={23} onClick={signOut} /> Sign Out
-                </DBT.NavDropdown.Item>
-              </DBT.NavDropdown>
-            </DBT.Nav>
-          </DBT.Navbar.Collapse>
-        </DBT.Navbar>
-      </DBT.Row>
-    </DBT.Container>
+                </CSDASH.NavDropdown.Item>
+              </CSDASH.NavDropdown>
+            </CSDASH.Nav>
+          </CSDASH.Navbar.Collapse>
+        </CSDASH.Navbar>
+      </CSDASH.Row>
+    </CSDASH.Container>
   );
 }
 export default Header;

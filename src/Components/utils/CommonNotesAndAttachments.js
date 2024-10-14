@@ -9,7 +9,7 @@ import { BiCommentDots } from 'react-icons/bi';
 import { RiUpload2Fill } from 'react-icons/ri';
 import { useSelector } from 'react-redux';
 import ReactToPrint from 'react-to-print';
-import '../../Styles/dbt.css'
+import '../../Styles/csdash.css'
 import { createMarkup } from './StyleOptionForNote';
 import { DOWNLOAD_ICON, LoadDescription, NotesRemaininCharacters, showNotification, dateFormat, VIEW_ICON, REMOVE_ICON } from '../../Services/CommonServices/commonFunctions';
 import masterService from '../../Services/CommonServices/masterService';
