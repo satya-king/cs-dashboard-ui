@@ -40,8 +40,8 @@ const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
                                 captcha: '',
                             }}
                             validationSchema={Yup.object().shape({
-                                username: Yup.string().max(20).min(6).required('Username is required'),
-                                password: Yup.string().max(15).min(6).required('Password is required'),
+                                username: Yup.string().max(30).min(6).required('Username is required'),
+                                password: Yup.string().max(20).min(6).required('Password is required'),
 
                             })}
                             onSubmit={async (values, { setErrors, setStatus, setSubmitting }) => {
