@@ -160,7 +160,7 @@ const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
                                                                                         onChange={handleChange}
                                                                                         type="text"
                                                                                         value={values.username}
-                                                                                        maxLength={20}
+                                                                                        maxLength={30}
                                                                                     />
                                                                                 </div>
                                                                                 {touched.username && errors.username && <small className="text-danger form-text">{errors.username}</small>}
@@ -182,7 +182,7 @@ const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
                                                                                         onChange={handleChange}
                                                                                         type={passwordInputType}
                                                                                         minLength={6}
-                                                                                        maxLength={15}
+                                                                                        maxLength={20}
                                                                                     />
                                                                                     <InputGroup.Text>
                                                                                         <span onClick={e => {
