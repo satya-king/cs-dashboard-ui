@@ -98,5 +98,24 @@ export const GET_PS_MAPPING_LIST = API_URL + '/getPSMappingList'
 export const SAVE_MAPPED_DATA = API_URL + '/savePSMappedData'
 
 
+//  Scheme Items
+export const GET_SCHEME_ITEM_MST = API_URL + '/getSchemeItemMst'
+export const SAVE_SCHEME_ITEM_MST = API_URL + '/saveSchemeItemMst'
+export const UPDATE_SCHEME_ITEM_MST = API_URL + '/updateSchemeItemMst/'
+export const DELETE_SCHEME_MST_MST = API_URL + '/deleteSchemeItemMst/'
+export const GET_SCHEME_MST_MAX_ID = API_URL + '/getMaxSchemeItemId'
 
+export const SCHEME_PDF = API_URL + "/getItem2APdf"
+export const SCHEME_PDF_ = API_URL + "/getItem2BPdf"
+export const SCHEME_PDF__ = API_URL + "/getItem2CPdf"
+export const SCHEME_SUMMARY_PDF = API_URL + "/getSummaryPdf"
+
+export const GET_SCHEME_MST = API_URL + '/getNewSchemeMst'
+export const SAVE_SCHEME_MST = API_URL + '/saveNewSchemeMst'
+export const UPDATE_SCHEME_MST = API_URL + '/updateNewSchemeMst/'
+export const DELETE_SCHEME_MST = API_URL + '/deleteNewSchemeMst/'
+export const GET_SCHEME_MAX_ID = API_URL + '/getMaxSchemeId'
+
+export const GET_PDF_SCHEME_ITEMS = API_URL + '/getPdfSchemeItems'
+export const GET_DEPTLIST_MST = API_URL + "/deptList";
 

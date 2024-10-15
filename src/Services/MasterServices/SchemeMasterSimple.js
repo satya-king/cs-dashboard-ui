@@ -1,0 +1,665 @@
+import { Field, Formik } from 'formik';
+import React, { useEffect, useState } from 'react';
+import { Button, Col, Container, Form, Modal, Row } from "react-bootstrap";
+import { BiPlusCircle } from 'react-icons/bi';
+import * as Yup from 'yup';
+import masterService from '../CommonServices/masterService';
+import { REMOVE_ICON, EDIT_ICON, showNotification } from '../CommonServices/commonFunctions';
+import FormHeader from '../../Components/Header/FormHeader';
+import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
+import SortTable from '../Tables/SortTable';
+import ConfirmationModal from '../CommonServices/ConfirmationDialog';
+
+
+
+const SchemeMasterSimple = (props) => {
+    const [roleMasterData, setRoleMasterData] = useState([]);
+    const [show, setShow] = useState(false);
+    const [showModal, setshowModal] = useState(false);
+    const [cancelIndex, setCancelIndex] = useState('')
+    const [row, setRow] = useState('')
+    const [roleMaxId, setroleMaxId] = useState();
+    const [departments, setDepartments] = useState([]);
+    const [filters, setFilters] = useState([]);
+    const [deptFilters, setDeptFilters] = useState([]);
+    const [filteredData, setFilteredData] = useState([]);
+    const [dept, setDept] = useState('all');
+    const [task, setTask] = useState('all');
+
+    const getSchemeItems = () => {
+        masterService.getPdfSchemeItems().then(res => {
+            setFilters(res.data)
+        })
+    }
+
+    const [initialValues, setInitialValues] = useState({
+        cssTxnId: roleMaxId,
+        itemId: "",
+        subItemId: "",
+        priorityItemDesc: "",
+        gistProposal: "",
+        efileNo: "",
+        status: "",
+        actionTaken: "",
+        deptId: "",
+        concSec: "",
+        uid1: "",
+        uid2: "",
+        remarks: "",
+        isEdit: false,
+    });
+
+    const columns = [
+        {
+            id: "S.No",
+            Header: () => <div style={{ textAlign: "center" }}>S.No</div>,
+
+            Footer: "",
+            accessor: (originalRow, index) => index + 1,
+            Cell: ({ cell: { value } }) => (
+                <div style={{ textAlign: "center" }}>{value}</div>
+            ),
+        },
+        // {
+        //     Header: 'ID',
+        //     accessor: 'cssTxnId'
+        // },
+        {
+            Header: 'Item',
+            accessor: 'itemId'
+        },
+        {
+            Header: 'Sub-Item',
+            accessor: 'subItemId'
+        },
+        {
+            Header: 'Priority Item',
+            accessor: 'priorityItemDesc'
+        },
+        {
+            Header: 'Gist of the Proposal',
+            accessor: 'gistProposal'
+        },
+        {
+            Header: 'e-File No',
+            accessor: 'efileNo'
+        },
+        {
+            Header: 'Weather Action is Completed',
+            accessor: 'status',
+            Cell: ({ cell: { value } }) => (< div className="">
+                <b>
+                    {value == 0 ? "Not Started" : value == 1 ? "Work in progress" : value == 9 ? "Completed" : value}
+                </b>
+            </div>),
+        },
+        {
+            Header: 'Status of the Action Taken',
+            accessor: 'actionTaken'
+        },
+        {
+            Header: 'Department',
+            accessor: 'deptId',
+            Cell: ({ cell: { value } }) => (< div className="">
+                <b>
+                    {departments.filter(x => x.deptId == value)[0]?.descriptionLong || "-"}
+                </b>
+            </div>),
+
+        },
+        {
+            Header: 'Remarks',
+            accessor: 'remarks'
+        },
+        {
+            id: "Action",
+            Header: () => <div style={{ textAlign: "center" }}>Action</div>,
+
+            accessor: (originalRow, index) => (
+                <div style={{ textAlign: "center" }}>
+                    <EDIT_ICON
+                        size="20"
+                        className="text-primary"
+                        onClick={() => {
+                            onClickEditData(originalRow);
+                        }}
+                    />
+                    <REMOVE_ICON size="20" className="text-danger" onClick={() => {
+                        setRow(originalRow)
+                        setCancelIndex(index)
+                        setShow(true)
+                    }} />
+                </div>
+            ),
+            button: true,
+        },
+    ];
+
+    const getFilters = (data) => {
+        // let schemes = [];
+        // data.map(x => {
+        //     if (!schemes.includes(x?.itemId))
+        //         schemes.push(x?.itemId)
+        // })
+        // console.log("xyz", schemes);
+        // setFilters(schemes)
+
+        let departmentFilters = [];
+        data.map(x => {
+            if (!departmentFilters.includes(x?.deptId))
+                departmentFilters.push(x?.deptId)
+        })
+        console.log("xyz", departmentFilters);
+        setDeptFilters(departmentFilters)
+    }
+
+    const getRoleMst = () => {
+        masterService.getSchemeMaster().then((res) => {
+            setRoleMasterData(res?.data);
+            setFilteredData(res?.data)
+            getFilters(res?.data)
+        });
+    };
+    const getRoleId = () => {
+        masterService.getSchemeMaxId().then((res) => {
+            setroleMaxId(res?.data);
+        });
+    };
+    const onAddClick = (originalRow) => {
+        getRoleId();
+        setInitialValues({
+            ...initialValues,
+            cssTxnId: roleMaxId,
+            itemId: "",
+            subItemId: "",
+            priorityItemDesc: "",
+            gistProposal: "",
+            efileNo: "",
+            status: "",
+            actionTaken: "",
+            deptId: "",
+            concSec: "",
+            uid1: "",
+            uid2: "",
+            remarks: "",
+            isEdit: false,
+        });
+        setshowModal(true);
+    };
+
+    const getDeptListMaster = () => {
+        masterService.getDeptListMaster().then(res => {
+            setDepartments(res.data)
+        })
+    }
+
+    useEffect(() => {
+        getRoleMst();
+        getRoleId();
+        getDeptListMaster();
+        getSchemeItems();
+    }, []);
+
+    const onClickSaveData = (values) => {
+        let formData = { ...values };
+        if (values?.isEdit) {
+            masterService.updateSchemeMaster(values?.cssTxnId, formData).then((res) => {
+                if (res?.data?.status === "success") {
+                    showNotification("success", res?.data?.message);
+                    getRoleMst();
+                    setshowModal(false);
+                } else {
+                    showNotification("warning", res?.data?.message);
+                }
+            });
+        }
+        else {
+            masterService.saveSchemeMaster(formData).then((res) => {
+                if (res?.data?.status === "success") {
+                    showNotification("success", res?.data?.message);
+                    getRoleMst();
+                    getRoleId();
+                    setshowModal(false);
+                } else {
+                    showNotification("warning", res?.data?.message);
+                }
+            });
+        }
+    };
+
+    const onClickEditData = (originalRow) => {
+        setInitialValues({
+            ...initialValues,
+            cssTxnId: originalRow?.cssTxnId,
+            itemId: originalRow?.itemId,
+            subItemId: originalRow?.subItemId,
+            priorityItemDesc: originalRow?.priorityItemDesc,
+            gistProposal: originalRow?.gistProposal,
+            efileNo: originalRow?.efileNo,
+            status: originalRow?.status,
+            actionTaken: originalRow?.actionTaken,
+            deptId: originalRow?.deptId,
+            concSec: originalRow?.concSec,
+            uid1: originalRow?.uid1,
+            uid2: originalRow?.uid2,
+            remarks: originalRow?.remarks,
+            isEdit: true,
+        });
+        setshowModal(true);
+    };
+
+
+
+    const onClickDeleteData = () => {
+        setShow(false)
+        let array = [...roleMasterData];
+        masterService.deleteSchemeMaster(row?.cssTxnId).then(res => {
+            if (res?.data?.status === 'success') {
+                showNotification("success", res.data.message)
+                getRoleMst()
+            }
+            else {
+                showNotification("error", res.data.message)
+            }
+        })
+    }
+
+    const sortData = (task, dept) => {
+        if (task == 'all' && dept == 'all') {
+            setFilteredData(roleMasterData)
+        } else {
+            if (task == 'all') {
+                setFilteredData(roleMasterData.filter(x => x.deptId == dept))
+            } else if (dept == 'all') {
+                setFilteredData(roleMasterData.filter(x => x.itemId == task))
+            } else {
+                setFilteredData(roleMasterData.filter(x => x.itemId == task).filter(x => x.deptId == dept))
+            }
+        }
+    }
+
+
+    return (
+        <>
+            <FormHeader formHeading=""></FormHeader>
+            <Container className='outer-page-content-container-big-large-withoutstyle'>
+                <Row className='mb-4'>
+                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
+                        <div className="inner-herbpage-service-title-menu m-0">
+                            <h1 className=''>Subject Data</h1>
+                        </div>
+                    </Col>
+                </Row>
+            </Container>
+            <Container className="outer-page-content-container-big-large ">
+                <StickyRowTopStrip />
+
+                <Row className="m-2  mb-2">
+
+                    <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
+                        {/* <p style={{ color: 'red' }}><b>Note :</b> Adding new roles</p> */}
+                        <label class="fw-bold" htmlFor="filter">
+                            Item:
+                        </label>
+                        <select
+                            className="form-control"
+                            name='filter'
+                            onChange={e => {
+                                sortData(e.target.value, dept)
+                                setTask(e.target.value);
+                            }}
+                        >
+                            <option value='all'>ALL</option>
+                            {
+                                filters.map(x => <>
+                                    <option value={x?.itemName}>{x?.itemName + ' - ' + x?.itemDescription}</option>
+                                </>)
+                            }
+                        </select>
+
+
+                    </Col>
+                    <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
+                        <label class="fw-bold" htmlFor="filter2">
+                            Department:
+                        </label>
+                        <select
+                            className="form-control"
+                            name='filter2'
+                            onChange={e => {
+                                sortData(task, e.target.value)
+                                setDept(e.target.value);
+                            }}
+                        >
+                            <option value='all'>ALL</option>
+                            {
+                                departments.filter(x => deptFilters.includes(x?.deptId)).map(x => <>
+                                    <option value={x?.deptId}>{x?.descriptionLong}</option>
+                                </>)
+                            }
+                        </select>
+                    </Col>
+                    <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} style={{ textAlign: 'right' }} >
+                        <Button size='sm' variant="primary" onClick={() => {
+                            onAddClick()
+                        }}> <BiPlusCircle />Add Subject</Button>&nbsp;
+                    </Col>
+                </Row>
+                <Row className="mt-2">
+                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                        <SortTable
+                            columns={columns}
+                            data={filteredData}
+                            pagination={true}
+                            paginationPerPage="10"
+                            persistTableHead={true}
+                        />
+                    </Col>
+                </Row>
+                <Modal
+                    size="xl"
+                    aria-labelledby="contained-modal-title-vcenter"
+                    centered
+                    show={showModal}
+                >
+                    <Modal.Header>
+                        <Modal.Title>
+                            {initialValues?.isEdit === true ? "Edit " : "Add "} Subject
+                        </Modal.Title>
+                    </Modal.Header>
+                    <Modal.Body>
+                        <Container className='outer-page-content-container-big-large-withoutstyle'>
+                            <Formik
+                                initialValues={initialValues}
+                                enableReinitialize={true}
+                                validationSchema={Yup.object().shape({
+                                    cssTxnId: Yup.mixed().required(`ID is mandatory`),
+                                    itemId: Yup.mixed().required(`Item is mandatory`),
+                                    deptId: Yup.mixed().required(`Department is mandatory`),
+                                    subItemId: Yup.mixed().required(`Sub-Item is mandatory`),
+                                    priorityItemDesc: Yup.mixed().required(`Priority Item Description is mandatory`),
+                                    gistProposal: Yup.mixed().required(`Gist of the Proposal is mandatory`),
+                                    status: Yup.mixed().required(`Status is mandatory`),
+                                })}
+                                onSubmit={(values, { resetForm }) => {
+                                    onClickSaveData(values)
+                                }}
+                            >
+                                {({
+                                    errors,
+                                    handleSubmit,
+                                    touched,
+                                    values,
+                                    setFieldValue,
+                                    handleChange,
+                                    setValues,
+                                }) => (
+                                    <form noValidate onSubmit={handleSubmit}>
+                                        <Row className="m-3">
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                <label class="fw-bold" htmlFor="cssTxnId">
+                                                    ID:<span className="text-danger">*</span>
+                                                </label>
+                                                <Field
+                                                    type="text"
+                                                    name="cssTxnId"
+                                                    value={values?.cssTxnId}
+                                                    className="form-control"
+                                                    // maxLength={10}
+                                                    onChange={(e) => {
+                                                        handleChange(e);
+                                                    }}
+                                                    disabled
+                                                />
+                                                {touched.cssTxnId && errors.cssTxnId && (
+                                                    <small className="text-danger form-text">
+                                                        {errors.cssTxnId}
+                                                    </small>
+                                                )}
+                                            </Col>
+
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                <label class="fw-bold" htmlFor="itemId">
+                                                    Item:<span className="text-danger">*</span>
+                                                </label>
+
+                                                <Field name="itemId">
+                                                    {({ field, form }) => (
+                                                        <Form.Select
+                                                            {...field}
+                                                            onChange={(e) => {
+                                                                setFieldValue("itemId", e.target.value)
+                                                            }}
+                                                        >
+                                                            <option value="">--Select--</option>
+                                                            {filters?.map((option, i) => (
+                                                                <option key={i} value={option?.itemName}>{option?.itemName + ' - ' + option?.itemDescription}</option>
+                                                            ))}
+                                                        </Form.Select>
+                                                    )}
+                                                </Field>
+                                                {touched.itemId && errors.itemId && <small className="text-danger form-text">{errors.itemId}</small>}
+                                                {/* <Field
+                                                    type="text"
+                                                    name="itemId"
+                                                    value={values?.itemId}
+                                                    className="form-control"
+                                                    // maxLength={10}
+                                                    onChange={(e) => {
+                                                        handleChange(e);
+                                                    }}
+                                                />
+                                                {touched.itemId && errors.itemId && (
+                                                    <small className="text-danger form-text">
+                                                        {errors.itemId}
+                                                    </small>
+                                                )} */}
+                                            </Col>
+
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                <label class="fw-bold" htmlFor='deptId'>Department :<span className="text-danger">*</span></label>
+                                                <Field name="deptId">
+                                                    {({ field, form }) => (
+                                                        <Form.Select
+                                                            {...field}
+                                                            onChange={(e) => {
+                                                                setFieldValue("deptId", e.target.value)
+                                                            }}
+                                                        >
+                                                            <option value="">--Select--</option>
+                                                            {departments?.map((option, i) => (
+                                                                <option key={i} value={option?.deptId}>{option?.descriptionLong}</option>
+                                                            ))}
+                                                        </Form.Select>
+                                                    )}
+                                                </Field>
+                                                {touched.deptId && errors.deptId && <small className="text-danger form-text">{errors.deptId}</small>}
+                                            </Col>
+
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                <label class="fw-bold" htmlFor="subItemId">
+                                                    Sub-Item:<span className="text-danger">*</span>
+                                                </label>
+                                                <Field
+                                                    type="number"
+                                                    name="subItemId"
+                                                    value={values?.subItemId}
+                                                    className="form-control"
+                                                    // maxLength={10}
+                                                    onChange={(e) => {
+                                                        handleChange(e);
+                                                    }}
+                                                />
+                                                {touched.subItemId && errors.subItemId && (
+                                                    <small className="text-danger form-text">
+                                                        {errors.subItemId}
+                                                    </small>
+                                                )}
+                                            </Col>
+
+                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                                <label class="fw-bold" htmlFor="priorityItemDesc">
+                                                    Priority Item:<span className="text-danger">*</span>
+                                                </label>
+                                                <Form.Control as="textarea" rows={3}
+                                                    name="priorityItemDesc"
+                                                    value={values?.priorityItemDesc}
+                                                    className="form-control"
+                                                    // maxLength={10}
+                                                    onChange={(e) => {
+                                                        handleChange(e);
+                                                    }}
+                                                />
+                                                {touched.priorityItemDesc && errors.priorityItemDesc && (
+                                                    <small className="text-danger form-text">
+                                                        {errors.priorityItemDesc}
+                                                    </small>
+                                                )}
+                                            </Col>
+
+                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                                <label class="fw-bold" htmlFor="gistProposal">
+                                                    Gist of the Proposal:<span className="text-danger">*</span>
+                                                </label>
+                                                <Form.Control as="textarea" rows={3}
+                                                    name="gistProposal"
+                                                    value={values?.gistProposal}
+                                                    className="form-control"
+                                                    // maxLength={10}
+                                                    onChange={(e) => {
+                                                        handleChange(e);
+                                                    }}
+                                                />
+                                                {touched.gistProposal && errors.gistProposal && (
+                                                    <small className="text-danger form-text">
+                                                        {errors.gistProposal}
+                                                    </small>
+                                                )}
+                                            </Col>
+
+
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                <label class="fw-bold" htmlFor='status'>Weather Action is Completed :<span className="text-danger">*</span></label>
+                                                <Field name="status">
+                                                    {({ field, form }) => (
+                                                        <Form.Select
+                                                            {...field}
+                                                            onChange={(e) => {
+                                                                setFieldValue("status", e.target.value)
+                                                            }}
+                                                        >
+                                                            <option value="">--Select--</option>
+                                                            <option value="0">Not Started</option>
+                                                            <option value="1">Work in progress</option>
+                                                            <option value="9">Completed</option>
+
+                                                        </Form.Select>
+                                                    )}
+                                                </Field>
+                                                {touched.status && errors.status && <small className="text-danger form-text">{errors.status}</small>}
+                                            </Col>
+
+                                            {
+                                                values?.status != 0 ? <>
+
+                                                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                        <label class="fw-bold" htmlFor="efileNo">
+                                                            e-File No:
+                                                        </label>
+                                                        <Field
+                                                            type="text"
+                                                            name="efileNo"
+                                                            value={values?.efileNo}
+                                                            className="form-control"
+                                                            // maxLength={10}
+                                                            onChange={(e) => {
+                                                                handleChange(e);
+                                                            }}
+                                                        />
+                                                        {touched.efileNo && errors.efileNo && (
+                                                            <small className="text-danger form-text">
+                                                                {errors.efileNo}
+                                                            </small>
+                                                        )}
+                                                    </Col>
+
+                                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                                        <label class="fw-bold" htmlFor="actionTaken">
+                                                            Status of the Action Taken:
+                                                        </label>
+                                                        <Form.Control as="textarea" rows={3}
+                                                            name="actionTaken"
+                                                            value={values?.actionTaken}
+                                                            className="form-control"
+                                                            // maxLength={10}
+                                                            onChange={(e) => {
+                                                                handleChange(e);
+                                                            }}
+                                                        />
+                                                        {touched.actionTaken && errors.actionTaken && (
+                                                            <small className="text-danger form-text">
+                                                                {errors.actionTaken}
+                                                            </small>
+                                                        )}
+                                                    </Col>
+                                                </> : <></>
+                                            }
+
+
+                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                                <label class="fw-bold" htmlFor="remarks">
+                                                    Remarks:
+                                                </label>
+                                                <Form.Control as="textarea" rows={3}
+                                                    name="remarks"
+                                                    value={values?.remarks}
+                                                    className="form-control"
+                                                    // maxLength={10}
+                                                    onChange={(e) => {
+                                                        handleChange(e);
+                                                    }}
+                                                />
+                                                {touched.remarks && errors.remarks && (
+                                                    <small className="text-danger form-text">
+                                                        {errors.remarks}
+                                                    </small>
+                                                )}
+                                            </Col>
+                                        </Row>
+                                        <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className="m-3">
+                                            <Button type="submit">
+                                                {values?.isEdit ? "Update " : "Save "}
+                                            </Button>
+                                            &nbsp; &nbsp; &nbsp;
+                                            <Button
+                                                type="button"
+                                                variant="warning"
+                                                onClick={() => {
+                                                    setshowModal(false);
+                                                }}
+                                            >
+                                                Cancel
+                                            </Button>
+                                        </Col>
+
+                                    </form>
+                                )}
+                            </Formik>
+                        </Container>
+                    </Modal.Body>
+                </Modal>
+
+            </Container>
+            <ConfirmationModal show={show} message="Are you sure want to proceed?" cancel={() => setShow(false)}
+                confirm={() => {
+                    onClickDeleteData()
+                }}
+            />
+
+            <Row style={{ marginBottom: '1em' }}></Row>
+
+        </>
+
+    )
+}
+export default SchemeMasterSimple;

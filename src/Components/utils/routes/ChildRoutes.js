@@ -12,6 +12,8 @@ import UserRoleMapping from '../../../Services/MasterServices/UserRoleMapping'
 import HomeScreen from '../../Home/HomeScreen'
 import DeptPSMapping from '../../../Services/MasterServices/DeptPSMapping'
 import ChangePassword from '../../../Services/LoginServices/ChangePassword'
+import SchemesItemMaster from '../../../Services/MasterServices/SchemesItemMaster'
+import SchemeMasterSimple from '../../../Services/MasterServices/SchemeMasterSimple'
 
 const ChildRoutes = ({ AdminRoute }) => {
 
@@ -41,6 +43,10 @@ const ChildRoutes = ({ AdminRoute }) => {
             {/* LOGIN Details */}
             <Route path="/ChangePassword"><ChangePassword /></Route>
 
+
+            {/* Scheme and Items */}
+            <Route path="/SchemesItemMaster"><SchemesItemMaster /></Route>
+            <Route path="/SchemeMaster"><SchemeMasterSimple /></Route>
 
         </>
     )
