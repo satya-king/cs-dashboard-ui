@@ -82,21 +82,16 @@ const DeptPSMapping = (props) => {
     }
 
     const onClickSave = (values) => {
-        let districtCode = localStorage?.getItem("districtCode")
-        let psCode = values?.psCode
-        let assemblyCode = localStorage?.getItem("assemblyCode")
-        let createdBy = localStorage?.getItem("userId")
+        let selectedPS = values?.psCode
 
-        console.log("values" + JSON.stringify(values))
-        let td = data.filter(it => it?.status === true)
-        let formData = [...td]
-        console.log("td" + JSON.stringify(data))
-        if (td.length <= 0) {
+        let td = data?.filter(it => it?.status === true)
+        console.log("td data ====> ", values?.psCode);
+        if (td?.length <= 0) {
             showNotification("error", "Please Select Atleast One Field")
             return;
         }
         else {
-            masterService.saveSectorServiceMapping(formData, createdBy, psCode, districtCode, assemblyCode).then(res => {
+            masterService.savePSMappedData(td, selectedPS).then(res => {
                 if (res?.data?.status === 'success') {
                     showNotification('success', res?.data?.message)
                 }
@@ -153,7 +148,6 @@ const DeptPSMapping = (props) => {
                                                 onChange={(e) => {
                                                     const { name, value } = e.target
                                                     setShow(false)
-
                                                     handleChange(e)
                                                 }}
                                             >

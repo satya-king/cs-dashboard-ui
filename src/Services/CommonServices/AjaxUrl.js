@@ -92,6 +92,7 @@ export const LOGOUT = API_URL + '/auth/logout'
 //PS DETAILS
 export const GET_PS_LIST = API_URL + '/getPSList'
 export const GET_PS_MAPPING_LIST = API_URL + '/getPSMappingList'
+export const SAVE_MAPPED_DATA = API_URL + '/savePSMappedData'
 
 
 
