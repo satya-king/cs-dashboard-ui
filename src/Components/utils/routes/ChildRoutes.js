@@ -11,6 +11,7 @@ import SmsMaster from '../../../Services/MasterServices/SmsMaster'
 import UserRoleMapping from '../../../Services/MasterServices/UserRoleMapping'
 import HomeScreen from '../../Home/HomeScreen'
 import DeptPSMapping from '../../../Services/MasterServices/DeptPSMapping'
+import ChangePassword from '../../../Services/LoginServices/ChangePassword'
 
 const ChildRoutes = ({ AdminRoute }) => {
 
@@ -37,7 +38,8 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/SideBarMenu"><SideBarMenu /></Route>
             <Route path="/home"><HomeScreen /></Route>
 
-
+            {/* LOGIN Details */}
+            <Route path="/ChangePassword"><ChangePassword /></Route>
 
 
         </>

@@ -52,7 +52,8 @@ const Header = () => {
     }
   }
   function ChangePassword() {
-    window.location.href = CHANGE_PASSWORD_UI_URL
+    // window.location.href = CHANGE_PASSWORD_UI_URL
+    history.push("/ChangePassword")
   }
   return (
     <CSDASH.Container fluid>

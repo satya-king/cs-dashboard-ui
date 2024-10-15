@@ -40,19 +40,19 @@ export const DELETE_BILL_HOA_MST = API_URL + '/deleteHoaMSt/'
 
 // Bill Generation 
 export const BILL_GENERATION = API_URL + '/billGeneration'
-export const BILL_GENERATED_DETAILS =API_URL + '/generatedBillDetails'
-export const BILL_SCHEMES = API_URL+'/getBillSchemes'
-export const BILL_PUSH_TO_CFMS = API_URL +'/billPushToSap'
-export const BILL_PUSH_TO_CFMS_PD = API_URL +'/pdBills'
-export const DELETE_BENEFICIARY_DATA =API_URL+'/deleteBeneficiaryData'
-export const EXCEL_UPLOAD_BULK_BENEFICIARY_DATA =API_URL+'/excelUploadBulkBeneficiaryData'
-export const VALIDATE_BENEFICIARY_DATA =API_URL+'/validateBeneficiaryData'
-export const VALID_BENEFICIARY_DATA =API_URL+'/validBeneficiaryData'
-export const INVALID_BENEFICIARY_DATA =API_URL+'/inValidBeneficiaryData'
-export const BENEFICIARY_DATA_UPLOAD_STATUS =API_URL+'/isBeneficiaryDataUploadedStatus'
-export const BENEFICIARY_DATA_VALIDATED_STATUS =API_URL+'/isBeneficiaryDataValidatedStatus'
-export const DELETE_EXCELE_UPLOAD_BULK_BENEFICIARY_DATA=API_URL+'/deleteExcelUploadBulkBeneficiaryData'
-export const SAVE_VALIDATED_BULK_BENEFICIARY_DATA = API_URL+'/saveValidatedBulkBeneficiaryData'
+export const BILL_GENERATED_DETAILS = API_URL + '/generatedBillDetails'
+export const BILL_SCHEMES = API_URL + '/getBillSchemes'
+export const BILL_PUSH_TO_CFMS = API_URL + '/billPushToSap'
+export const BILL_PUSH_TO_CFMS_PD = API_URL + '/pdBills'
+export const DELETE_BENEFICIARY_DATA = API_URL + '/deleteBeneficiaryData'
+export const EXCEL_UPLOAD_BULK_BENEFICIARY_DATA = API_URL + '/excelUploadBulkBeneficiaryData'
+export const VALIDATE_BENEFICIARY_DATA = API_URL + '/validateBeneficiaryData'
+export const VALID_BENEFICIARY_DATA = API_URL + '/validBeneficiaryData'
+export const INVALID_BENEFICIARY_DATA = API_URL + '/inValidBeneficiaryData'
+export const BENEFICIARY_DATA_UPLOAD_STATUS = API_URL + '/isBeneficiaryDataUploadedStatus'
+export const BENEFICIARY_DATA_VALIDATED_STATUS = API_URL + '/isBeneficiaryDataValidatedStatus'
+export const DELETE_EXCELE_UPLOAD_BULK_BENEFICIARY_DATA = API_URL + '/deleteExcelUploadBulkBeneficiaryData'
+export const SAVE_VALIDATED_BULK_BENEFICIARY_DATA = API_URL + '/saveValidatedBulkBeneficiaryData'
 
 
 
@@ -86,8 +86,11 @@ export const GET_RESET_DATA = API_URL + '/RD/deleteData'
 export const GET_NEXT_SEQ_VALUE = API_URL + '/RD/getNextSeqValue'
 export const UPLOAD_EXCEL_FILE = API_URL + '/RD/uploadFile'
 
-//logout
+// logout
 export const LOGOUT = API_URL + '/auth/logout'
+
+// change password
+export const CHANGE_PASSWORD = API_URL + '/auth/changePassword'
 
 //PS DETAILS
 export const GET_PS_LIST = API_URL + '/getPSList'
