@@ -37,6 +37,7 @@ const SchemeMasterSimple = (props) => {
         csTxnId: roleMaxId,
         itemId: "",
         subItemId: "",
+        subItemIdsubItemIdAdd: "",
         priorityItemDesc: "",
         gistProposal: "",
         efileNo: "",
@@ -181,6 +182,7 @@ const SchemeMasterSimple = (props) => {
             csTxnId: roleMaxId,
             itemId: "",
             subItemId: "",
+            subItemIdsubItemIdAdd: "",
             priorityItemDesc: "",
             gistProposal: "",
             efileNo: "",
@@ -253,6 +255,7 @@ const SchemeMasterSimple = (props) => {
             csTxnId: originalRow?.csTxnId,
             itemId: originalRow?.itemId,
             subItemId: originalRow?.subItemId,
+            subItemIdsubItemIdAdd: originalRow?.subItemIdsubItemIdAdd,
             priorityItemDesc: originalRow?.priorityItemDesc,
             gistProposal: originalRow?.gistProposal,
             efileNo: originalRow?.efileNo,
@@ -517,6 +520,27 @@ const SchemeMasterSimple = (props) => {
                                                 {touched.subItemId && errors.subItemId && (
                                                     <small className="text-danger form-text">
                                                         {errors.subItemId}
+                                                    </small>
+                                                )}
+                                            </Col>
+
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                <label class="fw-bold" htmlFor="subItemIdAdd">
+                                                    Sub-Item Additional:
+                                                </label>
+                                                <Field
+                                                    type="text"
+                                                    name="subItemIdAdd"
+                                                    value={values?.subItemIdAdd}
+                                                    className="form-control"
+                                                    // maxLength={10}
+                                                    onChange={(e) => {
+                                                        handleChange(e);
+                                                    }}
+                                                />
+                                                {touched.subItemIdAdd && errors.subItemIdAdd && (
+                                                    <small className="text-danger form-text">
+                                                        {errors.subItemIdAdd}
                                                     </small>
                                                 )}
                                             </Col>
