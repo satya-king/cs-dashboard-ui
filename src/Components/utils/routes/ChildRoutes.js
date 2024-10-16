@@ -14,6 +14,7 @@ import DeptPSMapping from '../../../Services/MasterServices/DeptPSMapping'
 import ChangePassword from '../../../Services/LoginServices/ChangePassword'
 import SchemesItemMaster from '../../../Services/MasterServices/SchemesItemMaster'
 import SchemeMasterSimple from '../../../Services/MasterServices/SchemeMasterSimple'
+import SchemesPdf from '../../../Services/SchemesPdf'
 
 const ChildRoutes = ({ AdminRoute }) => {
 
@@ -47,6 +48,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             {/* Scheme and Items */}
             <Route path="/SchemesItemMaster"><SchemesItemMaster /></Route>
             <Route path="/SchemeMaster"><SchemeMasterSimple /></Route>
+            <Route path="/SchemesPdf"><SchemesPdf /></Route>
 
         </>
     )

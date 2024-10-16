@@ -105,10 +105,9 @@ export const UPDATE_SCHEME_ITEM_MST = API_URL + '/updateSchemeItemMst/'
 export const DELETE_SCHEME_MST_MST = API_URL + '/deleteSchemeItemMst/'
 export const GET_SCHEME_MST_MAX_ID = API_URL + '/getMaxSchemeItemId'
 
-export const SCHEME_PDF = API_URL + "/getItem2APdf"
-export const SCHEME_PDF_ = API_URL + "/getItem2BPdf"
-export const SCHEME_PDF__ = API_URL + "/getItem2CPdf"
+export const SCHEME_PDF = API_URL + "/"
 export const SCHEME_SUMMARY_PDF = API_URL + "/getSummaryPdf"
+export const SCHEME_COMBINED_PDF = API_URL + "/getItemPdf"
 
 export const GET_SCHEME_MST = API_URL + '/getNewSchemeMst'
 export const SAVE_SCHEME_MST = API_URL + '/saveNewSchemeMst'

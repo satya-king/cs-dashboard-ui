@@ -2,7 +2,7 @@ import { Popconfirm, Tooltip } from "antd";
 import moment from "moment-timezone";
 import { Button, Form } from "react-bootstrap";
 import { BiRupee } from "react-icons/bi";
-import { BsChevronDoubleDown, BsChevronDoubleUp, BsDownload, BsEyeFill } from "react-icons/bs";
+import { BsChevronDoubleDown, BsChevronDoubleUp, BsDownload, BsEyeFill, BsFileEarmarkPdfFill } from "react-icons/bs";
 import { CgAttachment } from "react-icons/cg";
 import { FaCalendarAlt, FaTrashAlt } from "react-icons/fa";
 import { GiReturnArrow } from "react-icons/gi";
@@ -27,6 +27,7 @@ import { useSelector } from "react-redux";
 // import { ToWords } from 'to-words';
 
 
+export const PDF_ICON = (props) => <BsFileEarmarkPdfFill {...props} />;
 export const ADDL_ICON = (props) => <MdLibraryAdd {...props} />;
 export const EXECEL_ICON = (props) => <RiFileExcel2Fill {...props} />;
 export const FIRST_ICON = (props) => <ImFirst {...props} />;

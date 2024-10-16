@@ -4,7 +4,7 @@ import { useExportData } from 'react-table-plugins';
 import XLSX from "xlsx";
 import { EXECEL_ICON, FIRST_ICON, LAST_ICON } from "../CommonServices/commonFunctions";
 import { Button, Col, Row } from "react-bootstrap";
-import '../../Styles/rtableCustomStyle.css';
+// import '../../Styles/rtableCustomStyle.css';
 
 function RTableCustom({ columns, data, skipReset, hiddenColumns, isFooter, fileName, sheetName, tableBorder }) {
 
