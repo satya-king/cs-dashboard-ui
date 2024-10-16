@@ -15,6 +15,7 @@ import ChangePassword from '../../../Services/LoginServices/ChangePassword'
 import SchemesItemMaster from '../../../Services/MasterServices/SchemesItemMaster'
 import SchemeMasterSimple from '../../../Services/MasterServices/SchemeMasterSimple'
 import SchemesPdf from '../../../Services/SchemesPdf'
+import SupersetDashboard from '../../../Services/SuperSetDashBoards/SupersetDashboard'
 
 const ChildRoutes = ({ AdminRoute }) => {
 
@@ -49,6 +50,10 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/SchemesItemMaster"><SchemesItemMaster /></Route>
             <Route path="/SchemeMaster"><SchemeMasterSimple /></Route>
             <Route path="/SchemesPdf"><SchemesPdf /></Route>
+
+
+            {/* SUPER SET */}
+            <Route path="/SupersetDashboard"><SupersetDashboard /></Route>
 
         </>
     )

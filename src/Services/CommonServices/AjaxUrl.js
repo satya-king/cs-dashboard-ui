@@ -118,3 +118,5 @@ export const GET_SCHEME_MAX_ID = API_URL + '/getMaxSchemeId'
 export const GET_PDF_SCHEME_ITEMS = API_URL + '/getPdfSchemeItems'
 export const GET_DEPTLIST_MST = API_URL + "/deptList";
 
+// Suepr set
+export const GET_SUPERSET_TOKEN = API_URL + "/guestToken/"
