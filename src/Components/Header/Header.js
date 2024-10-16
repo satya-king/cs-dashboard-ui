@@ -65,7 +65,7 @@ const Header = () => {
               width="210"
               height="40"
               className="d-inline-block align-top"
-              alt="AP-CSDASH"
+              alt="AP-CS DASHBOARD"
             />
           </CSDASH.Navbar.Brand>
           <CSDASH.Navbar.Toggle aria-controls="responsive-navbar-nav" />

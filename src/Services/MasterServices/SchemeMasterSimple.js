@@ -25,6 +25,7 @@ const SchemeMasterSimple = (props) => {
     const [filteredData, setFilteredData] = useState([]);
     const [dept, setDept] = useState('all');
     const [task, setTask] = useState('all');
+    const deptCode = localStorage.getItem("deptCode")
 
     const getSchemeItems = () => {
         masterService.getPdfSchemeItems().then(res => {
@@ -41,7 +42,7 @@ const SchemeMasterSimple = (props) => {
         efileNo: "",
         status: "",
         actionTaken: "",
-        deptId: "",
+        deptId: deptCode == 0 ? "" : deptCode,
         concSec: "",
         uid1: "",
         uid2: "",
@@ -154,11 +155,19 @@ const SchemeMasterSimple = (props) => {
     }
 
     const getRoleMst = () => {
-        masterService.getSchemeMaster().then((res) => {
-            setRoleMasterData(res?.data);
-            setFilteredData(res?.data)
-            getFilters(res?.data)
-        });
+        if (deptCode == 0) {
+            masterService.getSchemeMaster().then((res) => {
+                setRoleMasterData(res?.data);
+                setFilteredData(res?.data)
+                getFilters(res?.data)
+            });
+        } else {
+            masterService.getSchemeMasterByCode(deptCode).then((res) => {
+                setRoleMasterData(res?.data);
+                setFilteredData(res?.data)
+                getFilters(res?.data)
+            });
+        }
     };
     const getRoleId = () => {
         masterService.getSchemeMaxId().then((res) => {
@@ -177,7 +186,7 @@ const SchemeMasterSimple = (props) => {
             efileNo: "",
             status: "",
             actionTaken: "",
-            deptId: "",
+            deptId: deptCode == 0 ? "" : deptCode,
             concSec: "",
             uid1: "",
             uid2: "",
@@ -188,9 +197,20 @@ const SchemeMasterSimple = (props) => {
     };
 
     const getDeptListMaster = () => {
-        masterService.getDeptListMaster().then(res => {
-            setDepartments(res.data)
-        })
+        if (deptCode == 0) {
+            masterService.getDeptListMaster().then(res => {
+                setDepartments(res.data)
+            })
+        } else {
+            masterService.getDeptListMasterByCode(deptCode).then(res => {
+                setDepartments(res.data)
+            })
+            // masterService.getSchemeMasterByCode(deptCode).then((res) => {
+            //     setRoleMasterData(res?.data);
+            //     setFilteredData(res?.data)
+            //     getFilters(res?.data)
+            // });
+        }
     }
 
     useEffect(() => {
@@ -330,8 +350,11 @@ const SchemeMasterSimple = (props) => {
                                 sortData(task, e.target.value)
                                 setDept(e.target.value);
                             }}
+                            disabled={departments.length == 1}
                         >
-                            <option value='all'>ALL</option>
+                            {
+                                departments.length == 1 ? <></> : <><option value='all'>ALL</option></>
+                            }
                             {
                                 departments.filter(x => deptFilters.includes(x?.deptId)).map(x => <>
                                     <option value={x?.deptId}>{x?.descriptionLong}</option>
@@ -461,6 +484,7 @@ const SchemeMasterSimple = (props) => {
                                                 <Field name="deptId">
                                                     {({ field, form }) => (
                                                         <Form.Select
+                                                            disabled={departments.length == 1}
                                                             {...field}
                                                             onChange={(e) => {
                                                                 setFieldValue("deptId", e.target.value)

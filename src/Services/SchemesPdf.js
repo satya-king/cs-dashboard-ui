@@ -127,7 +127,7 @@ function SchemesPdf() {
                 <Row className='mb-3'>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing">
                         <div className="inner-herbpage-service-title-menu">
-                            <h1 style={{ paddingtop: '-40px !important' }}> Documents for Items </h1>
+                            <h1 style={{ paddingtop: '-40px !important' }}> Item Wise Report </h1>
                         </div>
                     </Col>
                 </Row>
