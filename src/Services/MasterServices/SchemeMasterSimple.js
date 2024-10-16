@@ -25,6 +25,7 @@ const SchemeMasterSimple = (props) => {
     const [filteredData, setFilteredData] = useState([]);
     const [dept, setDept] = useState('all');
     const [task, setTask] = useState('all');
+    const deptCode = localStorage.getItem("deptCode")
 
     const getSchemeItems = () => {
         masterService.getPdfSchemeItems().then(res => {
@@ -36,12 +37,13 @@ const SchemeMasterSimple = (props) => {
         csTxnId: roleMaxId,
         itemId: "",
         subItemId: "",
+        subItemIdsubItemIdAdd: "",
         priorityItemDesc: "",
         gistProposal: "",
         efileNo: "",
         status: "",
         actionTaken: "",
-        deptId: "",
+        deptId: deptCode == 0 ? "" : deptCode,
         concSec: "",
         uid1: "",
         uid2: "",
@@ -154,11 +156,19 @@ const SchemeMasterSimple = (props) => {
     }
 
     const getRoleMst = () => {
-        masterService.getSchemeMaster().then((res) => {
-            setRoleMasterData(res?.data);
-            setFilteredData(res?.data)
-            getFilters(res?.data)
-        });
+        if (deptCode == 0) {
+            masterService.getSchemeMaster().then((res) => {
+                setRoleMasterData(res?.data);
+                setFilteredData(res?.data)
+                getFilters(res?.data)
+            });
+        } else {
+            masterService.getSchemeMasterByCode(deptCode).then((res) => {
+                setRoleMasterData(res?.data);
+                setFilteredData(res?.data)
+                getFilters(res?.data)
+            });
+        }
     };
     const getRoleId = () => {
         masterService.getSchemeMaxId().then((res) => {
@@ -172,12 +182,13 @@ const SchemeMasterSimple = (props) => {
             csTxnId: roleMaxId,
             itemId: "",
             subItemId: "",
+            subItemIdsubItemIdAdd: "",
             priorityItemDesc: "",
             gistProposal: "",
             efileNo: "",
             status: "",
             actionTaken: "",
-            deptId: "",
+            deptId: deptCode == 0 ? "" : deptCode,
             concSec: "",
             uid1: "",
             uid2: "",
@@ -188,9 +199,20 @@ const SchemeMasterSimple = (props) => {
     };
 
     const getDeptListMaster = () => {
-        masterService.getDeptListMaster().then(res => {
-            setDepartments(res.data)
-        })
+        if (deptCode == 0) {
+            masterService.getDeptListMaster().then(res => {
+                setDepartments(res.data)
+            })
+        } else {
+            masterService.getDeptListMasterByCode(deptCode).then(res => {
+                setDepartments(res.data)
+            })
+            // masterService.getSchemeMasterByCode(deptCode).then((res) => {
+            //     setRoleMasterData(res?.data);
+            //     setFilteredData(res?.data)
+            //     getFilters(res?.data)
+            // });
+        }
     }
 
     useEffect(() => {
@@ -233,6 +255,7 @@ const SchemeMasterSimple = (props) => {
             csTxnId: originalRow?.csTxnId,
             itemId: originalRow?.itemId,
             subItemId: originalRow?.subItemId,
+            subItemIdsubItemIdAdd: originalRow?.subItemIdsubItemIdAdd,
             priorityItemDesc: originalRow?.priorityItemDesc,
             gistProposal: originalRow?.gistProposal,
             efileNo: originalRow?.efileNo,
@@ -330,8 +353,11 @@ const SchemeMasterSimple = (props) => {
                                 sortData(task, e.target.value)
                                 setDept(e.target.value);
                             }}
+                            disabled={departments.length == 1}
                         >
-                            <option value='all'>ALL</option>
+                            {
+                                departments.length == 1 ? <></> : <><option value='all'>ALL</option></>
+                            }
                             {
                                 departments.filter(x => deptFilters.includes(x?.deptId)).map(x => <>
                                     <option value={x?.deptId}>{x?.descriptionLong}</option>
@@ -461,6 +487,7 @@ const SchemeMasterSimple = (props) => {
                                                 <Field name="deptId">
                                                     {({ field, form }) => (
                                                         <Form.Select
+                                                            disabled={departments.length == 1}
                                                             {...field}
                                                             onChange={(e) => {
                                                                 setFieldValue("deptId", e.target.value)
@@ -493,6 +520,27 @@ const SchemeMasterSimple = (props) => {
                                                 {touched.subItemId && errors.subItemId && (
                                                     <small className="text-danger form-text">
                                                         {errors.subItemId}
+                                                    </small>
+                                                )}
+                                            </Col>
+
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                <label class="fw-bold" htmlFor="subItemIdAdd">
+                                                    Sub-Item Additional:
+                                                </label>
+                                                <Field
+                                                    type="text"
+                                                    name="subItemIdAdd"
+                                                    value={values?.subItemIdAdd}
+                                                    className="form-control"
+                                                    // maxLength={10}
+                                                    onChange={(e) => {
+                                                        handleChange(e);
+                                                    }}
+                                                />
+                                                {touched.subItemIdAdd && errors.subItemIdAdd && (
+                                                    <small className="text-danger form-text">
+                                                        {errors.subItemIdAdd}
                                                     </small>
                                                 )}
                                             </Col>

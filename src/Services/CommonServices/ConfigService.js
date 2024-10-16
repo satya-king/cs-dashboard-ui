@@ -7,6 +7,7 @@
 // export const API_URL = 'http://172.17.204.34:8083/csdash'
 // export const API_URL = 'http://172.17.204.35:8083/csdash'
 // export const API_URL = 'http://172.16.118.151:8083/csdash'
+// export const API_URL = 'http://localhost:8083/csdash'
 
 
 

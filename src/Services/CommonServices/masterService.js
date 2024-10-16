@@ -203,6 +203,9 @@ class masterService {
   getSchemeMaster() {
     return axiosLoaderServices.get(GET_SCHEME_MST);
   }
+  getSchemeMasterByCode(deptCode) {
+    return axiosLoaderServices.get(GET_SCHEME_MST + `/${deptCode}`);
+  }  
   getSchemeMaxId() {
     return axiosLoaderServices.get(GET_SCHEME_MAX_ID);
   }
@@ -218,6 +221,9 @@ class masterService {
 
   getDeptListMaster() {
     return axiosLoaderServices.get(GET_DEPTLIST_MST)
+  }
+  getDeptListMasterByCode(deptCode) {
+    return axiosLoaderServices.get(GET_DEPTLIST_MST + `/${deptCode}`)
   }
   getPdfSchemeItems() {
     return axiosLoaderServices.get(GET_PDF_SCHEME_ITEMS);
