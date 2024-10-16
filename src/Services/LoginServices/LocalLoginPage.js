@@ -65,6 +65,7 @@ const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
                                         localStorage.setItem("officerName", response.data.officerName)
                                         localStorage.setItem("roleId", response.data.roleId)
                                         localStorage.setItem("userId", response.data.userId)
+                                        localStorage.setItem("mobileNo", response.data.mobileNo)
 
                                         if (response.data.access_token !== "") {
                                             setLoggedIn(true)
