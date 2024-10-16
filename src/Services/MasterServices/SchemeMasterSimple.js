@@ -33,7 +33,7 @@ const SchemeMasterSimple = (props) => {
     }
 
     const [initialValues, setInitialValues] = useState({
-        cssTxnId: roleMaxId,
+        csTxnId: roleMaxId,
         itemId: "",
         subItemId: "",
         priorityItemDesc: "",
@@ -62,7 +62,7 @@ const SchemeMasterSimple = (props) => {
         },
         // {
         //     Header: 'ID',
-        //     accessor: 'cssTxnId'
+        //     accessor: 'csTxnId'
         // },
         {
             Header: 'Item',
@@ -169,7 +169,7 @@ const SchemeMasterSimple = (props) => {
         getRoleId();
         setInitialValues({
             ...initialValues,
-            cssTxnId: roleMaxId,
+            csTxnId: roleMaxId,
             itemId: "",
             subItemId: "",
             priorityItemDesc: "",
@@ -203,7 +203,7 @@ const SchemeMasterSimple = (props) => {
     const onClickSaveData = (values) => {
         let formData = { ...values };
         if (values?.isEdit) {
-            masterService.updateSchemeMaster(values?.cssTxnId, formData).then((res) => {
+            masterService.updateSchemeMaster(values?.csTxnId, formData).then((res) => {
                 if (res?.data?.status === "success") {
                     showNotification("success", res?.data?.message);
                     getRoleMst();
@@ -230,7 +230,7 @@ const SchemeMasterSimple = (props) => {
     const onClickEditData = (originalRow) => {
         setInitialValues({
             ...initialValues,
-            cssTxnId: originalRow?.cssTxnId,
+            csTxnId: originalRow?.csTxnId,
             itemId: originalRow?.itemId,
             subItemId: originalRow?.subItemId,
             priorityItemDesc: originalRow?.priorityItemDesc,
@@ -253,7 +253,7 @@ const SchemeMasterSimple = (props) => {
     const onClickDeleteData = () => {
         setShow(false)
         let array = [...roleMasterData];
-        masterService.deleteSchemeMaster(row?.cssTxnId).then(res => {
+        masterService.deleteSchemeMaster(row?.csTxnId).then(res => {
             if (res?.data?.status === 'success') {
                 showNotification("success", res.data.message)
                 getRoleMst()
@@ -373,7 +373,7 @@ const SchemeMasterSimple = (props) => {
                                 initialValues={initialValues}
                                 enableReinitialize={true}
                                 validationSchema={Yup.object().shape({
-                                    cssTxnId: Yup.mixed().required(`ID is mandatory`),
+                                    csTxnId: Yup.mixed().required(`ID is mandatory`),
                                     itemId: Yup.mixed().required(`Item is mandatory`),
                                     deptId: Yup.mixed().required(`Department is mandatory`),
                                     subItemId: Yup.mixed().required(`Sub-Item is mandatory`),
@@ -397,13 +397,13 @@ const SchemeMasterSimple = (props) => {
                                     <form noValidate onSubmit={handleSubmit}>
                                         <Row className="m-3">
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label class="fw-bold" htmlFor="cssTxnId">
+                                                <label class="fw-bold" htmlFor="csTxnId">
                                                     ID:<span className="text-danger">*</span>
                                                 </label>
                                                 <Field
                                                     type="text"
-                                                    name="cssTxnId"
-                                                    value={values?.cssTxnId}
+                                                    name="csTxnId"
+                                                    value={values?.csTxnId}
                                                     className="form-control"
                                                     // maxLength={10}
                                                     onChange={(e) => {
@@ -411,9 +411,9 @@ const SchemeMasterSimple = (props) => {
                                                     }}
                                                     disabled
                                                 />
-                                                {touched.cssTxnId && errors.cssTxnId && (
+                                                {touched.csTxnId && errors.csTxnId && (
                                                     <small className="text-danger form-text">
-                                                        {errors.cssTxnId}
+                                                        {errors.csTxnId}
                                                     </small>
                                                 )}
                                             </Col>
