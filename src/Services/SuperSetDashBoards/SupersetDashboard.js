@@ -50,7 +50,7 @@ const SupersetDashboard = () => {
                 <Row style={{ marginTop: "5rem" }}>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                         <div style={{ background: "#003870", color: "white" }} className="py-2">
-                            <span style={{ fontSize: "1rem", marginLeft: "0.7rem" }}>Dash board</span>
+                            <span style={{ fontSize: "1rem", marginLeft: "0.7rem" }}>Dashboard</span>
                         </div>
                     </Col>
                 </Row>
