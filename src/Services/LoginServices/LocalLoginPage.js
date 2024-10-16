@@ -105,144 +105,117 @@ const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
                         >
                             {({ errors, handleBlur, handleChange, handleSubmit, isSubmitting, touched, values }) => (
                                 <>
-                                    <Container style={{ marginTop: '4rem' }}>
-                                        {/* <Row className='d-flex justify-content-center'> */}
-                                        <Col xs={12} md={12} lg={12} xl={12} xxl={12}>
-                                            <Card className="border-light-subtle shadow-sm"
-                                                style={{ backgroundImage: 'linear-gradient(-225deg, #ffc107 0%, #fff3cd 48%, #cb0013 100%)' }}>
-                                                {/* backgroundImage: 'linear-gradient(-225deg, #5D9FFF 0%, #B8DCFF 48%, #6BBBFF 100%)' */}
-
-                                                <Row className='g-0' >
-                                                   {/* <div className="col-12 col-md-6 ">
-                                                        <div className="d-flex align-items-center justify-content-center h-100">
-                                                            <div className="col-10 col-xl-8 py-3">
-                                                                <img src='../../../indian_emblem.png' alt="EMB" width="40" height="60" className='mx-2' />
-                                                                <img src='../../../csdash_logo.png' alt="CSDASH" width="60" height="60" />
-                                                                <hr className="border-primary-subtle mb-4" />
-                                                                <h2 className="h1 mb-4">Cutting out middlemen. Putting more into the hands of beneficiaries</h2>
-                                                                <p className="lead m-0">Amount Transfered to beneficiaries via CSDASH increasing, Leakages Decreasing.</p>
+                                    <section className='cs-part'>
+                                        <Container fluid>
+                                            <Row>
+                                                <Col xxl={7} xl={7} lg={7} md={12} sm={12} xs={12} className='left-col position-relative'>
+                                                    <div className='reports-logo d-none d-lg-block'>
+                                                        <div className='d-flex'>
+                                                            <img src="../../../ap.png" alt="AP_Logo" className='aplogo' />
+                                                            <div className='my-auto'>
+                                                                <p>CS Reports</p>
                                                             </div>
                                                         </div>
-                                                    </div>*/}
-                                                    {/* <div className="col-lg-6 img-box">
-                                                            <img src="assets/images/login-banner.png" alt="" />
-                                                        </div> */}
-                                                    <Col xs={12} md={6} lg={6} xl={6} xxl={6} className='d-flex align-items-center justify-content-center'>
-                                                        <div className="col-12 col-lg-11 col-xl-10">
-                                                            <div className="card-body p-3 p-md-4 p-xl-5">
-                                                                <Row>
-                                                                    <Col xs={12} md={12} lg={12} xl={12} xxl={12}>
-                                                                        <div className="text-center mb-4">
-                                                                            <img src="../../../ap.png" alt="AP_Logo" className='aplogo' />
-                                                                        </div>
-                                                                        {/* <h4 className="text-center"> Welcome back to AP-CSDASH! </h4> */}
-                                                                    </Col>
-                                                                </Row>
-                                                                <Row>
-                                                                    <Col xs={12} md={12} lg={12} xl={12} xxl={12}>
-                                                                        <p className="text-center mt-4 mb-5"> Sign in with your credentials</p>
-                                                                    </Col>
-                                                                </Row>
-
-                                                                <form noValidate onSubmit={handleSubmit}>
-                                                                    <Row className='gy-3 overflow-hidden'>
-                                                                        <Col xs={12} md={12} lg={12} xl={12} xxl={12}>
-                                                                            <InputGroup>
-                                                                                <div className='input-field d-flex w-100'>
-                                                                                    <InputGroup.Text>
-                                                                                        <BsFillPersonFill size={22} />
-                                                                                    </InputGroup.Text>
-                                                                                    <input
-                                                                                        className="form-control"
-                                                                                        error={touched.username && errors.username}
-                                                                                        placeholder="Enter User Name"
-                                                                                        name="username"
-                                                                                        // onBlur={onUserBlur}
-                                                                                        onChange={handleChange}
-                                                                                        type="text"
-                                                                                        value={values.username}
-                                                                                        maxLength={30}
-                                                                                    />
-                                                                                </div>
-                                                                                {touched.username && errors.username && <small className="text-danger form-text">{errors.username}</small>}
-                                                                            </InputGroup>
-                                                                        </Col>
-
-                                                                        <Col xs={12} md={12} lg={12} xl={12} xxl={12}>
-                                                                            <InputGroup>
-                                                                                <div className='input-field d-flex w-100'>
-                                                                                    <InputGroup.Text>
-                                                                                        <RiLockPasswordFill size={22} />
-                                                                                    </InputGroup.Text>
-                                                                                    <input
-                                                                                        className="form-control"
-                                                                                        error={touched.password && errors.password}
-                                                                                        placeholder="Enter the Password"
-                                                                                        name="password"
-                                                                                        onBlur={handleBlur}
-                                                                                        onChange={handleChange}
-                                                                                        type={passwordInputType}
-                                                                                        minLength={6}
-                                                                                        maxLength={20}
-                                                                                    />
-                                                                                    <InputGroup.Text>
-                                                                                        <span onClick={e => {
-                                                                                            if (passwordInputType === 'text') {
-                                                                                                setPasswordInpuType('password')
-                                                                                            } else {
-                                                                                                setPasswordInpuType('text')
-                                                                                            }
-                                                                                        }}>
-                                                                                            {passwordInputType === 'password' ?
-                                                                                                <HiEyeOff /> : <HiEye />}
-                                                                                        </span>
-                                                                                    </InputGroup.Text>
-                                                                                </div>
-                                                                                {touched.password && errors.password && <small className="text-danger form-text">{errors.password}</small>}
-                                                                            </InputGroup>
-                                                                        </Col>
-                                                                        {errors.submit && (<Alert variant="danger">{errors.submit}</Alert>)}
-
-                                                                        <Col xs={12} md={12} lg={12} xl={12} xxl={12} className="d-grid">
-                                                                            <Button className="btn btn-dark btn-lg" disabled={isSubmitting} type="submit">
-                                                                                Log in now
-                                                                            </Button>
-                                                                        </Col>
-                                                                    </Row>
-                                                                </form>
-
-                                                                <Row>
-                                                                    <Col xs={12} md={12} lg={12} xl={12} xxl={12}>
-                                                                        <div className="d-flex gap-2 gap-md-4 flex-column flex-md-row justify-content-md-center mt-5">
-                                                                            <a href="#!" className="link-secondary text-decoration-none">
-                                                                                <Popconfirm
-                                                                                    title={"Are you sure want to submit?"}
-                                                                                    placement="bottom"
-                                                                                    onConfirm={() => {
-                                                                                        setForgotPassword(true)
-                                                                                    }}
-                                                                                    okText="Yes"
-                                                                                    cancelText="No"
-                                                                                >
-                                                                                    <div className='text-center'>
-                                                                                        <a onClick={() => {
-                                                                                        }} href='javascript:void(0)' style={{ textDecoration: 'none', color: 'blue' }}>
-                                                                                            Forgot Password ?
-                                                                                        </a>
-                                                                                    </div>
-                                                                                </Popconfirm>
-                                                                            </a>
-                                                                        </div>
-                                                                    </Col>
-                                                                </Row>
+                                                    </div>
+                                                    <div className='left-col-part'>
+                                                        <img src="../login-img2.gif" alt="login-img" className='img-fluid' />
+                                                    </div>
+                                                    <div className='brand-text d-block d-lg-none'>
+                                                        <div className='d-flex'>
+                                                            <p>Designed and Developed by</p>
+                                                            <a href='https://apcfss.in/' target='_blank'><img src='../images/apcfss-logo.svg' className='img-fluid' /></a>
+                                                        </div>
+                                                    </div>
+                                                </Col>
+                                                <Col xxl={5} xl={5} lg={5} md={12} sm={12} xs={12} className='rightside-login-part position-relative'>
+                                                    <div className='reports-logo d-block d-lg-none'>
+                                                        <div className='d-flex'>
+                                                            <img src="../../../ap.png" alt="AP_Logo" className='aplogo' />
+                                                            <div className='my-auto'>
+                                                                <p>CS Reports</p>
                                                             </div>
                                                         </div>
-                                                    </Col>
-                                                </Row>
-                                            </Card>
-                                        </Col>
-                                        {/* </Row> */}
-                                    </Container>
+                                                    </div>
+                                                    <div className="text-center login-cs">
+                                                        <form noValidate onSubmit={handleSubmit}>
+                                                            <p className="text-left mt-4 sign-in-text"> Sign in</p>
+                                                            <p className='hello-text'>Hello! Let's get Started</p>
+                                                            <InputGroup>
+                                                                <div className='input-field d-flex w-100 mb-4'>
+                                                                    <InputGroup.Text>
+                                                                        <BsFillPersonFill size={22} />
+                                                                    </InputGroup.Text>
+                                                                    <input className="form-control" error={touched.username && errors.username} placeholder="User Name" name="username" onChange={handleChange}
+                                                                        type="text" value={values.username} maxLength={30} />
+                                                                </div>
+                                                                {touched.username && errors.username && <small className="text-danger form-text">{errors.username}</small>}
+                                                            </InputGroup>
+                                                            <InputGroup>
+                                                                <div className='input-field d-flex w-100 mb-4'>
+                                                                    <InputGroup.Text>
+                                                                        <RiLockPasswordFill size={22} />
+                                                                    </InputGroup.Text>
+                                                                    <input
+                                                                        className="form-control"
+                                                                        error={touched.password && errors.password}
+                                                                        placeholder="Password"
+                                                                        name="password"
+                                                                        onBlur={handleBlur}
+                                                                        onChange={handleChange}
+                                                                        type={passwordInputType}
+                                                                        minLength={6}
+                                                                        maxLength={20}
+                                                                        style={{ borderRight: 'none' }}
+                                                                    />
+                                                                    <InputGroup.Text className='eye-box'>
+                                                                        <span onClick={e => {
+                                                                            if (passwordInputType === 'text') {
+                                                                                setPasswordInpuType('password')
+                                                                            } else {
+                                                                                setPasswordInpuType('text')
+                                                                            }
+                                                                        }}>
+                                                                            {passwordInputType === 'password' ?
+                                                                                <HiEyeOff /> : <HiEye />}
+                                                                        </span>
+                                                                    </InputGroup.Text>
+                                                                </div>
+                                                                {touched.password && errors.password && <small className="text-danger form-text">{errors.password}</small>}
+                                                            </InputGroup>
+                                                            {errors.submit && (<Alert variant="danger">{errors.submit}</Alert>)}
+                                                            <Button className="btn btn-dark btn-lg login-btn" disabled={isSubmitting} type="submit">Login</Button>
+                                                        </form>
+                                                        <div className="d-flex justify-content-end mt-2">
+                                                            <a href="#!" className="link-secondary text-decoration-none">
+                                                                <Popconfirm
+                                                                    title={"Are you sure want to submit?"}
+                                                                    placement="bottom"
+                                                                    onConfirm={() => {
+                                                                        setForgotPassword(true)
+                                                                    }}
+                                                                    okText="Yes"
+                                                                    cancelText="No"
+                                                                >
+                                                                    <div className='text-center'>
+                                                                        <a className='forgot-pass' onClick={() => {
+                                                                        }} href='javascript:void(0)' style={{ textDecoration: 'none' }}>
+                                                                            Forgot Password ?
+                                                                        </a>
+                                                                    </div>
+                                                                </Popconfirm>
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                    <div className='brand-text d-none d-lg-block'>
+                                                        <div className='d-flex'>
+                                                            <p>Designed and Developed by</p>
+                                                            <a href='https://apcfss.in/' target='_blank'><img src='../apcfss-logo.svg' className='img-fluid' /></a>
+                                                        </div>
+                                                    </div>
+                                                </Col>
+                                            </Row>
+                                        </Container>
+                                    </section>
                                 </>
                             )}
                         </Formik >
