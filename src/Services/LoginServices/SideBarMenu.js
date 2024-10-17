@@ -16,8 +16,8 @@ const SideBarMenu = () => {
     }, []);
     const fetchMenuItems = async () => {
         try {
-            let userId = localStorage?.getItem("userId");
-            const res = await masterService.getRoleMapTiles(userId);
+            let userSerialNo = localStorage?.getItem("userSerialNo");
+            const res = await masterService.getRoleMapTiles(userSerialNo);
             setMenuItems(res?.data || []);
         } catch (error) {
             console.error("Error fetching menu items:", error);
