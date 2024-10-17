@@ -74,7 +74,7 @@ export async function refreshToken() {
             Sweetalert("Your Session has Expired!.", "error").then(function () {
                 ClearLocalStorage()
                 store.dispatch({ type: LOGOUT })
-                // window.location.href = LOGIN_PAGE_URL
+                window.location.href = LOGIN_PAGE_URL
             })
         }
         else {
@@ -135,7 +135,7 @@ export const CommonAjaxRefreshToken = async (url) => {
             Sweetalert("Your Session has Expired!.", "error").then(function () {
                 ClearLocalStorage()
                 store.dispatch({ type: LOGOUT })
-                // window.location.href = LOGIN_PAGE_URL
+                window.location.href = LOGIN_PAGE_URL
             })
         }
     }
