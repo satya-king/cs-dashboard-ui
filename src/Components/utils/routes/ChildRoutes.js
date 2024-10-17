@@ -17,6 +17,7 @@ import SchemeMasterSimple from '../../../Services/MasterServices/SchemeMasterSim
 import SchemesPdf from '../../../Services/SchemesPdf'
 import SupersetDashboard from '../../../Services/SuperSetDashBoards/SupersetDashboard'
 import PSWiseReport from '../../../Services/Reports/PSWiseReport'
+import KeyClockUserCreation from '../../../Services/LoginServices/KeyClockUserCreation'
 
 const ChildRoutes = ({ AdminRoute }) => {
 
@@ -45,6 +46,7 @@ const ChildRoutes = ({ AdminRoute }) => {
 
             {/* LOGIN Details */}
             <Route path="/ChangePassword"><ChangePassword /></Route>
+            <Route path="/userCreation"><KeyClockUserCreation /></Route>
 
 
             {/* Scheme and Items */}

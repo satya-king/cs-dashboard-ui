@@ -5,7 +5,7 @@ import { BiPlusCircle } from 'react-icons/bi';
 import * as Yup from 'yup';
 import Select from "react-select";
 import masterService from '../CommonServices/masterService';
-import { REMOVE_ICON, EDIT_ICON, showNotification, fileToBase64 } from '../CommonServices/commonFunctions';
+import { REMOVE_ICON, EDIT_ICON, showNotification, fileToBase64, VIEW_ICON, dateFormatStringWithoutTimeStamp } from '../CommonServices/commonFunctions';
 import FormHeader from '../../Components/Header/FormHeader';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 import SortTable from '../Tables/SortTable';
@@ -18,6 +18,8 @@ const SchemeMasterSimple = (props) => {
     const [roleMasterData, setRoleMasterData] = useState([]);
     const [show, setShow] = useState(false);
     const [showModal, setshowModal] = useState(false);
+    const [updateHistoryModal, setUpdateHistoryModal] = useState(false);
+    const [updateHistoryData, setUpdateHistoryData] = useState([]);
     const [cancelIndex, setCancelIndex] = useState('')
     const [row, setRow] = useState('')
     const [roleMaxId, setroleMaxId] = useState();
@@ -34,6 +36,11 @@ const SchemeMasterSimple = (props) => {
     const getSchemeItems = () => {
         masterService.getPdfSchemeItems().then(res => {
             setFilters(res.data)
+        })
+    }
+    const getUpdatedHistoryDetails = (csTxnId) => {
+        masterService.getUpdatedHistoryDetails(csTxnId).then(res => {
+            setUpdateHistoryData(res?.data)
         })
     }
 
@@ -231,6 +238,108 @@ const SchemeMasterSimple = (props) => {
                 </div>
             ),
             button: true,
+        },
+        {
+            id: "View",
+            Header: () => <div style={{ textAlign: "center" }}>View</div>,
+
+            accessor: (originalRow, index) => (
+                <div style={{ textAlign: "center" }}>
+                    <VIEW_ICON
+                        size="20"
+                        className="text-primary"
+                        onClick={() => {
+                            getUpdatedHistoryDetails(originalRow?.csTxnId)
+                            setUpdateHistoryModal(true);
+                        }}
+                    />
+                </div>
+            ),
+            button: true,
+        },
+    ];
+    const updateHistoryColumns = [
+        {
+            id: "S.No",
+            Header: () => <div style={{ textAlign: "center" }}>S.No</div>,
+
+            Footer: "",
+            accessor: (originalRow, index) => index + 1,
+            Cell: ({ cell: { value } }) => (
+                <div style={{ textAlign: "center" }}>{value}</div>
+            ),
+        },
+        {
+            Header: 'e-File No',
+            accessor: 'efileNo',
+            Cell: ({ value }) => <div style={{ textAlign: 'center' }}>{value === "" ? "-" : value}</div>
+        }
+        ,
+        {
+            Header: 'Weather Action is Completed',
+            accessor: 'status',
+            Cell: ({ cell: { value } }) => (< div className="">
+                <b>
+                    {value == 0 ? "Not Started" : value == 1 ? "Work in progress" : value == 9 ? "Completed" : value}
+                </b>
+            </div>),
+        },
+        {
+            Header: 'Status of the Action Taken',
+            accessor: 'actionTaken',
+            width: 180,
+            Cell: ({ cell: { value } }) => {
+                const words = value ? value?.split(' ') : [];
+                const shortDescription = words?.slice(0, 2).join(' ');
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+
+                return (
+                    <OverlayTrigger
+                        placement="right"
+                        width='10rem'
+                        overlay={
+                            <Tooltip id={`tooltip-${value}`}>
+                                {value}
+                            </Tooltip>
+                        }
+                    >
+                        <div className="d-flex align-items-center">
+                            {displayDescription || '-'}
+                        </div>
+                    </OverlayTrigger>
+                );
+            },
+        },
+        {
+            Header: 'Remarks',
+            accessor: 'remarks',
+            width: 180,
+            Cell: ({ cell: { value } }) => {
+                const words = value ? value?.split(' ') : [];
+                const shortDescription = words?.slice(0, 2).join(' ');
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+
+                return (
+                    <OverlayTrigger
+                        placement="right"
+                        width='10rem'
+                        overlay={
+                            <Tooltip id={`tooltip-${value}`}>
+                                {value}
+                            </Tooltip>
+                        }
+                    >
+                        <div className="d-flex align-items-center">
+                            {displayDescription || '-'}
+                        </div>
+                    </OverlayTrigger>
+                );
+            },
+        },
+        {
+            Header: 'Updated On',
+            accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) || "-",
+            Cell: ({ cell: { value } }) => (< div className="text-center">{value}</div>),
         },
     ];
 
@@ -548,9 +657,10 @@ const SchemeMasterSimple = (props) => {
                 >
 
                     <Modal.Header>
-                        <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9}>                             <Modal.Title>
-                            {initialValues?.isEdit === true ? "Edit " : "Add "} Priority Subjects
-                        </Modal.Title>
+                        <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9}>
+                            <Modal.Title>
+                                {initialValues?.isEdit === true ? "Edit " : "Add "} Priority Subjects
+                            </Modal.Title>
                         </Col>
                         <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
                             <Button type="submit">
@@ -734,27 +844,30 @@ const SchemeMasterSimple = (props) => {
                                                 )}
                                             </Col>
 
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label class="fw-bold" htmlFor="subItemIdAdd">
-                                                    Sub-Item Additional:
-                                                </label>
-                                                <Field
-                                                    type="text"
-                                                    name="subItemIdAdd"
-                                                    value={values?.subItemIdAdd}
-                                                    className="form-control"
-                                                    // maxLength={10}
-                                                    onChange={(e) => {
-                                                        handleChange(e);
-                                                    }}
-                                                    disabled={initialValues?.isEdit && deptCode != 0}
-                                                />
-                                                {touched.subItemIdAdd && errors.subItemIdAdd && (
-                                                    <small className="text-danger form-text">
-                                                        {errors.subItemIdAdd}
-                                                    </small>
-                                                )}
-                                            </Col>
+                                            {
+                                                values.isEdit &&
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                    <label class="fw-bold" htmlFor="subItemIdAdd">
+                                                        Sub-Item Additional:
+                                                    </label>
+                                                    <Field
+                                                        type="text"
+                                                        name="subItemIdAdd"
+                                                        value={values?.subItemIdAdd}
+                                                        className="form-control"
+                                                        // maxLength={10}
+                                                        onChange={(e) => {
+                                                            handleChange(e);
+                                                        }}
+                                                        disabled={initialValues?.isEdit && deptCode != 0}
+                                                    />
+                                                    {touched.subItemIdAdd && errors.subItemIdAdd && (
+                                                        <small className="text-danger form-text">
+                                                            {errors.subItemIdAdd}
+                                                        </small>
+                                                    )}
+                                                </Col>
+                                            }
 
                                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                                 <label class="fw-bold" htmlFor="priorityItemDesc">
@@ -901,6 +1014,53 @@ const SchemeMasterSimple = (props) => {
                                     </form>
                                 )}
                             </Formik>
+                        </Container>
+                    </Modal.Body>
+                </Modal>
+
+
+                <Modal
+                    size="xl"
+                    aria-labelledby="contained-modal-title-vcenter"
+                    centered
+                    show={updateHistoryModal}
+                >
+
+                    <Modal.Header>
+                        <Col xs={12} sm={12} md={11} lg={11} xl={11} xxl={11}>
+                            <Modal.Title>
+                                Priority Subjects History
+                            </Modal.Title>
+                        </Col>
+                        <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1}>
+                            <Button
+                                type="button"
+                                variant="warning"
+                                onClick={() => {
+                                    setUpdateHistoryModal(false);
+                                }}
+                            >
+                                Cancel
+                            </Button>
+                        </Col>
+                    </Modal.Header>
+                    <Modal.Body>
+                        <Container className='outer-page-content-container-big-large-withoutstyle'>
+                            {
+                                updateHistoryData?.length > 0 ?
+                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                        <SortTable
+                                            columns={updateHistoryColumns}
+                                            data={updateHistoryData}
+                                            pagination={true}
+                                            paginationPerPage="10"
+                                            persistTableHead={true}
+                                        />
+                                    </Col>
+                                    :
+                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                        <h5 style={{ textAlign: 'center' }}>There is No History Available For Priority Subjects</h5>
+                                    </Col>}
                         </Container>
                     </Modal.Body>
                 </Modal>
