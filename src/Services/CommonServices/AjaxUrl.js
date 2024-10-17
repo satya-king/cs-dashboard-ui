@@ -114,6 +114,7 @@ export const SAVE_SCHEME_MST = API_URL + '/saveNewSchemeMst'
 export const UPDATE_SCHEME_MST = API_URL + '/updateNewSchemeMst/'
 export const DELETE_SCHEME_MST = API_URL + '/deleteNewSchemeMst/'
 export const GET_SCHEME_MAX_ID = API_URL + '/getMaxSchemeId'
+export const GET_UPDATED_HISTORY = API_URL + '/getUpdatedHistory'
 
 export const GET_PDF_SCHEME_ITEMS = API_URL + '/getPdfSchemeItems'
 export const GET_DEPTLIST_MST = API_URL + "/deptList";
@@ -127,3 +128,7 @@ export const GET_PS_SUMMARY_DATA_FOR_REPORT = API_URL + "/getPSSummaryDataForRep
 export const GET_PS_DETAILS_DATA_FOR_REPORT = API_URL + "/getPSDetailsDataForReport"
 
 export const GET_PS_WISE_DETAILS = API_URL + "/getPSWiseDetailsByScheme"
+
+//KeyClock User Creation
+export const KEY_CLOCK_CREATE_USER = API_URL + '/auth/createUser'
+export const KEY_CLOCK_RESET_PASSWORD = API_URL + '/auth/resetUserPassword'
