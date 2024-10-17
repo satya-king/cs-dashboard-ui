@@ -75,6 +75,10 @@ const SchemeMasterSimple = (props) => {
             accessor: 'subItemId'
         },
         {
+            Header: 'Sub-Item Additional',
+            accessor: 'subItemIdAdd'
+        },
+        {
             Header: 'Priority Item',
             accessor: 'priorityItemDesc'
         },
@@ -151,7 +155,7 @@ const SchemeMasterSimple = (props) => {
             if (!departmentFilters.includes(x?.deptId))
                 departmentFilters.push(x?.deptId)
         })
-        console.log("xyz", departmentFilters);
+        // console.log("xyz", departmentFilters);
         setDeptFilters(departmentFilters)
     }
 
@@ -159,7 +163,8 @@ const SchemeMasterSimple = (props) => {
         if (deptCode == 0) {
             masterService.getSchemeMaster().then((res) => {
                 setRoleMasterData(res?.data);
-                setFilteredData(res?.data)
+                // setFilteredData(res?.data)
+                sortDataRefresh(task, dept, res?.data)
                 getFilters(res?.data)
             });
         } else {
@@ -297,6 +302,20 @@ const SchemeMasterSimple = (props) => {
                 setFilteredData(roleMasterData.filter(x => x.itemId == task))
             } else {
                 setFilteredData(roleMasterData.filter(x => x.itemId == task).filter(x => x.deptId == dept))
+            }
+        }
+    }
+
+    const sortDataRefresh = (task, dept, data) => {
+        if (task == 'all' && dept == 'all') {
+            setFilteredData(data)
+        } else {
+            if (task == 'all') {
+                setFilteredData(data.filter(x => x.deptId == dept))
+            } else if (dept == 'all') {
+                setFilteredData(data.filter(x => x.itemId == task))
+            } else {
+                setFilteredData(data.filter(x => x.itemId == task).filter(x => x.deptId == dept))
             }
         }
     }
