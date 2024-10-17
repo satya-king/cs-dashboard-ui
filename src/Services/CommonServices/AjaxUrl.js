@@ -120,3 +120,8 @@ export const GET_DEPTLIST_MST = API_URL + "/deptList";
 
 // Suepr set
 export const GET_SUPERSET_TOKEN = API_URL + "/guestToken/"
+
+//PSSummaryReport
+export const GET_PS_DATA_FOR_REPORT = API_URL + "/GET_PS_DATA_FOR_REPORT/"
+export const GET_PS_SUMMARY_DATA_FOR_REPORT = API_URL + "/GET_PS_SUMMARY_DATA_FOR_REPORT/"
+export const GET_PS_DETAILS_DATA_FOR_REPORT = API_URL + "/GET_PS_DETAILS_DATA_FOR_REPORT/"
