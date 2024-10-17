@@ -1,14 +1,16 @@
 import { Field, Formik } from 'formik';
 import React, { useEffect, useState } from 'react';
-import { Button, Col, Container, Form, Modal, Row } from "react-bootstrap";
+import { Button, Col, Container, Form, Modal, Row, OverlayTrigger, Tooltip } from "react-bootstrap";
 import { BiPlusCircle } from 'react-icons/bi';
 import * as Yup from 'yup';
+import Select from "react-select";
 import masterService from '../CommonServices/masterService';
-import { REMOVE_ICON, EDIT_ICON, showNotification } from '../CommonServices/commonFunctions';
+import { REMOVE_ICON, EDIT_ICON, showNotification, fileToBase64 } from '../CommonServices/commonFunctions';
 import FormHeader from '../../Components/Header/FormHeader';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 import SortTable from '../Tables/SortTable';
 import ConfirmationModal from '../CommonServices/ConfirmationDialog';
+import { FiFilter } from 'react-icons/fi';
 
 
 
@@ -19,12 +21,14 @@ const SchemeMasterSimple = (props) => {
     const [cancelIndex, setCancelIndex] = useState('')
     const [row, setRow] = useState('')
     const [roleMaxId, setroleMaxId] = useState();
+    const [canBeEdited, setCanBeEdited] = useState(true);
     const [departments, setDepartments] = useState([]);
     const [filters, setFilters] = useState([]);
     const [deptFilters, setDeptFilters] = useState([]);
     const [filteredData, setFilteredData] = useState([]);
     const [dept, setDept] = useState('all');
     const [task, setTask] = useState('all');
+    const [status, setStatus] = useState('all');
     const deptCode = localStorage.getItem("deptCode")
 
     const getSchemeItems = () => {
@@ -78,13 +82,58 @@ const SchemeMasterSimple = (props) => {
             Header: 'Sub-Item Additional',
             accessor: 'subItemIdAdd'
         },
+
         {
             Header: 'Priority Item',
-            accessor: 'priorityItemDesc'
+            accessor: 'priorityItemDesc',
+            width: 150,
+            Cell: ({ cell: { value } }) => {
+                const words = value ? value?.split(' ') : [];
+                const shortDescription = words?.slice(0, 2).join(' ');
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+
+                return (
+                    <OverlayTrigger
+                        placement="right"
+                        width='10rem'
+                        overlay={
+                            <Tooltip id={`tooltip-${value}`}>
+                                {value}
+                            </Tooltip>
+                        }
+                    >
+                        <div className="d-flex align-items-center">
+                            {displayDescription || '-'}
+                        </div>
+                    </OverlayTrigger>
+                );
+            },
         },
         {
             Header: 'Gist of the Proposal',
-            accessor: 'gistProposal'
+            accessor: 'gistProposal',
+            width: 150,
+            Cell: ({ cell: { value } }) => {
+                const words = value ? value?.split(' ') : [];
+                const shortDescription = words?.slice(0, 2).join(' ');
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+
+                return (
+                    <OverlayTrigger
+                        placement="right"
+                        width='10rem'
+                        overlay={
+                            <Tooltip id={`tooltip-${value}`}>
+                                {value}
+                            </Tooltip>
+                        }
+                    >
+                        <div className="d-flex align-items-center">
+                            {displayDescription || '-'}
+                        </div>
+                    </OverlayTrigger>
+                );
+            },
         },
         {
             Header: 'e-File No',
@@ -101,7 +150,29 @@ const SchemeMasterSimple = (props) => {
         },
         {
             Header: 'Status of the Action Taken',
-            accessor: 'actionTaken'
+            accessor: 'actionTaken',
+            width: 180,
+            Cell: ({ cell: { value } }) => {
+                const words = value ? value?.split(' ') : [];
+                const shortDescription = words?.slice(0, 2).join(' ');
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+
+                return (
+                    <OverlayTrigger
+                        placement="right"
+                        width='10rem'
+                        overlay={
+                            <Tooltip id={`tooltip-${value}`}>
+                                {value}
+                            </Tooltip>
+                        }
+                    >
+                        <div className="d-flex align-items-center">
+                            {displayDescription || '-'}
+                        </div>
+                    </OverlayTrigger>
+                );
+            },
         },
         {
             Header: 'Department',
@@ -115,7 +186,29 @@ const SchemeMasterSimple = (props) => {
         },
         {
             Header: 'Remarks',
-            accessor: 'remarks'
+            accessor: 'remarks',
+            width: 180,
+            Cell: ({ cell: { value } }) => {
+                const words = value ? value?.split(' ') : [];
+                const shortDescription = words?.slice(0, 2).join(' ');
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+
+                return (
+                    <OverlayTrigger
+                        placement="right"
+                        width='10rem'
+                        overlay={
+                            <Tooltip id={`tooltip-${value}`}>
+                                {value}
+                            </Tooltip>
+                        }
+                    >
+                        <div className="d-flex align-items-center">
+                            {displayDescription || '-'}
+                        </div>
+                    </OverlayTrigger>
+                );
+            },
         },
         {
             id: "Action",
@@ -160,20 +253,20 @@ const SchemeMasterSimple = (props) => {
     }
 
     const getRoleMst = () => {
-        if (deptCode == 0) {
-            masterService.getSchemeMaster().then((res) => {
-                setRoleMasterData(res?.data);
-                // setFilteredData(res?.data)
-                sortDataRefresh(task, dept, res?.data)
-                getFilters(res?.data)
-            });
-        } else {
-            masterService.getSchemeMasterByCode(deptCode).then((res) => {
-                setRoleMasterData(res?.data);
-                setFilteredData(res?.data)
-                getFilters(res?.data)
-            });
-        }
+        // if (deptCode == 0) {
+        masterService.getSchemeMaster(task, dept).then((res) => {
+            setRoleMasterData(res?.data);
+            setFilteredData(res?.data)
+            setStatus("all")
+            getFilters(res?.data)
+        });
+        // } else {
+        //     masterService.getSchemeMasterByCode(task,deptCode).then((res) => {
+        //         setRoleMasterData(res?.data);
+        //         setFilteredData(res?.data)
+        //         getFilters(res?.data)
+        //     });
+        // }
     };
     const getRoleId = () => {
         masterService.getSchemeMaxId().then((res) => {
@@ -225,6 +318,8 @@ const SchemeMasterSimple = (props) => {
         getRoleId();
         getDeptListMaster();
         getSchemeItems();
+
+        setCanBeEdited(parseInt(localStorage.getItem('deptCode') == 0) ? true : false)
     }, []);
 
     const onClickSaveData = (values) => {
@@ -297,11 +392,11 @@ const SchemeMasterSimple = (props) => {
             setFilteredData(roleMasterData)
         } else {
             if (task == 'all') {
-                setFilteredData(roleMasterData.filter(x => x.deptId == dept))
+                setFilteredData(roleMasterData?.filter(x => x.deptId == dept))
             } else if (dept == 'all') {
-                setFilteredData(roleMasterData.filter(x => x.itemId == task))
+                setFilteredData(roleMasterData?.filter(x => x.itemId == task))
             } else {
-                setFilteredData(roleMasterData.filter(x => x.itemId == task).filter(x => x.deptId == dept))
+                setFilteredData(roleMasterData?.filter(x => x.itemId == task).filter(x => x.deptId == dept))
             }
         }
     }
@@ -321,6 +416,14 @@ const SchemeMasterSimple = (props) => {
     }
 
 
+    const statusFilter = (value) => {
+        if (value == 'all') {
+            setFilteredData(roleMasterData)
+        } else {
+            setFilteredData(roleMasterData?.filter(x => x?.status == value))
+        }
+    }
+
     return (
         <>
             <FormHeader formHeading=""></FormHeader>
@@ -328,7 +431,7 @@ const SchemeMasterSimple = (props) => {
                 <Row className='mb-4'>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
                         <div className="inner-herbpage-service-title-menu m-0">
-                            <h1 className=''>Priority Items -  Add & Edit</h1>
+                            <h1 className=''>Priority Items - Add & Edit</h1>
                         </div>
                     </Col>
                 </Row>
@@ -347,7 +450,7 @@ const SchemeMasterSimple = (props) => {
                             className="form-control"
                             name='filter'
                             onChange={e => {
-                                sortData(e.target.value, dept)
+                                // sortData(e.target.value, dept)
                                 setTask(e.target.value);
                             }}
                         >
@@ -369,7 +472,7 @@ const SchemeMasterSimple = (props) => {
                             className="form-control"
                             name='filter2'
                             onChange={e => {
-                                sortData(task, e.target.value)
+                                // sortData(task, e.target.value)
                                 setDept(e.target.value);
                             }}
                             disabled={departments.length == 1}
@@ -384,23 +487,59 @@ const SchemeMasterSimple = (props) => {
                             }
                         </select>
                     </Col>
-                    <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} style={{ textAlign: 'right' }} >
+                    <Col xs={12} sm={12} md={4} lg={3} xl={3} xxl={3} style={{ textAlign: 'left', marginTop: '1.5em' }} >
                         <Button size='sm' variant="primary" onClick={() => {
-                            onAddClick()
-                        }}> <BiPlusCircle />Add Subject</Button>&nbsp;
+                            getRoleMst()
+                        }}>Get</Button>&nbsp;
+                    </Col>
+                    {
+                        deptCode == 0 &&
+                        <Col xs={12} sm={12} md={4} lg={3} xl={3} xxl={3} style={{ textAlign: 'right' }} >
+                            <Button size='sm' variant="primary" onClick={() => {
+                                onAddClick()
+                            }}> <BiPlusCircle />Add Subject</Button>&nbsp;
+                        </Col>
+                    }
+                </Row>
+                <Row>
+                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="mb-2 d-flex justify-content-end">
+                        <label >
+                            <b>
+                                <FiFilter size={18} />&nbsp;&nbsp;Status:
+                            </b>
+                        </label>
+                        <div className='mx-2'>
+                            <select className={"form-control"} value={status}
+                                onChange={
+                                    (e) => {
+                                        setStatus(e.target.value)
+                                        statusFilter(e.target.value)
+                                    }
+                                }>
+                                <option value="">--Select--</option>
+                                <option value="all">All</option>
+                                <option value="0">Not Started</option>
+                                <option value="1">Work in progress</option>
+                                <option value="9">Completed</option>
+                            </select >
+                        </div>
                     </Col>
                 </Row>
-                <Row className="mt-2">
-                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                        <SortTable
-                            columns={columns}
-                            data={filteredData}
-                            pagination={true}
-                            paginationPerPage="10"
-                            persistTableHead={true}
-                        />
-                    </Col>
-                </Row>
+                {
+                    filteredData?.length > 0 &&
+                    <Row className="mt-2">
+                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                            <SortTable
+                                columns={columns}
+                                data={filteredData}
+                                pagination={true}
+                                paginationPerPage="10"
+                                persistTableHead={true}
+                            />
+                        </Col>
+                    </Row>
+                }
+
                 <Modal
                     size="xl"
                     aria-labelledby="contained-modal-title-vcenter"
@@ -475,6 +614,7 @@ const SchemeMasterSimple = (props) => {
                                                             onChange={(e) => {
                                                                 setFieldValue("itemId", e.target.value)
                                                             }}
+                                                            disabled={initialValues?.isEdit && deptCode != 0}
                                                         >
                                                             <option value="">--Select--</option>
                                                             {filters?.map((option, i) => (
@@ -500,27 +640,60 @@ const SchemeMasterSimple = (props) => {
                                                     </small>
                                                 )} */}
                                             </Col>
-
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label class="fw-bold" htmlFor='deptId'>Department :<span className="text-danger">*</span></label>
-                                                <Field name="deptId">
-                                                    {({ field, form }) => (
-                                                        <Form.Select
-                                                            disabled={departments.length == 1}
-                                                            {...field}
-                                                            onChange={(e) => {
-                                                                setFieldValue("deptId", e.target.value)
-                                                            }}
-                                                        >
-                                                            <option value="">--Select--</option>
-                                                            {departments?.map((option, i) => (
-                                                                <option key={i} value={option?.deptId}>{option?.descriptionLong}</option>
-                                                            ))}
-                                                        </Form.Select>
+                                            {(values?.isEdit) ?
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                    <label class="fw-bold" htmlFor='deptId'>Department :<span className="text-danger">*</span></label>
+                                                    <Field name="deptId">
+                                                        {({ field, form }) => (
+                                                            <Form.Select
+                                                                disabled={(departments.length == 1 || initialValues?.isEdit) && deptCode != 0}
+                                                                {...field}
+                                                                onChange={(e) => {
+                                                                    setFieldValue("deptId", e.target.value)
+                                                                }}
+                                                            >
+                                                                <option value="">--Select--</option>
+                                                                {departments?.map((option, i) => (
+                                                                    <option key={i} value={option?.deptId}>{option?.descriptionLong}</option>
+                                                                ))}
+                                                            </Form.Select>
+                                                        )}
+                                                    </Field>
+                                                    {touched.deptId && errors.deptId && <small className="text-danger form-text">{errors.deptId}</small>}
+                                                </Col>
+                                                :
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                    <label className="fw-bold" htmlFor="deptId">
+                                                        Department :<span className="text-danger">*</span>
+                                                    </label>
+                                                    <Field name="deptId">
+                                                        {({ field, form }) => (
+                                                            <Select
+                                                                name="deptId"
+                                                                id="deptId"
+                                                                isMulti={true}
+                                                                closeMenuOnSelect={false}
+                                                                placeholder={'Select...'}
+                                                                options={departments}
+                                                                getOptionValue={option => option.deptId}
+                                                                getOptionLabel={option => option.descriptionLong}
+                                                                onChange={selectedOptions => {
+                                                                    console.log('Selected departments:', selectedOptions);
+                                                                    setFieldValue('deptId', selectedOptions);
+                                                                }}
+                                                                value={values?.deptId || []}
+                                                                disabled={initialValues?.isEdit && deptCode != 0}
+                                                            />
+                                                        )}
+                                                    </Field>
+                                                    {touched.deptId && errors.deptId && (
+                                                        <small className="text-danger form-text">{errors.deptId}</small>
                                                     )}
-                                                </Field>
-                                                {touched.deptId && errors.deptId && <small className="text-danger form-text">{errors.deptId}</small>}
-                                            </Col>
+                                                </Col>
+                                            }
+
+
+
 
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                 <label class="fw-bold" htmlFor="subItemId">
@@ -535,6 +708,7 @@ const SchemeMasterSimple = (props) => {
                                                     onChange={(e) => {
                                                         handleChange(e);
                                                     }}
+                                                    disabled={initialValues?.isEdit && deptCode != 0}
                                                 />
                                                 {touched.subItemId && errors.subItemId && (
                                                     <small className="text-danger form-text">
@@ -556,6 +730,7 @@ const SchemeMasterSimple = (props) => {
                                                     onChange={(e) => {
                                                         handleChange(e);
                                                     }}
+                                                    disabled={initialValues?.isEdit && deptCode != 0}
                                                 />
                                                 {touched.subItemIdAdd && errors.subItemIdAdd && (
                                                     <small className="text-danger form-text">
@@ -576,6 +751,7 @@ const SchemeMasterSimple = (props) => {
                                                     onChange={(e) => {
                                                         handleChange(e);
                                                     }}
+                                                    disabled={initialValues?.isEdit && deptCode != 0}
                                                 />
                                                 {touched.priorityItemDesc && errors.priorityItemDesc && (
                                                     <small className="text-danger form-text">
@@ -596,6 +772,7 @@ const SchemeMasterSimple = (props) => {
                                                     onChange={(e) => {
                                                         handleChange(e);
                                                     }}
+                                                    disabled={initialValues?.isEdit && deptCode != 0}
                                                 />
                                                 {touched.gistProposal && errors.gistProposal && (
                                                     <small className="text-danger form-text">
@@ -626,51 +803,46 @@ const SchemeMasterSimple = (props) => {
                                                 {touched.status && errors.status && <small className="text-danger form-text">{errors.status}</small>}
                                             </Col>
 
-                                            {
-                                                values?.status != 0 ? <>
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                <label class="fw-bold" htmlFor="efileNo">
+                                                    e-File No:
+                                                </label>
+                                                <Field
+                                                    type="text"
+                                                    name="efileNo"
+                                                    value={values?.efileNo}
+                                                    className="form-control"
+                                                    // maxLength={10}
+                                                    onChange={(e) => {
+                                                        handleChange(e);
+                                                    }}
+                                                />
+                                                {touched.efileNo && errors.efileNo && (
+                                                    <small className="text-danger form-text">
+                                                        {errors.efileNo}
+                                                    </small>
+                                                )}
+                                            </Col>
 
-                                                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                        <label class="fw-bold" htmlFor="efileNo">
-                                                            e-File No:
-                                                        </label>
-                                                        <Field
-                                                            type="text"
-                                                            name="efileNo"
-                                                            value={values?.efileNo}
-                                                            className="form-control"
-                                                            // maxLength={10}
-                                                            onChange={(e) => {
-                                                                handleChange(e);
-                                                            }}
-                                                        />
-                                                        {touched.efileNo && errors.efileNo && (
-                                                            <small className="text-danger form-text">
-                                                                {errors.efileNo}
-                                                            </small>
-                                                        )}
-                                                    </Col>
-
-                                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                                        <label class="fw-bold" htmlFor="actionTaken">
-                                                            Status of the Action Taken:
-                                                        </label>
-                                                        <Form.Control as="textarea" rows={3}
-                                                            name="actionTaken"
-                                                            value={values?.actionTaken}
-                                                            className="form-control"
-                                                            // maxLength={10}
-                                                            onChange={(e) => {
-                                                                handleChange(e);
-                                                            }}
-                                                        />
-                                                        {touched.actionTaken && errors.actionTaken && (
-                                                            <small className="text-danger form-text">
-                                                                {errors.actionTaken}
-                                                            </small>
-                                                        )}
-                                                    </Col>
-                                                </> : <></>
-                                            }
+                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                                <label class="fw-bold" htmlFor="actionTaken">
+                                                    Status of the Action Taken:
+                                                </label>
+                                                <Form.Control as="textarea" rows={3}
+                                                    name="actionTaken"
+                                                    value={values?.actionTaken}
+                                                    className="form-control"
+                                                    // maxLength={10}
+                                                    onChange={(e) => {
+                                                        handleChange(e);
+                                                    }}
+                                                />
+                                                {touched.actionTaken && errors.actionTaken && (
+                                                    <small className="text-danger form-text">
+                                                        {errors.actionTaken}
+                                                    </small>
+                                                )}
+                                            </Col>
 
 
                                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>

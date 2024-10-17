@@ -200,12 +200,12 @@ class masterService {
 
   // Scheme mst
 
-  getSchemeMaster() {
-    return axiosLoaderServices.get(GET_SCHEME_MST);
+  getSchemeMaster(item, dept) {
+    return axiosLoaderServices.get(GET_SCHEME_MST, { params: { item: item, dept: dept } });
   }
-  getSchemeMasterByCode(deptCode) {
-    return axiosLoaderServices.get(GET_SCHEME_MST + `/${deptCode}`);
-  }
+  // getSchemeMasterByCode(item, dept) {
+  //   return axiosLoaderServices.get(GET_SCHEME_MST ,{ params: { item: item, dept: dept } });
+  // }
   getSchemeMaxId() {
     return axiosLoaderServices.get(GET_SCHEME_MAX_ID);
   }
