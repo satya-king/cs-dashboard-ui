@@ -122,6 +122,8 @@ export const GET_DEPTLIST_MST = API_URL + "/deptList";
 export const GET_SUPERSET_TOKEN = API_URL + "/guestToken/"
 
 //PSSummaryReport
-export const GET_PS_DATA_FOR_REPORT = API_URL + "/GET_PS_DATA_FOR_REPORT/"
-export const GET_PS_SUMMARY_DATA_FOR_REPORT = API_URL + "/GET_PS_SUMMARY_DATA_FOR_REPORT/"
-export const GET_PS_DETAILS_DATA_FOR_REPORT = API_URL + "/GET_PS_DETAILS_DATA_FOR_REPORT/"
+export const GET_PS_DATA_FOR_REPORT = API_URL + "/getPSDataForReport"
+export const GET_PS_SUMMARY_DATA_FOR_REPORT = API_URL + "/getPSSummaryDataForReport"
+export const GET_PS_DETAILS_DATA_FOR_REPORT = API_URL + "/getPSDetailsDataForReport"
+
+export const GET_PS_WISE_DETAILS = API_URL + "/getPSWiseDetailsByScheme"

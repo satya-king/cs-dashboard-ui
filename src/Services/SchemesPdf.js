@@ -135,34 +135,6 @@ function SchemesPdf() {
 
             <Container className="outer-page-content-container">
                 <StickyRowTopStrip />
-                {/* <h5 style={{ fontWeight: 'bold' }}>Schemes :</h5>
-                <Row className='mt-3 d-flex flex-row justify-content-start'>
-                    <Col xs={12} sm={12} md={5} lg={5} xl={5} xxl={5} className=''>
-                        <p style={{ fontWeight: 'bold' }}> Scheme 2A</p>
-                    </Col>
-                    <Col xs={12} sm={12} md={7} lg={7} xl={7} xxl={7}>
-                        <Button
-                            variant="outline-danger"
-                            onClick={() => { getPdf("getItem2APdf") }}
-                        >
-                            <PDF_ICON />
-                        </Button>
-                    </Col>
-                </Row>
-                <Row className=' d-flex flex-row justify-content-start'>
-                    <Col xs={12} sm={12} md={5} lg={5} xl={5} xxl={5} className=''>
-                        <p style={{ fontWeight: 'bold' }}> Scheme 2B</p>
-                    </Col>
-                    <Col xs={12} sm={12} md={7} lg={7} xl={7} xxl={7}>
-                        <Button
-                            variant="outline-danger"
-                            onClick={() => { getPdf("getItem2BPdf") }}
-                        >
-                            <PDF_ICON />
-                        </Button>
-                    </Col>
-                </Row> */}
-
 
                 <RTableCustom
                     columns={columns || []}
