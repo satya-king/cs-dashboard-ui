@@ -54,7 +54,7 @@ function RoleServiceMap() {
             accessor: (originalRow, index) =>
                 <div style={{ textAlign: "left" }}>
                         <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON size="20" className="text-danger" /></>} confirm={() => {
-                            deleteRoleServiceMap(originalRow?.mapId)
+                            deleteRoleServiceMap(originalRow?.mapid)
                         }} />
                 
                 </div>,
@@ -102,6 +102,7 @@ function RoleServiceMap() {
     }
 
     const deleteRoleServiceMap = (id) => {
+        console.log('xyz',id);
         masterService.deleteRoleServiceMap(id).then(res => {
             if (res?.data?.status === 'success') {
                 showNotification('success', res?.data?.message)
