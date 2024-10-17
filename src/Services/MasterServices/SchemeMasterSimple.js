@@ -223,11 +223,11 @@ const SchemeMasterSimple = (props) => {
                             onClickEditData(originalRow);
                         }}
                     />
-                    <REMOVE_ICON size="20" className="text-danger" onClick={() => {
+                    {/* <REMOVE_ICON size="20" className="text-danger" onClick={() => {
                         setRow(originalRow)
                         setCancelIndex(index)
                         setShow(true)
-                    }} />
+                    }} /> */}
                 </div>
             ),
             button: true,
@@ -431,7 +431,7 @@ const SchemeMasterSimple = (props) => {
                 <Row className='mb-4'>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
                         <div className="inner-herbpage-service-title-menu m-0">
-                            <h1 className=''>Priority Items - Add & Edit</h1>
+                            <h1 className=''>Priority Subjects</h1>
                         </div>
                     </Col>
                 </Row>
@@ -497,7 +497,7 @@ const SchemeMasterSimple = (props) => {
                         <Col xs={12} sm={12} md={4} lg={3} xl={3} xxl={3} style={{ textAlign: 'right' }} >
                             <Button size='sm' variant="primary" onClick={() => {
                                 onAddClick()
-                            }}> <BiPlusCircle />Add Subject</Button>&nbsp;
+                            }}> <BiPlusCircle />Add Priority Subject</Button>&nbsp;
                         </Col>
                     }
                 </Row>
@@ -546,10 +546,27 @@ const SchemeMasterSimple = (props) => {
                     centered
                     show={showModal}
                 >
+
                     <Modal.Header>
-                        <Modal.Title>
-                            {initialValues?.isEdit === true ? "Edit " : "Add "} Subject
+                        <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9}>                             <Modal.Title>
+                            {initialValues?.isEdit === true ? "Edit " : "Add "} Priority Subjects
                         </Modal.Title>
+                        </Col>
+                        <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
+                            <Button type="submit">
+                                {initialValues?.isEdit ? "Update " : "Save "}
+                            </Button>
+                            &nbsp; &nbsp; &nbsp;
+                            <Button
+                                type="button"
+                                variant="warning"
+                                onClick={() => {
+                                    setshowModal(false);
+                                }}
+                            >
+                                Cancel
+                            </Button>
+                        </Col>
                     </Modal.Header>
                     <Modal.Body>
                         <Container className='outer-page-content-container-big-large-withoutstyle'>
