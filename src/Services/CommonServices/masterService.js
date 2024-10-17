@@ -16,8 +16,8 @@ class masterService {
   }
 
   //Side Bar Menu Get Tiles
-  getRoleMapTiles(userId) {
-    return axiosLoaderServices.get(GET_TILES, { params: { loginUserId: userId } })
+  getRoleMapTiles(userSerialNo) {
+    return axiosLoaderServices.get(GET_TILES, { params: { userSerialNo: userSerialNo } })
   }
 
 

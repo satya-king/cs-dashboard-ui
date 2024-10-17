@@ -40,7 +40,7 @@ const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
                                 captcha: '',
                             }}
                             validationSchema={Yup.object().shape({
-                                username: Yup.string().max(30).min(6).required('Username is required'),
+                                username: Yup.string().max(30).min(2).required('Username is required'),
                                 password: Yup.string().max(20).min(6).required('Password is required'),
 
                             })}
@@ -66,6 +66,7 @@ const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
                                         localStorage.setItem("roleId", response.data.roleId)
                                         localStorage.setItem("userId", response.data.userId)
                                         localStorage.setItem("mobileNo", response.data.mobileNo)
+                                        localStorage.setItem("userSerialNo", response.data.userSerialNo)
 
                                         if (response.data.access_token !== "") {
                                             setLoggedIn(true)
@@ -145,8 +146,14 @@ const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
                                                                     <InputGroup.Text>
                                                                         <BsFillPersonFill size={22} />
                                                                     </InputGroup.Text>
-                                                                    <input className="form-control" error={touched.username && errors.username} placeholder="User Name" name="username" onChange={handleChange}
-                                                                        type="text" value={values.username} maxLength={30} />
+                                                                    <input
+                                                                        className="form-control"
+                                                                        error={touched.username && errors.username}
+                                                                        placeholder="User Name" name="username"
+                                                                        onChange={handleChange}
+                                                                        type="text"
+                                                                        value={values.username}
+                                                                        maxLength={30} />
                                                                 </div>
                                                                 {touched.username && errors.username && <small className="text-danger form-text">{errors.username}</small>}
                                                             </InputGroup>
