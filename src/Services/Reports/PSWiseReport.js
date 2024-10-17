@@ -71,8 +71,9 @@ const PSWiseReport = () => {
         setShowModal(true);
     }
 
-    const getPSWiseDetailsByScheme = (scheme) => {
-        masterService.getPSWiseDetailsByScheme(scheme).then(res => {
+    const getPSWiseDetailsByScheme = (item) => {
+        setHeading(item?.item);
+        masterService.getPSWiseDetailsByScheme(item?.action3).then(res => {
             setSmallData(res?.data)
             setSmallModal(true)
         })
@@ -96,7 +97,7 @@ const PSWiseReport = () => {
         },
         {
             Header: 'View PS',
-            accessor: originalRow => originalRow?.action3,
+            accessor: originalRow => originalRow,
             Cell: ({ cell: { value } }) => (<div className='d-flex justify-content-center align-items-center'>
                 <Button
                     variant="outline-primary"
@@ -163,11 +164,11 @@ const PSWiseReport = () => {
                     columns={columns || []}
                     data={data || []}
                 />
-                <Row>
+                {/* <Row>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                         <Button variant='btn btn-primary' onClick={() => { setShowModal(true) }}>Show Modal</Button>
                     </Col>
-                </Row>
+                </Row> */}
 
                 {
                     smallData[0] && <Modal
