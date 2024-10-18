@@ -132,3 +132,4 @@ export const GET_PS_WISE_DETAILS = API_URL + "/getPSWiseDetailsByScheme"
 //KeyClock User Creation
 export const KEY_CLOCK_CREATE_USER = API_URL + '/auth/createUser'
 export const KEY_CLOCK_RESET_PASSWORD = API_URL + '/auth/resetUserPassword'
+export const SAVE_FORGET_PASSWORD_VERIFICATION = API_URL + '/auth/generateOTP'
