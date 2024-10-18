@@ -117,7 +117,7 @@ const DeptPSMapping = (props) => {
                 <Row className='mb-4'>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
                         <div className="inner-herbpage-service-title-menu m-0">
-                            <h1 className=''>Mapping of Department and CMO</h1>
+                            <h1 className=''>Mapping of Department and CMO PS</h1>
                         </div>
                     </Col>
                 </Row>
@@ -140,7 +140,7 @@ const DeptPSMapping = (props) => {
 
                             <Row className='m-3'>
                                 <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                    <label htmlFor="psCode">Select CMO: <span className="text-danger">*</span></label>
+                                    <label htmlFor="psCode">Select CMO PS: <span className="text-danger">*</span></label>
                                     <Field name="psCode">
                                         {({ field, form }) => (
                                             <Form.Select

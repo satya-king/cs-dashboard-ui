@@ -19,6 +19,7 @@ import SupersetDashboard from '../../../Services/SuperSetDashBoards/SupersetDash
 import PSWiseReport from '../../../Services/Reports/PSWiseReport'
 import KeyClockUserCreation from '../../../Services/LoginServices/KeyClockUserCreation'
 import UpdateDeptOfficerDetailsMaster from '../../../Services/MasterServices/UpdateDeptOfficerDetailsMaster'
+import ForgetPassword from '../../../Services/LoginServices/ForgetPassword'
 
 const ChildRoutes = ({ AdminRoute }) => {
 
@@ -49,6 +50,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             {/* LOGIN Details */}
             <Route path="/ChangePassword"><ChangePassword /></Route>
             <Route path="/userCreation"><KeyClockUserCreation /></Route>
+            <Route path="/forgetPassword"><ForgetPassword /></Route>
 
 
             {/* Scheme and Items */}

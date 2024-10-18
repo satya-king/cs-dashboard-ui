@@ -1,8 +1,8 @@
 import { embedDashboard } from "@superset-ui/embedded-sdk";
-import { useEffect } from "react";
-import masterService from "../CommonServices/masterService";
+import { useEffect, useState } from "react";
+import { Button, Col, Container, Row } from "react-bootstrap";
 import FormHeader from "../../Components/Header/FormHeader";
-import { Col, Container, Row } from "react-bootstrap";
+import masterService from "../CommonServices/masterService";
 
 const SupersetDashboard = () => {
 
@@ -35,6 +35,28 @@ const SupersetDashboard = () => {
         }
     }, [])
 
+
+    const [currentDateTime, setCurrentDateTime] = useState(new Date());
+    const formatDate = (date) => {
+        return date.toLocaleString('en-US', {
+            month: 'long', // Full month name
+            day: 'numeric',
+            year: 'numeric',
+            hour: 'numeric',
+            minute: 'numeric',
+            second: 'numeric',
+            hour12: false
+        });
+    };
+
+    useEffect(() => {
+        const timer = setInterval(() => {
+            setCurrentDateTime(new Date());
+        }, 1000); // Update every second
+
+        return () => clearInterval(timer); // Clean up the interval on component unmount
+    }, []);
+
     return (
         <>
 
@@ -49,14 +71,21 @@ const SupersetDashboard = () => {
             <Container className='outer-page-content-container-big-large-withoutstyle'>
                 <Row style={{ marginTop: "5rem" }}>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                        <div style={{ background: "#003870", color: "white" }} className="py-2">
-                            <span style={{ fontSize: "1rem", marginLeft: "0.7rem" }}>Dashboard</span>
+                        <div style={{ background: "#003870", color: "white" }} className="p-2">
+                            <b>Dashboard</b>
+                            {/* style={{ fontSize: "1rem", marginLeft: "0.7rem" }} */}
+                            <span style={{ float: 'right' }}>
+                                <h6>
+                                    {/* Current Date &amp; Time: */}
+                                    <b>{formatDate(currentDateTime)}</b>
+                                </h6>
+                            </span>
                         </div>
                     </Col>
                 </Row>
             </Container>
             <Container className='outer-page-content-container-big-large-withoutstyle'>
-                <div className="border" id="superset-container" style={{}}>
+                <div className="border" id="superset-container">
                     <div id="superset"
                         style={{ width: "100vw", height: "100vh" }}
                     ></div>

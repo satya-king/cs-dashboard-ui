@@ -13,6 +13,7 @@ import { API_URL } from '../CommonServices/ConfigService';
 import { MdOutlinePersonOutline } from 'react-icons/md';
 import { BsFillPersonFill } from 'react-icons/bs';
 import { RiLockPasswordFill } from 'react-icons/ri';
+import ForgetPassword from './ForgetPassword';
 const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
     const history = useHistory();
     const [errorMsg, setErrorMsg] = useState("")
@@ -28,8 +29,8 @@ const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
         <>
             {
                 IsforgotPassword ?
-                    // <ForgetPassword />
-                    <p>ForgetPassword</p>
+                    <ForgetPassword />
+                    // <p>ForgetPassword</p>
                     :
                     <div>
                         <Formik
