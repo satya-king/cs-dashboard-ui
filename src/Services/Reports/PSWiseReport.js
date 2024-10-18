@@ -741,7 +741,7 @@ const DetailsModal = ({ show, setShow, codes, heading }) => {
                                     <table className="table table-bordered table-hover" size="xl">
                                         <thead>
                                             <th className='p-3'>S.No </th>
-                                            <th className='p-3'>Priority Item </th>
+                                            <th className='p-3'>Priority Subject </th>
                                             <th className='p-3'>Gist of the proposal </th>
                                             <th className='p-3'>e-File No </th>
                                             <th className='p-3'>Status of the Action Taken </th>

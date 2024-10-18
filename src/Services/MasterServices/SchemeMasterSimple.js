@@ -91,7 +91,7 @@ const SchemeMasterSimple = (props) => {
         },
 
         {
-            Header: 'Priority Item',
+            Header: 'Priority Subject',
             accessor: 'priorityItemDesc',
             width: 150,
             Cell: ({ cell: { value } }) => {
@@ -186,10 +186,9 @@ const SchemeMasterSimple = (props) => {
             accessor: 'deptId',
             Cell: ({ cell: { value } }) => (< div className="">
                 <b>
-                    {departments.filter(x => x.deptId == value)[0]?.descriptionLong || "-"}
+                    {departments?.filter(x => x.deptId == value)[0]?.descriptionLong || "-"}
                 </b>
             </div>),
-
         },
         {
             Header: 'Remarks',
@@ -362,20 +361,22 @@ const SchemeMasterSimple = (props) => {
     }
 
     const getRoleMst = () => {
-        // if (deptCode == 0) {
-        masterService.getSchemeMaster(task, dept).then((res) => {
-            setRoleMasterData(res?.data);
-            setFilteredData(res?.data)
-            setStatus("all")
-            getFilters(res?.data)
-        });
-        // } else {
-        //     masterService.getSchemeMasterByCode(task,deptCode).then((res) => {
-        //         setRoleMasterData(res?.data);
-        //         setFilteredData(res?.data)
-        //         getFilters(res?.data)
-        //     });
-        // }
+        if (deptCode != 0) {
+            masterService.getSchemeMaster(task, deptCode).then((res) => {
+                setRoleMasterData(res?.data);
+                setFilteredData(res?.data)
+                setStatus("all")
+                getFilters(res?.data)
+            });
+        }
+        else {
+            masterService.getSchemeMaster(task, dept).then((res) => {
+                setRoleMasterData(res?.data);
+                setFilteredData(res?.data)
+                setStatus("all")
+                getFilters(res?.data)
+            });
+        }
     };
     const getRoleId = () => {
         masterService.getSchemeMaxId().then((res) => {
@@ -688,7 +689,7 @@ const SchemeMasterSimple = (props) => {
                                     itemId: Yup.mixed().required(`Item is mandatory`),
                                     deptId: Yup.mixed().required(`Department is mandatory`),
                                     subItemId: Yup.mixed().required(`Sub-Item is mandatory`),
-                                    priorityItemDesc: Yup.mixed().required(`Priority Item Description is mandatory`),
+                                    priorityItemDesc: Yup.mixed().required(`Priority Subject Description is mandatory`),
                                     gistProposal: Yup.mixed().required(`Gist of the Proposal is mandatory`),
                                     status: Yup.mixed().required(`Status is mandatory`),
                                 })}
@@ -871,7 +872,7 @@ const SchemeMasterSimple = (props) => {
 
                                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                                 <label class="fw-bold" htmlFor="priorityItemDesc">
-                                                    Priority Item:<span className="text-danger">*</span>
+                                                    Priority Subject:<span className="text-danger">*</span>
                                                 </label>
                                                 <Form.Control as="textarea" rows={3}
                                                     name="priorityItemDesc"
