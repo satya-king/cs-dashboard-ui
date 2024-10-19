@@ -83,9 +83,9 @@ function UpdateDeptOfficerDetailsMaster() {
             .then(res => {
                 console.log(res?.data);
                 setDeptOfficerListData(res?.data);
-            })
-    }
-
+                setFilteredDeptOfficerListData(res?.data); 
+            });
+    };
     const officeTypeFunction = (value) => {
         if (value == 'All') {
             // let filterOfficeTypeData = deptOfficerListData?.filter(it => (it?.officeType == "HOD") && (it?.officeType == "SECRETARIAT"))
