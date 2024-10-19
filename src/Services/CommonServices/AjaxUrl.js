@@ -118,6 +118,7 @@ export const GET_UPDATED_HISTORY = API_URL + '/getUpdatedHistory'
 
 export const GET_PDF_SCHEME_ITEMS = API_URL + '/getPdfSchemeItems'
 export const GET_DEPTLIST_MST = API_URL + "/deptList";
+export const UPDATE_DEPT_OFFICER_DETAILS = API_URL + "/updateDeptOfficerDetails/";
 
 // Suepr set
 export const GET_SUPERSET_TOKEN = API_URL + "/guestToken/"
