@@ -7,7 +7,7 @@ import masterService from '../../Services/CommonServices/masterService';
 import { OnlyNumbers, isValidMobile, isValidName, isValidNumber, showNotification } from '../../Services/CommonServices/commonFunctions';
 
 function UpdateDeptOfficerDetailsModal(props) {
-    const { showModal, setShowModal, getDeptListMaster, currentUser } = props
+    const { showModal, setShowModal, getOfficerListMaster, currentUser } = props
 
     const [initialValues, setInitialValues] = useState({
         deptId: "",
@@ -23,17 +23,6 @@ function UpdateDeptOfficerDetailsModal(props) {
     const handleFormSubmit = (values) => {
         let  deptId =  values?.deptId
         const formData = {
-            // mobileNo: values.mobileNo,
-            // username: "",
-            // actionUserId: localStorage.getItem("userId"),
-
-            // smsText: "",
-            // templateId: "",
-            // smsChannel: "STRIKER",
-            // smsHitFrom: "",
-            // userSerialNo: currentUser.userSerialNumber,
-            // mobile: parseInt(values.mobileNo),
-            // officerName: (values.officerName),
             psMobile: parseInt(values.psMobile),
             psName: values?.psName,
            
@@ -43,7 +32,7 @@ function UpdateDeptOfficerDetailsModal(props) {
                 console.log(res?.data)
                 if (res?.data?.status === 'success') {
                     showNotification("success", res.data.message)
-                    getDeptListMaster();
+                    getOfficerListMaster();
                 }
                 else {
                     showNotification("error", res.data.message)
@@ -68,8 +57,8 @@ function UpdateDeptOfficerDetailsModal(props) {
                             enableReinitialize={true}
                             validationSchema={
                                 Yup.object().shape({
-                                    psMobile: Yup.string().nullable().required(" PS Mobile is required").min(10, 'Mobile Number Must be exactly 10 digits').max(10, 'Mobile Number Must be exactly 10 digits'),
-                                    psName: Yup.string().nullable().required("PS Name is required").min(2, 'Please enter valid name').max(50, 'Please enter valid name'),
+                                    psMobile: Yup.string().nullable().required("Mobile is required").min(10, 'Mobile Number Must be exactly 10 digits').max(10, 'Mobile Number Must be exactly 10 digits'),
+                                    psName: Yup.string().nullable().required("Officer Name is required").min(2, 'Please enter valid name').max(50, 'Please enter valid name'),
                                 })}
                                 onSubmit={(values, { resetForm }) => {
                                     handleFormSubmit(values);
@@ -80,14 +69,14 @@ function UpdateDeptOfficerDetailsModal(props) {
                                 >
 
                                     <Row>
-                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='d-flex justify-content-start align-items-center' >
+                                        {/* <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='d-flex justify-content-start align-items-center' >
                                             <span className="text-danger fw-bold" style={{ fontSize: '12px' }}>*After updation new Password will be sent to Officer Mobile Number</span>
-                                        </Col>
+                                        </Col> */}
                                     </Row>
                                     <Row className='mt-4'>
 
                                         <Col xs={12} sm={12} md={12} lg={5} xl={5} xxl={5} className='d-flex justify-content-start align-items-center' >
-                                            <label className='fw-bold' htmlFor='psName'>PS Name :<span className='text-danger'>*</span></label>
+                                            <label className='fw-bold' htmlFor='psName'>Officer Name :<span className='text-danger'>*</span></label>
                                         </Col>
                                         <Col xs={12} sm={12} md={12} lg={7} xl={7} xxl={7} className='d-flex justify-content-start align-items-center' >
                                             <Field
@@ -111,7 +100,7 @@ function UpdateDeptOfficerDetailsModal(props) {
                                     </Row>
                                     <Row className='mt-4'>
                                         <Col xs={12} sm={12} md={12} lg={5} xl={5} xxl={5} className='d-flex justify-content-start align-items-center' >
-                                            <label className='fw-bold' htmlFor='psMobile'>PS Mobile :<span className='text-danger'>*</span></label>
+                                            <label className='fw-bold' htmlFor='psMobile'>Officer Mobile :<span className='text-danger'>*</span></label>
                                         </Col>
                                         <Col xs={12} sm={12} md={12} lg={7} xl={7} xxl={7} className='d-flex justify-content-start align-items-center' >
                                             <Field
