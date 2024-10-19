@@ -20,6 +20,9 @@ import PSWiseReport from '../../../Services/Reports/PSWiseReport'
 import KeyClockUserCreation from '../../../Services/LoginServices/KeyClockUserCreation'
 import UpdateDeptOfficerDetailsMaster from '../../../Services/MasterServices/UpdateDeptOfficerDetailsMaster'
 import ForgetPassword from '../../../Services/LoginServices/ForgetPassword'
+import Masterwithinternalmultiplescreens from '../../../Services/Reports/Masterwithinternalmultiplescreens'
+import EarlierProgramsMaster from '../../../Services/MasterServices/EarlierProgramsMaster'
+
 
 const ChildRoutes = ({ AdminRoute }) => {
 
@@ -56,13 +59,16 @@ const ChildRoutes = ({ AdminRoute }) => {
             {/* Scheme and Items */}
             <Route path="/SchemesItemMaster"><SchemesItemMaster /></Route>
             <Route path="/SchemeMaster"><SchemeMasterSimple /></Route>
+           
             <Route path="/SchemesPdf"><SchemesPdf /></Route>
 
             {/* SUPER SET */}
             <Route path="/SupersetDashboard"><SupersetDashboard /></Route>
+            <Route path="/EarlierProgramsMaster"><EarlierProgramsMaster /></Route>
 
             {/* Reports */}
             <Route path="/PSWiseReport"><PSWiseReport /></Route>
+            <Route path="/Masterwithinternalmultiplescreens"><Masterwithinternalmultiplescreens /></Route>
         </>
     )
 }
