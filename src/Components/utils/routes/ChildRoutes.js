@@ -20,6 +20,8 @@ import PSWiseReport from '../../../Services/Reports/PSWiseReport'
 import KeyClockUserCreation from '../../../Services/LoginServices/KeyClockUserCreation'
 import UpdateDeptOfficerDetailsMaster from '../../../Services/MasterServices/UpdateDeptOfficerDetailsMaster'
 import ForgetPassword from '../../../Services/LoginServices/ForgetPassword'
+import UpdateCsOfficerDetailsMaster from '../../../Services/MasterServices/UpdateCsOfficerDetailsMaster'
+import CsOfficePsAndItemsMapping from '../../../Services/MasterServices/CsOfficePsAndItemMapping'
 
 const ChildRoutes = ({ AdminRoute }) => {
 
@@ -37,6 +39,8 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/SmsMaster"><SmsMaster /></Route>
             <Route path="/DeptPSMapping"><DeptPSMapping /></Route>
             <Route path="/UpdateDeptOfficerDetailsMaster"><UpdateDeptOfficerDetailsMaster/></Route>
+            <Route path="/UpdateCsOfficerDetailsMaster"><UpdateCsOfficerDetailsMaster/></Route>
+            <Route path="/CsOfficePsAndItemsMapping"><CsOfficePsAndItemsMapping/></Route>
 
 
             <Route path="/DownloadFiles"><DownloadFiles /></Route>

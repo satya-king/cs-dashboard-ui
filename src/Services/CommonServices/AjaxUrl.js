@@ -118,7 +118,15 @@ export const GET_UPDATED_HISTORY = API_URL + '/getUpdatedHistory'
 
 export const GET_PDF_SCHEME_ITEMS = API_URL + '/getPdfSchemeItems'
 export const GET_DEPTLIST_MST = API_URL + "/deptList";
+export const GET_DEPTLIST_DEPT_HIERARCHY = API_URL + "/findAllDeptByDeptHierarchy";
+
+// Dept Officer Details Update
 export const UPDATE_DEPT_OFFICER_DETAILS = API_URL + "/updateDeptOfficerDetails/";
+
+// Cs Officer Details Update
+export const GET_ROLES_FOR_UPDATE_OFFICER_DETAILS = API_URL + "/getRolesListForUpdateCsOfficerDetails";
+export const GET_CS_OFFICER_DETAILS_LIST = API_URL + "/getLoginUserMstByRoleId";
+export const UPDATE_CS_OFFICER_DETAILS = API_URL + "/updateCsOfficerDetails/";
 
 // Suepr set
 export const GET_SUPERSET_TOKEN = API_URL + "/guestToken/"
