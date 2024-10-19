@@ -138,10 +138,7 @@ const Scheme3Report = (props) => {
             }}>{elements.map((y, index) => (
                 y?.completed +
                 y?.workInProgress +
-                y?.notStarted +
-                y?.schemeContinuedWithSameName +
-                y?.continuedWithChangeOfName +
-                y?.schemeDiscontinued))
+                y?.notStarted))
                 .reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
             <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
                 getDetailsData({
@@ -200,10 +197,7 @@ const Scheme3Report = (props) => {
             }}>{elements.map((y, index) => (
                 y?.completed +
                 y?.workInProgress +
-                y?.notStarted +
-                y?.schemeContinuedWithSameName +
-                y?.continuedWithChangeOfName +
-                y?.schemeDiscontinued))
+                y?.notStarted))
                 .reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
             <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
                 getDetailsData({
@@ -330,10 +324,7 @@ const Scheme3Report = (props) => {
                                                         })
                                                     }}>{y?.completed +
                                                         y?.workInProgress +
-                                                        y?.notStarted +
-                                                        y?.schemeContinuedWithSameName +
-                                                        y?.continuedWithChangeOfName +
-                                                        y?.schemeDiscontinued}</span></td>
+                                                        y?.notStarted}</span></td>
                                                 <td style={{ textAlign: "center" }}><span className='hover-color text-center'
 
                                                     onClick={() => {

@@ -64,7 +64,7 @@ const ChildRoutes = ({ AdminRoute }) => {
 
             {/* Reports */}
             <Route path="/PSWiseReport"><PSWiseReport /></Route>
-            <Route path="/Scheme3Report"><Scheme3Report /></Route>
+            <Route path="/ItemThreeReport"><Scheme3Report /></Route>
             
         </>
     )
