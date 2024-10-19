@@ -71,15 +71,8 @@ const SupersetDashboard = () => {
             <Container className='outer-page-content-container-big-large-withoutstyle'>
                 <Row style={{ marginTop: "5rem" }}>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                        <div style={{ background: "#003870", color: "white" }} className="p-2">
-                            <b>Dashboard</b>
-                            {/* style={{ fontSize: "1rem", marginLeft: "0.7rem" }} */}
-                            <span style={{ float: 'right' }}>
-                                <h6>
-                                    {/* Current Date &amp; Time: */}
-                                    <b>{formatDate(currentDateTime)}</b>
-                                </h6>
-                            </span>
+                        <div style={{ background: "#4d5365", color: "#ffff", textAlign: 'center' }} className="p-2 fw-6">
+                            <h6 className="mb-0">Dashboard on - {formatDate(currentDateTime)}</h6>
                         </div>
                     </Col>
                 </Row>
