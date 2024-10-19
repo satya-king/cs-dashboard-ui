@@ -7,12 +7,12 @@
 // export const API_URL = 'http://172.17.204.34:8083/csdash'
 // export const API_URL = 'http://172.17.204.35:8083/csdash'
 // export const API_URL = 'http://172.16.118.151:8083/csdash'
-export const API_URL = 'http://localhost:8083/csdash'
+// export const API_URL = 'http://localhost:8083/csdash'
 
 
 
 // Dev URL's
 export const LOGIN_API_URL = 'https://api.dev.herb.apcfss.in/'
-// export const API_URL = 'https://api.dev.nidhi.apcfss.in/csdash';
+export const API_URL = 'https://api.dev.nidhi.apcfss.in/csdash';
 export const REFRESH_TOKEN_URL = 'https://api.dev.herb.apcfss.in/login/genratetoken'
 export const LOGIN_API = 'https://api.dev.herb.apcfss.in/'
