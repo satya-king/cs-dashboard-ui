@@ -20,6 +20,7 @@ import PSWiseReport from '../../../Services/Reports/PSWiseReport'
 import KeyClockUserCreation from '../../../Services/LoginServices/KeyClockUserCreation'
 import UpdateDeptOfficerDetailsMaster from '../../../Services/MasterServices/UpdateDeptOfficerDetailsMaster'
 import ForgetPassword from '../../../Services/LoginServices/ForgetPassword'
+import Scheme3Report from '../../../Services/Reports/Scheme3Report'
 
 const ChildRoutes = ({ AdminRoute }) => {
 
@@ -63,6 +64,8 @@ const ChildRoutes = ({ AdminRoute }) => {
 
             {/* Reports */}
             <Route path="/PSWiseReport"><PSWiseReport /></Route>
+            <Route path="/Scheme3Report"><Scheme3Report /></Route>
+            
         </>
     )
 }

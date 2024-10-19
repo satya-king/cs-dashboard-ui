@@ -129,6 +129,9 @@ export const GET_PS_SUMMARY_DATA_FOR_REPORT = API_URL + "/getPSSummaryDataForRep
 export const GET_PS_DETAILS_DATA_FOR_REPORT = API_URL + "/getPSDetailsDataForReport"
 
 export const GET_PS_WISE_DETAILS = API_URL + "/getPSWiseDetailsByScheme"
+export const GET_SCHEME_3_SUMMARY = API_URL + "/get3SchemeSummary"
+export const GET_SCHEME_3_DETAILS = API_URL + "/get3SchemeDetailsByStatus"
+export const GET_SCHEME_3_DETAILS_BY_SCHEME_NAME = API_URL + "/get3SchemeDetailsBySchemeStatus"
 
 //KeyClock User Creation
 export const KEY_CLOCK_CREATE_USER = API_URL + '/auth/createUser'
