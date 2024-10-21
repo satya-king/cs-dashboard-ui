@@ -7,7 +7,7 @@ import Select from "react-select";
 import * as Yup from 'yup';
 import FormHeader from '../../Components/Header/FormHeader';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
-import { dateFormatStringWithoutTimeStamp, EDIT_ICON, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
+import { dateFormatStringWithoutTimeStamp, DETAILS_OF_WORK_LENGTH, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
 import ConfirmationModal from '../CommonServices/ConfirmationDialog';
 import masterService from '../CommonServices/masterService';
 import REGTable from '../Tables/RegularTable';
@@ -872,7 +872,7 @@ const SchemeMasterSimple = (props) => {
 
                                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                                 <label class="fw-bold" htmlFor="priorityItemDesc">
-                                                    Priority Subject:<span className="text-danger">*</span>
+                                                    Priority Subject {remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.priorityItemDesc)} :<span className="text-danger">*</span>
                                                 </label>
                                                 <Form.Control as="textarea" rows={3}
                                                     name="priorityItemDesc"
@@ -893,7 +893,7 @@ const SchemeMasterSimple = (props) => {
 
                                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                                 <label class="fw-bold" htmlFor="gistProposal">
-                                                    Gist of the Proposal:<span className="text-danger">*</span>
+                                                    Gist of the Proposal {remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.gistProposal)} :<span className="text-danger">*</span>
                                                 </label>
                                                 <Form.Control as="textarea" rows={3}
                                                     name="gistProposal"
@@ -957,7 +957,7 @@ const SchemeMasterSimple = (props) => {
 
                                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                                 <label class="fw-bold" htmlFor="actionTaken">
-                                                    Status of the Action Taken:
+                                                    Status of the Action Taken {remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.actionTaken)} :
                                                 </label>
                                                 <Form.Control as="textarea" rows={3}
                                                     name="actionTaken"
@@ -978,7 +978,7 @@ const SchemeMasterSimple = (props) => {
 
                                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                                 <label class="fw-bold" htmlFor="remarks">
-                                                    Remarks:
+                                                    Remarks {remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.remarks)}  :
                                                 </label>
                                                 <Form.Control as="textarea" rows={3}
                                                     name="remarks"
