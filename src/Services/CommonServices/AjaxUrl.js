@@ -118,7 +118,15 @@ export const GET_UPDATED_HISTORY = API_URL + '/getUpdatedHistory'
 
 export const GET_PDF_SCHEME_ITEMS = API_URL + '/getPdfSchemeItems'
 export const GET_DEPTLIST_MST = API_URL + "/deptList";
+export const GET_DEPTLIST_DEPT_HIERARCHY = API_URL + "/findAllDeptByDeptHierarchy";
+
+// Dept Officer Details Update
 export const UPDATE_DEPT_OFFICER_DETAILS = API_URL + "/updateDeptOfficerDetails/";
+
+// Cs Officer Details Update
+export const GET_ROLES_FOR_UPDATE_OFFICER_DETAILS = API_URL + "/getRolesListForUpdateCsOfficerDetails";
+export const GET_CS_OFFICER_DETAILS_LIST = API_URL + "/getLoginUserMstByRoleId";
+export const UPDATE_CS_OFFICER_DETAILS = API_URL + "/updateCsOfficerDetails/";
 
 // Suepr set
 export const GET_SUPERSET_TOKEN = API_URL + "/guestToken/"
@@ -129,7 +137,11 @@ export const GET_PS_SUMMARY_DATA_FOR_REPORT = API_URL + "/getPSSummaryDataForRep
 export const GET_PS_DETAILS_DATA_FOR_REPORT = API_URL + "/getPSDetailsDataForReport"
 
 export const GET_PS_WISE_DETAILS = API_URL + "/getPSWiseDetailsByScheme"
+export const GET_SCHEME_3_SUMMARY = API_URL + "/get3SchemeSummary"
+export const GET_SCHEME_3_DETAILS = API_URL + "/get3SchemeDetailsByStatus"
+export const GET_SCHEME_3_DETAILS_BY_SCHEME_NAME = API_URL + "/get3SchemeDetailsBySchemeStatus"
 
 //KeyClock User Creation
 export const KEY_CLOCK_CREATE_USER = API_URL + '/auth/createUser'
 export const KEY_CLOCK_RESET_PASSWORD = API_URL + '/auth/resetUserPassword'
+export const SAVE_FORGET_PASSWORD_VERIFICATION = API_URL + '/auth/generateOTP'
