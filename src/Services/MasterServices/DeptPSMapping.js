@@ -9,7 +9,6 @@ import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 
 const DeptPSMapping = (props) => {
     const [psList, setPSList] = useState([])
-    const [originalRowData, setOriginalRowData] = useState([])
     const [data, setData] = useState([])
     const [show, setShow] = useState(false)
     const [sectorPoConfirmationList, setSectorPoConfirmationList] = useState([]);
@@ -18,47 +17,6 @@ const DeptPSMapping = (props) => {
 
     })
 
-    const columns = React.useMemo(
-        () => [
-            {
-                Header: "S.No",
-                Footer: "",
-                accessor: (originalRow, index) => index + 1,
-                Cell: ({ cell: { value } }) => (
-                    <div style={{ textAlign: "center" }}>{value}</div>
-                ),
-            },
-
-
-            {
-                id: "boothName",
-                Header: () => <div style={{ textAlign: "left" }}>Polling Station Name</div>,
-                accessor: "boothName",
-                Cell: ({ cell: { value } }) => (
-                    <div style={{ textAlign: "left" }}>{value}</div>
-                ),
-            },
-
-
-            {
-                Header: "Action",
-                accessor: (item, i) => (
-                    <div>
-                        <input type="checkbox" name='status' checked={item?.status}
-                            onChange={(e) => {
-                                handleSect(e, i, item)
-                                setOriginalRowData(item)
-                            }
-                            }
-                        />
-
-                    </div>
-                ),
-                button: true,
-            },
-        ],
-        []
-    );
     useEffect(() => {
         // getSectorPoConfirmationList()
         masterService.getPSList().then(res => {

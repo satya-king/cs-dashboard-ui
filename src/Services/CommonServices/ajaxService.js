@@ -91,7 +91,7 @@ export const CommonAjaxRefreshToken = async (url) => {
     urlencoded.append('refresh_token', refresh_token);
     var Headers = {
         'Content-Type': 'application/x-www-form-urlencoded',
-        "Access-Control-Allow-Origin": "*",
+        // "Access-Control-Allow-Origin": "*",
         "Access-Control-Allow-Methods": "POST"
     }
 
