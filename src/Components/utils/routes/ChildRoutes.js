@@ -23,6 +23,7 @@ import ForgetPassword from '../../../Services/LoginServices/ForgetPassword'
 import UpdateCsOfficerDetailsMaster from '../../../Services/MasterServices/UpdateCsOfficerDetailsMaster'
 import CsOfficePsAndItemsMapping from '../../../Services/MasterServices/CsOfficePsAndItemMapping'
 import Scheme3Report from '../../../Services/Reports/Scheme3Report'
+import Scheme4Report from '../../../Services/Reports/Scheme4Report'
 import EarlierProgramsMaster from '../../../Services/MasterServices/EarlierProgramsMaster'
 
 
@@ -73,7 +74,8 @@ const ChildRoutes = ({ AdminRoute }) => {
             {/* Reports */}
             <Route path="/PSWiseReport"><PSWiseReport /></Route>
             <Route path="/ItemThreeReport"><Scheme3Report /></Route>
-            
+            <Route path="/ItemFourReport"><Scheme4Report /></Route>
+                        
         </>
     )
 }

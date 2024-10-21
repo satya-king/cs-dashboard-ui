@@ -152,6 +152,9 @@ export const GET_SCHEME_3_SUMMARY = API_URL + "/get3SchemeSummary"
 export const GET_SCHEME_3_DETAILS = API_URL + "/get3SchemeDetailsByStatus"
 export const GET_SCHEME_3_DETAILS_BY_SCHEME_NAME = API_URL + "/get3SchemeDetailsBySchemeStatus"
 
+export const GET_SCHEME_4_SUMMARY = API_URL + "/get4SchemeSummary"
+export const GET_SCHEME_4_DETAILS = API_URL + "/get4SchemeDetailsByStatus"
+
 //KeyClock User Creation
 export const KEY_CLOCK_CREATE_USER = API_URL + '/auth/createUser'
 export const KEY_CLOCK_RESET_PASSWORD = API_URL + '/auth/resetUserPassword'
