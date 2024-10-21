@@ -3,12 +3,12 @@ import React, { useEffect, useState } from 'react';
 import { Button, Col, Container, Modal, Row } from "react-bootstrap";
 import { BiPlusCircle } from 'react-icons/bi';
 import * as Yup from 'yup';
-import masterService from '../CommonServices/masterService';
-import { EDIT_ICON ,REMOVE_ICON, isValidNumberWithZero, showNotification } from '../CommonServices/commonFunctions';
-import ConfirmationModal from '../CommonServices/ConfirmationDialog';
-import REGTable from '../Tables/RegularTable';
-import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 import FormHeader from '../../Components/Header/FormHeader';
+import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
+import { EDIT_ICON, REMOVE_ICON, isValidNumberWithZero, showNotification } from '../CommonServices/commonFunctions';
+import ConfirmationModal from '../CommonServices/ConfirmationDialog';
+import masterService from '../CommonServices/masterService';
+import REGTable from '../Tables/RegularTable';
 
 
 
@@ -71,7 +71,7 @@ const RoleMaster = (props) => {
                 <div style={{ textAlign: "left", }}>{value}</div>
             ),
         },
-       
+
 
         {
             id: "Action",
@@ -154,11 +154,6 @@ const RoleMaster = (props) => {
                 }
             });
         }
-
-
-
-
-
     };
 
     const onClickEditData = (originalRow) => {
@@ -172,9 +167,6 @@ const RoleMaster = (props) => {
         });
         setshowModal(true);
     };
-
-
-
     const onClickDeleteData = () => {
         setShow(false)
         let array = [...roleMasterData];
@@ -184,16 +176,12 @@ const RoleMaster = (props) => {
                 array.splice(cancelIndex, 1);
                 setRoleMasterData(array)
                 getRoleMst()
-
-
             }
             else {
                 showNotification("error", res.data.message)
             }
         })
     }
-
-
 
     return (
         <>
@@ -337,9 +325,6 @@ const RoleMaster = (props) => {
                                             </Col>
                                         </Row>
                                         <Row className="m-3">
-
-                                           
-
                                             <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className="m-3">
                                                 <Button type="submit">
                                                     {values?.isEdit ? "Update " : "Save "}
@@ -362,22 +347,13 @@ const RoleMaster = (props) => {
                         </Container>
                     </Modal.Body>
                 </Modal>
-
             </Container>
             <ConfirmationModal show={show} message="Are you sure want to proceed?" cancel={() => setShow(false)}
                 confirm={() => {
                     onClickDeleteData()
                 }}
             />
-
-
-
-
-
-
             <Row style={{ marginBottom: '1em' }}></Row>
-
-
         </>
 
     )

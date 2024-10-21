@@ -1,40 +1,32 @@
-import { Field, Formik } from 'formik';
 import React, { useEffect, useRef, useState } from 'react';
-import { Button, Col, Container, Form, Modal, Row, Table } from "react-bootstrap";
-import * as Yup from 'yup';
+import { Button, Col, Container, Modal, Row } from "react-bootstrap";
+import { useReactToPrint } from 'react-to-print';
 import FormHeader from '../../Components/Header/FormHeader';
+import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 import { PDF_ICON, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
 import masterService from '../CommonServices/masterService';
-import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
-import RTableCustom from '../Tables/RTableCustom';
-import { useReactToPrint } from 'react-to-print'
+import REGTable from '../Tables/RegularTable';
+
+import { schemesColumns } from './COlumns';
 
 const PSWiseReport = () => {
-
     const [showModal, setShowModal] = useState(false);
     const [code, setCode] = useState(null);
     const [heading, setHeading] = useState(null);
-
+    const [data, setData] = useState([]);
     const [smallData, setSmallData] = useState([]);
     const [smallModal, setSmallModal] = useState(false);
 
-    const [data, setData] = useState([]);
-
     useEffect(() => {
         masterService.getPdfSchemeItems().then(res => {
-            setData(res.data.map(x => {
-                return (
-                    {
-                        item: x?.itemName + ' - ' + x?.itemDescription,
-                        action: `getItem${x?.itemName}Pdf`,
-                        action2: x?.itemName,
-                        action3: x?.itemName,
-                    }
-                )
-            }));
-        })
-    }, [])
-
+            setData(res.data.map(x => ({
+                item: x?.itemName + ' - ' + x?.itemDescription,
+                action: `getItem${x?.itemName}Pdf`,
+                action2: x?.itemName,
+                action3: x?.itemName,
+            })));
+        });
+    }, []);
 
     const getCombinedPdf = (url) => {
         masterService.viewSchemeCombinedPdf(url).then(res => {
@@ -43,8 +35,8 @@ const PSWiseReport = () => {
                 let tab = window.open();
                 tab.location.href = url;
             }
-        })
-    }
+        });
+    };
 
     const getPdf = (url) => {
         masterService.downloandSchemePdf(url).then(res => {
@@ -53,8 +45,8 @@ const PSWiseReport = () => {
                 let tab = window.open();
                 tab.location.href = url;
             }
-        })
-    }
+        });
+    };
 
     const getSummaryPdf = (key) => {
         masterService.viewSchemeSummaryPdf(key).then(res => {
@@ -63,98 +55,34 @@ const PSWiseReport = () => {
                 let tab = window.open();
                 tab.location.href = url;
             }
-        })
-    }
+        });
+    };
 
     const performAction = (item) => {
         setCode(item?.action3);
         setHeading(item?.item);
         setShowModal(true);
-    }
+    };
 
-    const getPSWiseDetailsByScheme = (item) => {
-        setHeading(item?.item);
-        masterService.getPSWiseDetailsByScheme(item?.action3).then(res => {
-            setSmallData(res?.data)
-            setSmallModal(true)
-        })
-    }
-
-
+    // Extend the imported columns with the 'View' column
     const columns = [
-        {
-            Header: 'Sl.No',
-            accessor: (originalRow, i) => <>{i + 1}</>,
-            Cell: ({ cell: { value } }) => (<div>
-                <span style={{ testAlign: "center" }}>
-                    {value}
-                </span>
-            </div>),
-        },
-        {
-            Header: 'Item',
-            accessor: (originalRow, index) => originalRow,
-            // accessor: 'item',
-            Cell: ({ cell: { value } }) => (<div className=''>
-                {/* <span onClick={() => { performAction(value) }} className='hover-color'> */}
-                {value?.item}
-                {/* </span> */}
-            </div>),
-        },
+        ...schemesColumns(getSummaryPdf, getPdf, getCombinedPdf), // Import existing columns
         {
             Header: 'View',
             accessor: originalRow => originalRow,
-            Cell: ({ cell: { value } }) => (<div className='d-flex justify-content-center align-items-center'>
-                <Button
-                    variant="outline-primary"
-                    // onClick={() => { getPSWiseDetailsByScheme(value) }}
-                    onClick={() => { performAction(value) }}
-                >
-                    <VIEW_ICON />
-                </Button>
-            </div>),
+            Cell: ({ cell: { value } }) => (
+                <div className='d-flex justify-content-center align-items-center'>
+                    <Button variant="outline-primary" onClick={() => { performAction(value) }}>
+                        <VIEW_ICON />
+                    </Button>
+                </div>
+            ),
         },
-        {
-            Header: 'Summary',
-            accessor: 'action2',
-            Cell: ({ cell: { value } }) => (<div className='d-flex justify-content-center align-items-center'>
-                <Button
-                    variant="outline-danger"
-                    onClick={() => { getSummaryPdf(value) }}
-                >
-                    <PDF_ICON />
-                </Button>
-            </div>),
-        },
-        {
-            Header: 'Details',
-            accessor: 'action',
-            Cell: ({ cell: { value } }) => (<div className='d-flex justify-content-center align-items-center'>
-                <Button
-                    variant="outline-danger"
-                    onClick={() => { getPdf(value) }}
-                >
-                    <PDF_ICON />
-                </Button>
-            </div>),
-        },
-        {
-            Header: 'Both',
-            accessor: 'action3',
-            Cell: ({ cell: { value } }) => (<div className='d-flex justify-content-center align-items-center'>
-                <Button
-                    variant="outline-danger"
-                    onClick={() => { getCombinedPdf(value) }}
-                >
-                    <PDF_ICON />
-                </Button>
-            </div>),
-        },
-    ]
+    ];
 
     return (
         <>
-            <FormHeader formHeading="" className=""></FormHeader>
+            <FormHeader></FormHeader>
             <Container className='outer-page-content-container-big-large-withoutstyle'>
                 <Row className='mb-4'>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
@@ -166,17 +94,8 @@ const PSWiseReport = () => {
             </Container>
             <Container className="outer-page-content-container-big-large ">
                 <StickyRowTopStrip />
-
-                <RTableCustom
-                    columns={columns || []}
-                    data={data || []}
-                />
-                {/* <Row>
-                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                        <Button variant='btn btn-primary' onClick={() => { setShowModal(true) }}>Show Modal</Button>
-                    </Col>
-                </Row> */}
-
+                <Row className='m-3'></Row>
+                <REGTable columns={columns || []} data={data || []} />
                 {
                     smallData[0] && <Modal
                         size="xl"
@@ -236,26 +155,20 @@ const PSWiseReport = () => {
                                         </tr>
                                     </tbody>
                                 </table>
-
                             </Container>
                         </Modal.Body>
                     </Modal >
-
                 }
-
-
-
-
                 {
                     (code && heading) && <SummaryModal show={showModal} setShow={setShowModal} code={code} heading={heading} />
                 }
-            </Container >
-
+            </Container>
         </>
-    )
+    );
+};
 
-}
 export default PSWiseReport;
+
 
 
 const SummaryModal = ({ show, setShow, code, heading }) => {
@@ -283,45 +196,11 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                 setData(res.data)
             })
     }
-
-    const columns = [
-        // {
-        //     Header: 'positionName',
-        //     // accessor: 'positionName',
-        //     accessor: (originalRow, index) => originalRow,
-        //     // accessor: 'item',
-        //     Cell: ({ cell: { value } }) => (<div className='d-flex justify-content-center align-items-center'>
-        //         <span onClick={() => { performAction(value) }}>
-        //             {value?.positionName}
-        //         </span>
-        //     </div>),
-        // },
-        // {
-        //     Header: 'completed',
-        //     accessor: 'completed',
-        // },
-        // {
-        //     Header: 'processedFoundFinancial',
-        //     accessor: 'processedFoundFinancial',
-        // },
-        // {
-        //     Header: 'workInProgress',
-        //     accessor: 'workInProgress',
-        // },
-        // {
-        //     Header: 'notStarted',
-        //     accessor: 'notStarted',
-        // },
-    ]
-
     useEffect(() => {
         getPSDataForReport(code);
     }, [code])
 
-    // const performAction = (targetCmo, targetDeptId) => {
-    //     console.log("xyz", { targetCmo, targetDeptId });
-    //     // setDeptCode(target);
-    // }
+
 
     const numberToLetter = (num) => {
         const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -678,7 +557,7 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                                 </span>
                                             </td>
                                             {
-                                                getTotals(data.collect)
+                                                getTotals()
                                             }
                                         </tr>
                                     </tbody>

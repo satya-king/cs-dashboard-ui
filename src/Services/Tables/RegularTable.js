@@ -1,9 +1,8 @@
 import React, { Children, useEffect } from "react";
+import { Col, Row } from "react-bootstrap";
 import { useGlobalFilter, usePagination, useRowSelect, useSortBy, useTable } from 'react-table';
 import { useExportData } from 'react-table-plugins';
 import XLSX from "xlsx";
-import { Button, Col, Row } from "react-bootstrap";
-// import '../../Styles/RTableCustomVersionTwo.css'
 import * as HERBUI from "react-bootstrap";
 import { DOUBLE_DOWN_ICON, DOUBLE_UP_ICON, EXECEL_ICON } from "../CommonServices/commonFunctions";
 

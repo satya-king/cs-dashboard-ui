@@ -8,73 +8,34 @@ import masterService from '../CommonServices/masterService';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 
 const CsOfficePsAndItemsMapping = (props) => {
-    const [psList, setPSList] = useState([])
-    const [originalRowData, setOriginalRowData] = useState([])
+    const [csOfficersList, setCsOfficersList] = useState([])
     const [data, setData] = useState([])
     const [show, setShow] = useState(false)
-    const [sectorPoConfirmationList, setSectorPoConfirmationList] = useState([]);
     const [initialValues, setInitialValues] = useState({
-        psCode: '',
+        userSerialNo: '',
 
     })
-
-    const columns = React.useMemo(
-        () => [
-            {
-                Header: "S.No",
-                Footer: "",
-                accessor: (originalRow, index) => index + 1,
-                Cell: ({ cell: { value } }) => (
-                    <div style={{ textAlign: "center" }}>{value}</div>
-                ),
-            },
-
-
-            {
-                id: "boothName",
-                Header: () => <div style={{ textAlign: "left" }}>Polling Station Name</div>,
-                accessor: "boothName",
-                Cell: ({ cell: { value } }) => (
-                    <div style={{ textAlign: "left" }}>{value}</div>
-                ),
-            },
-
-
-            {
-                Header: "Action",
-                accessor: (item, i) => (
-                    <div>
-                        <input type="checkbox" name='status' checked={item?.status}
-                            onChange={(e) => {
-                                handleSect(e, i, item)
-                                setOriginalRowData(item)
-                            }
-                            }
-                        />
-
-                    </div>
-                ),
-                button: true,
-            },
-        ],
-        []
-    );
+    const headerStyle = {
+        backgroundColor: '#4a4a4a',
+        verticalAlign: "baseline",
+        fontSize: '18px',
+        color: '#fff',
+        fontWeight: '500',
+        textAlign: 'center'
+    };
     useEffect(() => {
-        // getSectorPoConfirmationList()
-        masterService.getPSList().then(res => {
-            setPSList(res?.data)
-        })
+        getCsOfficersList()
     }, [])
 
-    const getSectorPoConfirmationList = () => {
-        let assemblyCode = localStorage?.getItem("assemblyCode")
-        masterService.getSectorPoConfirmation(assemblyCode).then(res =>
-            setSectorPoConfirmationList(res.data)
+    const getCsOfficersList = () => {
+        masterService.getCsOfficersList().then(res =>
+            setCsOfficersList(res.data)
         )
     }
+ 
     const onClickGet = (values) => {
-        let psCode = values?.psCode
-        masterService.getPSMappingData(psCode).then(res => {
+        let userSerialNo = values?.userSerialNo
+        masterService.getMappingofCsOfficersAndItemsList(userSerialNo).then(res => {
             setData(res?.data)
         })
 
@@ -82,16 +43,24 @@ const CsOfficePsAndItemsMapping = (props) => {
     }
 
     const onClickSave = (values) => {
-        let selectedPS = values?.psCode
+        let selectedItem = values?.userSerialNo
 
-        let td = data?.filter(it => it?.status === true)
-        console.log("td data ====> ", values?.psCode);
+        // let td = data?.filter(it => it?.status === true)
+        let td = data?.filter(it => it?.status === true).map(item => {
+            const [itemId, itemName] = item.id.split('-');
+            return {
+                ...item,
+                itemId: itemId,
+                itemName: itemName
+            };
+        });
+        console.log("td data ====> ", values?.userSerialNo);
         if (td?.length <= 0) {
             showNotification("error", "Please Select Atleast One Field")
             return;
         }
         else {
-            masterService.savePSMappedData(td, selectedPS).then(res => {
+            masterService.saveMappingofCsOfficersAndItemsList(td, selectedItem).then(res => {
                 if (res?.data?.status === 'success') {
                     showNotification('success', res?.data?.message)
                 }
@@ -127,7 +96,7 @@ const CsOfficePsAndItemsMapping = (props) => {
                 <Formik initialValues={initialValues}
                     enableReinitialize={true}
                     validationSchema={Yup.object().shape({
-                        psCode: Yup.string().nullable().required('Required'),
+                        userSerialNo: Yup.string().nullable().required('Required'),
                     })}
 
                     onSubmit={(values, { resetForm }) => {
@@ -140,8 +109,8 @@ const CsOfficePsAndItemsMapping = (props) => {
 
                             <Row className='m-3'>
                                 <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                    <label htmlFor="psCode">Select CMO PS: <span className="text-danger">*</span></label>
-                                    <Field name="psCode">
+                                    <label htmlFor="userSerialNo">Select CS Officer: <span className="text-danger">*</span></label>
+                                    <Field name="userSerialNo">
                                         {({ field, form }) => (
                                             <Form.Select
                                                 {...field}
@@ -152,37 +121,35 @@ const CsOfficePsAndItemsMapping = (props) => {
                                                 }}
                                             >
                                                 <option value="">Select</option>
-                                                {psList?.map((option, i) => (
-                                                    <option key={i} value={option?.psCode}>{option?.psName}</option>
+                                                {csOfficersList?.map((option, i) => (
+                                                    <option key={i} value={option?.userSerialNo}>{option?.officerName}</option>
                                                 ))}
                                             </Form.Select>
                                         )}
                                     </Field>
-                                    {touched.psCode && errors.psCode && <small className="text-danger form-text">{errors.psCode}</small>}
+                                    {touched.userSerialNo && errors.userSerialNo && <small className="text-danger form-text">{errors.userSerialNo}</small>}
 
                                 </Col>
 
                                 <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2}>
-                                    {/* <Button onClick={() => onClickConfirm(values)} variant="primary" style={{ marginTop: '22px' }} >Save </Button> : */}
                                     <Button type="submit" className='sub-dis-button' style={{ marginTop: '22px' }}>Get </Button>&nbsp;
 
                                 </Col>
                             </Row>
 
 
-                            {/* {show && */}
                             <Row className='mt-5 m-3'>
                                 <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                     {data?.length > 0 &&
                                         <>
                                             <div className='notes-scroll'>
-                                                {/* <RTableCustomWithParams columns={columns} data={data} /> */}
+
                                                 < Table className="table table-striped table-bordered table-hover ">
                                                     <thead>
                                                         <tr>
-                                                            <th style={{ color: '#000', backgroundColor: '#4a4a4a', verticalAlign: "baseline", fontSize: '18px', color: '#fff', fontWeight: '500', textAlign: 'center' }}>S.No</th>
-                                                            <th style={{ color: '#000', backgroundColor: '#4a4a4a', verticalAlign: "baseline", fontSize: '18px', color: '#fff', fontWeight: '500', textAlign: 'left' }}>Department Name</th>
-                                                            <th style={{ color: '#000', backgroundColor: '#4a4a4a', verticalAlign: "baseline", fontSize: '18px', color: '#fff', fontWeight: '500', textAlign: 'center' }}>Action</th>
+                                                            <th style={headerStyle}>S.No</th>
+                                                            <th style={headerStyle}>Item</th>
+                                                            <th style={headerStyle}>Action</th>
                                                         </tr>
                                                     </thead>
 
@@ -190,7 +157,7 @@ const CsOfficePsAndItemsMapping = (props) => {
                                                         <tbody>
                                                             <tr key={i}>
                                                                 <td style={{ textAlign: 'center' }}>{i + 1}</td>
-                                                                <td style={{ textAlign: 'left' }}>{item?.deptName}</td>
+                                                                <td style={{ textAlign: 'left' }}>{item?.itemDescription}</td>
                                                                 <td style={{ textAlign: 'center' }}><input type="checkbox" name='status' checked={item?.status}
                                                                     onChange={(e) => {
                                                                         handleSect(e, i, item)
@@ -205,10 +172,7 @@ const CsOfficePsAndItemsMapping = (props) => {
                                     }
                                 </Col>
                             </Row>
-                            {/* } */}
-
-
-
+                        
                             {show &&
                                 <Row className='m-3'>
                                     <div className='d-flex justify-content-end'>
@@ -216,15 +180,12 @@ const CsOfficePsAndItemsMapping = (props) => {
                                         <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2} style={{ textAlign: "right" }}>
                                             <Button type="button"
                                                 className='sub-dis-button'
-                                                disabled={sectorPoConfirmationList[0]?.soPoConfirmationStatus === "Y"}
-                                                onClick={() => onClickSave(values)} variant="primary" style={{ marginTop: '22px' }} > {(sectorPoConfirmationList[0]?.soPoConfirmationStatus === "N" ? "SAVE" : "Details Confirmed")}
+                                                onClick={() => onClickSave(values)} variant="primary" style={{ marginTop: '22px' }} >Details Confirmed
                                             </Button>
                                         </Col>
                                     </div>
 
                                 </Row>}
-
-
                         </form>
                     )}
                 </Formik>

@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import { Popconfirm } from 'antd';
 import { Field, Formik } from 'formik';
-import * as Yup from 'yup';
+import React, { useEffect, useState } from 'react';
 import { Button, Col, Container, Modal, Row } from 'react-bootstrap';
-import { Descriptions, Popconfirm } from 'antd';
+import * as Yup from 'yup';
+import { OnlyNumbers, isValidMobile, isValidName, showNotification } from '../../Services/CommonServices/commonFunctions';
 import masterService from '../../Services/CommonServices/masterService';
-import { OnlyNumbers, isValidMobile, isValidName, isValidNumber, showNotification } from '../../Services/CommonServices/commonFunctions';
 
 function UpdateDeptOfficerDetailsModal(props) {
     const { showModal, setShowModal, getOfficerListMaster, currentUser } = props
