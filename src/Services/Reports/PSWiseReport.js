@@ -264,7 +264,7 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
 
     const handlePrint = useReactToPrint({
         content: () => componentRef?.current,
-        documentTitle: 'Corporation_Profile',
+        documentTitle: heading,
         pageStyle: { size: 'A4' }
     });
 
@@ -702,7 +702,7 @@ const DetailsModal = ({ show, setShow, codes, heading }) => {
 
     const handlePrint = useReactToPrint({
         content: () => componentRef?.current,
-        documentTitle: 'Corporation_Profile',
+        documentTitle: heading,
         pageStyle: { size: 'A4' }
     });
 
