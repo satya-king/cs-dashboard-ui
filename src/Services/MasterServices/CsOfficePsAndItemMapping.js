@@ -9,69 +9,26 @@ import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 
 const CsOfficePsAndItemsMapping = (props) => {
     const [psList, setPSList] = useState([])
-    const [originalRowData, setOriginalRowData] = useState([])
     const [data, setData] = useState([])
     const [show, setShow] = useState(false)
-    const [sectorPoConfirmationList, setSectorPoConfirmationList] = useState([]);
     const [initialValues, setInitialValues] = useState({
         psCode: '',
 
     })
-
-    const columns = React.useMemo(
-        () => [
-            {
-                Header: "S.No",
-                Footer: "",
-                accessor: (originalRow, index) => index + 1,
-                Cell: ({ cell: { value } }) => (
-                    <div style={{ textAlign: "center" }}>{value}</div>
-                ),
-            },
-
-
-            {
-                id: "boothName",
-                Header: () => <div style={{ textAlign: "left" }}>Polling Station Name</div>,
-                accessor: "boothName",
-                Cell: ({ cell: { value } }) => (
-                    <div style={{ textAlign: "left" }}>{value}</div>
-                ),
-            },
-
-
-            {
-                Header: "Action",
-                accessor: (item, i) => (
-                    <div>
-                        <input type="checkbox" name='status' checked={item?.status}
-                            onChange={(e) => {
-                                handleSect(e, i, item)
-                                setOriginalRowData(item)
-                            }
-                            }
-                        />
-
-                    </div>
-                ),
-                button: true,
-            },
-        ],
-        []
-    );
+    const headerStyle = {
+        backgroundColor: '#4a4a4a',
+        verticalAlign: "baseline",
+        fontSize: '18px',
+        color: '#fff',
+        fontWeight: '500',
+        textAlign: 'center'
+    };
     useEffect(() => {
-        // getSectorPoConfirmationList()
         masterService.getPSList().then(res => {
             setPSList(res?.data)
         })
     }, [])
 
-    const getSectorPoConfirmationList = () => {
-        let assemblyCode = localStorage?.getItem("assemblyCode")
-        masterService.getSectorPoConfirmation(assemblyCode).then(res =>
-            setSectorPoConfirmationList(res.data)
-        )
-    }
     const onClickGet = (values) => {
         let psCode = values?.psCode
         masterService.getPSMappingData(psCode).then(res => {
@@ -180,9 +137,9 @@ const CsOfficePsAndItemsMapping = (props) => {
                                                 < Table className="table table-striped table-bordered table-hover ">
                                                     <thead>
                                                         <tr>
-                                                            <th style={{ backgroundColor: '#4a4a4a', verticalAlign: "baseline", fontSize: '18px', color: '#fff', fontWeight: '500', textAlign: 'center' }}>S.No</th>
-                                                            <th style={{ backgroundColor: '#4a4a4a', verticalAlign: "baseline", fontSize: '18px', color: '#fff', fontWeight: '500', textAlign: 'left' }}>Department Name</th>
-                                                            <th style={{ backgroundColor: '#4a4a4a', verticalAlign: "baseline", fontSize: '18px', color: '#fff', fontWeight: '500', textAlign: 'center' }}>Action</th>
+                                                            <th style={headerStyle}>S.No</th>
+                                                            <th style={headerStyle}>Department Name</th>
+                                                            <th style={headerStyle}>Action</th>
                                                         </tr>
                                                     </thead>
 
@@ -216,8 +173,7 @@ const CsOfficePsAndItemsMapping = (props) => {
                                         <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2} style={{ textAlign: "right" }}>
                                             <Button type="button"
                                                 className='sub-dis-button'
-                                                disabled={sectorPoConfirmationList[0]?.soPoConfirmationStatus === "Y"}
-                                                onClick={() => onClickSave(values)} variant="primary" style={{ marginTop: '22px' }} > {(sectorPoConfirmationList[0]?.soPoConfirmationStatus === "N" ? "SAVE" : "Details Confirmed")}
+                                                onClick={() => onClickSave(values)} variant="primary" style={{ marginTop: '22px' }} > {"Details Confirmed"}
                                             </Button>
                                         </Col>
                                     </div>
