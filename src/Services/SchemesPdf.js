@@ -5,6 +5,7 @@ import StickyRowTopStrip from '../Components/utils/StickyRowTopStrip';
 import { PDF_ICON } from './CommonServices/commonFunctions';
 import masterService from './CommonServices/masterService';
 import REGTable from './Tables/RegularTable';
+import { schemesColumns } from './Reports/COlumns';
 
 function SchemesPdf() {
 
@@ -39,75 +40,14 @@ function SchemesPdf() {
     }
 
     const columns = [
-        {
-            Header: 'Sl.No',
-            accessor: (originalRow, i) => <>{i + 1}</>
-        },
-        {
-            Header: 'Item',
-            accessor: 'item',
-        },
-       
-        {
-            Header: 'Summary',
-            accessor: 'action2',
-            Cell: ({ cell: { value } }) => (<div className='d-flex justify-content-center align-items-center'>
-                <Button
-                    variant="outline-danger"
-                    onClick={() => { getSummaryPdf(value) }}
-                >
-                    <PDF_ICON />
-                </Button>
-            </div>),
-        },
-        {
-            Header: 'Details',
-            accessor: 'action',
-            Cell: ({ cell: { value } }) => (<div className='d-flex justify-content-center align-items-center'>
-                <Button
-                    variant="outline-danger"
-                    onClick={() => { getPdf(value) }}
-                >
-                    <PDF_ICON />
-                </Button>
-            </div>),
-        },
-        {
-            Header: 'Both',
-            accessor: 'action3',
-            Cell: ({ cell: { value } }) => (<div className='d-flex justify-content-center align-items-center'>
-                <Button
-                    variant="outline-danger"
-                    onClick={() => { getCombinedPdf(value) }}
-                >
-                    <PDF_ICON />
-                </Button>
-            </div>),
-        },
-    ]
-
-    // const data = [
-    //     {
-    //         scheme: "Progress on 49 Priority Indicated Subjects (NON-FINANCIAL)",
-    //         action: "getItem2APdf",
-    //         action2: "2A",
-    //     },
-    //     {
-    //         scheme: "Priority Outside Indicated Subjects",
-    //         action: "getItem2BPdf",
-    //         action2: "2B",
-    //     },
-    //     // {
-    //     //     scheme: "2c",
-    //     //     action: "getItem2BPdf"
-    //     // },
-    // ]
+        ...schemesColumns(getSummaryPdf, getPdf, getCombinedPdf), // Import existing columns
+    ];
 
     const [data, setData] = useState([]);
 
     useEffect(() => {
         masterService.getPdfSchemeItems().then(res => {
-            setData( res.data.map(x => {
+            setData(res.data.map(x => {
                 return (
                     {
                         item: x?.itemName + ' - ' + x?.itemDescription,
@@ -134,8 +74,8 @@ function SchemesPdf() {
             </Container>
 
             <Container className="outer-page-content-container">
-                <StickyRowTopStrip />
-
+                <StickyRowTopStrip className='mb-3' />
+                <Row className='m-3'></Row>
                 <REGTable
                     columns={columns || []}
                     data={data || []}
