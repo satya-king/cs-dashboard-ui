@@ -43,35 +43,6 @@ body {
   letter-spacing: 1.5px;
 }
 
-.react-tabs__tab {
-  display: inline-block;
-  border: 1px solid transparent;
-  border-bottom: none;
-  bottom: -1px;
-  position: relative;
-  list-style: none;
-  padding: 6px 12px;
-  cursor: pointer;
-  min-width: 80px;
-  text-align: center;
-  background: var(--white);
-}
-
-.react-tabs__tab-list {
-  border-bottom: 1px solid var(--white-smoke-light) !important;
-  margin: 0 0 10px;
-  padding: 0;
-}
-
-.react-tabs__tab {
-  font-size: 12px;
-  border-bottom: 1px solid #ddd !important;
-  text-transform: uppercase !important;
-  color: var(--gray) !important;
-  border: 1px solid var(--white-smoke-light) !important;
-  width: auto !important;
-}
-
 .react-tabs__tab--selected {
   color: var(--white) !important;
   background-color: var(--blue) !important;
@@ -99,12 +70,6 @@ body {
   margin: 0 auto;
   font-size: 18px;
   color: #ffffff;
-}
-
-.top-button-strip {
-  background: var(--blue);
-  margin-bottom: 15px;
-  padding: 10px;
 }
 
 .HERB-Top-Nav {
@@ -237,10 +202,6 @@ body {
   padding-right: 0.5rem;
   color: var(--white-smoke) !important;
   content: "/";
-}
-
-.form-control {
-  border-radius: 0px !important;
 }
 
 .mandatory {
@@ -602,14 +563,6 @@ body {
 .stepper__list__icon ellipse,
 .stepper__list__icon circle {
   stroke: currentColor;
-}
-
-.btn {
-  border-radius: 0px !important;
-}
-
-.stepicon {
-  font-size: 30px;
 }
 
 .jumbotron {
@@ -1209,7 +1162,6 @@ a {
 
 .outer-page-content-container-ForTabs {
   min-height: 0px;
-  /* box-shadow: 0 5px 10px rgb(0 0 0 / 5%), 0 15px 10px rgb(0 0 0 / 5%); */
   margin-bottom: 0px;
   padding: 0px;
   border-radius: 7px;
@@ -1261,17 +1213,6 @@ a {
   padding: 10px;
   border-radius: 5px;
   margin-top: -65px;
-}
-
-.table > thead {
-  vertical-align: bottom;
-  background: #eaeffd;
-  font-size: 14px;
-  text-align: center;
-  border-bottom: 0px;
-  color: var(--blue);
-  margin-top: 10px;
-  margin-bottom: 10px;
 }
 
 .table tbody tr td {
@@ -1356,20 +1297,6 @@ a {
   padding: 0;
 }
 
-.react-tabs__tab--selected {
-  color: var(--white) !important;
-  background-color: var(--blue) !important;
-  border-color: var(--light-gray);
-  border-radius: 0px !important;
-}
-
-.tabicon {
-  display: block;
-  text-align: center;
-  margin: 0 auto;
-  font-size: 30px;
-  margin-bottom: 5px;
-}
 
 .tabiconagre {
   display: block;
@@ -1929,9 +1856,7 @@ iframe {
   font-weight: 500;
 }
 
-/* ============================================= */
 .img-box {
-  /* margin: auto; */
   padding: 60px 40px;
   border-right: 1px solid #dee2e6;
   text-align: center;

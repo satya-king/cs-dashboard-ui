@@ -43,6 +43,7 @@ body {
   line-height: 1.2;
   width: 90%;
   font-weight: 500;
+  cursor: pointer;
 }
 
 .anchortagset {
@@ -70,6 +71,7 @@ body {
   right: 0;
   background-color: #00838d;
   border-radius: 42px 0px 4px 0px;
+  cursor: pointer;
 }
 
 .go-arrow {

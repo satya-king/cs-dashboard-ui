@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react';
 import { Button, Col, Container, Row } from 'react-bootstrap';
-import masterService from './CommonServices/masterService';
-import { PDF_ICON } from './CommonServices/commonFunctions';
 import FormHeader from '../Components/Header/FormHeader';
 import StickyRowTopStrip from '../Components/utils/StickyRowTopStrip';
-import RTableCustom from './Tables/RTableCustom';
+import { PDF_ICON } from './CommonServices/commonFunctions';
+import masterService from './CommonServices/masterService';
+import REGTable from './Tables/RegularTable';
 
 function SchemesPdf() {
 
@@ -136,7 +136,7 @@ function SchemesPdf() {
             <Container className="outer-page-content-container">
                 <StickyRowTopStrip />
 
-                <RTableCustom
+                <REGTable
                     columns={columns || []}
                     data={data || []}
                 />

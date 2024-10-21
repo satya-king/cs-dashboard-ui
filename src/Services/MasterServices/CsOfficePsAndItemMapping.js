@@ -12,56 +12,19 @@ const CsOfficePsAndItemsMapping = (props) => {
     const [originalRowData, setOriginalRowData] = useState([])
     const [data, setData] = useState([])
     const [show, setShow] = useState(false)
-    const [sectorPoConfirmationList, setSectorPoConfirmationList] = useState([]);
     const [initialValues, setInitialValues] = useState({
         userSerialNo: '',
 
     })
-
-    const columns = React.useMemo(
-        () => [
-            {
-                Header: "S.No",
-                Footer: "",
-                accessor: (originalRow, index) => index + 1,
-                Cell: ({ cell: { value } }) => (
-                    <div style={{ textAlign: "center" }}>{value}</div>
-                ),
-            },
-
-
-            {
-                id: "boothName",
-                Header: () => <div style={{ textAlign: "left" }}>Polling Station Name</div>,
-                accessor: "boothName",
-                Cell: ({ cell: { value } }) => (
-                    <div style={{ textAlign: "left" }}>{value}</div>
-                ),
-            },
-
-
-            {
-                Header: "Action",
-                accessor: (item, i) => (
-                    <div>
-                        <input type="checkbox" name='status' checked={item?.status}
-                            onChange={(e) => {
-                                handleSect(e, i, item)
-                                setOriginalRowData(item)
-                            }
-                            }
-                        />
-
-                    </div>
-                ),
-                button: true,
-            },
-        ],
-        []
-    );
+    const headerStyle = {
+        backgroundColor: '#4a4a4a',
+        verticalAlign: "baseline",
+        fontSize: '18px',
+        color: '#fff',
+        fontWeight: '500',
+        textAlign: 'center'
+    };
     useEffect(() => {
-     let a = '1343-2A';
-     console.log("Alli@@@@+++====",a.split("-")[0])
         getCsOfficersList()
     }, [])
 
@@ -70,12 +33,7 @@ const CsOfficePsAndItemsMapping = (props) => {
             setCsOfficersList(res.data)
         )
     }
-    const getSectorPoConfirmationList = () => {
-        let assemblyCode = localStorage?.getItem("assemblyCode")
-        masterService.getCsOfficersList().then(res =>
-            setSectorPoConfirmationList(res.data)
-        )
-    }
+ 
     const onClickGet = (values) => {
         let userSerialNo = values?.userSerialNo
         masterService.getMappingofCsOfficersAndItemsList(userSerialNo).then(res => {
