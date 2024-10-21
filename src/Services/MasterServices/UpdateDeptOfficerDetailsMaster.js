@@ -88,16 +88,11 @@ function UpdateDeptOfficerDetailsMaster() {
     };
     const officeTypeFunction = (value) => {
         if (value == 'All') {
-            // let filterOfficeTypeData = deptOfficerListData?.filter(it => (it?.officeType == "HOD") && (it?.officeType == "SECRETARIAT"))
             setFilteredDeptOfficerListData(deptOfficerListData);
         } else {
             let filterOfficeTypeData = deptOfficerListData?.filter(it => it?.officeType == value)
             setFilteredDeptOfficerListData(filterOfficeTypeData)
-            // setDeptOfficerListData(filterOfficeTypeData)
-            // setFilterList(filterOfficeTypeData);
         }
-
-
     }
 
     useEffect(() => {

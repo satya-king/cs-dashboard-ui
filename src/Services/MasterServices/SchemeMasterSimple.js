@@ -1,16 +1,16 @@
 import { Field, Formik } from 'formik';
 import React, { useEffect, useState } from 'react';
-import { Button, Col, Container, Form, Modal, Row, OverlayTrigger, Tooltip } from "react-bootstrap";
+import { Button, Col, Container, Form, Modal, OverlayTrigger, Row, Tooltip } from "react-bootstrap";
 import { BiPlusCircle } from 'react-icons/bi';
-import * as Yup from 'yup';
+import { FiFilter } from 'react-icons/fi';
 import Select from "react-select";
-import masterService from '../CommonServices/masterService';
-import { REMOVE_ICON, EDIT_ICON, showNotification, fileToBase64, VIEW_ICON, dateFormatStringWithoutTimeStamp } from '../CommonServices/commonFunctions';
+import * as Yup from 'yup';
 import FormHeader from '../../Components/Header/FormHeader';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
-import SortTable from '../Tables/SortTable';
+import { dateFormatStringWithoutTimeStamp, DETAILS_OF_WORK_LENGTH, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
 import ConfirmationModal from '../CommonServices/ConfirmationDialog';
-import { FiFilter } from 'react-icons/fi';
+import masterService from '../CommonServices/masterService';
+import REGTable from '../Tables/RegularTable';
 
 
 
@@ -639,7 +639,7 @@ const SchemeMasterSimple = (props) => {
                     filteredData?.length > 0 &&
                     <Row className="mt-2">
                         <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                            <SortTable
+                            <REGTable
                                 columns={columns}
                                 data={filteredData}
                                 pagination={true}
@@ -872,7 +872,7 @@ const SchemeMasterSimple = (props) => {
 
                                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                                 <label class="fw-bold" htmlFor="priorityItemDesc">
-                                                    Priority Subject:<span className="text-danger">*</span>
+                                                    Priority Subject {remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.priorityItemDesc)} :<span className="text-danger">*</span>
                                                 </label>
                                                 <Form.Control as="textarea" rows={3}
                                                     name="priorityItemDesc"
@@ -893,7 +893,7 @@ const SchemeMasterSimple = (props) => {
 
                                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                                 <label class="fw-bold" htmlFor="gistProposal">
-                                                    Gist of the Proposal:<span className="text-danger">*</span>
+                                                    Gist of the Proposal {remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.gistProposal)} :<span className="text-danger">*</span>
                                                 </label>
                                                 <Form.Control as="textarea" rows={3}
                                                     name="gistProposal"
@@ -957,7 +957,7 @@ const SchemeMasterSimple = (props) => {
 
                                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                                 <label class="fw-bold" htmlFor="actionTaken">
-                                                    Status of the Action Taken:
+                                                    Status of the Action Taken {remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.actionTaken)} :
                                                 </label>
                                                 <Form.Control as="textarea" rows={3}
                                                     name="actionTaken"
@@ -978,7 +978,7 @@ const SchemeMasterSimple = (props) => {
 
                                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                                 <label class="fw-bold" htmlFor="remarks">
-                                                    Remarks:
+                                                    Remarks {remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.remarks)}  :
                                                 </label>
                                                 <Form.Control as="textarea" rows={3}
                                                     name="remarks"
@@ -1050,7 +1050,7 @@ const SchemeMasterSimple = (props) => {
                             {
                                 updateHistoryData?.length > 0 ?
                                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                        <SortTable
+                                        <REGTable
                                             columns={updateHistoryColumns}
                                             data={updateHistoryData}
                                             pagination={true}
