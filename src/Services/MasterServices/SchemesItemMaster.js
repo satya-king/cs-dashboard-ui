@@ -1,14 +1,14 @@
 import { Field, Formik } from 'formik';
 import React, { useEffect, useState } from 'react';
 import { Button, Col, Container, Modal, Row } from "react-bootstrap";
-import * as Yup from 'yup';
 import { BiPlusCircle } from 'react-icons/bi';
-import masterService from '../CommonServices/masterService';
-import { EDIT_ICON, isValidNumberWithZero, showNotification } from '../CommonServices/commonFunctions';
+import * as Yup from 'yup';
 import FormHeader from '../../Components/Header/FormHeader';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
-import SortTable from '../Tables/SortTable';
+import { EDIT_ICON, isValidNumberWithZero, showNotification } from '../CommonServices/commonFunctions';
 import ConfirmationModal from '../CommonServices/ConfirmationDialog';
+import masterService from '../CommonServices/masterService';
+import REGTable from '../Tables/RegularTable';
 
 
 
@@ -232,7 +232,7 @@ const SchemesItemMaster = (props) => {
                     <Row className="mt-2">
 
                         <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                            <SortTable
+                            <REGTable
                                 columns={columns}
                                 data={schemeMasterData}
                                 pagination={true}
