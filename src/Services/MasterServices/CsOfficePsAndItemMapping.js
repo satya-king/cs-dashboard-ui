@@ -9,7 +9,6 @@ import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 
 const CsOfficePsAndItemsMapping = (props) => {
     const [csOfficersList, setCsOfficersList] = useState([])
-    const [originalRowData, setOriginalRowData] = useState([])
     const [data, setData] = useState([])
     const [show, setShow] = useState(false)
     const [initialValues, setInitialValues] = useState({
@@ -148,9 +147,9 @@ const CsOfficePsAndItemsMapping = (props) => {
                                                 < Table className="table table-striped table-bordered table-hover ">
                                                     <thead>
                                                         <tr>
-                                                            <th style={{ color: '#000', backgroundColor: '#4a4a4a', verticalAlign: "baseline", fontSize: '18px', color: '#fff', fontWeight: '500', textAlign: 'center' }}>S.No</th>
-                                                            <th style={{ color: '#000', backgroundColor: '#4a4a4a', verticalAlign: "baseline", fontSize: '18px', color: '#fff', fontWeight: '500', textAlign: 'left' }}>Item</th>
-                                                            <th style={{ color: '#000', backgroundColor: '#4a4a4a', verticalAlign: "baseline", fontSize: '18px', color: '#fff', fontWeight: '500', textAlign: 'center' }}>Action</th>
+                                                            <th style={headerStyle}>S.No</th>
+                                                            <th style={headerStyle}>Item</th>
+                                                            <th style={headerStyle}>Action</th>
                                                         </tr>
                                                     </thead>
 
