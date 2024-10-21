@@ -128,6 +128,12 @@ export const GET_ROLES_FOR_UPDATE_OFFICER_DETAILS = API_URL + "/getRolesListForU
 export const GET_CS_OFFICER_DETAILS_LIST = API_URL + "/getLoginUserMstByRoleId";
 export const UPDATE_CS_OFFICER_DETAILS = API_URL + "/updateCsOfficerDetails/";
 
+// Mapping of CS Office And Items
+export const GET_CS_OFFICERS_LIST = API_URL + "/getCsOfficersList";
+export const GET_MAPPING_OF_CS_OFFICERS_AND_ITEMS_LIST = API_URL + "/getMappingofCsOfficersAndItemsList";
+export const SAVE_MAPPING_OF_CS_OFFICERS_AND_ITEMS_LIST = API_URL + "/saveMappingofCsOfficersAndItemsList";
+
+
 // Suepr set
 export const GET_SUPERSET_TOKEN = API_URL + "/guestToken/"
 
