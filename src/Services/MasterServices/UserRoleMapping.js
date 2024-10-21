@@ -47,12 +47,13 @@ const UserRoleMapping = (props) => {
         //     ),
         // },
         {
-            id: "Login user ",
-            Header: () => <div style={{ textAlign: "left" }}>Login User</div>,
+            id: "Login User",
+            Header: () => <div style={{ textAlign: "center" }}>Login User</div>,
+
             Footer: "",
-            accessor: (originalRow, index) => originalRow?.loginUserId,
+            accessor: (originalRow, index) => originalRow?.loginUserName,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "left", }}>{value}</div>
+                <div style={{ textAlign: "left" }}>{value}</div>
             ),
         },
         {
@@ -92,12 +93,10 @@ const UserRoleMapping = (props) => {
             setLoginUserIdList(res?.data)
         })
     }
- 
+
 
     const onClickGet = (roleId) => {
-        let orgId = localStorage?.getItem("orgId")
-        let orgType = localStorage?.getItem("orgType")
-        masterService.getUserRoleMappingData(roleId, orgId, orgType).then(res => {
+        masterService.getUserRoleMappingData(roleId).then(res => {
             setData(res?.data)
         })
     }
@@ -111,17 +110,16 @@ const UserRoleMapping = (props) => {
 
     const saveUserRoleMap = (values) => {
         let userData = { ...values }
-        userData["cfmsId"] = localStorage?.getItem("userName")
-        userData["createdloginUserId"] = localStorage?.getItem("loginUserId")
         masterService.saveUserRoleMapping(userData).then(res => {
             if (res?.data?.status === 'success') {
                 onClickGet(values?.roleId)
-                getLoginUserMaster(values?.roleId)
                 showNotification('success', res?.data?.message)
+                getLoginUserMaster(values?.roleId)
                 setShowModal(false)
             }
             else if (res?.data?.status === 'error') {
                 showNotification("error", res?.data?.message)
+                
             }
         })
     }
@@ -280,7 +278,7 @@ const UserRoleMapping = (props) => {
                                                         >
                                                             <option value="">Select</option>
                                                             {loginUserIdList?.map((option, i) => (
-                                                                <option key={i} value={option?.loginUserId}>{option?.loginUserName}</option>
+                                                                <option key={i} value={option?.userSerialNo}>{option?.loginUserName}</option>
                                                             ))}
                                                         </Form.Select>
                                                     )}
