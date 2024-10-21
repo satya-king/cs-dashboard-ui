@@ -11,29 +11,38 @@ import { CommonAmountTooltipInCrores, dateFormatStringWithoutTimeStamp, EDIT_ICO
 import { DatePicker } from 'antd';
 import moment from 'moment';
 import masterService from '../CommonServices/masterService';
+import ReactDatePicker from 'react-datepicker';
+
 
 const EarlierProgramsMaster = (props) => {
     const [show, setShow] = useState(false);
     const [showModal, setshowModal] = useState(false);
     const [cancelIndex, setCancelIndex] = useState('')
     const [earlierData, setEarlierData] = useState([])
-    const [itemMaxId, setitemMaxId] = useState('')
+    const [earlyMaxId, setEarlyMaxId] = useState('')
     const [row, setRow] = useState('')
+    const [departments, setDepartments] = useState([]);
+    const [deptFilters, setDeptFilters] = useState('')
+    const [filteredData, setFilteredData] = useState([]);
+
+    const deptCode = localStorage.getItem("deptCode")
 
 
     const [initialValues, setInitialValues] = useState({
-        prgId: itemMaxId,
+        csTxnId: earlyMaxId,
         startDate: '',
         remarks: '',
         deptRemarks: '',
         efileNo: '',
-        reviewStatus: '',
-        actionReviewstatus: '',
+        schemeNamedReviewStatus: '',
+        revisedSchemeName: '',
+        status: '',
         conseq: '',
-        detailsOfProgram: '',
+        justification: '',
         operationalCost: '',
-        trgtPopulation: '',
-        programName: '',
+        targetPop: '',
+        programeName: '',
+        deptId: "",
         isEdit: false,
     });
     const columns = [
@@ -48,13 +57,12 @@ const EarlierProgramsMaster = (props) => {
             ),
         },
         {
-            id: "Name of the Programe",
-            Header: () => <div style={{ textAlign: "center" }}>Name of the Programe</div>,
-
+            id: "Name of the Program",
+            Header: () => <div style={{ textAlign: "center" }}>Name of the Program</div>,
             Footer: "",
-            accessor: (originalRow, index) => originalRow,
+            accessor: (originalRow, index) => originalRow?.programeName,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "center" }}>{value}</div>
+                <div style={{ textAlign: "left" }}>{value}</div>
             ),
         },
         {
@@ -62,125 +70,69 @@ const EarlierProgramsMaster = (props) => {
             Header: () => <div style={{ textAlign: "center" }}>Start Date</div>,
 
             Footer: "",
-            accessor: (originalRow, index) => dateFormatStringWithoutTimeStamp(originalRow),
+            accessor: (originalRow, index) => dateFormatStringWithoutTimeStamp(originalRow?.startDate),
             Cell: ({ cell: { value } }) => (
                 <div style={{ textAlign: "center" }}>{value}</div>
             ),
         },
+
         {
             id: "Operational Cost Per Year",
             Header: () => <div style={{ textAlign: "center" }}>Operational Cost Per Year</div>,
 
             Footer: "",
-            accessor: (originalRow, index) => originalRow,
+            accessor: (originalRow, index) => originalRow?.operationalCost,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "center" }}><CommonAmountTooltipInCrores value={parseFloat(value)} /></div>
+                <div style={{ textAlign: "right" }}>{(value)} </div>
             ),
         },
+        // {
+        //     id: "Justification",
+        //     Header: () => <div style={{ textAlign: "center" }}>Justification</div>,
+
+        //     Footer: "",
+        //     accessor: (originalRow, index) => originalRow?.justification,
+        //     Cell: ({ cell: { value } }) => (
+        //         <div style={{ textAlign: "left" }}>{(value)}</div>
+
+        //     ),
+        // },
 
         {
-            id: "Brief Details of Programme(with e-File No.)",
-            Header: () => <div style={{ textAlign: "center" }}>Brief Details of Programme(with e-File No.)</div>,
-
-            Footer: "",
-            accessor: (originalRow, index) => originalRow,
-            Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "center" }}>{value}</div>
-            ),
+            id: "Justification",
+            Header: () => <div style={{ textAlign: "center" }}>Justification</div>,
+            accessor: row => row?.justification,
+            Cell: ({ row, value }) => {
+                let temp = ''
+                temp = value
+                return <div style={{ textAlign: 'left', minWidth: "190px" }}>
+                    {/* {JSON.stringify(value?.reduce((i, j) => i?.lenderName + ', ' + j?.lenderName))} */}
+                    {value?.split(',').map(item => (<div>{item},</div>))}
+                </div>
+            }
         },
+
         {
             Header: 'e-File No',
             accessor: 'efileNo',
             Cell: ({ value }) => <div style={{ textAlign: 'center' }}>{value === "" ? "-" : value}</div>
         }
         ,
-        // {
-        //     Header: 'Weather Review is Completed',
-        //     accessor: 'status',
-        //     Cell: ({ cell: { value } }) => (< div className="">
-        //         <b>
-        //             {value == 0 ? "Not Started" : value == 1 ? "Work in progress" : value == 9 ? "Completed" : value}
-        //         </b>
-        //     </div>),
-        // },
         {
-            Header: 'Review Completed (Select One)',
-            Footer: '',
-            columns: [
-                {
-                    id: "A",
-                    Header: () => (
-                        <div style={{ textAlign: "center", color: 'green', }}>
-                            Yes
-                        </div>
-                    ),
-                    // <div style={{ textAlign: "center",color:'green',}}>Yes</div>,
-                    Footer: "",
-                    accessor: (originalRow, index) => originalRow,
-                    Cell: ({ cell: { value } }) => (
-                        <div style={{ textAlign: "center" }} >{value}</div>
-                    ),
-                },
-                {
-                    id: "B",
-                    Header: () => <div style={{ textAlign: "center", color: 'orange' }}>Work In Progress</div>,
-
-                    Footer: "",
-                    accessor: (originalRow, index) => originalRow,
-                    Cell: ({ cell: { value } }) => (
-                        <div style={{ textAlign: "center" }}>{value}</div>
-                    ),
-                },
-                {
-                    id: "C",
-                    Header: () => <div style={{ textAlign: "center", color: 'red' }}>Not Started</div>,
-
-                    Footer: "",
-                    accessor: (originalRow, index) => originalRow,
-                    Cell: ({ cell: { value } }) => (
-                        <div style={{ textAlign: "center" }}>{value}</div>
-                    ),
-                },
-
-            ],
+            Header: 'Weather Review is Completed',
+            accessor: 'status',
+            Cell: ({ cell: { value } }) => (< div className="">
+                {value == 0 ? "Not Started" : value == 1 ? "Work in progress" : value == 9 ? "Completed" : value}
+            </div>),
         },
         {
-            Header: 'Where Review Completed (Select One)',
-            Footer: '',
-            columns: [
-                {
-                    id: "D",
-                    Header: () => <div style={{ textAlign: "center" }}>Scheme Continued With Same Name</div>,
-
-                    Footer: "",
-                    accessor: (originalRow, index) => originalRow,
-                    Cell: ({ cell: { value } }) => (
-                        <div style={{ textAlign: "center" }}>{value}</div>
-                    ),
-                },
-                {
-                    id: "E",
-                    Header: () => <div style={{ textAlign: "center" }}>scheme Continued With Change Of Name</div>,
-
-                    Footer: "",
-                    accessor: (originalRow, index) => originalRow,
-                    Cell: ({ cell: { value } }) => (
-                        <div style={{ textAlign: "center" }}>{value}</div>
-                    ),
-                },
-                {
-                    id: "F",
-                    Header: () => <div style={{ textAlign: "center" }}>Scheme Discontinued</div>,
-
-                    Footer: "",
-                    accessor: (originalRow, index) => originalRow,
-                    Cell: ({ cell: { value } }) => (
-                        <div style={{ textAlign: "center" }}>{value}</div>
-                    ),
-                },
-
-            ],
+            Header: 'Review Status',
+            accessor: 'schemeNamedReviewStatus',
+            Cell: ({ cell: { value } }) => (< div className="">
+                {value == "X" ? "scheme Discontinued" : value == "Y" ? "scheme Continued With SameName" : value == "N" ? "continued With Change Of Name" : value}
+            </div>),
         },
+
         {
             id: "Action",
             Header: () => <div style={{ textAlign: "center" }}>Action</div>,
@@ -206,65 +158,87 @@ const EarlierProgramsMaster = (props) => {
 
 
     ]
-    // const getEarlierData = () => {
-    //     masterService.getEarlierMstData().then((res) => {
-    //         setEarlierData(res?.data);
-    //     });
-    // };
-    // const getItemId = () => {
-    //     masterService.getSchemeMaxId().then((res) => {
-    //         setitemMaxId(res?.data);
-    //     });
-    // };
+
+    const getDeptListMaster = () => {
+        if (deptCode == 0) {
+            masterService.getDeptListMaster().then(res => {
+                setDepartments(res.data)
+            })
+        } else {
+            masterService.getDeptListMasterByCode(deptCode).then(res => {
+                setDepartments(res.data)
+            })
+        }
+    }
+
+    const getEarlierData = () => {
+        masterService.getEarlierMstData().then((res) => {
+            setEarlierData(res?.data);
+            console.log('getdata', res?.data);
+
+        });
+    };
+    const getEarlyMaxIdId = () => {
+        masterService.getEarlierMaxIdMst().then((res) => {
+            setEarlyMaxId(res?.data);
+        });
+    };
     useEffect(() => {
-        //getEarlierData()
-        //getItemId()
+        getEarlierData()
+        getEarlyMaxIdId()
+        getDeptListMaster()
     }, []);
 
     const onClickSaveData = (values) => {
         let formData = { ...values };
-        // if (values?.isEdit) {
-        //     masterService.updateEarlierMaster(values?.prgId, formData).then((res) => {
-        //         if (res?.data?.status === "success") {
-        //             showNotification("success", res?.data?.message);
-        //             getItemId();
-        //             setshowModal(false);
-        //         } else {
-        //             showNotification("warning", res?.data?.message);
-        //         }
-        //     });
-        // }
-        // else {
-
-        //     masterService.saveEarlierMaster(formData).then((res) => {
-        //         if (res?.data?.status === "success") {
-        //             showNotification("success", res?.data?.message);
-        //             getItemId()
-        //             setshowModal(false);
-        //         } else {
-        //             showNotification("warning", res?.data?.message);
-        //         }
-        //     });
-        // }
+        console.log('save values', values);
+        if (values?.schemeNamedReviewStatus != "N") {
+            formData.revisedSchemeName = ""
+        }
+        if (values?.isEdit) {
+            masterService.updateSchemeMaster(values?.csTxnId, formData).then((res) => {
+                if (res?.data?.status === "success") {
+                    showNotification("success", res?.data?.message);
+                    getEarlierData();
+                    setshowModal(false);
+                } else {
+                    showNotification("warning", res?.data?.message);
+                }
+            });
+        }
+        else {
+            masterService.saveEarlierMaster(formData).then((res) => {
+                if (res?.data?.status === "success") {
+                    showNotification("success", res?.data?.message);
+                    getEarlierData()
+                    setshowModal(false);
+                } else {
+                    showNotification("warning", res?.data?.message);
+                }
+            });
+        }
 
     };
     const onAddClick = (originalRow) => {
-        //getItemId()
+        getEarlyMaxIdId()
         setInitialValues({
             ...initialValues,
-            prgId: itemMaxId,
+            csTxnId: earlyMaxId,
             startDate: '',
             remarks: '',
             deptRemarks: '',
             efileNo: '',
-            reviewStatus: '',
-            actionReviewstatus: '',
+            schemeNamedReviewStatus: '',
+            revisedSchemeName: '',
+            status: '',
             conseq: '',
-            detailsOfProgram: '',
+            justification: '',
             operationalCost: '',
-            trgtPopulation: '',
-            programName: '',
-            isEdit: true,
+            targetPop: '',
+            programeName: '',
+            deptId: "",
+            isEdit: false,
+
         });
         setshowModal(true);
     };
@@ -272,18 +246,34 @@ const EarlierProgramsMaster = (props) => {
     const onClickEditData = (originalRow) => {
         setInitialValues({
             ...initialValues,
-            prgId: originalRow?.prgId,
+            // csTxnId: originalRow?.csTxnId,
+            // startDate: originalRow?.startDate,
+            // remarks: originalRow?.remarks,
+            // deptRemarks: originalRow?.deptRemarks,
+            // efileNo: originalRow?.efileNo,
+            // schemeNamedReviewStatus: originalRow?.schemeNamedReviewStatus,
+            // revisedSchemeName: originalRow?.revisedSchemeName,
+            // status: originalRow?.status,
+            // conseq: originalRow?.conseq,
+            // justification: originalRow?.justification,
+            // operationalCost: originalRow?.operationalCost,
+            // targetPop: originalRow?.targetPop,
+            // programeName: originalRow?.programeName,
+            // deptId: originalRow?.deptId,
+            csTxnId: originalRow?.csTxnId,
             startDate: originalRow?.startDate,
             remarks: originalRow?.remarks,
             deptRemarks: originalRow?.deptRemarks,
             efileNo: originalRow?.efileNo,
-            reviewStatus: originalRow?.reviewStatus,
-            actionReviewstatus: originalRow?.actionReviewstatus,
+            schemeNamedReviewStatus: originalRow?.schemeNamedReviewStatus,
+            revisedSchemeName: originalRow?.revisedSchemeName,
+            status: originalRow?.status,
             conseq: originalRow?.conseq,
-            detailsOfProgram: originalRow?.detailsOfProgram,
+            justification: originalRow?.justification,
             operationalCost: originalRow?.operationalCost,
-            trgtPopulation: originalRow?.trgtPopulation,
-            programName: originalRow?.programName,
+            targetPop: originalRow?.targetPop,
+            programeName: originalRow?.programeName,
+            deptId: originalRow?.deptId,
             isEdit: true,
         });
         setshowModal(true);
@@ -292,15 +282,15 @@ const EarlierProgramsMaster = (props) => {
     const onClickDeleteData = () => {
         setShow(false)
         let array = [...earlierData]
-        // masterService.DeleteEarlierMaster(row?.prgId).then(res => {
-        //     if (res?.data?.status === 'success') {
-        //         showNotification("success", res.data.message)
-        //         getEarlierData()
-        //     }
-        //     else {
-        //         showNotification("error", res.data.message)
-        //     }
-        // })
+        masterService.DeleteEarlierMaster(row?.csTxnId).then(res => {
+            if (res?.data?.status === 'success') {
+                showNotification("success", res.data.message)
+                getEarlierData()
+            }
+            else {
+                showNotification("error", res.data.message)
+            }
+        })
     }
 
     return (
@@ -324,7 +314,7 @@ const EarlierProgramsMaster = (props) => {
                     <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} style={{ textAlign: 'right' }} >
                         <Button size='sm' variant="primary" onClick={() => {
                             onAddClick()
-                        }}> <BiPlusCircle />Add </Button>&nbsp;
+                        }}> <BiPlusCircle />Add Program</Button>&nbsp;
                     </Col>
                 </Row>
 
@@ -333,7 +323,7 @@ const EarlierProgramsMaster = (props) => {
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                         <SortTable
                             columns={columns}
-                            data={[]}
+                            data={earlierData}
                             pagination={true}
                             paginationPerPage="10"
                             persistTableHead={true}
@@ -349,7 +339,7 @@ const EarlierProgramsMaster = (props) => {
                 >
                     <Modal.Header>
                         <Modal.Title>
-                            {initialValues?.isEdit === true ? "Edit " : "Add "}
+                            {initialValues?.isEdit === true ? "Edit Program " : "Add Program "}
                         </Modal.Title>
                     </Modal.Header>
                     <Modal.Body>
@@ -358,7 +348,14 @@ const EarlierProgramsMaster = (props) => {
                                 initialValues={initialValues}
                                 enableReinitialize={true}
                                 validationSchema={Yup.object().shape({
-
+                                    //csTxnId: Yup.mixed().required(`ID is mandatory`),
+                                    programeName: Yup.string().required(`Programe Name is mandatory`),
+                                    deptId: Yup.mixed().required(`Department is mandatory`),
+                                    //subItemId: Yup.mixed().required(`Sub-Item is mandatory`),
+                                    // deptRemarks: Yup.string().required(`Description is mandatory`),
+                                    // conseq: Yup.string().required(`Consequence is mandatory`),
+                                    status: Yup.mixed().required(`Status is mandatory`),
+                                    // schemeNamedReviewStatus: Yup.mixed().required(`Status is mandatory`),
                                 })}
                                 onSubmit={(values, { resetForm }) => {
                                     onClickSaveData(values)
@@ -376,79 +373,124 @@ const EarlierProgramsMaster = (props) => {
                                     <form noValidate onSubmit={handleSubmit}>
                                         <Row className="m-3">
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label class="fw-bold" htmlFor="prgId">
+                                                <label class="fw-bold" htmlFor="csTxnId">
                                                     Program ID:<span className="text-danger">*</span>
                                                 </label>
                                                 <Field
                                                     type="text"
-                                                    name="prgId"
-                                                    value={values?.prgId}
+                                                    name="csTxnId"
+                                                    value={values?.csTxnId}
+                                                    className="form-control"
+                                                    // maxLength={10}
+                                                    onChange={(e) => {
+                                                        setFieldValue("csTxnId", e.target.value)
+                                                    }}
+                                                    disabled
+                                                />
+                                                {touched.csTxnId && errors.csTxnId && (
+                                                    <small className="text-danger form-text">
+                                                        {errors.csTxnId}
+                                                    </small>
+                                                )}
+                                            </Col>
+                                            {/* <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                <label class="fw-bold" htmlFor="filter2">
+                                                    Department:
+                                                </label>
+                                                <select
+                                                    className="form-control"
+                                                    name='filter2'
+                                                    onChange={e => {
+                                                        setFieldValue("filter2", e.target.value)
+                                                    }}
+
+                                                >
+                                                    {
+                                                        departments.filter(x => deptFilters.includes(x?.deptId)).map(x => <>
+                                                            <option value={x?.deptId}>{x?.descriptionLong}</option>
+                                                        </>)
+                                                    }
+                                                </select>
+                                            </Col> */}
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                <label htmlFor="deptCodeCode">Department: <span className="text-danger">*</span></label>
+                                                <Field name="deptId">
+                                                    {({ field, form }) => (
+                                                        <Form.Select
+                                                            {...field}
+                                                            onChange={(e) => {
+
+                                                                handleChange(e)
+                                                            }}
+                                                        >
+                                                            <option value="">Select</option>
+                                                            {departments?.map((option, i) => (
+                                                                <option key={i} value={option?.deptId}>{option?.deptId} - {option?.descriptionLong}</option>
+                                                            ))}
+                                                        </Form.Select>
+                                                    )}
+                                                </Field>
+                                                {touched.deptId && errors.deptId && <small className="text-danger form-text">{errors.deptId}</small>}
+
+                                            </Col>
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                <label class="fw-bold" htmlFor="startDate">
+                                                    Start Date:<span className="text-danger">*</span>
+                                                </label>
+                                                <Field
+                                                    type="text"
+                                                    name="startDate"
+                                                    value={values?.startDate}
                                                     className="form-control"
                                                     // maxLength={10}
                                                     onChange={(e) => {
                                                         handleChange(e);
                                                     }}
-                                                    disabled
                                                 />
-                                                {touched.prgId && errors.prgId && (
+                                                {touched.startDate && errors.startDate && (
                                                     <small className="text-danger form-text">
-                                                        {errors.prgId}
+                                                        {errors.startDate}
                                                     </small>
                                                 )}
                                             </Col>
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='m-2'>
-                                                <label htmlFor="startDate" className=''>Select Date:<span className="text-danger">*</span></label>
-                                                <DatePicker
-                                                    name="startDate"
-                                                    // dateFormat="dd-MM-yyyy"
-                                                    // placeholderText={'Enter Date'}
-                                                    // value={values?.startDate}
-                                                    // selected={values?.startDate ? new Date(values?.startDate) : values?.startDate}
-                                                    //setFieldValue={setFieldValue}
-                                                    // minDate={new Date(moment(values?.startDate, "YYYY-MM-DD"))}
-                                                    className='form-control'
-                                                //maxDate={new Date()}
-                                                />
-                                                <small className="text-danger form-text"><ErrorMessage name="startDate" /></small>
-                                                {touched.startDate && errors.startDate && <small className="text-danger form-text">{errors.startDate}</small>}
-                                            </Col>
+
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label class="fw-bold" htmlFor="programName">
+                                                <label class="fw-bold" htmlFor="programeName">
                                                     Program Name:<span className="text-danger">*</span>
                                                 </label>
                                                 <Field
                                                     type="text"
-                                                    name="programName"
-                                                    value={values?.programName}
+                                                    name="programeName"
+                                                    value={values?.programeName}
                                                     className="form-control"
                                                     // maxLength={10}
                                                     onChange={(e) => {
                                                         handleChange(e);
                                                     }}
                                                 />
-                                                {touched.programName && errors.programName && (
+                                                {touched.programeName && errors.programeName && (
                                                     <small className="text-danger form-text">
-                                                        {errors.programName}
+                                                        {errors.programeName}
                                                     </small>
                                                 )}
                                             </Col>
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label class="fw-bold" htmlFor="trgtPopulation">
+                                                <label class="fw-bold" htmlFor="targetPop">
                                                     Targeted Population:<span className="text-danger">*</span>
                                                 </label>
                                                 <Field
                                                     type="text"
-                                                    name="trgtPopulation"
-                                                    value={values?.trgtPopulation}
+                                                    name="targetPop"
+                                                    value={values?.targetPop}
                                                     className="form-control"
                                                     // maxLength={10}
                                                     onChange={(e) => {
-                                                        handleChange(e);
+                                                        setFieldValue("targetPop", e.target.value)
                                                     }}
                                                 />
-                                                {touched.trgtPopulation && errors.trgtPopulation && (
+                                                {touched.targetPop && errors.targetPop && (
                                                     <small className="text-danger form-text">
-                                                        {errors.trgtPopulation}
+                                                        {errors.targetPop}
                                                     </small>
                                                 )}
                                             </Col>
@@ -463,7 +505,7 @@ const EarlierProgramsMaster = (props) => {
                                                     className="form-control"
                                                     // maxLength={10}
                                                     onChange={(e) => {
-                                                        handleChange(e);
+                                                        setFieldValue("operationalCost", e.target.value);
                                                     }}
                                                 />
                                                 {touched.operationalCost && errors.operationalCost && (
@@ -473,22 +515,22 @@ const EarlierProgramsMaster = (props) => {
                                                 )}
                                             </Col>
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label class="fw-bold" htmlFor="detailsOfProgram">
-                                                    Details of Program:<span className="text-danger">*</span>
+                                                <label class="fw-bold" htmlFor="justification">
+                                                    Justification:<span className="text-danger">*</span>
                                                 </label>
                                                 <Field
                                                     type="text"
-                                                    name="detailsOfProgram"
-                                                    value={values?.detailsOfProgram}
+                                                    name="justification"
+                                                    value={values?.justification}
                                                     className="form-control"
                                                     // maxLength={10}
                                                     onChange={(e) => {
-                                                        handleChange(e);
+                                                        setFieldValue("justification", e.target.value);
                                                     }}
                                                 />
-                                                {touched.detailsOfProgram && errors.detailsOfProgram && (
+                                                {touched.justification && errors.justification && (
                                                     <small className="text-danger form-text">
-                                                        {errors.detailsOfProgram}
+                                                        {errors.justification}
                                                     </small>
                                                 )}
                                             </Col>
@@ -512,29 +554,10 @@ const EarlierProgramsMaster = (props) => {
                                                     </small>
                                                 )}
                                             </Col>
+
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                 <label class="fw-bold" htmlFor='actionReviewstatus'>Weather Action is Completed :<span className="text-danger">*</span></label>
-                                                <Field name="actionReviewstatus">
-                                                    {({ field, form }) => (
-                                                        <Form.Select
-                                                            {...field}
-                                                            onChange={(e) => {
-                                                                setFieldValue("actionReviewstatus", e.target.value)
-                                                            }}
-                                                        >
-                                                            <option value="">--Select--</option>
-                                                            <option value="0">Yes</option>
-                                                            <option value="1">Work in progress</option>
-                                                            <option value="2">Not Started</option>
-
-                                                        </Form.Select>
-                                                    )}
-                                                </Field>
-                                                {touched.actionReviewstatus && errors.actionReviewstatus && <small className="text-danger form-text">{errors.actionReviewstatus}</small>}
-                                            </Col>
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label class="fw-bold" htmlFor='status'>Review Status :<span className="text-danger">*</span></label>
-                                                <Field name="reviewStatus">
+                                                <Field name="status">
                                                     {({ field, form }) => (
                                                         <Form.Select
                                                             {...field}
@@ -543,15 +566,59 @@ const EarlierProgramsMaster = (props) => {
                                                             }}
                                                         >
                                                             <option value="">--Select--</option>
-                                                            <option value="0">Yes</option>
+                                                            <option value="0">Not Started</option>
                                                             <option value="1">Work in progress</option>
-                                                            <option value="2">Not Started</option>
+                                                            <option value="9">Completed</option>
 
                                                         </Form.Select>
                                                     )}
                                                 </Field>
-                                                {touched.reviewStatus && errors.reviewStatus && <small className="text-danger form-text">{errors.reviewStatus}</small>}
+                                                {touched.actionReviewstatus && errors.actionReviewstatus && <small className="text-danger form-text">{errors.actionReviewstatus}</small>}
                                             </Col>
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                <label class="fw-bold" htmlFor='schemeNamedReviewStatus'>Review Status:<span className="text-danger">*</span></label>
+                                                <Field name="schemeNamedReviewStatus">
+                                                    {({ field, form }) => (
+                                                        <Form.Select
+                                                            {...field}
+                                                            onChange={(e) => {
+                                                                setFieldValue("schemeNamedReviewStatus", e.target.value)
+                                                            }}
+                                                        >
+                                                            <option value="">--Select--</option>
+                                                            <option value="Y">Scheme Continued With Same Name</option>
+                                                            <option value="N">Continued With Change Of Name</option>
+                                                            <option value="X">Scheme Discontinued</option>
+
+                                                        </Form.Select>
+                                                    )}
+                                                </Field>
+                                                {touched.schemeNamedReviewStatus && errors.schemeNamedReviewStatus && <small className="text-danger form-text">{errors.schemeNamedReviewStatus}</small>}
+                                            </Col>
+                                            {
+                                                values?.schemeNamedReviewStatus == 'N' &&
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                    <label class="fw-bold" htmlFor="revisedSchemeName">
+                                                        Revised Scheme Name:<span className="text-danger">*</span>
+                                                    </label>
+                                                    <Field
+                                                        type="text"
+                                                        name="revisedSchemeName"
+                                                        value={values?.revisedSchemeName}
+                                                        className="form-control"
+                                                        // maxLength={10}
+                                                        onChange={(e) => {
+                                                            setFieldValue("revisedSchemeName", e.target.value);
+                                                        }}
+                                                    />
+                                                    {touched.revisedSchemeName && errors.revisedSchemeName && (
+                                                        <small className="text-danger form-text">
+                                                            {errors.revisedSchemeName}
+                                                        </small>
+                                                    )}
+                                                </Col>
+
+                                            }
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                 <label class="fw-bold" htmlFor="efileNo">
                                                     e-File No:<span className="text-danger">*</span>
@@ -574,7 +641,7 @@ const EarlierProgramsMaster = (props) => {
                                             </Col>
                                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                                 <label class="fw-bold" htmlFor="deptRemarks">
-                                                    Department Remarks:<span className="text-danger">*</span>
+                                                    Brief Details of Programe:<span className="text-danger">*</span>
                                                 </label>
                                                 <Form.Control as="textarea" rows={3}
                                                     name="deptRemarks"
@@ -649,3 +716,14 @@ const EarlierProgramsMaster = (props) => {
 }
 export default EarlierProgramsMaster;
 
+const DatePickerField = ({ field, form, ...props }) => {
+    return (
+        <DatePicker
+            {...field}
+            {...props}
+            selected={field.value ? new Date(field.value) : null}
+            onChange={(date) => form.setFieldValue(field.name, date)}
+            dateFormat="yyyy/MM/dd"
+        />
+    );
+};
