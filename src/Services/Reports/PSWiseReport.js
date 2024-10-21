@@ -1,13 +1,11 @@
-import { Field, Formik } from 'formik';
 import React, { useEffect, useRef, useState } from 'react';
-import { Button, Col, Container, Form, Modal, Row, Table } from "react-bootstrap";
-import * as Yup from 'yup';
+import { Button, Col, Container, Modal, Row } from "react-bootstrap";
+import { useReactToPrint } from 'react-to-print';
 import FormHeader from '../../Components/Header/FormHeader';
+import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 import { PDF_ICON, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
 import masterService from '../CommonServices/masterService';
-import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
-import RTableCustom from '../Tables/RTableCustom';
-import { useReactToPrint } from 'react-to-print'
+import REGTable from '../Tables/RegularTable';
 
 const PSWiseReport = () => {
 
@@ -167,7 +165,7 @@ const PSWiseReport = () => {
             <Container className="outer-page-content-container-big-large ">
                 <StickyRowTopStrip />
 
-                <RTableCustom
+                <REGTable
                     columns={columns || []}
                     data={data || []}
                 />
