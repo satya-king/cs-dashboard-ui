@@ -324,6 +324,7 @@ export const remaininCharacters = (count, value) => {
     return <>(Rem. Characters : {count - (value?.length || 0)})</>
 }
 export const DETAILS_OF_WORK_LENGTH = 500
+export const MORE_DETAILS_OF_WORK_LENGTH = 2000
 export function isValidRate(value) {
     if (value !== '') {
         var pattern = /^[0-9]+(?:\.)?(\d{1,2})?$/
