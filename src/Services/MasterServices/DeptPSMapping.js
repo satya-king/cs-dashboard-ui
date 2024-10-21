@@ -180,9 +180,9 @@ const DeptPSMapping = (props) => {
                                                 < Table className="table table-striped table-bordered table-hover ">
                                                     <thead>
                                                         <tr>
-                                                            <th style={{ color: '#000', backgroundColor: '#4a4a4a', verticalAlign: "baseline", fontSize: '18px', color: '#fff', fontWeight: '500', textAlign: 'center' }}>S.No</th>
-                                                            <th style={{ color: '#000', backgroundColor: '#4a4a4a', verticalAlign: "baseline", fontSize: '18px', color: '#fff', fontWeight: '500', textAlign: 'left' }}>Department Name</th>
-                                                            <th style={{ color: '#000', backgroundColor: '#4a4a4a', verticalAlign: "baseline", fontSize: '18px', color: '#fff', fontWeight: '500', textAlign: 'center' }}>Action</th>
+                                                            <th style={{ backgroundColor: '#4a4a4a', verticalAlign: "baseline", fontSize: '18px', color: '#fff', fontWeight: '500', textAlign: 'center' }}>S.No</th>
+                                                            <th style={{ backgroundColor: '#4a4a4a', verticalAlign: "baseline", fontSize: '18px', color: '#fff', fontWeight: '500', textAlign: 'left' }}>Department Name</th>
+                                                            <th style={{ backgroundColor: '#4a4a4a', verticalAlign: "baseline", fontSize: '18px', color: '#fff', fontWeight: '500', textAlign: 'center' }}>Action</th>
                                                         </tr>
                                                     </thead>
 

@@ -1,21 +1,14 @@
 import "bootstrap/dist/css/bootstrap.css";
 import "bootstrap/dist/js/bootstrap.js";
-import React, { useEffect, useState } from "react";
-import { Container, Row, Col } from 'react-bootstrap';
+import React from "react";
+import { Col, Container, Row } from 'react-bootstrap';
 import { useHistory } from 'react-router-dom';
-import { store } from "../../App";
-import FormHeader from "../Header/FormHeader";
-import masterService from "../../Services/CommonServices/masterService";
-import StickyRowTopStrip from "../utils/StickyRowTopStrip";
 import SupersetDashboard from "../../Services/SuperSetDashBoards/SupersetDashboard";
+import FormHeader from "../Header/FormHeader";
 
 const HomeScreen = (children) => {
 
     const history = useHistory();
-
-    useEffect(() => {
-
-    }, [])
 
     return (
         <>

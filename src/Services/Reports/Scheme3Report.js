@@ -402,7 +402,7 @@ const Scheme3Report = (props) => {
                                     </span>
                                 </td>
                                 {
-                                    getGrandTotals(data.collect)
+                                    getGrandTotals()
                                 }
                             </tr>
 
