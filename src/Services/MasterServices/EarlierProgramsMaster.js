@@ -1,17 +1,15 @@
-import { ErrorMessage, Field, Formik } from 'formik';
+import { DatePicker } from 'antd';
+import { Field, Formik } from 'formik';
 import React, { useEffect, useState } from 'react';
 import { Button, Col, Container, Form, Modal, Row } from "react-bootstrap";
 import { BiPlusCircle } from 'react-icons/bi';
 import * as Yup from 'yup';
 import FormHeader from '../../Components/Header/FormHeader';
-import SortTable from '../Tables/SortTable';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 import ConfirmationModal from '../CommonServices/ConfirmationDialog';
-import { CommonAmountTooltipInCrores, dateFormatStringWithoutTimeStamp, EDIT_ICON, REMOVE_ICON, showNotification } from '../CommonServices/commonFunctions';
-import { DatePicker } from 'antd';
-import moment from 'moment';
+import { dateFormatStringWithoutTimeStamp, DETAILS_OF_WORK_LENGTH, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, REMOVE_ICON, showNotification } from '../CommonServices/commonFunctions';
 import masterService from '../CommonServices/masterService';
-import ReactDatePicker from 'react-datepicker';
+import REGTable from '../Tables/RegularTable';
 
 
 const EarlierProgramsMaster = (props) => {
@@ -321,12 +319,12 @@ const EarlierProgramsMaster = (props) => {
                 {/* table data */}
                 <Row className="mt-2">
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                        <SortTable
+                        <REGTable
                             columns={columns}
                             data={earlierData}
-                            pagination={true}
-                            paginationPerPage="10"
-                            persistTableHead={true}
+                            //pagination={true}
+                            //paginationPerPage="10"
+                            //persistTableHead={true}
                         />
                     </Col>
                 </Row>
@@ -435,7 +433,7 @@ const EarlierProgramsMaster = (props) => {
                                             </Col>
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                 <label class="fw-bold" htmlFor="startDate">
-                                                    Start Date:<span className="text-danger">*</span>
+                                                    Start Date:
                                                 </label>
                                                 <Field
                                                     type="text"
@@ -476,7 +474,7 @@ const EarlierProgramsMaster = (props) => {
                                             </Col>
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                 <label class="fw-bold" htmlFor="targetPop">
-                                                    Targeted Population:<span className="text-danger">*</span>
+                                                    Targeted Population:
                                                 </label>
                                                 <Field
                                                     type="text"
@@ -496,7 +494,7 @@ const EarlierProgramsMaster = (props) => {
                                             </Col>
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                 <label class="fw-bold" htmlFor="operationalCost">
-                                                    Operational Cost:<span className="text-danger">*</span>
+                                                    Operational Cost:
                                                 </label>
                                                 <Field
                                                     type="text"
@@ -516,7 +514,7 @@ const EarlierProgramsMaster = (props) => {
                                             </Col>
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                 <label class="fw-bold" htmlFor="justification">
-                                                    Justification:<span className="text-danger">*</span>
+                                                    Justification:
                                                 </label>
                                                 <Field
                                                     type="text"
@@ -536,7 +534,7 @@ const EarlierProgramsMaster = (props) => {
                                             </Col>
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                 <label class="fw-bold" htmlFor="conseq">
-                                                    Consequences:<span className="text-danger">*</span>
+                                                    Consequences:
                                                 </label>
                                                 <Field
                                                     type="text"
@@ -576,7 +574,7 @@ const EarlierProgramsMaster = (props) => {
                                                 {touched.actionReviewstatus && errors.actionReviewstatus && <small className="text-danger form-text">{errors.actionReviewstatus}</small>}
                                             </Col>
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label class="fw-bold" htmlFor='schemeNamedReviewStatus'>Review Status:<span className="text-danger">*</span></label>
+                                                <label class="fw-bold" htmlFor='schemeNamedReviewStatus'>Review Status:</label>
                                                 <Field name="schemeNamedReviewStatus">
                                                     {({ field, form }) => (
                                                         <Form.Select
@@ -641,7 +639,7 @@ const EarlierProgramsMaster = (props) => {
                                             </Col>
                                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                                 <label class="fw-bold" htmlFor="deptRemarks">
-                                                    Brief Details of Programe:<span className="text-danger">*</span>
+                                                    Brief Details of Programe:{remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.deptRemarks)}
                                                 </label>
                                                 <Form.Control as="textarea" rows={3}
                                                     name="deptRemarks"
@@ -660,7 +658,7 @@ const EarlierProgramsMaster = (props) => {
                                             </Col>
                                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                                 <label class="fw-bold" htmlFor="remarks">
-                                                    Remarks:<span className="text-danger">*</span>
+                                                    Remarks:{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.remarks)}
                                                 </label>
                                                 <Form.Control as="textarea" rows={3}
                                                     name="remarks"

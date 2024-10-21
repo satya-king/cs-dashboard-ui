@@ -24,7 +24,7 @@ import UpdateCsOfficerDetailsMaster from '../../../Services/MasterServices/Updat
 import CsOfficePsAndItemsMapping from '../../../Services/MasterServices/CsOfficePsAndItemMapping'
 import Scheme3Report from '../../../Services/Reports/Scheme3Report'
 import EarlierProgramsMaster from '../../../Services/MasterServices/EarlierProgramsMaster'
-import MultipleInternalModels from '../../../Services/MasterServices/MultipleInternalModels'
+
 
 const ChildRoutes = ({ AdminRoute }) => {
 
@@ -73,7 +73,6 @@ const ChildRoutes = ({ AdminRoute }) => {
             {/* Reports */}
             <Route path="/PSWiseReport"><PSWiseReport /></Route>
             <Route path="/ItemThreeReport"><Scheme3Report /></Route>
-            <Route path="/MultipleInternalModels">< MultipleInternalModels/></Route>
             
         </>
     )
