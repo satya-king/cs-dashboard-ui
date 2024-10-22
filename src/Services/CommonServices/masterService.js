@@ -221,7 +221,7 @@ class masterService {
   updateSchemeMaster(id, formData) {
     return axiosLoaderServices.put(UPDATE_SCHEME_MST + id, formData);
   }
-  updateSchemeMaster(id, formData) {
+  updateEarlierSchemeMaster(id, formData) {
     return axiosLoaderServices.put(UPDATE_EARLIER_MST + id, formData);
   }
   deleteSchemeMaster(id) {
