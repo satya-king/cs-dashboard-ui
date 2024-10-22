@@ -25,6 +25,7 @@ import CsOfficePsAndItemsMapping from '../../../Services/MasterServices/CsOffice
 import Scheme3Report from '../../../Services/Reports/Scheme3Report'
 import Scheme4Report from '../../../Services/Reports/Scheme4Report'
 import EarlierProgramsMaster from '../../../Services/MasterServices/EarlierProgramsMaster'
+import WhitePapersMst from '../../../Services/MasterServices/WhitePapersMst'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -64,6 +65,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             {/* Scheme and Items */}
             <Route path="/SchemesItemMaster"><SchemesItemMaster /></Route>
             <Route path="/SchemeMaster"><SchemeMasterSimple /></Route>
+            <Route path="/WhitePapersMst">< WhitePapersMst/></Route>
            
             <Route path="/SchemesPdf"><SchemesPdf /></Route>
 
