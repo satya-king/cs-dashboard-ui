@@ -24,6 +24,9 @@ import UpdateCsOfficerDetailsMaster from '../../../Services/MasterServices/Updat
 import CsOfficePsAndItemsMapping from '../../../Services/MasterServices/CsOfficePsAndItemMapping'
 import Scheme3Report from '../../../Services/Reports/Scheme3Report'
 import UploadFileAtDepartmentLogin from '../../UploadFileAtDepartmentLogin'
+import Scheme4Report from '../../../Services/Reports/Scheme4Report'
+import EarlierProgramsMaster from '../../../Services/MasterServices/EarlierProgramsMaster'
+
 
 const ChildRoutes = ({ AdminRoute }) => {
 
@@ -62,6 +65,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             {/* Scheme and Items */}
             <Route path="/SchemesItemMaster"><SchemesItemMaster /></Route>
             <Route path="/SchemeMaster"><SchemeMasterSimple /></Route>
+           
             <Route path="/SchemesPdf"><SchemesPdf /></Route>
 
             {/* Upload File at Department Login */}
@@ -70,11 +74,13 @@ const ChildRoutes = ({ AdminRoute }) => {
 
             {/* SUPER SET */}
             <Route path="/SupersetDashboard"><SupersetDashboard /></Route>
+            <Route path="/EarlierProgramsMaster"><EarlierProgramsMaster /></Route>
 
             {/* Reports */}
             <Route path="/PSWiseReport"><PSWiseReport /></Route>
             <Route path="/ItemThreeReport"><Scheme3Report /></Route>
-            
+            <Route path="/ItemFourReport"><Scheme4Report /></Route>
+                        
         </>
     )
 }

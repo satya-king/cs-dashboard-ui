@@ -3,12 +3,12 @@ import React, { useEffect, useState } from 'react';
 import { Button, Col, Container, Modal, Row } from "react-bootstrap";
 import { BiPlusCircle } from 'react-icons/bi';
 import * as Yup from 'yup';
-import masterService from '../CommonServices/masterService';
+import FormHeader from '../../Components/Header/FormHeader';
+import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 import { EDIT_ICON, REMOVE_ICON, isValidNumberWithZero, showNotification } from '../CommonServices/commonFunctions';
 import ConfirmationModal from '../CommonServices/ConfirmationDialog';
+import masterService from '../CommonServices/masterService';
 import REGTable from '../Tables/RegularTable';
-import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
-import FormHeader from '../../Components/Header/FormHeader';
 
 
 
