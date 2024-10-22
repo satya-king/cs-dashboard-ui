@@ -24,6 +24,8 @@ import UpdateCsOfficerDetailsMaster from '../../../Services/MasterServices/Updat
 import CsOfficePsAndItemsMapping from '../../../Services/MasterServices/CsOfficePsAndItemMapping'
 import Scheme3Report from '../../../Services/Reports/Scheme3Report'
 import Scheme4Report from '../../../Services/Reports/Scheme4Report'
+import EarlierProgramsMaster from '../../../Services/MasterServices/EarlierProgramsMaster'
+
 
 const ChildRoutes = ({ AdminRoute }) => {
 
@@ -62,10 +64,12 @@ const ChildRoutes = ({ AdminRoute }) => {
             {/* Scheme and Items */}
             <Route path="/SchemesItemMaster"><SchemesItemMaster /></Route>
             <Route path="/SchemeMaster"><SchemeMasterSimple /></Route>
+           
             <Route path="/SchemesPdf"><SchemesPdf /></Route>
 
             {/* SUPER SET */}
             <Route path="/SupersetDashboard"><SupersetDashboard /></Route>
+            <Route path="/EarlierProgramsMaster"><EarlierProgramsMaster /></Route>
 
             {/* Reports */}
             <Route path="/PSWiseReport"><PSWiseReport /></Route>
