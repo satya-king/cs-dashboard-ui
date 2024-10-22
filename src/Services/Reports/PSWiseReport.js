@@ -8,6 +8,7 @@ import masterService from '../CommonServices/masterService';
 import REGTable from '../Tables/RegularTable';
 
 import { schemesColumns } from './COlumns';
+import { numberToLetter } from './ItemReportsHelper';
 
 const PSWiseReport = () => {
     const [showModal, setShowModal] = useState(false);
@@ -200,13 +201,6 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
         getPSDataForReport(code);
     }, [code])
 
-
-
-    const numberToLetter = (num) => {
-        const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-        const target = num % 26;
-        return alphabet[target - 1]; // Adjust for zero-based index
-    }
 
     const getTotals = () => {
         return (<>
