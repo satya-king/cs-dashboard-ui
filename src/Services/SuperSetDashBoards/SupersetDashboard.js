@@ -1,6 +1,6 @@
 import { embedDashboard } from "@superset-ui/embedded-sdk";
 import { useEffect, useState } from "react";
-import { Button, Col, Container, Row } from "react-bootstrap";
+import { Col, Container, Row } from "react-bootstrap";
 import FormHeader from "../../Components/Header/FormHeader";
 import masterService from "../CommonServices/masterService";
 
@@ -68,17 +68,26 @@ const SupersetDashboard = () => {
 
 
             <FormHeader />
-            <Container className='outer-page-content-container-big-large-withoutstyle'>
+            {/* <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
                 <Row style={{ marginTop: "5rem" }}>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                        <div style={{ background: "#4d5365", color: "#ffff", textAlign: 'center' }} className="p-2 fw-6">
-                            <h6 className="mb-0">Dashboard on - {formatDate(currentDateTime)}</h6>
+                        <div style={{ background: "#003870", color: "white" }} className="py-2">
+                            <span style={{ fontSize: "1rem", marginLeft: "0.7rem" }}>Dashboard</span>
+                        </div>
+                    </Col>
+                </Row>
+            </Container> */}
+            <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
+                <Row className=''>
+                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 pb-0 ">
+                        <div className="inner-herbpage-service-title-menu m-0">
+                            <h1 className=''>Dashboard</h1>
                         </div>
                     </Col>
                 </Row>
             </Container>
-            <Container className='outer-page-content-container-big-large-withoutstyle'>
-                <div className="border" id="superset-container">
+            <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
+                <div className="border" id="superset-container" style={{}}>
                     <div id="superset"
                         style={{ width: "100vw", height: "100vh" }}
                     ></div>

@@ -7,6 +7,7 @@
   padding: 0;
   box-sizing: border-box;
 }
+
 html,
 body {
   margin: 0;
@@ -18,14 +19,12 @@ body {
   border-radius: 50px;
   border: 0px solid rgba(0, 0, 0, 0.125);
   box-shadow: 1px -4px 28px rgb(0 0 0 / 5%), 0px 10px 10px rgb(0 0 0 / 5%);
-  background-image: linear-gradient(
-    to left top,
-    #e7f3f8,
-    #e8f4f9,
-    #e8f5fb,
-    #e9f7fc,
-    #e9f8fd
-  ) !important;
+  background-image: linear-gradient(to left top,
+      #e7f3f8,
+      #e8f4f9,
+      #e8f5fb,
+      #e9f7fc,
+      #e9f8fd) !important;
   background-clip: border-box;
 }
 
@@ -55,7 +54,8 @@ body {
   position: absolute;
   bottom: 10%;
   right: 7%;
-  color: #ffffff !important;
+  color: #000 !important;
+  /* color: #ffffff !important; */
   font-size: 20px !important;
 }
 
@@ -69,7 +69,8 @@ body {
   overflow: hidden;
   bottom: 0;
   right: 0;
-  background-color: #00838d;
+  background-color: #ffc107;
+  /* background-color: #00838d; */
   border-radius: 42px 0px 4px 0px;
   cursor: pointer;
 }
@@ -85,7 +86,9 @@ body {
   display: block;
   position: relative;
   max-width: 100%;
-  background-color: #f2f8f9;
+  background: #fff3cd !important;
+  /* background-image: none; */
+  /* background-color: #f2f8f9; */
   border-radius: 4px 4px 4px 4px;
   margin: 12px;
   text-decoration: none;
@@ -99,7 +102,8 @@ body {
   z-index: -1;
   bottom: -16px;
   right: -16px;
-  background: #00838d;
+  background: #ffc107;
+  /* background: #00838d; */
   height: 32px;
   width: 32px;
   border-radius: 32px;
@@ -109,7 +113,8 @@ body {
 }
 
 .card1:hover:before {
-  transform: scale(21);
+  transform: scale(24);
+  /* transform: scale(21); */
 }
 
 .card1:hover a {
@@ -119,7 +124,8 @@ body {
 
 .card1:hover h5 {
   transition: all 0.3s ease-out;
-  color: #ffffff;
+  color: #000;
+  /* color: #ffffff; */
   font-weight: 500;
 }
 
@@ -152,6 +158,7 @@ body {
   cursor: pointer;
   color: var(--info);
 }
+
 .login-cs {
   /* position: absolute;
     top: 50%;
@@ -168,6 +175,7 @@ border: 1px solid rgba(255, 255, 255, 0.79); */
   /* box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px; */
   padding: 40px 20px;
 }
+
 .rightside-login-part {
   display: flex;
   align-items: center;
@@ -180,6 +188,7 @@ border: 1px solid rgba(255, 255, 255, 0.79); */
   height: 100vh;
   border-radius: 30px 0px 0px 30px;
 }
+
 .left-col {
   display: flex;
   align-items: center;
@@ -187,9 +196,12 @@ border: 1px solid rgba(255, 255, 255, 0.79); */
   height: 100vh;
   width: 100%;
 }
+
 .left-col-part {
   width: 50%;
+  margin: 2rem auto;
 }
+
 .sign-in-text {
   font-size: 24px;
   font-weight: 600;
@@ -199,10 +211,12 @@ border: 1px solid rgba(255, 255, 255, 0.79); */
   border: none !important;
   margin-bottom: 10px;
 }
+
 .input-field input {
   border-left: none !important;
   border-radius: 0px !important;
 }
+
 .login-btn {
   width: 100%;
   font-size: 16px !important;
@@ -211,15 +225,18 @@ border: 1px solid rgba(255, 255, 255, 0.79); */
   background-color: #479b12 !important;
   border: none !important;
 }
+
 .eye-box {
   border-left: none !important;
   background-color: #fff !important;
 }
+
 .forgot-pass {
   font-size: 16px;
   font-weight: 400;
   color: #ff0000;
 }
+
 /* .cs-part{
     background-image: url(../images/bg-img2.jpg);
     background-repeat: no-repeat;
@@ -234,10 +251,12 @@ border: 1px solid rgba(255, 255, 255, 0.79); */
   top: 20px;
   left: 25px;
 }
+
 .reports-logo img {
   width: 65px;
   margin-right: 10px;
 }
+
 .reports-logo p {
   font-size: 32px;
   color: #000;
@@ -246,17 +265,20 @@ border: 1px solid rgba(255, 255, 255, 0.79); */
   margin-bottom: 0px;
   /* font-family: "Moulpali", sans-serif; */
 }
+
 .hello-text {
   font-size: 15px;
   color: #444;
   font-weight: 400;
   text-align: left;
 }
+
 .brand-text {
   position: absolute;
   bottom: 20px;
   right: 20px;
 }
+
 .brand-text p {
   font-size: 14px;
   font-weight: 400;
@@ -264,10 +286,10 @@ border: 1px solid rgba(255, 255, 255, 0.79); */
   margin-right: 5px;
   margin-bottom: 7px;
 }
+
 .brand-text img {
   width: 80px;
-  filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(0%)
-    hue-rotate(70deg) brightness(105%) contrast(101%);
+  filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(0%) hue-rotate(70deg) brightness(105%) contrast(101%);
 }
 
 @media (max-width: 1024px) {
@@ -275,38 +297,45 @@ border: 1px solid rgba(255, 255, 255, 0.79); */
     width: 80%;
   }
 }
+
 @media (max-width: 992px) {
   .left-col {
     height: 100%;
     order: 2;
     padding: 100px 0px;
   }
+
   .rightside-login-part {
     height: 100%;
     border-radius: 0px;
     order: 1;
     padding: 170px 0px;
   }
+
   .login-cs {
     width: 50%;
   }
+
   .brand-text p {
     color: #000;
   }
+
   .brand-text img {
     width: 80px;
-    filter: brightness(0) saturate(100%) invert(0%) sepia(95%) saturate(20%)
-      hue-rotate(2deg) brightness(101%) contrast(105%);
+    filter: brightness(0) saturate(100%) invert(0%) sepia(95%) saturate(20%) hue-rotate(2deg) brightness(101%) contrast(105%);
   }
+
   .reports-logo p {
     color: #fff;
   }
 }
+
 @media (max-width: 576px) {
   .login-cs {
     width: 95%;
   }
 }
+
 @media only screen and (min-width: 320px) and (max-width: 768px) {
   .corner {
     display: none;
@@ -320,5 +349,80 @@ border: 1px solid rgba(255, 255, 255, 0.79); */
     bottom: 0;
     width: 375px;
     z-index: 1;
+  }
+}
+
+
+
+.latest {
+  background-color: #455a64;
+  position: absolute;
+  bottom: 0px;
+  left: 0px;
+  right: 0px;
+  min-height: 180px;
+}
+
+.notification-head {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notification-head h5 {
+  color: #FFF;
+  font-family: "Fustat", sans-serif;
+  font-size: 29px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 35px;
+  margin-bottom: 0px;
+}
+
+.latest-col1 {
+  min-height: 180px;
+  position: relative;
+}
+
+.latest-col2 {
+  width: 100%;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.latest-col1::after {
+  content: "";
+  width: 2px;
+  height: 55%;
+  background-color: #fff;
+  border-radius: 10px;
+  position: absolute;
+  right: 0px;
+  top: 50%;
+  transform: translate(0%, -50%);
+}
+
+@media (max-width:1024px) {
+  .latest {
+    min-height: 125px;
+  }
+
+  .latest-col1,
+  .latest-col2 {
+    min-height: 125px;
+  }
+}
+
+@media (max-width:576px) {
+  .latest-col1 {
+    min-height: 70px;
+  }
+
+  .latest-col2 {
+    min-height: 120px;
   }
 }

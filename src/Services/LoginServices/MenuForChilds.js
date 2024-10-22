@@ -7,8 +7,16 @@ import FormHeader from '../../Components/Header/FormHeader';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 import '../../Assets/Styles/Sidebar.css';
 import '../../Assets/Styles/LandingPage.css';
+import { BACK_ICON, HOME_ICON } from '../../Services/CommonServices/commonFunctions';
+// import { LOGIN_DASHBOARD_URL } from './URL/UIURLS';
+import { LOGIN_DASHBOARD_URL } from '../../Components/utils/URL/UIURLS';
+import { Button } from 'react-bootstrap';
+import { GrServices } from 'react-icons/gr';
 
-const MenuForFinalChilds = () => {
+
+
+
+const MenuForFinalChilds = ({ homeScreen }) => {
     const history = useHistory();
     const location = useLocation();
 
@@ -32,39 +40,65 @@ const MenuForFinalChilds = () => {
         <>
             <FormHeader formHeading="" />
 
-            <Container className="outer-page-content-container-big-large-withoutstyle">
+            <Container fluid className="outer-page-content-container-big-large-withoutstyle">
                 <Row className='mb-3'>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing">
-                        <div className="inner-herbpage-service-title-menu">
-                            <h1>{parentItem?.serviceName}</h1>
+                        <div className='d-flex justify-content-between'>
+                            <div className="inner-herbpage-service-title-menu">
+                                <h1>{parentItem?.serviceName}</h1>
+                            </div>
+                            <div className='mt-2'>
+                                {
+                                    homeScreen ?
+                                        <Button type='primary' size='sm' onClick={() => window.location.href = LOGIN_DASHBOARD_URL}> <BACK_ICON size={18} /> BACK </Button>
+                                        : <Button type='primary' size='sm' onClick={() => history.goBack()}> <BACK_ICON size={18} /> BACK </Button>
+                                }
+                            </div>
                         </div>
                     </Col>
                 </Row>
             </Container>
 
-            <Container className="outer-page-content-container">
-                <StickyRowTopStrip />
+            <Container fluid className="outer-page-content-container">
+                {/* <StickyRowTopStrip /> */}
                 {child?.filter(item => item?.parentId === parentItem?.serviceId).length > 0 ? (
-                    <Row className='mb-3 d-flex align-items-center'>
+                    <Row className='mb-3 '>
                         {child
                             ?.filter(item => item?.parentId === parentItem?.serviceId)
                             ?.sort((a, b) => a?.displayOrder - b?.displayOrder)
                             ?.map((item, index) => (
-                                <Col key={index} xs={12} sm={6} md={3} lg={3} xl={3}>
-                                    <div className="cards_l card1 bg-white mb-4">
-                                        <div className="cards-body_l">
-                                            <a onClick={() => onClickTile(item?.serviceUrl)}>
-                                                <div className="go-corner">
-                                                    <div className="go-arrow">
-                                                        <BiArrowFromLeft className="cardico icon-size-header2" />
-                                                    </div>
-                                                </div>
-                                                <h5 className="cards_title float-start">{item?.serviceName}</h5>
-                                            </a>
+                                // <Col key={index} xs={12} sm={6} md={3} lg={3} xl={3}>
+                                //     <div className="cards_l card1 bg-whit mb-4">
+                                //         <div className="cards-body_l">
+                                //             <a onClick={() => onClickTile(item?.serviceUrl)}>
+                                //                 <div className="go-corner">
+                                //                     <div className="go-arrow">
+                                //                         <BiArrowFromLeft className="cardico icon-size-header2" />
+                                //                     </div>
+                                //                 </div>
+                                //                 <h5 className="cards_title float-start">{item?.serviceName}</h5>
+                                //             </a>
+                                //         </div>
+                                //     </div>
+                                // </Col>
+                                <Col xs={12} sm={6} md={3} lg={3} xl={3} xxl={3}>
+                                    <div className='naya-all' onClick={() => onClickTile(item?.serviceUrl)}>
+                                        <div className='naya-icon'><GrServices className='' /></div>
+                                        <div className='naya-card'>
+                                            <h3>{item?.serviceName}</h3>
                                         </div>
                                     </div>
                                 </Col>
                             ))}
+                        {/* <Col xs={12} sm={6} md={3} lg={3} xl={3} xxl={3}>
+                            <div className='naya-all'>
+                                <div className='naya-icon'><GrServices className='' /></div>
+                                <div className='naya-card'>
+                                    <h3>ITEM-III - Progress on review of Earlier Programmes</h3>
+                                </div>
+                            </div>
+                        </Col> */}
+
                     </Row>
                 ) : (
                     <Row>
