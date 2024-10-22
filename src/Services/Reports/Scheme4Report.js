@@ -365,7 +365,7 @@ const Scheme4Report = (props) => {
                                     </span>
                                 </td>
                                 {
-                                    getGrandTotals(data.collect)
+                                    getGrandTotals()
                                 }
                             </tr>
 
