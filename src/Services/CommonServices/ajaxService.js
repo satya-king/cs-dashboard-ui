@@ -76,7 +76,7 @@ export async function refreshToken() {
             store.dispatch({ type: "HIDE_SPINNER" })
             ClearLocalStorage()
             store.dispatch({ type: LOGOUT })
-            // window.location.href = LOGIN_PAGE_URL
+            window.location.href = LOGIN_PAGE_URL
         })
     }
 }
@@ -243,6 +243,7 @@ function handleSessionExpired() {
     Sweetalert("Your Session has Expired!", "error").then(() => {
         ClearLocalStorage();
         store.dispatch({ type: LOGOUT });
+        window.location.href = LOGIN_PAGE_URL
     });
 }
 
