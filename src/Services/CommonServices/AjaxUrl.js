@@ -166,6 +166,8 @@ export const GET_SCHEME_3_DETAILS_BY_SCHEME_NAME = API_URL + "/get3SchemeDetails
 
 export const GET_SCHEME_4_SUMMARY = API_URL + "/get4SchemeSummary"
 export const GET_SCHEME_4_DETAILS = API_URL + "/get4SchemeDetailsByStatus"
+export const GET_SCHEME_5_SUMMARY = API_URL + "/get5SchemeSummary"
+export const GET_SCHEME_5_DETAILS = API_URL + "/get5SchemeDetailsByStatus"
 
 //KeyClock User Creation
 export const KEY_CLOCK_CREATE_USER = API_URL + '/auth/createUser'
