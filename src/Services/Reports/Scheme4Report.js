@@ -5,7 +5,7 @@ import masterService from '../CommonServices/masterService';
 import { Button, Col, Container, Modal, Row } from 'react-bootstrap';
 import { PDF_ICON, showNotification } from '../CommonServices/commonFunctions';
 import { useReactToPrint } from 'react-to-print';
-import { getItem_4_GrandTotalsColumns, getItem_4_TotalColumns, numberToLetter } from './ItemReportsHelper';
+import { getItem_4_GrandTotalsColumns, getItem_4_TotalColumns, getItem_4_ValueColumns, numberToLetter } from './ItemReportsHelper';
 
 const Scheme4Report = () => {
 
@@ -125,58 +125,14 @@ const Scheme4Report = () => {
                                     <tr>
                                         <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>{numberToLetter(index + 1)}</td>
                                         <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "left" }}><span
-                                            onClick={() => { }}>{x}</span></td>
+                                        >{x}</span></td>
                                         {
                                             getTotals(data.collect[x], data.collect[x][0].cmo)
                                         }
 
                                     </tr>
                                     {
-                                        data.collect[x].map((y, index) => <>
-                                            <tr>
-                                                <td style={{ textAlign: "center" }}>{index + 1}</td>
-                                                <td><span
-                                                    onClick={() => { }}>{y?.deptName}</span></td>
-                                                <td style={{ textAlign: "center" }}><span className='hover-color text-center'
-
-                                                    onClick={() => {
-                                                        getDetailsData({
-                                                            cmo: null,
-                                                            status: [0, 1, 2, 9],
-                                                            deptId: y?.deptId
-                                                        })
-                                                    }}>{y?.completed +
-                                                        y?.workInProgress +
-                                                        y?.notStarted}</span></td>
-                                                <td style={{ textAlign: "center" }}><span className='hover-color text-center'
-
-                                                    onClick={() => {
-                                                        getDetailsData({
-                                                            cmo: null,
-                                                            status: [9],
-                                                            deptId: y?.deptId
-                                                        })
-                                                    }}>{y?.completed}</span></td>
-                                                <td style={{ textAlign: "center" }}><span className='hover-color text-center'
-
-                                                    onClick={() => {
-                                                        getDetailsData({
-                                                            cmo: null,
-                                                            status: [1],
-                                                            deptId: y?.deptId
-                                                        })
-                                                    }}>{y?.workInProgress}</span></td>
-                                                <td style={{ textAlign: "center" }}><span className='hover-color text-center'
-
-                                                    onClick={() => {
-                                                        getDetailsData({
-                                                            cmo: null,
-                                                            status: [0],
-                                                            deptId: y?.deptId
-                                                        })
-                                                    }}>{y?.notStarted}</span></td>
-                                            </tr>
-                                        </>)
+                                        getItem_4_ValueColumns(data.collect[x], getDetailsData)
                                     }
                                 </>)
                             }
@@ -194,16 +150,13 @@ const Scheme4Report = () => {
                         </tbody>
                     </table>
                 }
-                {
-                    true && <SchemeModal
-                        show={showModal}
-                        setShow={setShowModal}
-                        data={modalData}
-                        heading={"Follow up action on White papers"}
-                    />
-                }
+                <SchemeModal
+                    show={showModal}
+                    setShow={setShowModal}
+                    data={modalData}
+                    heading={"Follow up action on White papers"}
+                />
             </div>
-
         </Container>
     </>)
 
