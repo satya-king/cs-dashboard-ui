@@ -15,6 +15,12 @@ import Loader from './Services/Loader';
 import LocalLoginPage from './Services/LoginServices/LocalLoginPage';
 
 
+// import { ProSidebarProvider } from 'your-library'; // Adjust the import based on your actual library
+import { ProSidebarProvider } from 'react-pro-sidebar'; // Adjust the import based on your actual library
+
+
+
+
 export const store = reduxStore;
 const { dispatch, getState } = store;
 
@@ -82,9 +88,14 @@ const App = () => {
 
   return (
     <>
-      <Provider store={store}>
-        {loggedIn ? (<><RouteShield AdminRoute={AdminRoute} /> </>) : (localStorage.getItem('token') ? <><Loader /> </> : <LocalLoginPage setLoggedIn={setLoggedIn} loggedIn={loggedIn} />)}
-      </Provider>
+      {/* <ProSidebarProvider>
+        <SideBarMenu />
+      </ProSidebarProvider> */}
+      <ProSidebarProvider>
+        <Provider store={store}>
+          {loggedIn ? (<><RouteShield AdminRoute={AdminRoute} /> </>) : (localStorage.getItem('token') ? <><Loader /> </> : <LocalLoginPage setLoggedIn={setLoggedIn} loggedIn={loggedIn} />)}
+        </Provider>
+      </ProSidebarProvider>
     </>
   );
 }

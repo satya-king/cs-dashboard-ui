@@ -1,11 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react'
 import { Button, Col, Container, Row } from 'react-bootstrap';
+import masterService from './CommonServices/masterService';
+import { PDF_ICON } from './CommonServices/commonFunctions';
 import FormHeader from '../Components/Header/FormHeader';
 import StickyRowTopStrip from '../Components/utils/StickyRowTopStrip';
-import { PDF_ICON } from './CommonServices/commonFunctions';
-import masterService from './CommonServices/masterService';
-import REGTable from './Tables/RegularTable';
-import { schemesColumns } from './Reports/COlumns';
+import RTableCustom from './Tables/RTableCustom';
 
 function SchemesPdf() {
 
@@ -40,8 +39,69 @@ function SchemesPdf() {
     }
 
     const columns = [
-        ...schemesColumns(getSummaryPdf, getPdf, getCombinedPdf), // Import existing columns
-    ];
+        {
+            Header: 'Sl.No',
+            accessor: (originalRow, i) => <>{i + 1}</>
+        },
+        {
+            Header: 'Item',
+            accessor: 'item',
+        },
+
+        {
+            Header: 'Summary',
+            accessor: 'action2',
+            Cell: ({ cell: { value } }) => (<div className='d-flex justify-content-center align-items-center'>
+                <Button
+                    variant="outline-danger"
+                    onClick={() => { getSummaryPdf(value) }}
+                >
+                    <PDF_ICON />
+                </Button>
+            </div>),
+        },
+        {
+            Header: 'Details',
+            accessor: 'action',
+            Cell: ({ cell: { value } }) => (<div className='d-flex justify-content-center align-items-center'>
+                <Button
+                    variant="outline-danger"
+                    onClick={() => { getPdf(value) }}
+                >
+                    <PDF_ICON />
+                </Button>
+            </div>),
+        },
+        {
+            Header: 'Both',
+            accessor: 'action3',
+            Cell: ({ cell: { value } }) => (<div className='d-flex justify-content-center align-items-center'>
+                <Button
+                    variant="outline-danger"
+                    onClick={() => { getCombinedPdf(value) }}
+                >
+                    <PDF_ICON />
+                </Button>
+            </div>),
+        },
+    ]
+
+    // const data = [
+    //     {
+    //         scheme: "Progress on 49 Priority Indicated Subjects (NON-FINANCIAL)",
+    //         action: "getItem2APdf",
+    //         action2: "2A",
+    //     },
+    //     {
+    //         scheme: "Priority Outside Indicated Subjects",
+    //         action: "getItem2BPdf",
+    //         action2: "2B",
+    //     },
+    //     // {
+    //     //     scheme: "2c",
+    //     //     action: "getItem2BPdf"
+    //     // },
+    // ]
 
     const [data, setData] = useState([]);
 
@@ -74,9 +134,9 @@ function SchemesPdf() {
             </Container>
 
             <Container className="outer-page-content-container">
-                <StickyRowTopStrip className='mb-3' />
-                <Row className='m-3'></Row>
-                <REGTable
+                <StickyRowTopStrip />
+
+                <RTableCustom
                     columns={columns || []}
                     data={data || []}
                 />

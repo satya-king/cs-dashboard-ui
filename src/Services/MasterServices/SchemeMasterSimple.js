@@ -1,16 +1,18 @@
 import { Field, Formik } from 'formik';
 import React, { useEffect, useState } from 'react';
 import { Button, Col, Container, Form, Modal, OverlayTrigger, Row, Tooltip } from "react-bootstrap";
-import { BiPlusCircle } from 'react-icons/bi';
+import { BsFillPlusCircleFill } from 'react-icons/bs';
 import { FiFilter } from 'react-icons/fi';
+import { MdClose } from "react-icons/md";
 import Select from "react-select";
 import * as Yup from 'yup';
 import FormHeader from '../../Components/Header/FormHeader';
-import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 import { dateFormatStringWithoutTimeStamp, DETAILS_OF_WORK_LENGTH, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
 import ConfirmationModal from '../CommonServices/ConfirmationDialog';
 import masterService from '../CommonServices/masterService';
 import REGTable from '../Tables/RegularTable';
+import SortTable from '../Tables/SortTable';
+import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 
 
 
@@ -224,7 +226,7 @@ const SchemeMasterSimple = (props) => {
                 <div style={{ textAlign: "center" }}>
                     <EDIT_ICON
                         size="20"
-                        className="text-primary"
+                        className="text-success"
                         onClick={() => {
                             onClickEditData(originalRow);
                         }}
@@ -537,11 +539,11 @@ const SchemeMasterSimple = (props) => {
     return (
         <>
             <FormHeader formHeading=""></FormHeader>
-            <Container className='outer-page-content-container-big-large-withoutstyle'>
+            <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
                 <Row className='mb-4'>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
                         <div className="inner-herbpage-service-title-menu m-0">
-                            <h1 className=''>Priority Subjects</h1>
+                            <h1>Priority Subjects</h1>
                         </div>
                     </Col>
                 </Row>
@@ -549,13 +551,10 @@ const SchemeMasterSimple = (props) => {
             <Container className="outer-page-content-container-big-large ">
                 <StickyRowTopStrip />
 
-                <Row className="m-2  mb-2">
-
+                <Row className="mb-3">
                     <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
                         {/* <p style={{ color: 'red' }}><b>Note :</b> Adding new roles</p> */}
-                        <label class="fw-bold" htmlFor="filter">
-                            Item:
-                        </label>
+                        <label class="fw-bold" htmlFor="filter"> Item: </label>
                         <select
                             className="form-control"
                             name='filter'
@@ -571,13 +570,10 @@ const SchemeMasterSimple = (props) => {
                                 </>)
                             }
                         </select>
-
-
                     </Col>
+
                     <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
-                        <label class="fw-bold" htmlFor="filter2">
-                            Department:
-                        </label>
+                        <label class="fw-bold" htmlFor="filter2"> Department: </label>
                         <select
                             className="form-control"
                             name='filter2'
@@ -587,9 +583,7 @@ const SchemeMasterSimple = (props) => {
                             }}
                             disabled={departments.length == 1}
                         >
-                            {
-                                departments.length == 1 ? <></> : <><option value='all'>ALL</option></>
-                            }
+                            {departments.length == 1 ? <></> : <><option value='all'>ALL</option></>}
                             {
                                 departments.filter(x => deptFilters.includes(x?.deptId)).map(x => <>
                                     <option value={x?.deptId}>{x?.descriptionLong}</option>
@@ -597,26 +591,25 @@ const SchemeMasterSimple = (props) => {
                             }
                         </select>
                     </Col>
+
                     <Col xs={12} sm={12} md={4} lg={3} xl={3} xxl={3} style={{ textAlign: 'left', marginTop: '1.5em' }} >
-                        <Button size='sm' variant="primary" onClick={() => {
-                            getRoleMst()
-                        }}>Get</Button>&nbsp;
+                        <Button variant="success" onClick={() => { getRoleMst() }}>Get</Button>
                     </Col>
+
                     {
                         deptCode == 0 &&
-                        <Col xs={12} sm={12} md={4} lg={3} xl={3} xxl={3} style={{ textAlign: 'right' }} >
-                            <Button size='sm' variant="primary" onClick={() => {
-                                onAddClick()
-                            }}> <BiPlusCircle />Add Priority Subject</Button>&nbsp;
+                        <Col xs={12} sm={12} md={4} lg={3} xl={3} xxl={3} className='mt-4 d-flex justify-content-end'>
+                            <button onClick={() => { onAddClick() }} className='btn btn-warning'>
+                                <BsFillPlusCircleFill className='me-2 fs-6' />Add Priority Subject
+                            </button>
                         </Col>
                     }
                 </Row>
+
                 <Row>
-                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="mb-2 d-flex justify-content-end">
-                        <label >
-                            <b>
-                                <FiFilter size={18} />&nbsp;&nbsp;Status:
-                            </b>
+                    <Col xs={5} sm={5} md={5} lg={5} xl={5} xxl={5} className="mb-2 d-flex ">
+                        <label className='mt-2'>
+                            <b> <FiFilter size={18} />&nbsp;&nbsp;Status: </b>
                         </label>
                         <div className='mx-2'>
                             <select className={"form-control"} value={status}
@@ -635,16 +628,14 @@ const SchemeMasterSimple = (props) => {
                         </div>
                     </Col>
                 </Row>
+
                 {
                     filteredData?.length > 0 &&
-                    <Row className="mt-2">
-                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                    <Row className="mt-2 position-relative" style={{ top: '-57px' }}>
+                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='daitable'>
                             <REGTable
                                 columns={columns}
                                 data={filteredData}
-                                pagination={true}
-                                paginationPerPage="10"
-                                persistTableHead={true}
                             />
                         </Col>
                     </Row>
@@ -670,6 +661,21 @@ const SchemeMasterSimple = (props) => {
                             &nbsp; &nbsp; &nbsp;
                             <Button
                                 type="button"
+                                variant="secondary"
+                                onClick={() => {
+                                    setshowModal(false);
+                                }}
+                            >
+                                <MdClose />
+                            </Button>
+                        </Col>
+                        {/* <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
+                            <Button type="submit">
+                                {initialValues?.isEdit ? "Update " : "Save "}
+                            </Button>
+                            &nbsp; &nbsp; &nbsp;
+                            <Button
+                                type="button"
                                 variant="warning"
                                 onClick={() => {
                                     setshowModal(false);
@@ -677,7 +683,7 @@ const SchemeMasterSimple = (props) => {
                             >
                                 Cancel
                             </Button>
-                        </Col>
+                        </Col> */}
                     </Modal.Header>
                     <Modal.Body>
                         <Container className='outer-page-content-container-big-large-withoutstyle'>
@@ -707,8 +713,8 @@ const SchemeMasterSimple = (props) => {
                                     setValues,
                                 }) => (
                                     <form noValidate onSubmit={handleSubmit}>
-                                        <Row className="m-3">
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                        <Row className="my-3">
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
                                                 <label class="fw-bold" htmlFor="csTxnId">
                                                     ID:<span className="text-danger">*</span>
                                                 </label>
@@ -730,7 +736,7 @@ const SchemeMasterSimple = (props) => {
                                                 )}
                                             </Col>
 
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
                                                 <label class="fw-bold" htmlFor="itemId">
                                                     Item:<span className="text-danger">*</span>
                                                 </label>
@@ -769,7 +775,7 @@ const SchemeMasterSimple = (props) => {
                                                 )} */}
                                             </Col>
                                             {(values?.isEdit) ?
-                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
                                                     <label class="fw-bold" htmlFor='deptId'>Department :<span className="text-danger">*</span></label>
                                                     <Field name="deptId">
                                                         {({ field, form }) => (
@@ -790,7 +796,7 @@ const SchemeMasterSimple = (props) => {
                                                     {touched.deptId && errors.deptId && <small className="text-danger form-text">{errors.deptId}</small>}
                                                 </Col>
                                                 :
-                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
                                                     <label className="fw-bold" htmlFor="deptId">
                                                         Department :<span className="text-danger">*</span>
                                                     </label>
@@ -823,7 +829,7 @@ const SchemeMasterSimple = (props) => {
 
 
 
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
                                                 <label class="fw-bold" htmlFor="subItemId">
                                                     Sub-Item:<span className="text-danger">*</span>
                                                 </label>
@@ -847,7 +853,7 @@ const SchemeMasterSimple = (props) => {
 
                                             {
                                                 values.isEdit &&
-                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
                                                     <label class="fw-bold" htmlFor="subItemIdAdd">
                                                         Sub-Item Additional:
                                                     </label>
@@ -870,7 +876,7 @@ const SchemeMasterSimple = (props) => {
                                                 </Col>
                                             }
 
-                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='mb-2'>
                                                 <label class="fw-bold" htmlFor="priorityItemDesc">
                                                     Priority Subject {remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.priorityItemDesc)} :<span className="text-danger">*</span>
                                                 </label>
@@ -891,7 +897,7 @@ const SchemeMasterSimple = (props) => {
                                                 )}
                                             </Col>
 
-                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='mb-2'>
                                                 <label class="fw-bold" htmlFor="gistProposal">
                                                     Gist of the Proposal {remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.gistProposal)} :<span className="text-danger">*</span>
                                                 </label>
@@ -913,7 +919,7 @@ const SchemeMasterSimple = (props) => {
                                             </Col>
 
 
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
                                                 <label class="fw-bold" htmlFor='status'>Weather Action is Completed :<span className="text-danger">*</span></label>
                                                 <Field name="status">
                                                     {({ field, form }) => (
@@ -934,7 +940,7 @@ const SchemeMasterSimple = (props) => {
                                                 {touched.status && errors.status && <small className="text-danger form-text">{errors.status}</small>}
                                             </Col>
 
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
                                                 <label class="fw-bold" htmlFor="efileNo">
                                                     e-File No:
                                                 </label>
@@ -955,7 +961,7 @@ const SchemeMasterSimple = (props) => {
                                                 )}
                                             </Col>
 
-                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='mb-2'>
                                                 <label class="fw-bold" htmlFor="actionTaken">
                                                     Status of the Action Taken {remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.actionTaken)} :
                                                 </label>
@@ -976,7 +982,7 @@ const SchemeMasterSimple = (props) => {
                                             </Col>
 
 
-                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='mb-2'>
                                                 <label class="fw-bold" htmlFor="remarks">
                                                     Remarks {remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.remarks)}  :
                                                 </label>
@@ -996,13 +1002,13 @@ const SchemeMasterSimple = (props) => {
                                                 )}
                                             </Col>
                                         </Row>
-                                        <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className="m-3">
-                                            <Button type="submit">
+                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="my-3 text-end">
+                                            <Button type="submit" size='sm'>
                                                 {values?.isEdit ? "Update " : "Save "}
                                             </Button>
                                             &nbsp; &nbsp; &nbsp;
                                             <Button
-                                                type="button"
+                                                type="button" size='sm'
                                                 variant="warning"
                                                 onClick={() => {
                                                     setshowModal(false);
@@ -1033,15 +1039,15 @@ const SchemeMasterSimple = (props) => {
                                 Priority Subjects History
                             </Modal.Title>
                         </Col>
-                        <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1}>
+                        <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} className='text-end'>
                             <Button
                                 type="button"
-                                variant="warning"
+                                variant="secondary"
                                 onClick={() => {
                                     setUpdateHistoryModal(false);
                                 }}
                             >
-                                Cancel
+                                <MdClose />
                             </Button>
                         </Col>
                     </Modal.Header>
@@ -1050,7 +1056,7 @@ const SchemeMasterSimple = (props) => {
                             {
                                 updateHistoryData?.length > 0 ?
                                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                        <REGTable
+                                        <SortTable
                                             columns={updateHistoryColumns}
                                             data={updateHistoryData}
                                             pagination={true}
@@ -1062,6 +1068,17 @@ const SchemeMasterSimple = (props) => {
                                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                         <h5 style={{ textAlign: 'center' }}>There is No History Available For Priority Subjects</h5>
                                     </Col>}
+                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="my-3 text-end">
+                                <Button
+                                    type="button" size='sm'
+                                    variant="warning"
+                                    onClick={() => {
+                                        setUpdateHistoryModal(false);
+                                    }}
+                                >
+                                    Cancel
+                                </Button>
+                            </Col>
                         </Container>
                     </Modal.Body>
                 </Modal>

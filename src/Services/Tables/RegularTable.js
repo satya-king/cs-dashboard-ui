@@ -1,10 +1,12 @@
 import React, { Children, useEffect } from "react";
-import { Col, Row } from "react-bootstrap";
 import { useGlobalFilter, usePagination, useRowSelect, useSortBy, useTable } from 'react-table';
 import { useExportData } from 'react-table-plugins';
 import XLSX from "xlsx";
+import { Button, Col, Row } from "react-bootstrap";
+// import '../../Styles/RTableCustomVersionTwo.css'
 import * as HERBUI from "react-bootstrap";
 import { DOUBLE_DOWN_ICON, DOUBLE_UP_ICON, EXECEL_ICON } from "../CommonServices/commonFunctions";
+import { RiFileExcel2Fill } from "react-icons/ri";
 
 
 function REGTable({ children, sectionId, columns, data, skipReset, hiddenColumns, isFooter, fileName, sheetName, tableBorder, backgroundColor }) {
@@ -82,8 +84,8 @@ function REGTable({ children, sectionId, columns, data, skipReset, hiddenColumns
     );
     return (
         <>
-        <Row>
-            <HERBUI.Row style={{ float: "right", marginBottom: "20px" }}>
+
+            {/* <HERBUI.Row style={{ float: "right", marginBottom: "20px" }}>
                 <HERBUI.Col xs={12} sm={12} md={10} lg={10} xl={10} xxl={10}>
                     <input
                         type="text"
@@ -109,7 +111,27 @@ function REGTable({ children, sectionId, columns, data, skipReset, hiddenColumns
                         <i class="fa fa-file-excel"></i>Export <EXECEL_ICON />
                     </button>{" "}
                 </HERBUI.Col>
-            </HERBUI.Row>
+            </HERBUI.Row> */}
+
+
+            <Row className="my-2">
+                <Col xs={12} sm={12} md={6} lg={4} xl={4} xxl={4}>
+                    <input
+                        type="text"
+                        className="w-100 customSerachbar form-control"
+                        placeholder="Search your record by keyword....."
+                        value={globalFilter || ""}
+                        onChange={e => setGlobalFilter(e.target.value)}
+                    // style={{ backgroundColor: 'white', borderColor: 'lightblue', border: '1px solid lightblue' }}
+                    />
+                </Col>
+                <Col xs={12} sm={12} md={6} lg={8} xl={8} xxl={8} className="d-flex justify-content-end">
+                    <button className="btn btn-outline-success mr-1" onClick={() => { exportData("xlsx", true); }} >
+                        <RiFileExcel2Fill size={20} />
+                        &nbsp;{'Export'}
+                    </button>{' '}
+                </Col>
+            </Row>
 
             <Row className="mb-3">
                 <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
@@ -181,7 +203,7 @@ function REGTable({ children, sectionId, columns, data, skipReset, hiddenColumns
                     </div>
                 </Col>
             </Row>
-        </Row >
+
         </>
     );
 }

@@ -26,21 +26,21 @@ const RouteShield = ({ AdminRoute }) => {
     return (
         <>
 
-            <Row >
-                <Col xs={12} sm={12} md={12} lg={2} xl={2} xxl={2}>
-                    <SideBarMenu />
-                </Col>
-                <Col xs={12} sm={12} md={12} lg={10} xl={10} xxl={10}>
-                    <Switch>
-                        <React.Suspense fallback={<p>Loading......</p>}>
-                            <ChildRoutes AdminRoute={AdminRoute} />
-                        </React.Suspense>
-                        <ToastContainer />
-                    </Switch>
+            {/* <Row > */}
+            {/* <Col xs={12} sm={12} md={12} lg={2} xl={2} xxl={2}> */}
+            <SideBarMenu />
+            {/* </Col>
+                <Col xs={12} sm={12} md={12} lg={10} xl={10} xxl={10}> */}
+            {/* <Switch>
+                <React.Suspense fallback={<p>Loading......</p>}>
+                    <ChildRoutes AdminRoute={AdminRoute} />
+                </React.Suspense>
+                <ToastContainer />
+            </Switch> */}
 
-                </Col>
-                <Loader />
-            </Row>
+            {/* </Col> */}
+            <Loader />
+            {/* </Row> */}
             {/* : <SessionPosition />
             } */}
 

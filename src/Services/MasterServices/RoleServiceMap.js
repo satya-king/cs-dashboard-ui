@@ -4,14 +4,15 @@ import { Button, Col, Container, Form, Modal, Row } from 'react-bootstrap';
 import { BiPlusCircle } from 'react-icons/bi';
 import * as Yup from 'yup';
 import FormHeader from '../../Components/Header/FormHeader';
-import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
-import { DELETE_ICON, DeleteConfirmationPopupWithIcon, showNotification } from '../CommonServices/commonFunctions';
 import masterService from '../CommonServices/masterService';
+import { DELETE_ICON, DeleteConfirmationPopupWithIcon, showNotification } from '../CommonServices/commonFunctions';
 import REGTable from '../Tables/RegularTable';
+import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 
 function RoleServiceMap() {
     const [roleId, setRoleId] = useState('')
     const [mappedServicesList, setMappedServicesList] = useState([])
+    const [notMappedServices, setNotMappedServices] = useState([])
     const [showModal, setShowModal] = useState(false)
     const [roleMasterData, setRoleMasterData] = useState([])
     const [servicesData, setServicesData] = useState([])
