@@ -5,8 +5,9 @@ import masterService from '../CommonServices/masterService';
 import { Button, Col, Container, Modal, Row } from 'react-bootstrap';
 import { PDF_ICON, showNotification } from '../CommonServices/commonFunctions';
 import { useReactToPrint } from 'react-to-print';
+import { getItem_4_GrandTotalsColumns, getItem_4_TotalColumns, numberToLetter } from './ItemReportsHelper';
 
-const Scheme4Report = (props) => {
+const Scheme4Report = () => {
 
     const componentRef = useRef();
 
@@ -19,32 +20,20 @@ const Scheme4Report = (props) => {
     const [data, setData] = useState({});
     const [modalData, setModalData] = useState({});
     const [showModal, setShowModal] = useState(false);
-    const [codes, setCodes] = useState({
-        // cmo: 30153455,
-        cmo: null,
-        status: [0],
-        // deptId: 2
-        deptId: null
-    })
-
-
 
     const getScheme4ReportByScheme = (status) => {
-        console.log("xyz", codes);
         if (status != null)
             masterService.getScheme4ReportByScheme(status).then(res => {
                 setModalData(res.data)
             })
     }
     const getScheme4ReportByCmo = (cmo, status) => {
-        console.log("xyz", codes);
         if (status != null)
             masterService.getScheme4ReportByCmo(cmo, status).then(res => {
                 setModalData(res.data)
             })
     }
     const getScheme4ReportByDept = (deptId, status) => {
-        console.log("xyz", codes);
         if (status != null)
             masterService.getScheme4ReportByDept(deptId, status).then(res => {
                 setModalData(res.data)
@@ -63,11 +52,6 @@ const Scheme4Report = (props) => {
     }
 
     const getDetailsData = ({ cmo, status, deptId }) => {
-        // setCodes({
-        //     cmo: cmo,
-        //     status: status,
-        //     deptId: deptId
-        // })
         getScheme4Report({
             cmo: cmo,
             status: status,
@@ -84,126 +68,19 @@ const Scheme4Report = (props) => {
         })
     }, [])
 
-    const numberToLetter = (num) => {
-        const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-        const target = num % 26;
-        return alphabet[target - 1]; // Adjust for zero-based index
-    }
-
     const getTotals = (elements, cmoId) => {
         return (<>
-            <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
-                getDetailsData({
-                    cmo: cmoId,
-                    status: [0, 1, 2, 9],
-                    deptId: null
-                })
-            }}>{elements.map((y, index) => (
-                y?.completed +
-                y?.workInProgress +
-                y?.notStarted))
-                .reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
-            <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
-                getDetailsData({
-                    cmo: cmoId,
-                    status: [9],
-                    deptId: null
-                })
-            }}>{elements.map((y, index) => (y?.completed)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
-            <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
-                getDetailsData({
-                    cmo: cmoId,
-                    status: [1],
-                    deptId: null
-                })
-            }}>{elements.map((y, index) => (y?.workInProgress)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
-            <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
-                getDetailsData({
-                    cmo: cmoId,
-                    status: [0],
-                    deptId: null
-                })
-            }}>{elements.map((y, index) => (y?.notStarted)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
-            {/* <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
-                getDetailsData({
-                    cmo: cmoId,
-                    status: ['Y'],
-                    deptId: null
-                })
-            }}>{elements.map((y, index) => (y?.schemeContinuedWithSameName)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
-            <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
-                getDetailsData({
-                    cmo: cmoId,
-                    status: ['N'],
-                    deptId: null
-                })
-            }}>{elements.map((y, index) => (y?.continuedWithChangeOfName)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
-            <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
-                getDetailsData({
-                    cmo: cmoId,
-                    status: ['X'],
-                    deptId: null
-                })
-            }}>{elements.map((y, index) => (y?.schemeDiscontinued)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td> */}
+            {
+                getItem_4_TotalColumns(elements, cmoId, getDetailsData)
+            }
         </>)
     }
 
     const getGrandTotals = () => {
-        const elements = data?.names.map(x => data.collect[x]).reduce((i, j) => i.concat(j), [])
         return (<>
-            <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
-                getDetailsData({
-                    cmo: null,
-                    status: [0, 1, 2, 9],
-                    deptId: null
-                })
-            }}>{elements.map((y, index) => (
-                y?.completed +
-                y?.workInProgress +
-                y?.notStarted))
-                .reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
-            <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
-                getDetailsData({
-                    cmo: null,
-                    status: [9],
-                    deptId: null
-                })
-            }}>{elements.map((y, index) => (y?.completed)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
-            <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
-                getDetailsData({
-                    cmo: null,
-                    status: [1],
-                    deptId: null
-                })
-            }}>{elements.map((y, index) => (y?.workInProgress)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
-            <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
-                getDetailsData({
-                    cmo: null,
-                    status: [0],
-                    deptId: null
-                })
-            }}>{elements.map((y, index) => (y?.notStarted)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
-            {/* <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
-                getDetailsData({
-                    cmo: null,
-                    status: ['Y'],
-                    deptId: null
-                })
-            }}>{elements.map((y, index) => (y?.schemeContinuedWithSameName)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
-            <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
-                getDetailsData({
-                    cmo: null,
-                    status: ['N'],
-                    deptId: null
-                })
-            }}>{elements.map((y, index) => (y?.continuedWithChangeOfName)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
-            <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
-                getDetailsData({
-                    cmo: null,
-                    status: ['X'],
-                    deptId: null
-                })
-            }}>{elements.map((y, index) => (y?.schemeDiscontinued)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td> */}
+            {
+                getItem_4_GrandTotalsColumns(data, getDetailsData)
+            }
         </>)
     }
 
@@ -241,9 +118,6 @@ const Scheme4Report = (props) => {
                             <th className='p-3'>Completed</th>
                             <th className='p-3'>Work In Progress</th>
                             <th className='p-3'>Not Started</th>
-                            {/* <th className='p-3'>Scheme Continued With Same Name</th>
-                            <th className='p-3'>Continued With Change Of Name</th>
-                            <th className='p-3'>Scheme Discontinued</th> */}
                         </thead>
                         <tbody>
                             {
@@ -251,14 +125,7 @@ const Scheme4Report = (props) => {
                                     <tr>
                                         <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>{numberToLetter(index + 1)}</td>
                                         <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "left" }}><span
-                                            // className='hover-color text-center' 
-                                            onClick={() => {
-                                                // getDetailsData({
-                                                //     cmo: null,
-                                                //     status: [0],
-                                                //     deptId: null
-                                                // })
-                                            }}>{x}</span></td>
+                                            onClick={() => { }}>{x}</span></td>
                                         {
                                             getTotals(data.collect[x], data.collect[x][0].cmo)
                                         }
@@ -269,14 +136,7 @@ const Scheme4Report = (props) => {
                                             <tr>
                                                 <td style={{ textAlign: "center" }}>{index + 1}</td>
                                                 <td><span
-                                                    // className='hover-color text-center' 
-                                                    onClick={() => {
-                                                        // getDetailsData({
-                                                        //     cmo: null,
-                                                        //     status: [0],
-                                                        //     deptId: null
-                                                        // })
-                                                    }}>{y?.deptName}</span></td>
+                                                    onClick={() => { }}>{y?.deptName}</span></td>
                                                 <td style={{ textAlign: "center" }}><span className='hover-color text-center'
 
                                                     onClick={() => {
@@ -315,33 +175,6 @@ const Scheme4Report = (props) => {
                                                             deptId: y?.deptId
                                                         })
                                                     }}>{y?.notStarted}</span></td>
-                                                {/* <td style={{ textAlign: "center" }}><span className='hover-color text-center'
-
-                                                    onClick={() => {
-                                                        getDetailsData({
-                                                            cmo: null,
-                                                            status: [0],
-                                                            deptId: y?.deptId
-                                                        })
-                                                    }}>{y?.schemeContinuedWithSameName}</span></td>
-                                                <td style={{ textAlign: "center" }}><span className='hover-color text-center'
-
-                                                    onClick={() => {
-                                                        getDetailsData({
-                                                            cmo: null,
-                                                            status: [0],
-                                                            deptId: y?.deptId
-                                                        })
-                                                    }}>{y?.continuedWithChangeOfName}</span></td>
-                                                <td style={{ textAlign: "center" }}><span className='hover-color text-center'
-
-                                                    onClick={() => {
-                                                        getDetailsData({
-                                                            cmo: null,
-                                                            status: [0],
-                                                            deptId: y?.deptId
-                                                        })
-                                                    }}>{y?.schemeDiscontinued}</span></td> */}
                                             </tr>
                                         </>)
                                     }
@@ -349,18 +182,7 @@ const Scheme4Report = (props) => {
                             }
                             <tr>
                                 <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }} colSpan={2}>
-                                    <span
-                                    // className='hover-color'
-                                    // onClick={() => {
-                                    //     getDetailsData({
-                                    //         scheme: code,
-                                    //         cmo: null,
-                                    //         status: [0, 1, 2, 9],
-                                    //         deptId: null
-                                    //     })
-
-                                    // }}
-                                    >
+                                    <span>
                                         Grand Total
                                     </span>
                                 </td>
