@@ -75,7 +75,7 @@ const Scheme3ReportNew = () => {
         }
     }
 
-    const getDetailsData = ({ cmo, status, deptId }) => {
+    const getDetailsData3 = ({ cmo, status, deptId }) => {
         getScheme3Report({
             cmo: cmo,
             status: status,
@@ -97,7 +97,7 @@ const Scheme3ReportNew = () => {
             data={data}
             getTotalsFunc={getItem_3_TotalColumns}
             getGrandTotalFunc={getItem_3_GrandTotalsColumns}
-            getDetailsData={getDetailsData}
+            getDetailsData={getDetailsData3}
             getValuesFunc={getItem_3_ValueColumns}
             showModal={showModal}
             setShowModal={setShowModal}

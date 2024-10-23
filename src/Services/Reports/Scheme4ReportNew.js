@@ -43,7 +43,7 @@ const Scheme4ReportNew = () => {
             showNotification('error', "Unable to Fetch Data")
     }
 
-    const getDetailsData = ({ cmo, status, deptId }) => {
+    const getDetailsData4 = ({ cmo, status, deptId }) => {
         getScheme4Report({
             cmo: cmo,
             status: status,
@@ -66,7 +66,7 @@ const Scheme4ReportNew = () => {
             data={data}
             getTotalsFunc={getItem_4_TotalColumns}
             getGrandTotalFunc={getItem_4_GrandTotalsColumns}
-            getDetailsData={getDetailsData}
+            getDetailsData={getDetailsData4}
             getValuesFunc={getItem_4_ValueColumns}
             showModal={showModal}
             setShowModal={setShowModal}
