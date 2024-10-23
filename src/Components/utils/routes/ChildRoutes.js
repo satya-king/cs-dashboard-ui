@@ -23,6 +23,7 @@ import ForgetPassword from '../../../Services/LoginServices/ForgetPassword'
 import UpdateCsOfficerDetailsMaster from '../../../Services/MasterServices/UpdateCsOfficerDetailsMaster'
 import CsOfficePsAndItemsMapping from '../../../Services/MasterServices/CsOfficePsAndItemMapping'
 import Scheme3Report from '../../../Services/Reports/Scheme3Report'
+import UploadFileAtDepartmentLogin from '../../UploadFileAtDepartmentLogin'
 import Scheme4Report from '../../../Services/Reports/Scheme4Report'
 import EarlierProgramsMaster from '../../../Services/MasterServices/EarlierProgramsMaster'
 import WhitePapersMst from '../../../Services/MasterServices/WhitePapersMst'
@@ -68,6 +69,10 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/WhitePapersMst">< WhitePapersMst/></Route>
            
             <Route path="/SchemesPdf"><SchemesPdf /></Route>
+
+            {/* Upload File at Department Login */}
+            <Route path="/UploadFileAtDepartmentLogin"><UploadFileAtDepartmentLogin /></Route>
+
 
             {/* SUPER SET */}
             <Route path="/SupersetDashboard"><SupersetDashboard /></Route>

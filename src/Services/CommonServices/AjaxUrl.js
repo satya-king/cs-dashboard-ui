@@ -145,6 +145,12 @@ export const GET_MAPPING_OF_CS_OFFICERS_AND_ITEMS_LIST = API_URL + "/getMappingo
 export const SAVE_MAPPING_OF_CS_OFFICERS_AND_ITEMS_LIST = API_URL + "/saveMappingofCsOfficersAndItemsList";
 
 
+
+// Upload File at Department Login
+export const GET_ALL_ITEMS_FOR_UPLOAD_FILE_DEPT = API_URL + "/getAllItemsForUploadFileDept";
+export const SAVE_UPLOAD_FILE_AT_DEPT_LOGIN = API_URL + "/saveUploadFileatDeptLogin";
+
+
 // Suepr set
 export const GET_SUPERSET_TOKEN = API_URL + "/guestToken/"
 
