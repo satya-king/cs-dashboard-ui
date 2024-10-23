@@ -165,7 +165,7 @@ const PSWiseReport = () => {
                 </Row>
             </Container>
             <Container className="outer-page-content-container-big-large ">
-                {/* <StickyRowTopStrip /> */}
+                <StickyRowTopStrip />
 
                 <REGTable
                     columns={columns || []}
