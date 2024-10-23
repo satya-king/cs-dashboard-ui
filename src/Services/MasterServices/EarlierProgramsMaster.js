@@ -194,7 +194,7 @@ const EarlierProgramsMaster = (props) => {
             formData.revisedSchemeName = ""
         }
         if (values?.isEdit) {
-            masterService.updateSchemeMaster(values?.csTxnId, formData).then((res) => {
+            masterService.updateEarlierSchemeMaster(values?.csTxnId, formData).then((res) => {
                 if (res?.data?.status === "success") {
                     showNotification("success", res?.data?.message);
                     getEarlierData();
