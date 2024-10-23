@@ -638,7 +638,7 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                                 </span>
                                             </td>
                                             {
-                                                getTotals()
+                                                getTotals(data.collect)
                                             }
                                         </tr>
                                     </tbody>

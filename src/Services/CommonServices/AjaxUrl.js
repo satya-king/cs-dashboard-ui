@@ -150,6 +150,9 @@ export const SAVE_MAPPING_OF_CS_OFFICERS_AND_ITEMS_LIST = API_URL + "/saveMappin
 export const GET_ALL_ITEMS_FOR_UPLOAD_FILE_DEPT = API_URL + "/getAllItemsForUploadFileDept";
 export const SAVE_UPLOAD_FILE_AT_DEPT_LOGIN = API_URL + "/saveUploadFileatDeptLogin";
 
+// Upload Document Report
+export const GET_UPLOAD_FILE_DATA = API_URL + "/getUploadDocumentReport";
+
 
 // Suepr set
 export const GET_SUPERSET_TOKEN = API_URL + "/guestToken/"
@@ -168,6 +171,15 @@ export const GET_SCHEME_4_SUMMARY = API_URL + "/get4SchemeSummary"
 export const GET_SCHEME_4_DETAILS = API_URL + "/get4SchemeDetailsByStatus"
 export const GET_SCHEME_5_SUMMARY = API_URL + "/get5SchemeSummary"
 export const GET_SCHEME_5_DETAILS = API_URL + "/get5SchemeDetailsByStatus"
+
+//Follow-up action on Bilateral Issues with Telangana 
+export const GET_BI_LITERAL_ISSUES_LIST = API_URL + "/getBileteralIssuesList"
+
+// Example Report
+
+export const GET_SCHEME_3_SUMMARYA = API_URL + "/get4SchemeSummary"
+export const GET_SCHEME_3_DETAILSA = API_URL + "/get3SchemeDetailsByStatus"
+
 
 //KeyClock User Creation
 export const KEY_CLOCK_CREATE_USER = API_URL + '/auth/createUser'

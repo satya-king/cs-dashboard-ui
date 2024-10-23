@@ -26,8 +26,9 @@ import Scheme3Report from '../../../Services/Reports/Scheme3Report'
 import UploadFileAtDepartmentLogin from '../../UploadFileAtDepartmentLogin'
 import Scheme4Report from '../../../Services/Reports/Scheme4Report'
 import EarlierProgramsMaster from '../../../Services/MasterServices/EarlierProgramsMaster'
+import UploadDocumentReport from '../../../Services/Reports/UploadDocumentReport'
 import WhitePapersMst from '../../../Services/MasterServices/WhitePapersMst'
-import Scheme5Report from '../../../Services/Reports/Scheme5Report'
+import FollowUpActionOfBileteralIssues from '../../../Services/Reports/FollowUpActionOfBileteralIssues'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -83,6 +84,10 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/PSWiseReport"><PSWiseReport /></Route>
             <Route path="/ItemThreeReport"><Scheme3Report /></Route>
             <Route path="/ItemFourReport"><Scheme4Report /></Route>
+            <Route path="/UploadDocumentReport"><UploadDocumentReport /></Route>
+            <Route path="/ItemSixReport"><FollowUpActionOfBileteralIssues /></Route>
+                        
+
             <Route path="/ItemFiveReport"><Scheme5Report /></Route>
             
         </>
