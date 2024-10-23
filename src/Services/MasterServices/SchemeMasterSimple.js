@@ -11,7 +11,6 @@ import { dateFormatStringWithoutTimeStamp, DETAILS_OF_WORK_LENGTH, EDIT_ICON, MO
 import ConfirmationModal from '../CommonServices/ConfirmationDialog';
 import masterService from '../CommonServices/masterService';
 import REGTable from '../Tables/RegularTable';
-import SortTable from '../Tables/SortTable';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 
 
@@ -1056,7 +1055,7 @@ const SchemeMasterSimple = (props) => {
                             {
                                 updateHistoryData?.length > 0 ?
                                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                        <SortTable
+                                        <REGTable
                                             columns={updateHistoryColumns}
                                             data={updateHistoryData}
                                             pagination={true}
