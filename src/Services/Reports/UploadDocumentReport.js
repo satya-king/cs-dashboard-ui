@@ -37,7 +37,7 @@ const UploadDocumentReport = () => {
         },
         {
             Header: 'Item',
-            accessor: (originalRow, index) => originalRow?.itemId + "-"  + originalRow?.itemName,
+            accessor: (originalRow, index) => originalRow?.itemDescription,
             Cell: ({ cell: { value } }) => (<div className=''>
                 {value}
             </div>),

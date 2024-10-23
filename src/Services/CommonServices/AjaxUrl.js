@@ -170,6 +170,15 @@ export const GET_SCHEME_3_DETAILS_BY_SCHEME_NAME = API_URL + "/get3SchemeDetails
 export const GET_SCHEME_4_SUMMARY = API_URL + "/get4SchemeSummary"
 export const GET_SCHEME_4_DETAILS = API_URL + "/get4SchemeDetailsByStatus"
 
+//Follow-up action on Bilateral Issues with Telangana 
+export const GET_BI_LITERAL_ISSUES_LIST = API_URL + "/getBileteralIssuesList"
+
+// Example Report
+
+export const GET_SCHEME_3_SUMMARYA = API_URL + "/get4SchemeSummary"
+export const GET_SCHEME_3_DETAILSA = API_URL + "/get3SchemeDetailsByStatus"
+
+
 //KeyClock User Creation
 export const KEY_CLOCK_CREATE_USER = API_URL + '/auth/createUser'
 export const KEY_CLOCK_RESET_PASSWORD = API_URL + '/auth/resetUserPassword'
