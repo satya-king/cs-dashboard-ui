@@ -2,7 +2,6 @@ import { Field, Formik } from 'formik';
 import React, { useEffect, useState } from 'react';
 import { Button, Col, Container, Modal, Row } from "react-bootstrap";
 import * as Yup from 'yup';
-import * as Yup from 'yup';
 import { BiPlusCircle } from 'react-icons/bi';
 import masterService from '../CommonServices/masterService';
 import { EDIT_ICON, isValidNumberWithZero, showNotification } from '../CommonServices/commonFunctions';
