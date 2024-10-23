@@ -112,17 +112,23 @@ export const SCHEME_COMBINED_PDF = API_URL + "/getItemPdf"
 export const GET_SCHEME_MST = API_URL + '/getNewSchemeMst'
 export const SAVE_SCHEME_MST = API_URL + '/saveNewSchemeMst'
 export const SAVE_EARLIER_MST = API_URL + '/saveActivity3Mst'
+export const SAVE_ANNEXURE_MST = API_URL + '/saveActivity4Mst'
+export const UPDATE_ANNEXURE_MST = API_URL + '/updateActivity4Mst/'
 export const UPDATE_SCHEME_MST = API_URL + '/updateNewSchemeMst/'
 export const UPDATE_EARLIER_MST = API_URL + '/updateActivity3Mst/'
 export const DELETE_SCHEME_MST = API_URL + '/deleteNewSchemeMst/'
 export const DELETE_EARLIER_MST = API_URL + '/deleteActivity3Mst/'
+export const DELETE_ANNEXURE_MST = API_URL + '/deleteActivity4Mst/'
 export const GET_SCHEME_MAX_ID = API_URL + '/getMaxSchemeId'
 export const GET_EARLIER_MAX_ID = API_URL + '/getActivity3MaxIdMst'
+export const GET_ANNEXURE_MAX_ID = API_URL + '/getActivity4MaxIdMst'
 export const GET_UPDATED_HISTORY = API_URL + '/getUpdatedHistory'
 
 export const GET_PDF_SCHEME_ITEMS = API_URL + '/getPdfSchemeItems'
 export const GET_EARLIER_MST_DATA = API_URL + '/getActivity3Mst'
+export const GET_ANNEXURE_MST_DATA = API_URL + '/getActivity4Mst'
 export const GET_DEPTLIST_MST = API_URL + "/deptList";
+export const GET_ANEXLIST_MST = API_URL + "/annexList";
 export const GET_DEPTLIST_DEPT_HIERARCHY = API_URL + "/findAllDeptByDeptHierarchy";
 
 // Dept Officer Details Update

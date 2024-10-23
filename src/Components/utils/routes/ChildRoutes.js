@@ -27,6 +27,7 @@ import UploadFileAtDepartmentLogin from '../../UploadFileAtDepartmentLogin'
 import Scheme4Report from '../../../Services/Reports/Scheme4Report'
 import EarlierProgramsMaster from '../../../Services/MasterServices/EarlierProgramsMaster'
 import UploadDocumentReport from '../../../Services/Reports/UploadDocumentReport'
+import WhitePapersMst from '../../../Services/MasterServices/WhitePapersMst'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -44,9 +45,9 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/RoleServiceMap"><RoleServiceMap /></Route>
             <Route path="/SmsMaster"><SmsMaster /></Route>
             <Route path="/DeptPSMapping"><DeptPSMapping /></Route>
-            <Route path="/UpdateDeptOfficerDetailsMaster"><UpdateDeptOfficerDetailsMaster/></Route>
-            <Route path="/UpdateCsOfficerDetailsMaster"><UpdateCsOfficerDetailsMaster/></Route>
-            <Route path="/CsOfficePsAndItemsMapping"><CsOfficePsAndItemsMapping/></Route>
+            <Route path="/UpdateDeptOfficerDetailsMaster"><UpdateDeptOfficerDetailsMaster /></Route>
+            <Route path="/UpdateCsOfficerDetailsMaster"><UpdateCsOfficerDetailsMaster /></Route>
+            <Route path="/CsOfficePsAndItemsMapping"><CsOfficePsAndItemsMapping /></Route>
 
 
             <Route path="/DownloadFiles"><DownloadFiles /></Route>
@@ -66,6 +67,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             {/* Scheme and Items */}
             <Route path="/SchemesItemMaster"><SchemesItemMaster /></Route>
             <Route path="/SchemeMaster"><SchemeMasterSimple /></Route>
+            <Route path="/WhitePapersMst">< WhitePapersMst/></Route>
            
             <Route path="/SchemesPdf"><SchemesPdf /></Route>
 
@@ -83,6 +85,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/ItemFourReport"><Scheme4Report /></Route>
             <Route path="/UploadDocumentReport"><UploadDocumentReport /></Route>
                         
+
         </>
     )
 }

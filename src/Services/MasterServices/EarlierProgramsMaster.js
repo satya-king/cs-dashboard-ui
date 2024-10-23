@@ -10,6 +10,7 @@ import ConfirmationModal from '../CommonServices/ConfirmationDialog';
 import { dateFormatStringWithoutTimeStamp, DETAILS_OF_WORK_LENGTH, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, REMOVE_ICON, showNotification } from '../CommonServices/commonFunctions';
 import masterService from '../CommonServices/masterService';
 import REGTable from '../Tables/RegularTable';
+import { BsFillPlusCircleFill } from 'react-icons/bs';
 
 
 const EarlierProgramsMaster = (props) => {
@@ -144,11 +145,11 @@ const EarlierProgramsMaster = (props) => {
                             onClickEditData(originalRow);
                         }}
                     />
-                    <REMOVE_ICON size="20" className="text-danger" onClick={() => {
+                    {/* <REMOVE_ICON size="20" className="text-danger" onClick={() => {
                         setRow(originalRow)
                         setCancelIndex(index)
                         setShow(true)
-                    }} />
+                    }} /> */}
                 </div>
             ),
             button: true,
@@ -294,11 +295,11 @@ const EarlierProgramsMaster = (props) => {
     return (
         <>
             <FormHeader formHeading=""></FormHeader>
-            <Container className='outer-page-content-container-big-large-withoutstyle'>
+            <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
                 <Row className='mb-4'>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
                         <div className="inner-herbpage-service-title-menu m-0">
-                            <h1 className=''>Review of Earlier Programs</h1>
+                            <h1>Review of Earlier Programs</h1>
                         </div>
                     </Col>
                 </Row>
@@ -306,13 +307,15 @@ const EarlierProgramsMaster = (props) => {
             <Container className="outer-page-content-container-big-large ">
                 <StickyRowTopStrip />
                 {/* for select boxes */}
-                <Row className="m-2  mb-2">
-                    <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} style={{ textAlign: 'right' }} >
-                    </Col>
-                    <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} style={{ textAlign: 'right' }} >
-                        <Button size='sm' variant="primary" onClick={() => {
+                <Row className="m-2 mb-2">
+                    <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6}> </Col>
+                    <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} className='d-flex justify-content-end'>
+                        <button onClick={() => { onAddClick() }} className='btn btn-warning'>
+                            <BsFillPlusCircleFill className='me-2 fs-6' />Add Program
+                        </button>
+                        {/* <Button size='sm' variant="primary" onClick={() => {
                             onAddClick()
-                        }}> <BiPlusCircle />Add Program</Button>&nbsp;
+                        }}> <BsFillPlusCircleFill className='me-2 fs-6' />&nbsp;Add Program</Button>&nbsp; */}
                     </Col>
                 </Row>
 
@@ -322,9 +325,9 @@ const EarlierProgramsMaster = (props) => {
                         <REGTable
                             columns={columns}
                             data={earlierData}
-                            //pagination={true}
-                            //paginationPerPage="10"
-                            //persistTableHead={true}
+                        //pagination={true}
+                        //paginationPerPage="10"
+                        //persistTableHead={true}
                         />
                     </Col>
                 </Row>

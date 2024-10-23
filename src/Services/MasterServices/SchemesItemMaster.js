@@ -1,19 +1,25 @@
 import { Field, Formik } from 'formik';
 import React, { useEffect, useState } from 'react';
 import { Button, Col, Container, Modal, Row } from "react-bootstrap";
-import { BiPlusCircle } from 'react-icons/bi';
 import * as Yup from 'yup';
+import { BiPlusCircle } from 'react-icons/bi';
+import masterService from '../CommonServices/masterService';
+import { EDIT_ICON, isValidNumberWithZero, showNotification } from '../CommonServices/commonFunctions';
 import FormHeader from '../../Components/Header/FormHeader';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
-import { EDIT_ICON, isValidNumberWithZero, showNotification } from '../CommonServices/commonFunctions';
+import SortTable from '../Tables/SortTable';
 import ConfirmationModal from '../CommonServices/ConfirmationDialog';
-import masterService from '../CommonServices/masterService';
-import REGTable from '../Tables/RegularTable';
+
+
+import { BACK_ICON, HOME_ICON } from '../../Services/CommonServices/commonFunctions';
+// import { LOGIN_DASHBOARD_URL } from './URL/UIURLS';
+import { LOGIN_DASHBOARD_URL } from '../../Components/utils/URL/UIURLS';
+import { MdClose } from 'react-icons/md';
+import { BsFillPlusCircleFill } from 'react-icons/bs';
 
 
 
-
-const SchemesItemMaster = (props) => {
+const SchemesItemMaster = ({ props, homeScreen }) => {
     const [schemeMasterData, setSchemeMasterData] = useState([]);
     const [show, setShow] = useState(false);
     const [showModal, setshowModal] = useState(false);
@@ -201,46 +207,59 @@ const SchemesItemMaster = (props) => {
         })
     }
 
+    const localHistory = window.history;
 
 
     return (
         <>
             <div>
                 <FormHeader formHeading=""></FormHeader>
-                <Container className='outer-page-content-container-big-large-withoutstyle'>
+                <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
                     <Row className='mb-4'>
                         <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
-                            <div className="inner-herbpage-service-title-menu m-0">
-                                <h1 className=''>Item Master</h1>
+                            <div className='d-flex justify-content-between'>
+                                <div className="inner-herbpage-service-title-menu m-0">
+                                    <h1 className=''>Item Master</h1>
+                                </div>
+                                {/* <div className='mt-5'>
+                                    {
+                                        homeScreen ?
+                                            <Button type='primary' size='sm' onClick={() => window.location.href = LOGIN_DASHBOARD_URL}> <BACK_ICON size={18} /> BACK </Button>
+                                            : <Button type='primary' size='sm' onClick={() => history.goBack()}> <BACK_ICON size={18} /> BACK </Button>
+                                    }
+                                </div> */}
                             </div>
                         </Col>
                     </Row>
                 </Container>
 
-                <Container className='outer-page-content-container-big-large'>
+                <Container fluid className='outer-page-content-container-big-large'>
                     <StickyRowTopStrip />
-                    <Row className="mb-5">
+                    <Row className="mb-2">
                         <Col xs={12} sm={12} md={12} lg={9} xl={9} xxl={9}>
                         </Col>
                         <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} style={{ textAlign: 'right' }} >
-                            <Button size='sm' variant="primary" onClick={() => {
+                            <button onClick={() => { onAddClick() }} className='btn btn-warning'>
+                                <BsFillPlusCircleFill className='me-2 fs-6' />Add Item
+                            </button>
+                            {/* <Button size='sm' variant="primary" onClick={() => {
                                 onAddClick()
-                            }}> <BiPlusCircle />Add Item</Button>&nbsp;
+                            }}> <BiPlusCircle />Add Item</Button>&nbsp; */}
                         </Col>
                     </Row>
 
-                    <Row className="mt-2">
+                    {/* <Row> */}
 
-                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                            <REGTable
-                                columns={columns}
-                                data={schemeMasterData}
-                                pagination={true}
-                                paginationPerPage="10"
-                                persistTableHead={true}
-                            />
-                        </Col>
-                    </Row>
+                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="mt-2 daitable">
+                        <SortTable
+                            columns={columns}
+                            data={schemeMasterData}
+                            pagination={true}
+                            paginationPerPage="10"
+                            persistTableHead={true}
+                        />
+                    </Col>
+                    {/* </Row> */}
                 </Container>
 
 
@@ -249,8 +268,17 @@ const SchemesItemMaster = (props) => {
                     aria-labelledby="contained-modal-title-vcenter"
                     centered
                     show={showModal}>
-                    <Modal.Header>
+                    <Modal.Header className='d-flex justify-content-between'>
                         <Modal.Title>{initialValues?.isEdit === true ? "Edit " : "Add "} Item</Modal.Title>
+                        <div className=''><Button
+                            type="button"
+                            variant="secondary"
+                            onClick={() => {
+                                setshowModal(false);
+                            }}
+                        >
+                            <MdClose />
+                        </Button></div>
                     </Modal.Header>
                     <Modal.Body>
                         <Container className='outer-page-content-container-big-large-withoutstyle'>
@@ -275,8 +303,8 @@ const SchemesItemMaster = (props) => {
                                     >
 
                                         {/* {JSON.stringify(errors)} */}
-                                        <Row className='m-3'>
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                        <Row className='my-3'>
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
                                                 <label className='fw-bold' htmlFor="itemSlNo">
                                                     Item SlNo:<span className="text-danger">*</span>
                                                 </label>
@@ -301,8 +329,7 @@ const SchemesItemMaster = (props) => {
                                                     </small>
                                                 )}
                                             </Col>
-                                            <br></br>
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
                                                 <label className='fw-bold' htmlFor="itemId">
                                                     Item Id:<span className="text-danger">*</span>
                                                 </label>
@@ -328,7 +355,7 @@ const SchemesItemMaster = (props) => {
                                                     </small>
                                                 )}
                                             </Col>
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                            <Col className='mb-2'>
                                                 <label className='fw-bold' htmlFor='itemName'>Item Name:<span className="text-danger">*</span></label>
                                                 <Field
                                                     type="text"
@@ -344,7 +371,7 @@ const SchemesItemMaster = (props) => {
 
                                             </Col>
 
-                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='mb-2'>
                                                 <label className='fw-bold' htmlFor='itemDescription'>Item Descripton:<span className="text-danger">*</span></label>
                                                 <Field
                                                     as="textarea"
@@ -362,7 +389,7 @@ const SchemesItemMaster = (props) => {
 
                                             </Col>
 
-                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='mb-2'>
                                                 <label className='fw-bold'>Item:<span className="text-danger">*</span></label>
                                                 <Field
                                                     type="text"
@@ -375,14 +402,14 @@ const SchemesItemMaster = (props) => {
 
                                         </Row>
 
-                                        <Row className='m-3'>
-                                            <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className="m-3">
-                                                <Button type="submit">
+                                        <Row className='my-3'>
+                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="text-end">
+                                                <Button type="submit" size='sm'>
                                                     {values?.isEdit ? "Update " : "Save "}
                                                 </Button>
                                                 &nbsp; &nbsp; &nbsp;
                                                 <Button
-                                                    type="button"
+                                                    type="button" size='sm'
                                                     variant="warning"
                                                     onClick={() => {
                                                         setshowModal(false);

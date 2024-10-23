@@ -59,14 +59,10 @@ const Header = () => {
     <CSDASH.Container fluid>
       <CSDASH.Row>
         <CSDASH.Navbar collapseOnSelect expand="lg" fixed="top" className="HERB-Top-Nav" style={{ posistion: "fixed", top: "0px" }} >
-          <CSDASH.Navbar.Brand >
-            <img
-              src="../CSDASH.svg"
-              width="210"
-              height="40"
-              className="d-inline-block align-top"
-              alt="AP-CS DASHBOARD"
-            />
+          <CSDASH.Navbar.Brand className="ms-3">
+            <img src="../../aplogo.png" width="38" height="40" className="d-inline-block align-top" alt="AP-CS DASHBOARD" />
+            <span className="ms-2 mt-5 fw-6">CS Reports</span>
+            {/* // <img src="../../aplogo.png" // src="../../CSDASH.svg" width="210" height="40" className="d-inline-block align-top" alt="AP-CS DASHBOARD" /> */}
           </CSDASH.Navbar.Brand>
           <CSDASH.Navbar.Toggle aria-controls="responsive-navbar-nav" />
           <CSDASH.Navbar.Collapse id="responsive-navbar-nav">

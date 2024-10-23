@@ -6,6 +6,7 @@ import { HiEye, HiEyeOff } from 'react-icons/hi';
 import { useHistory } from "react-router-dom";
 import * as Yup from 'yup';
 import '../../Assets/Styles/csdash.css'
+import NewsTicker from "./newsticker";
 
 
 import { Popconfirm } from 'antd';
@@ -22,15 +23,21 @@ const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
     const [passwordInputType, setPasswordInpuType] = useState('password')
 
 
-
+    const newsItems = [
+        "This section can be used to provide ongoing activities so that Departments can perform necessary action",
+        // "A.P. State Housing Corporation Limited (APSHCL) was incorporated on 5th July 1979 under Companies Act. APSHCL aims to bring dignity to each and every BPL family by assisting them, both financially and technically, for construction of permanent (pucca) houses.",
+        // "A.P. State Housing Corporation Limited (APSHCL) was incorporated on 5th July 1979 under Companies Act. APSHCL aims to bring dignity to each and every BPL family by assisting them, both financially and technically, for construction of permanent (pucca) houses.",
+        // "A.P. State Housing Corporation Limited (APSHCL) was incorporated on 5th July 1979 under Companies Act. APSHCL aims to bring dignity to each and every BPL family by assisting them, both financially and technically, for construction of permanent (pucca) houses.",
+        // "A.P. State Housing Corporation Limited (APSHCL) was incorporated on 5th July 1979 under Companies Act. APSHCL aims to bring dignity to each and every BPL family by assisting them, both financially and technically, for construction of permanent (pucca) houses.",
+    ];
 
 
     return (
         <>
             {
                 IsforgotPassword ?
-                    <ForgetPassword />
-                    // <p>ForgetPassword</p>
+                    // <ForgetPassword />
+                    <p>ForgetPassword</p>
                     :
                     <div>
                         <Formik
@@ -110,26 +117,59 @@ const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
                                     <section className='cs-part'>
                                         <Container fluid>
                                             <Row>
-                                                <Col xxl={7} xl={7} lg={7} md={12} sm={12} xs={12} className='left-col position-relative'>
-                                                    <div className='reports-logo d-none d-lg-block'>
-                                                        <div className='d-flex'>
-                                                            <img src="../../../ap.png" alt="AP_Logo" className='aplogo' />
-                                                            <div className='my-auto'>
-                                                                <p>CS Reports</p>
+                                                <Col xxl={7} xl={7} lg={7} md={12} sm={12} xs={12} className='left-col d-block position-relative'>
+                                                    <div className='d-flex justify-content-between'>
+
+                                                        <div className='reports-logo position-relative d-none d-lg-block'>
+                                                            <div className='d-flex'>
+                                                                <img src="../../../ap.png" alt="AP_Logo" className='aplogo' />
+                                                                <div className='my-auto'>
+                                                                    <p>CS Reports</p>
+                                                                </div>
                                                             </div>
                                                         </div>
+                                                        <div className='mt-3 me-4'><img src="../../../cm-img.png" alt="AP_cm" className='ap CM' width='300' /></div>
                                                     </div>
                                                     <div className='left-col-part'>
                                                         <img src="../login-img2.gif" alt="login-img" className='img-fluid' />
                                                     </div>
+
+
+
+                                                    <div className="latest text-white">
+                                                        <Row>
+                                                            <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className="latest-col1">
+                                                                <div className="notification-head">
+                                                                    <h5>Latest<br></br>Updates</h5>
+                                                                </div>
+                                                            </Col>
+                                                            <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9} className="latest-col2">
+                                                                <NewsTicker news={newsItems} interval={3000} />
+                                                            </Col>
+                                                        </Row>
+                                                    </div>
+
+
                                                     <div className='brand-text d-block d-lg-none'>
                                                         <div className='d-flex'>
                                                             <p>Designed and Developed by</p>
-                                                            <a href='https://apcfss.in/' target='_blank'><img src='../images/apcfss-logo.svg' className='img-fluid' /></a>
+                                                            <a href='https://apcfss.in/' target='_blank'><img src='../apcfss-logo.svg' className='img-fluid' /></a>
                                                         </div>
                                                     </div>
                                                 </Col>
                                                 <Col xxl={5} xl={5} lg={5} md={12} sm={12} xs={12} className='rightside-login-part position-relative'>
+                                                    <div className='d-flex justify-content-between d-block d-lg-none w-100'>
+
+                                                        <div className='reports-logo position-relative d-none d-lg-block'>
+                                                            <div className='d-flex'>
+                                                                <img src="../../../ap.png" alt="AP_Logo" className='aplogo' />
+                                                                <div className='my-auto'>
+                                                                    <p>CS Reports</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div className='mt-3 me-4'><img src="../../../cm-img.png" alt="AP_cm" className='ap CM' width='300' /></div>
+                                                    </div>
                                                     <div className='reports-logo d-block d-lg-none'>
                                                         <div className='d-flex'>
                                                             <img src="../../../ap.png" alt="AP_Logo" className='aplogo' />

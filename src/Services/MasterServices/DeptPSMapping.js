@@ -7,28 +7,71 @@ import { showNotification } from '../CommonServices/commonFunctions';
 import masterService from '../CommonServices/masterService';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 
-const DeptPSMapping = () => {
+const DeptPSMapping = (props) => {
     const [psList, setPSList] = useState([])
+    const [originalRowData, setOriginalRowData] = useState([])
     const [data, setData] = useState([])
     const [show, setShow] = useState(false)
+    const [sectorPoConfirmationList, setSectorPoConfirmationList] = useState([]);
     const [initialValues, setInitialValues] = useState({
         psCode: '',
 
     })
-    const headerStyle = {
-        backgroundColor: '#4a4a4a',
-        verticalAlign: "baseline",
-        fontSize: '18px',
-        color: '#fff',
-        fontWeight: '500',
-        textAlign: 'center'
-    };
+
+    const columns = React.useMemo(
+        () => [
+            {
+                Header: "S.No",
+                Footer: "",
+                accessor: (originalRow, index) => index + 1,
+                Cell: ({ cell: { value } }) => (
+                    <div style={{ textAlign: "center" }}>{value}</div>
+                ),
+            },
+
+
+            {
+                id: "boothName",
+                Header: () => <div style={{ textAlign: "left" }}>Polling Station Name</div>,
+                accessor: "boothName",
+                Cell: ({ cell: { value } }) => (
+                    <div style={{ textAlign: "left" }}>{value}</div>
+                ),
+            },
+
+
+            {
+                Header: "Action",
+                accessor: (item, i) => (
+                    <div>
+                        <input type="checkbox" name='status' checked={item?.status}
+                            onChange={(e) => {
+                                handleSect(e, i, item)
+                                setOriginalRowData(item)
+                            }
+                            }
+                        />
+
+                    </div>
+                ),
+                button: true,
+            },
+        ],
+        []
+    );
     useEffect(() => {
+        // getSectorPoConfirmationList()
         masterService.getPSList().then(res => {
             setPSList(res?.data)
         })
     }, [])
 
+    const getSectorPoConfirmationList = () => {
+        let assemblyCode = localStorage?.getItem("assemblyCode")
+        masterService.getSectorPoConfirmation(assemblyCode).then(res =>
+            setSectorPoConfirmationList(res.data)
+        )
+    }
     const onClickGet = (values) => {
         let psCode = values?.psCode
         masterService.getPSMappingData(psCode).then(res => {
@@ -60,14 +103,17 @@ const DeptPSMapping = () => {
     }
     const handleSect = (e, i, item) => {
         let array = [...data]
+        console.log("array status----", array[i]["status"])
+        console.log("item----", item)
         array[i]["status"] = e.target.checked
         setData(array);
+        console.log("array123---", array)
     }
 
     return (
         <>
             <FormHeader formHeading="" className=""></FormHeader>
-            <Container className='outer-page-content-container-big-large-withoutstyle'>
+            <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
                 <Row className='mb-4'>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
                         <div className="inner-herbpage-service-title-menu m-0">
@@ -92,7 +138,7 @@ const DeptPSMapping = () => {
 
                         <form noValidate onSubmit={handleSubmit} >
 
-                            <Row className='m-3'>
+                            <Row className='my-3'>
                                 <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                     <label htmlFor="psCode">Select CMO PS: <span className="text-danger">*</span></label>
                                     <Field name="psCode">
@@ -125,35 +171,35 @@ const DeptPSMapping = () => {
 
 
                             {/* {show && */}
-                            <Row className='mt-5 m-3'>
+                            <Row className='my-3'>
                                 <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                     {data?.length > 0 &&
                                         <>
-                                            <div className='notes-scroll'>
+                                            <div className='notes-scroll daitable'>
                                                 {/* <RTableCustomWithParams columns={columns} data={data} /> */}
                                                 < Table className="table table-striped table-bordered table-hover ">
                                                     <thead>
                                                         <tr>
-                                                            <th style={headerStyle}>S.No</th>
-                                                            <th style={headerStyle}>Department Name</th>
-                                                            <th style={headerStyle}>Action</th>
+                                                            <th>S.No</th>
+                                                            <th style={{ textAlign: 'left' }}>Department Name</th>
+                                                            <th>Action</th>
                                                         </tr>
                                                     </thead>
+                                                    <tbody>
+                                                        {data?.map((item, i) => (
 
-                                                    {data?.map((item, i) => (
-                                                        <tbody>
                                                             <tr key={i}>
                                                                 <td style={{ textAlign: 'center' }}>{i + 1}</td>
                                                                 <td style={{ textAlign: 'left' }}>{item?.deptName}</td>
-                                                                <td style={{ textAlign: 'center' }}>
-                                                                    <input type="checkbox" name='status' checked={item?.status}
-                                                                        onChange={(e) => {
-                                                                            handleSect(e, i, item)
-                                                                        }
-                                                                        }
-                                                                    /></td>
+                                                                <td style={{ textAlign: 'center' }}><input type="checkbox" name='status' checked={item?.status}
+                                                                    onChange={(e) => {
+                                                                        handleSect(e, i, item)
+                                                                    }
+                                                                    }
+                                                                /></td>
                                                             </tr>
-                                                        </tbody>))}
+                                                        ))}
+                                                    </tbody>
                                                 </Table>
                                             </div>
                                         </>
@@ -165,13 +211,14 @@ const DeptPSMapping = () => {
 
 
                             {show &&
-                                <Row className='m-3'>
+                                <Row className='my-3'>
                                     <div className='d-flex justify-content-end'>
                                         <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9}></Col>
                                         <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2} style={{ textAlign: "right" }}>
-                                            <Button type="button"
+                                            <Button type="button" size='sm'
                                                 className='sub-dis-button'
-                                                onClick={() => onClickSave(values)} variant="primary" style={{ marginTop: '22px' }} > {"Details Confirmed"}
+                                                disabled={sectorPoConfirmationList[0]?.soPoConfirmationStatus === "Y"}
+                                                onClick={() => onClickSave(values)} variant="success" > {(sectorPoConfirmationList[0]?.soPoConfirmationStatus === "N" ? "SAVE" : "Details Confirmed")}
                                             </Button>
                                         </Col>
                                     </div>

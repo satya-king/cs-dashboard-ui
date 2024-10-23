@@ -1,0 +1,193 @@
+import React, { useRef } from 'react';
+import FormHeader from '../../Components/Header/FormHeader';
+import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
+import { Button, Col, Container, Modal, Row } from 'react-bootstrap';
+import { PDF_ICON } from '../CommonServices/commonFunctions';
+import { useReactToPrint } from 'react-to-print';
+import { numberToLetter } from './ItemReportsHelper';
+
+const SchemeThreeFourCoreReport = ({
+    item,
+    title,
+    data,
+    getTotalsFunc,
+    getGrandTotalFunc,
+    getDetailsData,
+    showModal,
+    setShowModal,
+    modalData,
+    modalTable,
+    getValuesFunc }) => {
+
+    const componentRef = useRef();
+
+    const handlePrint = useReactToPrint({
+        content: () => componentRef?.current,
+        documentTitle: title,
+        pageStyle: { size: 'A4' }
+    });
+
+    const getTotals = (elements, cmoId) => {
+        return (<>
+            {
+                getTotalsFunc(elements, cmoId, getDetailsData)
+            }
+        </>)
+    }
+
+    const getGrandTotals = () => {
+        return (<>
+            {
+                getGrandTotalFunc(data, getDetailsData)
+            }
+        </>)
+    }
+
+
+    return (<>
+        <FormHeader formHeading=""></FormHeader>
+        <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
+            <Row className='mb-4'>
+                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
+                    <div className="inner-herbpage-service-title-menu m-0">
+                        <h1 className=''>{title}</h1>
+                    </div>
+                </Col>
+            </Row>
+        </Container>
+        <Container className="outer-page-content-container-big-large">
+            <StickyRowTopStrip />
+            <Row className='mb-2'>
+                <Col xs={12} sm={12} md={10} lg={10} xl={10} xxl={10}>
+                </Col>
+                <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2}>
+                    <div className='d-flex justify-content-end align-items-center'>
+                        <Button className='me-3' variant='outline-danger' onClick={() => { handlePrint() }}> <PDF_ICON /> </Button>
+                    </div>
+                </Col>
+            </Row>
+
+            <div ref={componentRef}>
+                {
+                    (data.names && data.collect) && <table className="table table-bordered table-hover" size="xl">
+                        <thead>
+                            <th className='p-3'>S.No.</th>
+                            <th className='p-3'>Name</th>
+                            <th className='p-3'>Total</th>
+                            <th className='p-3'>Completed</th>
+                            <th className='p-3'>Work In Progress</th>
+                            <th className='p-3'>Not Started</th>
+                            {
+                                item == 3 ? <>
+                                    <th className='p-3'>Scheme Continued With Same Name</th>
+                                    <th className='p-3'>Continued With Change Of Name</th>
+                                    <th className='p-3'>Scheme Discontinued</th>
+                                </> : <></>
+                            }
+                        </thead>
+                        <tbody>
+                            {
+                                data?.names.map((x, index) => <>
+                                    <tr>
+                                        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>{numberToLetter(index + 1)}</td>
+                                        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "left" }}><span
+                                        >{x}</span></td>
+                                        {
+                                            getTotals(data.collect[x], data.collect[x][0].cmo)
+                                        }
+
+                                    </tr>
+                                    {
+                                        getValuesFunc(data.collect[x], getDetailsData)
+                                    }
+                                </>)
+                            }
+                            <tr>
+                                <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }} colSpan={2}>
+                                    <span>
+                                        Grand Total
+                                    </span>
+                                </td>
+                                {
+                                    getGrandTotals()
+                                }
+                            </tr>
+
+                        </tbody>
+                    </table>
+                }
+            </div>
+
+            <SchemeThreeFourCoreModal
+                show={showModal}
+                setShow={setShowModal}
+                data={modalData}
+                heading={title}
+                modalTable={modalTable}
+            />
+
+        </Container>
+    </>)
+
+}
+export default SchemeThreeFourCoreReport;
+
+const SchemeThreeFourCoreModal = ({ modalTable, show, setShow, data, heading }) => {
+
+    const componentRef = useRef();
+
+    const handlePrint = useReactToPrint({
+        content: () => componentRef?.current,
+        documentTitle: heading,
+        pageStyle: { size: 'A4' }
+    });
+
+
+    return (
+        <Modal
+            size="xl"
+            aria-labelledby="contained-modal-title-vcenter"
+            centered
+            show={show}
+        >
+            <Modal.Header >
+                <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9} > <Modal.Title>{heading}</Modal.Title> </Col>
+                <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}  >
+                    <Button variant="warning" style={{ float: 'right' }} onClick={() => setShow(false)}>Cancel</Button>
+                </Col>
+            </Modal.Header>
+            <Modal.Body>
+                <Row className='mb-2'>
+                    <Col xs={12} sm={12} md={10} lg={10} xl={10} xxl={10}>
+                    </Col>
+                    <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2}>
+                        <div className='d-flex justify-content-end align-items-center'>
+                            <Button className='me-3' variant='outline-danger' onClick={() => { handlePrint() }}> <PDF_ICON /> </Button>
+                        </div>
+                    </Col>
+                </Row>
+                <Container>
+                    <div ref={componentRef}>
+                        {
+                            (data.names && data.collect) && (
+                                data.names.length == 0 ? <>
+                                    <Row>
+                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                            <h1 className='text-danger p-5' style={{ textAlign: "center" }}>No Data Found</h1>
+                                        </Col>
+                                    </Row>
+                                </> : <>
+                                    {
+                                        modalTable(data)
+                                    }
+                                </>)
+                        }
+                    </div>
+                </Container>
+            </Modal.Body>
+        </Modal>
+
+
+    )
+}
+
