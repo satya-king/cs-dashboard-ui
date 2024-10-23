@@ -1,10 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
-import FormHeader from '../../Components/Header/FormHeader';
-import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
+import React, { useEffect, useState } from 'react';
 import masterService from '../CommonServices/masterService';
-import { Button, Col, Container, Modal, Row } from 'react-bootstrap';
-import { PDF_ICON, showNotification } from '../CommonServices/commonFunctions';
-import { useReactToPrint } from 'react-to-print';
+import { showNotification } from '../CommonServices/commonFunctions';
 import { getItem_3_GrandTotalsColumns, getItem_3_ModalTable, getItem_3_TotalColumns, getItem_3_ValueColumns, numberToLetter } from './ItemReportsHelper';
 import SchemeThreeFourCoreReport from './SchemeThreeFourCoreReport';
 

@@ -1,11 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
-import FormHeader from '../../Components/Header/FormHeader';
-import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
+import React, { useEffect, useState } from 'react';
 import masterService from '../CommonServices/masterService';
-import { Button, Col, Container, Modal, Row } from 'react-bootstrap';
-import { PDF_ICON, showNotification } from '../CommonServices/commonFunctions';
-import { useReactToPrint } from 'react-to-print';
-import { getItem_4_GrandTotalsColumns, getItem_4_ModalTable, getItem_4_TotalColumns, getItem_4_ValueColumns, numberToLetter } from './ItemReportsHelper';
+import { showNotification } from '../CommonServices/commonFunctions';
+import { getItem_4_GrandTotalsColumns, getItem_4_ModalTable, getItem_4_TotalColumns, getItem_4_ValueColumns } from './ItemReportsHelper';
 import SchemeThreeFourCoreReport from './SchemeThreeFourCoreReport';
 
 const Scheme4ReportNew = () => {
