@@ -1,21 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
-import FormHeader from '../../Components/Header/FormHeader';
-import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
+import React, { useEffect, useState } from 'react';
 import masterService from '../CommonServices/masterService';
-import { Button, Col, Container, Modal, Row } from 'react-bootstrap';
-import { PDF_ICON, showNotification } from '../CommonServices/commonFunctions';
-import { useReactToPrint } from 'react-to-print';
-import { getItem_3_GrandTotalsColumns, getItem_3_TotalColumns, getItem_3_ValueColumns, numberToLetter } from './ItemReportsHelper';
+import { showNotification } from '../CommonServices/commonFunctions';
+import { getItem_3_GrandTotalsColumns, getItem_3_ModalTable, getItem_3_TotalColumns, getItem_3_ValueColumns, numberToLetter } from './ItemReportsHelper';
+import SchemeThreeFourCoreReport from './SchemeThreeFourCoreReport';
 
 const Scheme3Report = () => {
-
-    const componentRef = useRef();
-
-    const handlePrint = useReactToPrint({
-        content: () => componentRef?.current,
-        documentTitle: "Progress on review of Earlier Programmes (2019-24)",
-        pageStyle: { size: 'A4' }
-    });
 
     const [data, setData] = useState({});
     const [modalData, setModalData] = useState({});
@@ -82,7 +71,7 @@ const Scheme3Report = () => {
         }
     }
 
-    const getDetailsData = ({ cmo, status, deptId }) => {
+    const getDetailsData3 = ({ cmo, status, deptId }) => {
         getScheme3Report({
             cmo: cmo,
             status: status,
@@ -90,204 +79,28 @@ const Scheme3Report = () => {
         });
         setShowModal(true)
     }
-
-
-
     useEffect(() => {
         masterService.get3SchemeSummary().then((res) => {
             setData(res.data)
         })
     }, [])
 
-    const getTotals = (elements, cmoId) => {
-        return (<>
-            {
-                getItem_3_TotalColumns(elements, cmoId, getDetailsData)
-            }
-        </>)
-    }
-
-    const getGrandTotals = () => {
-        return (<>
-            {
-                getItem_3_GrandTotalsColumns(data, getDetailsData)
-            }
-        </>)
-    }
-
-
     return (<>
-        <FormHeader formHeading=""></FormHeader>
-        <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
-            <Row className='mb-4'>
-                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
-                    <div className="inner-herbpage-service-title-menu m-0">
-                        <h1 className=''>Progress on review of Earlier Programmes (2019-24)</h1>
-                    </div>
-                </Col>
-            </Row>
-        </Container>
-        <Container className="outer-page-content-container-big-large">
-            <StickyRowTopStrip />
-            <Row className='mb-2'>
-                <Col xs={12} sm={12} md={10} lg={10} xl={10} xxl={10}>
-                </Col>
-                <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2}>
-                    <div className='d-flex justify-content-end align-items-center'>
-                        <Button className='me-3' variant='outline-danger' onClick={() => { handlePrint() }}> <PDF_ICON /> </Button>
-                    </div>
-                </Col>
-            </Row>
 
-            <div ref={componentRef}>
-                {
-                    (data.names && data.collect) && <table className="table table-bordered table-hover" size="xl">
-                        <thead>
-                            <th className='p-3'>S.No.</th>
-                            <th className='p-3'>Name</th>
-                            <th className='p-3'>Total</th>
-                            <th className='p-3'>Completed</th>
-                            <th className='p-3'>Work In Progress</th>
-                            <th className='p-3'>Not Started</th>
-                            <th className='p-3'>Scheme Continued With Same Name</th>
-                            <th className='p-3'>Continued With Change Of Name</th>
-                            <th className='p-3'>Scheme Discontinued</th>
-                        </thead>
-                        <tbody>
-                            {
-                                data?.names.map((x, index) => <>
-                                    <tr>
-                                        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>{numberToLetter(index + 1)}</td>
-                                        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "left" }}><span
-                                        >{x}</span></td>
-                                        {
-                                            getTotals(data.collect[x], data.collect[x][0].cmo)
-                                        }
-
-                                    </tr>
-                                    {
-                                        getItem_3_ValueColumns(data.collect[x], getDetailsData)
-                                    }
-                                </>)
-                            }
-                            <tr>
-                                <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }} colSpan={2}>
-                                    <span>
-                                        Grand Total
-                                    </span>
-                                </td>
-                                {
-                                    getGrandTotals()
-                                }
-                            </tr>
-
-                        </tbody>
-                    </table>
-                }
-                {
-                    true && <SchemeModal
-                        show={showModal}
-                        setShow={setShowModal}
-                        data={modalData}
-                        heading={"Progress on review of Earlier Programmes (2019-24)"}
-                    />
-                }
-            </div>
-
-        </Container>
+        <SchemeThreeFourCoreReport
+            item={3}
+            title={"Progress on review of Earlier Programmes (2019-24)"}
+            data={data}
+            getTotalsFunc={getItem_3_TotalColumns}
+            getGrandTotalFunc={getItem_3_GrandTotalsColumns}
+            getDetailsData={getDetailsData3}
+            getValuesFunc={getItem_3_ValueColumns}
+            showModal={showModal}
+            setShowModal={setShowModal}
+            modalData={modalData}
+            modalTable={getItem_3_ModalTable}
+        />
     </>)
 
 }
 export default Scheme3Report;
-
-const SchemeModal = ({ show, setShow, data, heading }) => {
-
-    const componentRef = useRef();
-
-    const handlePrint = useReactToPrint({
-        content: () => componentRef?.current,
-        documentTitle: heading,
-        pageStyle: { size: 'A4' }
-    });
-
-
-    return (
-        <Modal
-            size="xl"
-            aria-labelledby="contained-modal-title-vcenter"
-            centered
-            show={show}
-        >
-            <Modal.Header >
-                <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9} > <Modal.Title>{heading}</Modal.Title> </Col>
-                <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}  >
-                    <Button variant="warning" style={{ float: 'right' }} onClick={() => setShow(false)}>Cancel</Button>
-                </Col>
-            </Modal.Header>
-            <Modal.Body>
-                <Row className='mb-2'>
-                    <Col xs={12} sm={12} md={10} lg={10} xl={10} xxl={10}>
-                    </Col>
-                    <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2}>
-                        <div className='d-flex justify-content-end align-items-center'>
-                            <Button className='me-3' variant='outline-danger' onClick={() => { handlePrint() }}> <PDF_ICON /> </Button>
-                        </div>
-                    </Col>
-                </Row>
-                <Container>
-                    <div ref={componentRef}>
-                        {
-                            (data.names && data.collect) && (
-                                data.names.length == 0 ? <>
-                                    <Row>
-                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                            <h1 className='text-danger p-5' style={{ textAlign: "center" }}>No Data Found</h1>
-                                        </Col>
-                                    </Row>
-                                </> : <>
-                                    <table className="table table-bordered table-hover" size="xl">
-                                        <thead>
-                                            <th className='p-3'>S.No.</th>
-                                            <th className='p-3'>Program Name</th>
-                                            <th className='p-3'>Start Date</th>
-                                            <th className='p-3'>Operational cost per year</th>
-                                            <th className='p-3'>Brief Details of Programme​</th>
-                                            <th className='p-3'>E-File No.​</th>
-                                            <th className='p-3'>Review Completed</th>
-                                            <th className='p-3'>Where review Completed​</th>
-                                        </thead>
-                                        <tbody>
-                                            {
-                                                data?.names.map((x, index) => <>
-                                                    <tr>
-                                                        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "left" }}
-                                                            colSpan={8}> {x} </td>
-                                                    </tr >
-                                                    {
-                                                        data.collect[x].map((y, index) => <>
-                                                            <tr>
-                                                                <td>{index + 1}</td>
-                                                                <td>{y?.programName}</td>
-                                                                <td>{y?.startDate}</td>
-                                                                <td>{y?.operationalCost}</td>
-                                                                <td>{y?.brieDetailsOfProgramme}</td>
-                                                                <td>{y?.efileNo}</td>
-                                                                <td>{y?.statusDesc}</td>
-                                                                <td>{y?.reviewCompletedStatus}</td>
-                                                            </tr>
-                                                        </>)
-                                                    }
-                                                </>)
-                                            }
-                                        </tbody>
-                                    </table>
-                                </>)
-                        }
-                    </div>
-                </Container>
-            </Modal.Body>
-        </Modal>
-
-
-    )
-}

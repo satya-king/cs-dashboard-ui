@@ -27,8 +27,6 @@ import UploadFileAtDepartmentLogin from '../../UploadFileAtDepartmentLogin'
 import Scheme4Report from '../../../Services/Reports/Scheme4Report'
 import EarlierProgramsMaster from '../../../Services/MasterServices/EarlierProgramsMaster'
 import WhitePapersMst from '../../../Services/MasterServices/WhitePapersMst'
-import Scheme3ReportNew from '../../../Services/Reports/Scheme3ReportNew'
-import Scheme4ReportNew from '../../../Services/Reports/Scheme4ReportNew'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -82,8 +80,8 @@ const ChildRoutes = ({ AdminRoute }) => {
 
             {/* Reports */}
             <Route path="/PSWiseReport"><PSWiseReport /></Route>
-            <Route path="/ItemThreeReport"><Scheme3ReportNew /></Route>
-            <Route path="/ItemFourReport"><Scheme4ReportNew /></Route>
+            <Route path="/ItemThreeReport"><Scheme3Report /></Route>
+            <Route path="/ItemFourReport"><Scheme4Report /></Route>
 
         </>
     )
