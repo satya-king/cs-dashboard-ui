@@ -145,11 +145,11 @@ const EarlierProgramsMaster = (props) => {
                             onClickEditData(originalRow);
                         }}
                     />
-                    <REMOVE_ICON size="20" className="text-danger" onClick={() => {
+                    {/* <REMOVE_ICON size="20" className="text-danger" onClick={() => {
                         setRow(originalRow)
                         setCancelIndex(index)
                         setShow(true)
-                    }} />
+                    }} /> */}
                 </div>
             ),
             button: true,
@@ -195,7 +195,7 @@ const EarlierProgramsMaster = (props) => {
             formData.revisedSchemeName = ""
         }
         if (values?.isEdit) {
-            masterService.updateSchemeMaster(values?.csTxnId, formData).then((res) => {
+            masterService.updateEarlierSchemeMaster(values?.csTxnId, formData).then((res) => {
                 if (res?.data?.status === "success") {
                     showNotification("success", res?.data?.message);
                     getEarlierData();
@@ -295,7 +295,7 @@ const EarlierProgramsMaster = (props) => {
     return (
         <>
             <FormHeader formHeading=""></FormHeader>
-            <Container className='outer-page-content-container-big-large-withoutstyle'>
+            <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
                 <Row className='mb-4'>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
                         <div className="inner-herbpage-service-title-menu m-0">
@@ -310,9 +310,12 @@ const EarlierProgramsMaster = (props) => {
                 <Row className="m-2 mb-2">
                     <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6}> </Col>
                     <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} className='d-flex justify-content-end'>
-                        <Button size='sm' variant="primary" onClick={() => {
+                        <button onClick={() => { onAddClick() }} className='btn btn-warning'>
+                            <BsFillPlusCircleFill className='me-2 fs-6' />Add Program
+                        </button>
+                        {/* <Button size='sm' variant="primary" onClick={() => {
                             onAddClick()
-                        }}> <BsFillPlusCircleFill size={20} />&nbsp;Add Program</Button>&nbsp;
+                        }}> <BsFillPlusCircleFill className='me-2 fs-6' />&nbsp;Add Program</Button>&nbsp; */}
                     </Col>
                 </Row>
 

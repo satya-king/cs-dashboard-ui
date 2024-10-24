@@ -24,7 +24,7 @@ const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
 
 
     const newsItems = [
-        "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy.",
+        "This section can be used to provide ongoing activities so that Departments can perform necessary action",
         // "A.P. State Housing Corporation Limited (APSHCL) was incorporated on 5th July 1979 under Companies Act. APSHCL aims to bring dignity to each and every BPL family by assisting them, both financially and technically, for construction of permanent (pucca) houses.",
         // "A.P. State Housing Corporation Limited (APSHCL) was incorporated on 5th July 1979 under Companies Act. APSHCL aims to bring dignity to each and every BPL family by assisting them, both financially and technically, for construction of permanent (pucca) houses.",
         // "A.P. State Housing Corporation Limited (APSHCL) was incorporated on 5th July 1979 under Companies Act. APSHCL aims to bring dignity to each and every BPL family by assisting them, both financially and technically, for construction of permanent (pucca) houses.",
@@ -136,7 +136,7 @@ const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
 
 
 
-                                                    <div className="latest text-white">
+                                                    {/* <div className="latest text-white">
                                                         <Row>
                                                             <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className="latest-col1">
                                                                 <div className="notification-head">
@@ -147,7 +147,7 @@ const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
                                                                 <NewsTicker news={newsItems} interval={3000} />
                                                             </Col>
                                                         </Row>
-                                                    </div>
+                                                    </div> */}
 
 
                                                     <div className='brand-text d-block d-lg-none'>

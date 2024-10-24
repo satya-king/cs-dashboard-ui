@@ -7,7 +7,6 @@ import masterService from '../CommonServices/masterService';
 import { EDIT_ICON, isValidNumberWithZero, showNotification } from '../CommonServices/commonFunctions';
 import FormHeader from '../../Components/Header/FormHeader';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
-import SortTable from '../Tables/SortTable';
 import ConfirmationModal from '../CommonServices/ConfirmationDialog';
 
 
@@ -15,6 +14,8 @@ import { BACK_ICON, HOME_ICON } from '../../Services/CommonServices/commonFuncti
 // import { LOGIN_DASHBOARD_URL } from './URL/UIURLS';
 import { LOGIN_DASHBOARD_URL } from '../../Components/utils/URL/UIURLS';
 import { MdClose } from 'react-icons/md';
+import { BsFillPlusCircleFill } from 'react-icons/bs';
+import REGTable from '../Tables/RegularTable';
 
 
 
@@ -238,16 +239,19 @@ const SchemesItemMaster = ({ props, homeScreen }) => {
                         <Col xs={12} sm={12} md={12} lg={9} xl={9} xxl={9}>
                         </Col>
                         <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} style={{ textAlign: 'right' }} >
-                            <Button size='sm' variant="primary" onClick={() => {
+                            <button onClick={() => { onAddClick() }} className='btn btn-warning'>
+                                <BsFillPlusCircleFill className='me-2 fs-6' />Add Item
+                            </button>
+                            {/* <Button size='sm' variant="primary" onClick={() => {
                                 onAddClick()
-                            }}> <BiPlusCircle />Add Item</Button>&nbsp;
+                            }}> <BiPlusCircle />Add Item</Button>&nbsp; */}
                         </Col>
                     </Row>
 
                     {/* <Row> */}
 
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="mt-2 daitable">
-                        <SortTable
+                        <REGTable
                             columns={columns}
                             data={schemeMasterData}
                             pagination={true}

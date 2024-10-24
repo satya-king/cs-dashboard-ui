@@ -11,6 +11,8 @@ import { useReactToPrint } from 'react-to-print'
 import { MdClose } from 'react-icons/md';
 import REGTable from '../Tables/RegularTable';
 
+import { schemesColumns } from './COlumns';
+import { numberToLetter } from './ItemReportsHelper';
 
 const PSWiseReport = () => {
 
@@ -163,7 +165,7 @@ const PSWiseReport = () => {
                 </Row>
             </Container>
             <Container className="outer-page-content-container-big-large ">
-                {/* <StickyRowTopStrip /> */}
+                <StickyRowTopStrip />
 
                 <REGTable
                     columns={columns || []}
@@ -286,13 +288,6 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
         getPSDataForReport(code);
     }, [code])
 
-
-
-    const numberToLetter = (num) => {
-        const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-        const target = num % 26;
-        return alphabet[target - 1]; // Adjust for zero-based index
-    }
 
     const getTotals = () => {
         return (<>

@@ -23,8 +23,17 @@ import ForgetPassword from '../../../Services/LoginServices/ForgetPassword'
 import UpdateCsOfficerDetailsMaster from '../../../Services/MasterServices/UpdateCsOfficerDetailsMaster'
 import CsOfficePsAndItemsMapping from '../../../Services/MasterServices/CsOfficePsAndItemMapping'
 import Scheme3Report from '../../../Services/Reports/Scheme3Report'
+import UploadFileAtDepartmentLogin from '../../UploadFileAtDepartmentLogin'
 import Scheme4Report from '../../../Services/Reports/Scheme4Report'
 import EarlierProgramsMaster from '../../../Services/MasterServices/EarlierProgramsMaster'
+import UploadDocumentReport from '../../../Services/Reports/UploadDocumentReport'
+import WhitePapersMst from '../../../Services/MasterServices/WhitePapersMst'
+import FollowUpActionOfBileteralIssues from '../../../Services/Reports/FollowUpActionOfBileteralIssues'
+import Scheme5Report from '../../../Services/Reports/Scheme5Report'
+import ItemSixBileteralIssuesMaster from '../../../Services/MasterServices/ItemSixBileteralIssuesMaster'
+import ContextOfItemsReport from '../../../Services/Reports/ContextOfItemsReport'
+import Item7Report from '../../../Services/Reports/Item7Report'
+import Item1Report from '../../../Services/Reports/Item1Report'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -45,6 +54,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/UpdateDeptOfficerDetailsMaster"><UpdateDeptOfficerDetailsMaster /></Route>
             <Route path="/UpdateCsOfficerDetailsMaster"><UpdateCsOfficerDetailsMaster /></Route>
             <Route path="/CsOfficePsAndItemsMapping"><CsOfficePsAndItemsMapping /></Route>
+            <Route path="/ItemSixBileteralIssuesMaster"><ItemSixBileteralIssuesMaster /></Route>
 
 
             <Route path="/DownloadFiles"><DownloadFiles /></Route>
@@ -64,8 +74,13 @@ const ChildRoutes = ({ AdminRoute }) => {
             {/* Scheme and Items */}
             <Route path="/SchemesItemMaster"><SchemesItemMaster /></Route>
             <Route path="/SchemeMaster"><SchemeMasterSimple /></Route>
-
+            <Route path="/WhitePapersMst">< WhitePapersMst/></Route>
+           
             <Route path="/SchemesPdf"><SchemesPdf /></Route>
+
+            {/* Upload File at Department Login */}
+            <Route path="/UploadFileAtDepartmentLogin"><UploadFileAtDepartmentLogin /></Route>
+
 
             {/* SUPER SET */}
             <Route path="/SupersetDashboard"><SupersetDashboard /></Route>
@@ -75,7 +90,13 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/PSWiseReport"><PSWiseReport /></Route>
             <Route path="/ItemThreeReport"><Scheme3Report /></Route>
             <Route path="/ItemFourReport"><Scheme4Report /></Route>
-
+            <Route path="/UploadDocumentReport"><UploadDocumentReport /></Route>
+            <Route path="/ItemSixReport"><FollowUpActionOfBileteralIssues /></Route>
+            <Route path="/ItemFiveReport"><Scheme5Report /></Route>
+            <Route path="/ContextOfItemsReport"><ContextOfItemsReport /></Route>
+            <Route path="/ItemSevenReport"><Item7Report /></Route>
+            <Route path="/ItemOneReport"><Item1Report /></Route>
+            
         </>
     )
 }

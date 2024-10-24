@@ -135,11 +135,14 @@ function REGTable({ children, sectionId, columns, data, skipReset, hiddenColumns
 
             <Row className="mb-3">
                 <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-
-                    <div style={{ maxHeight: "75vh", overflow: "auto", width: "100%", position: "relative", transform: "translate(0px, 0px)" }}>
+             
+                    {/* <div style={{ maxHeight: "75vh", overflow: "auto", width: "100%", position: "relative", transform: "translate(0px, 0px)" }}>
+                     */}
+                      <div className="daitable" >
                         {/* <div className="tableFixHead"> */}
-                        <table
-                            className={"table table-striped table-bordered table-hover"}
+                        {/* <table
+                            className={"table table-striped table-bordered table-hover"} */}
+                            <table className="table table-bordered table-hover" size="xl"
                             {...getTableProps()}
                         >
                             {/* <thead className='pt-0' style={{ position: "sticky", top: "0px", zIndex: "initial" }}> */}

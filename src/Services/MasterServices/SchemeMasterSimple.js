@@ -11,6 +11,7 @@ import { dateFormatStringWithoutTimeStamp, DETAILS_OF_WORK_LENGTH, EDIT_ICON, MO
 import ConfirmationModal from '../CommonServices/ConfirmationDialog';
 import masterService from '../CommonServices/masterService';
 import REGTable from '../Tables/RegularTable';
+import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 import SortTable from '../Tables/SortTable';
 
 
@@ -548,7 +549,7 @@ const SchemeMasterSimple = (props) => {
                 </Row>
             </Container>
             <Container className="outer-page-content-container-big-large ">
-                {/* <StickyRowTopStrip /> */}
+                <StickyRowTopStrip />
 
                 <Row className="mb-3">
                     <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
@@ -1055,7 +1056,7 @@ const SchemeMasterSimple = (props) => {
                             {
                                 updateHistoryData?.length > 0 ?
                                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                        <SortTable
+                                        <REGTable
                                             columns={updateHistoryColumns}
                                             data={updateHistoryData}
                                             pagination={true}
