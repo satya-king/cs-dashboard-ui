@@ -190,3 +190,7 @@ export const GET_SCHEME_3_DETAILSA = API_URL + "/get3SchemeDetailsByStatus"
 export const KEY_CLOCK_CREATE_USER = API_URL + '/auth/createUser'
 export const KEY_CLOCK_RESET_PASSWORD = API_URL + '/auth/resetUserPassword'
 export const SAVE_FORGET_PASSWORD_VERIFICATION = API_URL + '/auth/generateOTP'
+
+
+///Item 7
+export const GET_ITEM_7_NAMES = API_URL + '/getItem7Names'

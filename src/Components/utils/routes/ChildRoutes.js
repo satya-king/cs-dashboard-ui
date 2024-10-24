@@ -32,6 +32,8 @@ import FollowUpActionOfBileteralIssues from '../../../Services/Reports/FollowUpA
 import Scheme5Report from '../../../Services/Reports/Scheme5Report'
 import ItemSixBileteralIssuesMaster from '../../../Services/MasterServices/ItemSixBileteralIssuesMaster'
 import ContextOfItemsReport from '../../../Services/Reports/ContextOfItemsReport'
+import Item7Report from '../../../Services/Reports/Item7Report'
+import Item1Report from '../../../Services/Reports/Item1Report'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -92,7 +94,8 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/ItemSixReport"><FollowUpActionOfBileteralIssues /></Route>
             <Route path="/ItemFiveReport"><Scheme5Report /></Route>
             <Route path="/ContextOfItemsReport"><ContextOfItemsReport /></Route>
-            
+            <Route path="/ItemSevenReport"><Item7Report /></Route>
+            <Route path="/ItemOneReport"><Item1Report /></Route>
             
         </>
     )
