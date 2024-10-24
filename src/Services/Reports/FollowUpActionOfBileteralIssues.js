@@ -73,7 +73,7 @@ const FollowUpActionOfBileteralIssues = () => {
     return (
         <>
             <FormHeader formHeading="" className=""></FormHeader>
-            <Container className='outer-page-content-container-big-large-withoutstyle'>
+            <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
                 <Row className='mb-4'>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
                         <div className="inner-herbpage-service-title-menu m-0">
@@ -84,8 +84,6 @@ const FollowUpActionOfBileteralIssues = () => {
             </Container>
             <Container className="outer-page-content-container-big-large ">
                 <StickyRowTopStrip />
-
-
 
                 {bileteralIssuesList?.length > 0 &&
                     <Row className="mt-2">

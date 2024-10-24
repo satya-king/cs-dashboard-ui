@@ -67,7 +67,7 @@ const SchemeThreeFourCoreReport = ({
                 </Col>
             </Row>
 
-            <div ref={componentRef}>
+            <div className="daitable" ref={componentRef}>
                 {
                     (data.names && data.collect) && <table className="table table-bordered table-hover" size="xl">
                         <thead>

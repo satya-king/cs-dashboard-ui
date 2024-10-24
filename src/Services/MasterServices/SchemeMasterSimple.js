@@ -11,8 +11,8 @@ import { dateFormatStringWithoutTimeStamp, DETAILS_OF_WORK_LENGTH, EDIT_ICON, MO
 import ConfirmationModal from '../CommonServices/ConfirmationDialog';
 import masterService from '../CommonServices/masterService';
 import REGTable from '../Tables/RegularTable';
-import SortTable from '../Tables/SortTable';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
+import SortTable from '../Tables/SortTable';
 
 
 

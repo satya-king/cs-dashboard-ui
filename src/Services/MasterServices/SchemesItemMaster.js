@@ -7,7 +7,6 @@ import masterService from '../CommonServices/masterService';
 import { EDIT_ICON, isValidNumberWithZero, showNotification } from '../CommonServices/commonFunctions';
 import FormHeader from '../../Components/Header/FormHeader';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
-import SortTable from '../Tables/SortTable';
 import ConfirmationModal from '../CommonServices/ConfirmationDialog';
 
 
@@ -16,6 +15,7 @@ import { BACK_ICON, HOME_ICON } from '../../Services/CommonServices/commonFuncti
 import { LOGIN_DASHBOARD_URL } from '../../Components/utils/URL/UIURLS';
 import { MdClose } from 'react-icons/md';
 import { BsFillPlusCircleFill } from 'react-icons/bs';
+import REGTable from '../Tables/RegularTable';
 
 
 
@@ -251,7 +251,7 @@ const SchemesItemMaster = ({ props, homeScreen }) => {
                     {/* <Row> */}
 
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="mt-2 daitable">
-                        <SortTable
+                        <REGTable
                             columns={columns}
                             data={schemeMasterData}
                             pagination={true}
