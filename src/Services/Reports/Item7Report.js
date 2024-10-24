@@ -36,36 +36,6 @@ const Item7Report = () => {
         });
     }, []);
 
-    const getCombinedPdf = (url) => {
-        masterService.viewSchemeCombinedPdf(url).then(res => {
-            if (res.data) {
-                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
-                let tab = window.open();
-                tab.location.href = url;
-            }
-        });
-    };
-
-    const getPdf = (url) => {
-        masterService.downloandSchemePdf(url).then(res => {
-            if (res.data) {
-                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
-                let tab = window.open();
-                tab.location.href = url;
-            }
-        });
-    };
-
-    const getSummaryPdf = (key) => {
-        masterService.viewSchemeSummaryPdf(key).then(res => {
-            if (res.data) {
-                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
-                let tab = window.open();
-                tab.location.href = url;
-            }
-        });
-    };
-
     const performAction = (item) => {
         setCode(item?.action3);
         setHeading(item?.item);
@@ -159,7 +129,7 @@ const Item7Report = () => {
                 <Row className='mb-4'>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
                         <div className="inner-herbpage-service-title-menu m-0">
-                            <h1 className=''>Priority Subject Wise Report</h1>
+                            <h1 className=''>Follow up on AP Reorganisation Act - Schedule 13 (Educational Institutions / Infrastructure Projects) with Government of India</h1>
                         </div>
                     </Col>
                 </Row>
@@ -272,20 +242,19 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
     const [showModal, setShowModal] = useState(false);
     const [data, setData] = useState({});
     const [codes, setCodes] = useState({
-        cmo: null,
         status: null,
         scheme: null,
         deptId: null
     })
-    const getPSDataForReport = (targetCode) => {
-        console.log("xyz", targetCode);
+    const getItem7Summary = (targetCode) => {
         if (targetCode != null)
-            masterService.getPSDataForReport(targetCode).then(res => {
+            masterService.getItem7Summary(targetCode).then(res => {
+                console.log("xyz", res);
                 setData(res.data)
             })
     }
     useEffect(() => {
-        getPSDataForReport(code);
+        getItem7Summary(code);
     }, [code])
 
 
@@ -379,14 +348,18 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
         </>)
     }
 
-    const getDetailsData = ({ scheme, cmo, status, deptId }) => {
+    const getDetailsData = ({ scheme, status, deptId }) => {
         setCodes({
             scheme: scheme,
-            cmo: cmo,
             status: status,
             deptId: deptId
         })
         setShowModal(true)
+        console.log("xyz", {
+            scheme: scheme,
+            status: status,
+            deptId: deptId
+        });
     }
 
     return (
@@ -416,238 +389,134 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                     <Container>
                         <div className='daitable' ref={componentRef}>
                             {
-                                (data.names && data.collect) && <table className="table table-bordered table-hover" size="xl">
+                                (data.length > 0) && <table className="table table-bordered table-hover" size="xl">
                                     <thead>
-                                        <th className='p-3'>S.No.</th>
-                                        <th className='p-3'>Name</th>
-                                        <th className='p-3'>Total</th>
-                                        <th className='p-3'>Completed</th>
-                                        <th className='p-3'>Processed & Found Financial</th>
-                                        <th className='p-3'>Work In Progress</th>
-                                        <th className='p-3'>Not Started</th>
+                                        {
+                                            code == '7A' ? <>
+                                                <th className='p-3'>S.No.</th>
+                                                <th className='p-3'>Institute</th>
+
+                                                <th className='p-3'>Total</th>
+                                                <th className='p-3'>Resolved</th>
+                                                <th className='p-3'>Work In Progress</th>
+                                                <th className='p-3'>Not Resolved</th>
+                                            </> : <>
+                                                <th className='p-3'>S.No.</th>
+                                                <th className='p-3'>Project</th>
+
+                                                <th className='p-3'>Total</th>
+                                                <th className='p-3'>Started</th>
+                                                <th className='p-3'>Pipeline</th>
+                                                <th className='p-3'>Not Started</th>
+                                            </>
+                                        }
                                     </thead>
                                     <tbody>
+
                                         {
-                                            data?.names.map((x, index) => <>
-                                                <tr>
-                                                    <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>{numberToLetter(index + 1)}</td>
-                                                    <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "left" }}>
-                                                        <span
-                                                        // onClick={() => {
-                                                        //     // performAction(data.collect[x][0].deptId)
-                                                        //     getDetailsData({
-                                                        //         scheme: code,
-                                                        //         cmo: data.collect[x][0].cmo,
-                                                        //         status: [0, 1, 2, 9],
-                                                        //         deptId: null
-                                                        //     })
-                                                        // }}
-                                                        // className='fw-bold hover-color'
-                                                        >
-                                                            {x}
-                                                        </span>
-                                                    </td>
-                                                    <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                                                        <span
-                                                            className='hover-color'
-                                                            onClick={() => {
-                                                                getDetailsData({
-                                                                    scheme: code,
-                                                                    cmo: data.collect[x][0].cmo,
-                                                                    status: [0, 1, 2, 9],
-                                                                    deptId: null
-                                                                })
-                                                            }}>
-                                                            {data.collect[x].map(y => (y?.completed + y?.processedFoundFinancial + y?.workInProgress + y?.notStarted)).reduce((i, j) => parseFloat(i) + parseFloat(j))}
-                                                        </span>
-                                                    </td>
-                                                    <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                                                        <span
-                                                            className='hover-color'
-                                                            onClick={() => {
-                                                                getDetailsData({
-                                                                    scheme: code,
-                                                                    cmo: data.collect[x][0].cmo,
-                                                                    status: [9],
-                                                                    deptId: null
-                                                                })
-                                                            }}>
-                                                            {data.collect[x].map(y => y?.completed).reduce((i, j) => parseFloat(i) + parseFloat(j))}
-                                                        </span>
-                                                    </td>
-                                                    <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                                                        <span
-                                                            className='hover-color'
-                                                            onClick={() => {
-                                                                getDetailsData({
-                                                                    scheme: code,
-                                                                    cmo: data.collect[x][0].cmo,
-                                                                    status: [2],
-                                                                    deptId: null
-                                                                })
-                                                            }}>
-                                                            {data.collect[x].map(y => y?.processedFoundFinancial).reduce((i, j) => parseFloat(i) + parseFloat(j))}
-                                                        </span>
-                                                    </td>
-                                                    <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                                                        <span
-                                                            className='hover-color'
-                                                            onClick={() => {
-                                                                getDetailsData({
-                                                                    scheme: code,
-                                                                    cmo: data.collect[x][0].cmo,
-                                                                    status: [1],
-                                                                    deptId: null
-                                                                })
-                                                            }}>
-                                                            {data.collect[x].map(y => y?.workInProgress).reduce((i, j) => parseFloat(i) + parseFloat(j))}
-                                                        </span>
-                                                    </td>
-                                                    <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                                                        <span
-                                                            className='hover-color'
-                                                            onClick={() => {
-                                                                getDetailsData({
-                                                                    scheme: code,
-                                                                    cmo: data.collect[x][0].cmo,
-                                                                    status: [0],
-                                                                    deptId: null
-                                                                })
-                                                            }}>
-                                                            {data.collect[x].map(y => y?.notStarted).reduce((i, j) => parseFloat(i) + parseFloat(j))}
-                                                        </span>
-                                                    </td>
-                                                </tr >
+                                            code == '7A' ? <>
                                                 {
-                                                    data.collect[x].map((y, index) => <>
+                                                    data.map((x, index) => <>
                                                         <tr>
                                                             <td style={{ textAlign: "center" }}>{index + 1}</td>
-                                                            <td style={{ textAlign: "left" }}>
-                                                                <span
-                                                                // className='hover-color'
-                                                                // onClick={() => {
-                                                                //     getDetailsData({
-                                                                //         scheme: code,
-                                                                //         cmo: null,
-                                                                //         status: [0, 1, 2, 9],
-                                                                //         deptId: y?.deptId
-                                                                //     })
-                                                                // }}
-                                                                >
-                                                                    {y?.deptName}
-                                                                </span>
-                                                            </td>
-                                                            <td style={{ textAlign: "center", fontWeight: "bold" }}>
-                                                                <span
-                                                                    className='hover-color'
-                                                                    onClick={() => {
-                                                                        getDetailsData({
-                                                                            scheme: code,
-                                                                            cmo: null,
-                                                                            status: [0, 1, 2, 9],
-                                                                            deptId: y?.deptId
-                                                                        })
-                                                                    }}>
-                                                                    {y?.completed +
-                                                                        y?.processedFoundFinancial +
-                                                                        y?.workInProgress +
-                                                                        y?.notStarted}
-                                                                </span>
-                                                            </td>
-                                                            <td style={{ textAlign: "center" }}>
-                                                                <span
-                                                                    className='hover-color'
-                                                                    onClick={() => {
-                                                                        getDetailsData({
-                                                                            scheme: code,
-                                                                            cmo: null,
-                                                                            status: [9],
-                                                                            deptId: y?.deptId
-                                                                        })
-                                                                    }}>
-                                                                    {y?.completed}
-                                                                </span>
-
-                                                            </td>
-                                                            <td style={{ textAlign: "center" }}>
-                                                                <span
-                                                                    className='hover-color'
-                                                                    onClick={() => {
-                                                                        getDetailsData({
-                                                                            scheme: code,
-                                                                            cmo: null,
-                                                                            status: [2],
-                                                                            deptId: y?.deptId
-                                                                        })
-                                                                    }}>
-                                                                    {y?.processedFoundFinancial}
-                                                                </span>
-
-                                                            </td>
-                                                            <td style={{ textAlign: "center" }}>
-                                                                <span
-                                                                    className='hover-color'
-                                                                    onClick={() => {
-                                                                        getDetailsData({
-                                                                            scheme: code,
-                                                                            cmo: null,
-                                                                            status: [1],
-                                                                            deptId: y?.deptId
-                                                                        })
-                                                                    }}>
-                                                                    {y?.workInProgress}
-                                                                </span>
-
-                                                            </td>
-                                                            <td style={{ textAlign: "center" }}>
-                                                                <span
-                                                                    className='hover-color'
-                                                                    onClick={() => {
-                                                                        getDetailsData({
-                                                                            scheme: code,
-                                                                            cmo: null,
-                                                                            status: [0],
-                                                                            deptId: y?.deptId
-                                                                        })
-                                                                    }}>
-                                                                    {y?.notStarted}
-                                                                </span>
-
-                                                            </td>
+                                                            <td>{x.institute}</td>
+                                                            <td style={{ textAlign: "center" }}>{x.resolved +
+                                                                x.workInProgress +
+                                                                x.notResolved}</td>
+                                                            <td style={{ textAlign: "center" }}>{x.resolved}</td>
+                                                            <td style={{ textAlign: "center" }}>{x.workInProgress}</td>
+                                                            <td style={{ textAlign: "center" }}>{x.notResolved}</td>
                                                         </tr>
                                                     </>)
-
                                                 }
-                                            </>)
+                                            </> : <>
+                                                {
+                                                    data.map((x, index) => <>
+                                                        <tr>
+                                                            <td style={{ textAlign: "center" }}>{index + 1}</td>
+                                                            <td>{x.project}</td>
+                                                            <td style={{ textAlign: "center" }}>{x.started +
+                                                                x.pipeline +
+                                                                x.notStarted}</td>
+                                                            <td style={{ textAlign: "center" }}>{x.started}</td>
+                                                            <td style={{ textAlign: "center" }}>{x.pipeline}</td>
+                                                            <td style={{ textAlign: "center" }}>{x.notStarted}</td>
+                                                        </tr>
+                                                    </>)
+                                                }
+                                            </>
                                         }
                                         <tr>
-                                            <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }} colSpan={2}>
-                                                <span
-                                                // className='hover-color'
-                                                // onClick={() => {
-                                                //     getDetailsData({
-                                                //         scheme: code,
-                                                //         cmo: null,
-                                                //         status: [0, 1, 2, 9],
-                                                //         deptId: null
-                                                //     })
-
-                                                // }}
-                                                >
-                                                    Grand Total
-                                                </span>
-                                            </td>
+                                            <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }} colSpan={2}>Grand Total</td>
                                             {
-                                                getTotals(data.collect)
+                                                code == '7A' ? <>
+
+                                                    <>
+                                                        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
+                                                            <span
+                                                                className='hover-color'
+                                                                onClick={() => {
+                                                                    getDetailsData({
+                                                                        scheme: code,
+                                                                        status: [0, 1, 2, 3, 4, 5, 6],
+                                                                        deptId: null
+                                                                    })
+                                                                }}>
+                                                                {
+                                                                    data.map((y, index) => (y?.resolved +
+                                                                        y?.workInProgress +
+                                                                        y?.notResolved)).reduce((i, j) => parseFloat(i) + parseFloat(j))
+                                                                }
+                                                            </span>
+                                                        </td>
+                                                        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
+                                                            {
+                                                                data.map((y, index) => y?.resolved).reduce((i, j) => parseFloat(i) + parseFloat(j))
+                                                            }
+                                                        </td>
+                                                        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
+                                                            {
+                                                                data.map((y, index) => y?.workInProgress).reduce((i, j) => parseFloat(i) + parseFloat(j))
+                                                            }
+                                                        </td>
+                                                        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
+                                                            {
+                                                                data.map((y, index) => y?.notResolved).reduce((i, j) => parseFloat(i) + parseFloat(j))
+                                                            }
+                                                        </td>                                                        </>)
+
+                                                </> : <>
+                                                    <>
+                                                        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
+                                                            {
+                                                                data.map((y, index) => (y?.started +
+                                                                    y?.pipeline +
+                                                                    y?.notStarted)).reduce((i, j) => parseFloat(i) + parseFloat(j))
+                                                            }
+                                                        </td>
+                                                        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
+                                                            {
+                                                                data.map((y, index) => y?.started).reduce((i, j) => parseFloat(i) + parseFloat(j))
+                                                            }
+                                                        </td>
+                                                        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
+                                                            {
+                                                                data.map((y, index) => y?.pipeline).reduce((i, j) => parseFloat(i) + parseFloat(j))
+                                                            }
+                                                        </td>
+                                                        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
+                                                            {
+                                                                data.map((y, index) => y?.notStarted).reduce((i, j) => parseFloat(i) + parseFloat(j))
+                                                            }
+                                                        </td>                                                        </>)
+                                                </>
                                             }
                                         </tr>
                                     </tbody>
                                 </table>
                             }
-                            {
-                                true && <DetailsModal show={showModal} setShow={setShowModal} codes={codes} heading={heading} />
-                            }
                         </div>
+                        <DetailsModal show={showModal} setShow={setShowModal} codes={codes} heading={heading} />
                     </Container>
                 </Modal.Body>
             </Modal >
@@ -666,49 +535,33 @@ const DetailsModal = ({ show, setShow, codes, heading }) => {
         pageStyle: { size: 'A4' }
     });
 
-
-    const reqCode = {
-
-    }
-
     const getPSDetailsDataForReportByScheme = (code, status) => {
-        console.log("xyz", codes);
         if (code != null && status != null)
-            masterService.getPSDetailsDataForReportByScheme(code, status).then(res => {
+            masterService.getItem7DetailsForReportByScheme(code, status).then(res => {
                 setData(res.data)
+                console.log("xyz", res.data);
             })
     }
 
-    const getPSDetailsDataForReportByCmo = (code, cmo, status) => {
-        console.log("xyz", codes);
-        if (code != null && status != null)
-            masterService.getPSDetailsDataForReportByCmo(code, cmo, status).then(res => {
-                setData(res.data)
-            })
-    }
     const getPSDetailsDataForReportByDept = (code, deptId, status) => {
         console.log("xyz", codes);
         if (code != null && status != null)
-            masterService.getPSDetailsDataForReportByDept(code, deptId, status).then(res => {
+            masterService.getItem7DetailsForReportByDept(code, deptId, status).then(res => {
                 setData(res.data)
             })
     }
 
-    const getPSDetailsDataForReport = ({ scheme, cmo, status, deptId }) => {
-        if (deptId == null && cmo == null)
-            getPSDetailsDataForReportByScheme(codes.scheme, codes.status);
+    const getPSDetailsDataForReport = ({ scheme, status, deptId }) => {
+        if (deptId == null)
+            getPSDetailsDataForReportByScheme(scheme, status);
         else if (deptId == null)
-            getPSDetailsDataForReportByCmo(codes.scheme, codes.cmo, codes.status);
-        else if (cmo == null)
-            getPSDetailsDataForReportByDept(codes.scheme, codes.deptId, codes.status);
+            getPSDetailsDataForReportByDept(scheme, deptId, status);
         else
             showNotification('error', "Unable to Fetch Data")
     }
 
     useEffect(() => {
-        getPSDetailsDataForReport(codes);
-        // getPSDetailsDataForReportByDept(codes.scheme, codes.deptId, codes.status);
-        // getPSDetailsDataForReportByScheme('2A', [0, 1, 2, 9]);
+        // getPSDetailsDataForReport(codes);
     }, [codes])
 
     return (
@@ -737,57 +590,19 @@ const DetailsModal = ({ show, setShow, codes, heading }) => {
                             </Col>
                         </Row>
                         <Container>
-                            <div ref={componentRef}>
-                                {
-                                    (data.names && data.collect) && (
-                                        data.names.length == 0 ? <>
-                                            <Row>
-                                                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                                    <h1 className='text-danger p-5' style={{ textAlign: "center" }}>No Data Found</h1>
-                                                </Col>
-                                            </Row>
-                                        </> : <>
-                                            <div className='daitable'>
-                                                <table className="table table-bordered table-hover" size="xl">
-                                                    <thead>
-                                                        <th className='p-3'>S.No </th>
-                                                        <th className='p-3'>Priority Subject </th>
-                                                        <th className='p-3'>Gist of the proposal </th>
-                                                        <th className='p-3'>e-File No </th>
-                                                        <th className='p-3'>Status of the Action Taken </th>
-                                                        <th className='p-3'>Whether Action Completed</th>
-                                                    </thead>
-
-                                                    <tbody>
-                                                        {
-                                                            data?.names.map((x, index) => <>
-                                                                <tr>
-                                                                    <td colSpan={6} style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "left" }}>
-                                                                        <span >
-                                                                            {x}
-                                                                        </span>
-                                                                    </td>
-                                                                </tr>
-                                                                {
-                                                                    data.collect[x].map((y, index) => <>
-                                                                        <tr>
-                                                                            <td> {y?.slNo} </td>
-                                                                            <td> {y?.priorityItemDesc} </td>
-                                                                            <td> {y?.gistProposal} </td>
-                                                                            <td> {y?.efileNo} </td>
-                                                                            <td> {y?.actionTaken} </td>
-                                                                            <td> {y?.status} </td>
-                                                                        </tr>
-                                                                    </>)
-                                                                }
-                                                            </>)
-                                                        }
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                        </>)
-                                }
-                            </div>
+                        <h1> Hello </h1>
+                        <h1> Hello </h1>
+                        <h1> Hello </h1>
+                        <h1> Hello </h1>
+                        <h1> Hello </h1>
+                        <h1> Hello </h1>
+                        <h1> Hello </h1>
+                        <h1> Hello </h1>
+                        <h1> Hello </h1>
+                        <h1> Hello </h1>
+                        <h1> Hello </h1>
+                        <h1> Hello </h1>
+                        <h1> Hello </h1>
                         </Container>
                     </Modal.Body>
                 </Modal>

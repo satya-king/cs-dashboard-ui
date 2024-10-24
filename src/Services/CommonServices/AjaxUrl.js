@@ -189,3 +189,6 @@ export const SAVE_FORGET_PASSWORD_VERIFICATION = API_URL + '/auth/generateOTP'
 
 ///Item 7
 export const GET_ITEM_7_NAMES = API_URL + '/getItem7Names'
+export const GET_ITEM_7_SUMMARY = API_URL + "/getItem7Summary"
+export const GET_ITEM_7_DETAILS = API_URL + "/getItem7DataForReport"
+
