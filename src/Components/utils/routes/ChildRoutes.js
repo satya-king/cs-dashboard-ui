@@ -31,6 +31,7 @@ import WhitePapersMst from '../../../Services/MasterServices/WhitePapersMst'
 import FollowUpActionOfBileteralIssues from '../../../Services/Reports/FollowUpActionOfBileteralIssues'
 import Scheme5Report from '../../../Services/Reports/Scheme5Report'
 import ItemSixBileteralIssuesMaster from '../../../Services/MasterServices/ItemSixBileteralIssuesMaster'
+import ContextOfItemsReport from '../../../Services/Reports/ContextOfItemsReport'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -47,7 +48,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/UserRoleMapping"><UserRoleMapping /></Route>
             <Route path="/RoleServiceMap"><RoleServiceMap /></Route>
             <Route path="/SmsMaster"><SmsMaster /></Route>
-            <Route path="/DeptPSMapping"><DeptPSMapping /></Route>a
+            <Route path="/DeptPSMapping"><DeptPSMapping /></Route>
             <Route path="/UpdateDeptOfficerDetailsMaster"><UpdateDeptOfficerDetailsMaster /></Route>
             <Route path="/UpdateCsOfficerDetailsMaster"><UpdateCsOfficerDetailsMaster /></Route>
             <Route path="/CsOfficePsAndItemsMapping"><CsOfficePsAndItemsMapping /></Route>
@@ -90,6 +91,8 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/UploadDocumentReport"><UploadDocumentReport /></Route>
             <Route path="/ItemSixReport"><FollowUpActionOfBileteralIssues /></Route>
             <Route path="/ItemFiveReport"><Scheme5Report /></Route>
+            <Route path="/ContextOfItemsReport"><ContextOfItemsReport /></Route>
+            
             
         </>
     )
