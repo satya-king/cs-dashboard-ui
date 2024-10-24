@@ -29,6 +29,7 @@ import EarlierProgramsMaster from '../../../Services/MasterServices/EarlierProgr
 import UploadDocumentReport from '../../../Services/Reports/UploadDocumentReport'
 import WhitePapersMst from '../../../Services/MasterServices/WhitePapersMst'
 import FollowUpActionOfBileteralIssues from '../../../Services/Reports/FollowUpActionOfBileteralIssues'
+import Scheme5Report from '../../../Services/Reports/Scheme5Report'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -86,8 +87,8 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/ItemFourReport"><Scheme4Report /></Route>
             <Route path="/UploadDocumentReport"><UploadDocumentReport /></Route>
             <Route path="/ItemSixReport"><FollowUpActionOfBileteralIssues /></Route>
-                        
-
+            <Route path="/ItemFiveReport"><Scheme5Report /></Route>
+            
         </>
     )
 }

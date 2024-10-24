@@ -71,17 +71,31 @@ const SchemeThreeFourCoreReport = ({
                 {
                     (data.names && data.collect) && <table className="table table-bordered table-hover" size="xl">
                         <thead>
-                            <th className='p-3'>S.No.</th>
-                            <th className='p-3'>Name</th>
-                            <th className='p-3'>Total</th>
-                            <th className='p-3'>Completed</th>
-                            <th className='p-3'>Work In Progress</th>
-                            <th className='p-3'>Not Started</th>
+                            {
+                                (item == 3 || item == 4) ? <>
+                                    <th className='p-3'>S.No.</th>
+                                    <th className='p-3'>Name</th>
+                                    <th className='p-3'>Total</th>
+                                    <th className='p-3'>Completed</th>
+                                    <th className='p-3'>Work In Progress</th>
+                                    <th className='p-3'>Not Started</th>
+                                </> : <></>
+                            }
                             {
                                 item == 3 ? <>
                                     <th className='p-3'>Scheme Continued With Same Name</th>
                                     <th className='p-3'>Continued With Change Of Name</th>
                                     <th className='p-3'>Scheme Discontinued</th>
+                                </> : <></>
+                            }
+                            {
+                                (item == 5) ? <>
+                                    <th className='p-3'>S.No.</th>
+                                    <th className='p-3'>Name of the GoAP Department</th>
+                                    <th className='p-3'>Total Issues</th>
+                                    <th className='p-3'>Active Issues</th>
+                                    <th className='p-3'>Issues on Hold</th>
+                                    <th className='p-3'>Closed Issues</th>
                                 </> : <></>
                             }
                         </thead>
@@ -167,7 +181,7 @@ const SchemeThreeFourCoreModal = ({ modalTable, show, setShow, data, heading }) 
                     </Col>
                 </Row>
                 <Container>
-                    <div ref={componentRef}>
+                    <div className="daitable" ref={componentRef}>
                         {
                             (data.names && data.collect) && (
                                 data.names.length == 0 ? <>

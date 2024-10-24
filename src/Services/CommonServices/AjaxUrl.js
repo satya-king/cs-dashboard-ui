@@ -169,6 +169,8 @@ export const GET_SCHEME_3_DETAILS_BY_SCHEME_NAME = API_URL + "/get3SchemeDetails
 
 export const GET_SCHEME_4_SUMMARY = API_URL + "/get4SchemeSummary"
 export const GET_SCHEME_4_DETAILS = API_URL + "/get4SchemeDetailsByStatus"
+export const GET_SCHEME_5_SUMMARY = API_URL + "/get5SchemeSummary"
+export const GET_SCHEME_5_DETAILS = API_URL + "/get5SchemeDetailsByStatus"
 
 //Follow-up action on Bilateral Issues with Telangana 
 export const GET_BI_LITERAL_ISSUES_LIST = API_URL + "/getBileteralIssuesList"

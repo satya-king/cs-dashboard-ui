@@ -136,7 +136,7 @@ const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
 
 
 
-                                                    {/* <div className="latest text-white">
+                                                    <div className="latest text-white">
                                                         <Row>
                                                             <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className="latest-col1">
                                                                 <div className="notification-head">
@@ -147,7 +147,7 @@ const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
                                                                 <NewsTicker news={newsItems} interval={3000} />
                                                             </Col>
                                                         </Row>
-                                                    </div> */}
+                                                    </div>
 
 
                                                     <div className='brand-text d-block d-lg-none'>
