@@ -33,6 +33,7 @@ const SchemeMasterSimple = (props) => {
     const [dept, setDept] = useState('all');
     const [task, setTask] = useState('all');
     const [status, setStatus] = useState('all');
+    const [modalHeading, setModalHeading] = useState('');
     const deptCode = localStorage.getItem("deptCode")
 
     const getSchemeItems = () => {
@@ -40,9 +41,10 @@ const SchemeMasterSimple = (props) => {
             setFilters(res.data)
         })
     }
-    const getUpdatedHistoryDetails = (csTxnId) => {
+    const getUpdatedHistoryDetails = (csTxnId, heading) => {
         masterService.getUpdatedHistoryDetails(csTxnId).then(res => {
             setUpdateHistoryData(res?.data)
+            setModalHeading(heading)
         })
     }
 
@@ -250,7 +252,7 @@ const SchemeMasterSimple = (props) => {
                         size="20"
                         className="text-primary"
                         onClick={() => {
-                            getUpdatedHistoryDetails(originalRow?.csTxnId)
+                            getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
                             setUpdateHistoryModal(true);
                         }}
                     />
@@ -271,19 +273,9 @@ const SchemeMasterSimple = (props) => {
             ),
         },
         {
-            Header: 'e-File No',
-            accessor: 'efileNo',
-            Cell: ({ value }) => <div style={{ textAlign: 'center' }}>{value === "" ? "-" : value}</div>
-        }
-        ,
-        {
-            Header: 'Weather Action is Completed',
-            accessor: 'status',
-            Cell: ({ cell: { value } }) => (< div className="">
-                <b>
-                    {value == 0 ? "Not Started" : value == 1 ? "Work in progress" : value == 9 ? "Completed" : value}
-                </b>
-            </div>),
+            Header: 'Updated On',
+            accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) || "-",
+            Cell: ({ cell: { value } }) => (< div className="text-center">{value}</div>),
         },
         {
             Header: 'Status of the Action Taken',
@@ -338,9 +330,18 @@ const SchemeMasterSimple = (props) => {
             },
         },
         {
-            Header: 'Updated On',
-            accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) || "-",
-            Cell: ({ cell: { value } }) => (< div className="text-center">{value}</div>),
+            Header: 'Weather Action is Completed',
+            accessor: 'status',
+            Cell: ({ cell: { value } }) => (< div className="">
+                <b>
+                    {value == 0 ? "Not Started" : value == 1 ? "Work in progress" : value == 9 ? "Completed" : value}
+                </b>
+            </div>),
+        },
+        {
+            Header: 'e-File No',
+            accessor: 'efileNo',
+            Cell: ({ value }) => <div style={{ textAlign: 'center' }}>{value === "" ? "-" : value}</div>
         },
     ];
 
@@ -1036,7 +1037,7 @@ const SchemeMasterSimple = (props) => {
                     <Modal.Header>
                         <Col xs={12} sm={12} md={11} lg={11} xl={11} xxl={11}>
                             <Modal.Title>
-                                Priority Subjects History
+                                {modalHeading}
                             </Modal.Title>
                         </Col>
                         <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} className='text-end'>
