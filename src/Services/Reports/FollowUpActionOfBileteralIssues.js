@@ -40,7 +40,7 @@ const FollowUpActionOfBileteralIssues = () => {
             Header: () => <div style={{ textAlign: "center" }}>Dept</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.deptName,
-            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value}</div>)
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
         },
         {
             id: "Issue",
