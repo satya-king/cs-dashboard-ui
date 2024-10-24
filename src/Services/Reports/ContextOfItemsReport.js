@@ -77,7 +77,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             Header: () => <div style={{ textAlign: "center" }}>Action</div>,
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
-                    {[1, 2, 3, 4, 5, 6].includes(originalRow?.itemId) ?
+                    {[1, 2, 3, 4, 5, 6,7].includes(originalRow?.itemId) ?
                     <Button size='sm' data-tip="View" variant="primary"
                         onClick={() => {
                             if (originalRow?.itemId === 1) {
@@ -98,9 +98,12 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                             else if (originalRow?.itemId === 6){
                                 history.push("/ItemSixReport")
                             }                         
+                            else if (originalRow?.itemId === 7){
+                                history.push("/ItemSevenReport")
+                            }                         
                         }}
                     >
-                      {[1, 2, 3, 4, 5, 6].includes(originalRow?.itemId) &&  <VIEW_ICON />} 
+                      {[1, 2, 3, 4, 5, 6,7].includes(originalRow?.itemId) &&  <VIEW_ICON />} 
                     </Button>
                     : '-'}
                 </div>
