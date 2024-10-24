@@ -257,97 +257,6 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
         getItem7Summary(code);
     }, [code])
 
-
-    const getTotals = () => {
-        return (<>
-            <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                <span
-                    className='hover-color'
-                    onClick={() => {
-                        getDetailsData({
-                            scheme: code,
-                            cmo: null,
-                            status: [0, 1, 2, 9],
-                            deptId: null
-                        })
-                    }}>
-                    {
-                        data?.names.map((x, index) => data.collect[x].map((y, index) => (y?.completed + y?.processedFoundFinancial + y?.workInProgress + y?.notStarted)).reduce((i, j) => parseFloat(i) + parseFloat(j))).reduce((i, j) => parseFloat(i) + parseFloat(j))
-                    }
-                </span>
-
-            </td>
-            <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                <span
-                    className='hover-color'
-                    onClick={() => {
-                        getDetailsData({
-                            scheme: code,
-                            cmo: null,
-                            status: [9],
-                            deptId: null
-                        })
-                    }}>
-                    {
-                        data?.names.map((x, index) => data.collect[x].map((y, index) => y?.completed).reduce((i, j) => parseFloat(i) + parseFloat(j))).reduce((i, j) => parseFloat(i) + parseFloat(j))
-                    }
-                </span>
-
-            </td>
-            <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                <span
-                    className='hover-color'
-                    onClick={() => {
-                        getDetailsData({
-                            scheme: code,
-                            cmo: null,
-                            status: [2],
-                            deptId: null
-                        })
-                    }}>
-                    {
-                        data?.names.map((x, index) => data.collect[x].map((y, index) => y?.processedFoundFinancial).reduce((i, j) => parseFloat(i) + parseFloat(j))).reduce((i, j) => parseFloat(i) + parseFloat(j))
-                    }
-                </span>
-
-            </td>
-            <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                <span
-                    className='hover-color'
-                    onClick={() => {
-                        getDetailsData({
-                            scheme: code,
-                            cmo: null,
-                            status: [1],
-                            deptId: null
-                        })
-                    }}>
-                    {
-                        data?.names.map((x, index) => data.collect[x].map((y, index) => y?.workInProgress).reduce((i, j) => parseFloat(i) + parseFloat(j))).reduce((i, j) => parseFloat(i) + parseFloat(j))
-                    }
-                </span>
-
-            </td>
-            <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                <span
-                    className='hover-color'
-                    onClick={() => {
-                        getDetailsData({
-                            scheme: code,
-                            cmo: null,
-                            status: [0],
-                            deptId: null
-                        })
-                    }}>
-                    {
-                        data?.names.map((x, index) => data.collect[x].map((y, index) => y?.notStarted).reduce((i, j) => parseFloat(i) + parseFloat(j))).reduce((i, j) => parseFloat(i) + parseFloat(j))
-                    }
-                </span>
-
-            </td>
-        </>)
-    }
-
     const getDetailsData = ({ scheme, status, deptId }) => {
         setCodes({
             scheme: scheme,
@@ -368,7 +277,7 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                 <Modal.Header >
                     <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9}> <Modal.Title>{heading || ""}</Modal.Title> </Col>
                     <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
-                        <Button variant="secondary" style={{ float: 'right' }} onClick={() => setShow(false)}><MdClose /></Button>
+                        <Button variant="secondary" style={{ float: 'right' }} onClick={() => { setData([]); setShow(false) }}><MdClose /></Button>
                     </Col>
                 </Modal.Header>
                 <Modal.Body>
@@ -415,12 +324,61 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                                         <tr>
                                                             <td style={{ textAlign: "center" }}>{index + 1}</td>
                                                             <td>{x.institute}</td>
-                                                            <td style={{ textAlign: "center" }}>{x.resolved +
-                                                                x.workInProgress +
-                                                                x.notResolved}</td>
-                                                            <td style={{ textAlign: "center" }}>{x.resolved}</td>
-                                                            <td style={{ textAlign: "center" }}>{x.workInProgress}</td>
-                                                            <td style={{ textAlign: "center" }}>{x.notResolved}</td>
+                                                            <td style={{ textAlign: "center" }}>
+                                                                <span
+                                                                    className='hover-color'
+                                                                    onClick={() => {
+                                                                        getDetailsData({
+                                                                            scheme: code,
+                                                                            status: [1, 2, 3, 4, 5, 6],
+                                                                            deptId: x.scheme
+                                                                        })
+                                                                    }}>
+
+                                                                    {x.resolved +
+                                                                        x.workInProgress +
+                                                                        x.notResolved}
+                                                                </span>
+                                                            </td>
+                                                            <td style={{ textAlign: "center" }}>
+                                                                <span
+                                                                    className='hover-color'
+                                                                    onClick={() => {
+                                                                        getDetailsData({
+                                                                            scheme: code,
+                                                                            status: [1, 4],
+                                                                            deptId: x.scheme
+                                                                        })
+                                                                    }}>
+                                                                    {x.resolved}
+                                                                </span>
+                                                            </td>
+                                                            <td style={{ textAlign: "center" }}>
+                                                                <span
+                                                                    className='hover-color'
+                                                                    onClick={() => {
+                                                                        getDetailsData({
+                                                                            scheme: code,
+                                                                            status: [2, 5],
+                                                                            deptId: x.scheme
+                                                                        })
+                                                                    }}>
+                                                                    {x.workInProgress}
+                                                                </span>
+                                                            </td>
+                                                            <td style={{ textAlign: "center" }}>
+                                                                <span
+                                                                    className='hover-color'
+                                                                    onClick={() => {
+                                                                        getDetailsData({
+                                                                            scheme: code,
+                                                                            status: [3, 6],
+                                                                            deptId: x.scheme
+                                                                        })
+                                                                    }}>
+                                                                    {x.notResolved}
+                                                                </span>
+                                                            </td>
                                                         </tr>
                                                     </>)
                                                 }
@@ -430,12 +388,61 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                                         <tr>
                                                             <td style={{ textAlign: "center" }}>{index + 1}</td>
                                                             <td>{x.project}</td>
-                                                            <td style={{ textAlign: "center" }}>{x.started +
-                                                                x.pipeline +
-                                                                x.notStarted}</td>
-                                                            <td style={{ textAlign: "center" }}>{x.started}</td>
-                                                            <td style={{ textAlign: "center" }}>{x.pipeline}</td>
-                                                            <td style={{ textAlign: "center" }}>{x.notStarted}</td>
+                                                            <td style={{ textAlign: "center" }}>
+                                                                <span
+                                                                    className='hover-color'
+                                                                    onClick={() => {
+                                                                        getDetailsData({
+                                                                            scheme: code,
+                                                                            status: [1, 2, 3, 4, 5, 6],
+                                                                            deptId: x.scheme
+                                                                        })
+                                                                    }}>
+
+                                                                    {x.started +
+                                                                        x.pipeline +
+                                                                        x.notStarted}
+                                                                </span>
+                                                            </td>
+                                                            <td style={{ textAlign: "center" }}>
+                                                                <span
+                                                                    className='hover-color'
+                                                                    onClick={() => {
+                                                                        getDetailsData({
+                                                                            scheme: code,
+                                                                            status: [1, 4],
+                                                                            deptId: x.scheme
+                                                                        })
+                                                                    }}>
+                                                                    {x.started}
+                                                                </span>
+                                                            </td>
+                                                            <td style={{ textAlign: "center" }}>
+                                                                <span
+                                                                    className='hover-color'
+                                                                    onClick={() => {
+                                                                        getDetailsData({
+                                                                            scheme: code,
+                                                                            status: [2, 5],
+                                                                            deptId: x.scheme
+                                                                        })
+                                                                    }}>
+                                                                    {x.pipeline}
+                                                                </span>
+                                                            </td>
+                                                            <td style={{ textAlign: "center" }}>
+                                                                <span
+                                                                    className='hover-color'
+                                                                    onClick={() => {
+                                                                        getDetailsData({
+                                                                            scheme: code,
+                                                                            status: [3, 6],
+                                                                            deptId: x.scheme
+                                                                        })
+                                                                    }}>
+                                                                    {x.notStarted}
+                                                                </span>
+                                                            </td>
                                                         </tr>
                                                     </>)
                                                 }
@@ -452,7 +459,7 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                                                 onClick={() => {
                                                                     getDetailsData({
                                                                         scheme: code,
-                                                                        status: [1, 2, 3, 4, 5, 6],
+                                                                        status: [1, 2, 3],
                                                                         deptId: null
                                                                     })
                                                                 }}>
@@ -469,7 +476,7 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                                                 onClick={() => {
                                                                     getDetailsData({
                                                                         scheme: code,
-                                                                        status: [1, 4],
+                                                                        status: [1],
                                                                         deptId: null
                                                                     })
                                                                 }}>
@@ -485,7 +492,7 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                                                 onClick={() => {
                                                                     getDetailsData({
                                                                         scheme: code,
-                                                                        status: [2, 5],
+                                                                        status: [2],
                                                                         deptId: null
                                                                     })
                                                                 }}>
@@ -501,7 +508,7 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                                                 onClick={() => {
                                                                     getDetailsData({
                                                                         scheme: code,
-                                                                        status: [3, 6],
+                                                                        status: [3],
                                                                         deptId: null
                                                                     })
                                                                 }}>
@@ -520,7 +527,7 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                                                 onClick={() => {
                                                                     getDetailsData({
                                                                         scheme: code,
-                                                                        status: [1, 2, 3, 4, 5, 6],
+                                                                        status: [4, 5, 6],
                                                                         deptId: null
                                                                     })
                                                                 }}>
@@ -537,7 +544,7 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                                                 onClick={() => {
                                                                     getDetailsData({
                                                                         scheme: code,
-                                                                        status: [1, 4],
+                                                                        status: [4],
                                                                         deptId: null
                                                                     })
                                                                 }}>
@@ -553,7 +560,7 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                                                 onClick={() => {
                                                                     getDetailsData({
                                                                         scheme: code,
-                                                                        status: [2, 5],
+                                                                        status: [5],
                                                                         deptId: null
                                                                     })
                                                                 }}>
@@ -569,7 +576,7 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                                                 onClick={() => {
                                                                     getDetailsData({
                                                                         scheme: code,
-                                                                        status: [3, 6],
+                                                                        status: [6],
                                                                         deptId: null
                                                                     })
                                                                 }}>
@@ -627,7 +634,7 @@ const DetailsModal = ({ show, setShow, codes, heading }) => {
     const getPSDetailsDataForReport = ({ scheme, status, deptId }) => {
         if (deptId == null)
             getPSDetailsDataForReportByScheme(scheme, status);
-        else if (deptId == null)
+        else if (deptId != null)
             getPSDetailsDataForReportByDept(scheme, deptId, status);
         else
             showNotification('error', "Unable to Fetch Data")
@@ -649,9 +656,9 @@ const DetailsModal = ({ show, setShow, codes, heading }) => {
                     show={show}
                 >
                     <Modal.Header >
-                        <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9} > <Modal.Title>{heading}</Modal.Title> </Col>
+                        <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9} > <Modal.Title>{heading} - {data.length}</Modal.Title> </Col>
                         <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}  >
-                            <Button variant="secondary" style={{ float: 'right' }} onClick={() => setShow(false)}><MdClose /></Button>
+                            <Button variant="secondary" style={{ float: 'right' }} onClick={() => { setData([]); setShow(false) }}><MdClose /></Button>
                         </Col>
                     </Modal.Header>
                     <Modal.Body>
@@ -668,13 +675,7 @@ const DetailsModal = ({ show, setShow, codes, heading }) => {
                             <div ref={componentRef}>
                                 {
                                     (data.length > 0) && (
-                                        data.length == 0 ? <>
-                                            <Row>
-                                                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                                    <h1 className='text-danger p-5' style={{ textAlign: "center" }}>No Data Found</h1>
-                                                </Col>
-                                            </Row>
-                                        </> : <>
+                                        <>
                                             <div className='daitable'>
                                                 <table className="table table-bordered table-hover" size="xl">
                                                     <thead>
@@ -700,6 +701,15 @@ const DetailsModal = ({ show, setShow, codes, heading }) => {
                                                 </table>
                                             </div>
                                         </>)
+                                }
+                                {
+                                    (data.length == 0) && <>
+                                        <Row>
+                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                                <h1 className='text-danger p-5' style={{ textAlign: "center" }}>No Data Found</h1>
+                                            </Col>
+                                        </Row>
+                                    </>
                                 }
                             </div>
                         </Container>

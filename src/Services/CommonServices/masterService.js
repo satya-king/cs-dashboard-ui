@@ -450,8 +450,8 @@ updateBileratalIssuesItemSixMst(formData, slNo) {
   getItem7DetailsForReportByScheme(scheme, status) {
     return axiosLoaderServices.get(GET_ITEM_7_DETAILS + `ByScheme?scheme=${scheme}&status=${status}`);
   }
-  getItem7DetailsForReportByDept(scheme, deptId, status) {
-    return axiosLoaderServices.get(GET_ITEM_7_DETAILS + `BySchemeAndDept?scheme=${scheme}&status=${status}&dept=${deptId}`);
+  getItem7DetailsForReportByDept(scheme, scheme1, status) {
+    return axiosLoaderServices.get(GET_ITEM_7_DETAILS + `BySchemeAndDept?scheme=${scheme}&status=${status}&scheme1=${scheme1}`);
   }
 
 
