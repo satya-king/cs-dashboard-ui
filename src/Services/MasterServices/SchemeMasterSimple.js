@@ -12,6 +12,7 @@ import ConfirmationModal from '../CommonServices/ConfirmationDialog';
 import masterService from '../CommonServices/masterService';
 import REGTable from '../Tables/RegularTable';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
+import SortTable from '../Tables/SortTable';
 
 
 

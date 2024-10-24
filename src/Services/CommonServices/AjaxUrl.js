@@ -175,6 +175,11 @@ export const GET_SCHEME_5_DETAILS = API_URL + "/get5SchemeDetailsByStatus"
 //Follow-up action on Bilateral Issues with Telangana 
 export const GET_BI_LITERAL_ISSUES_LIST = API_URL + "/getBileteralIssuesList"
 
+//Follow-up action on Bilateral Issues with Telangana Master
+export const GET_DEPT_LIST_FOR_ITEM_SIX_MST = API_URL + "/getDeptListForItemSixMst"
+export const SAVE_BILETERAL_ISSUES_ITEM_SIX_MST = API_URL + "/saveBileteralIssuesItemSixMst"
+export const UPDATE_BILETERAL_ISSUES_ITEM_SIX_MST = API_URL + "/updateBileteralIssuesItemSixMst"
+
 // Example Report
 
 export const GET_SCHEME_3_SUMMARYA = API_URL + "/get4SchemeSummary"
