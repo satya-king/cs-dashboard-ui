@@ -199,7 +199,6 @@ body {
   color: rgba(0, 0, 0, 1) !important;
 }
 
-
 .aplogo {
   width: 75px;
   height: fit-content;
@@ -236,7 +235,7 @@ body {
   font-family: var(--titles-serif-font);
 }
 
-.herbpage-service-title h1:before{
+.herbpage-service-title h1:before {
   background-color: var(--white);
   border-radius: 0.25rem;
   content: "";
@@ -257,7 +256,7 @@ body {
   font-family: var(--titles-serif-font);
 }
 
-.inner-herbpage-service-title h1:before{
+.inner-herbpage-service-title h1:before {
   background-color: var(--white);
   border-radius: 0.25rem;
   content: "";
@@ -1023,7 +1022,7 @@ body {
   font-family: var(--titles-serif-font);
 }
 
-.inner-herbpage-service-nodual-header-title1 h1:before{
+.inner-herbpage-service-nodual-header-title1 h1:before {
   background-color: var(--warning);
   border-radius: 0.25rem;
   content: "";
@@ -1044,7 +1043,6 @@ body {
   font-family: var(--titles-serif-font);
 }
 
-
 .inner-herbpage-service-title-menu h1 {
   font-size: 30px;
   font-weight: 500;
@@ -1063,7 +1061,7 @@ body {
   font-family: var(--titles-serif-font);
 }
 
-.inner-herbpage-service-title1 h1:before{
+.inner-herbpage-service-title1 h1:before {
   background-color: var(--warning);
   border-radius: 0.25rem;
   content: "";
@@ -1073,7 +1071,7 @@ body {
   margin-bottom: 0.25rem;
 }
 
-.inner-herbpage-service-title-menu h1:before{
+.inner-herbpage-service-title-menu h1:before {
   background-color: var(--warning);
   border-radius: 0.25rem;
   content: "";
@@ -1093,7 +1091,7 @@ body {
   font-family: var(--titles-serif-font);
 }
 
-.inner-herbpage-service-title-sub h1:before{
+.inner-herbpage-service-title-sub h1:before {
   background-color: var(--success);
   border-radius: 0.25rem;
   content: "";
@@ -2003,7 +2001,6 @@ a {
   margin-top: 0.2rem;
 }
 
-
 .head {
   background: #1e3770;
   color: #ffff;
@@ -2011,7 +2008,6 @@ a {
   text-transform: uppercase;
   padding-left: inherit;
 }
-
 
 .inner-herbpage-service-title3 h1 {
   font-size: 22px;
@@ -2023,7 +2019,7 @@ a {
   font-family: var(--titles-serif-font);
 }
 
-.inner-herbpage-service-title3 h1:before{
+.inner-herbpage-service-title3 h1:before {
   background-color: #e7a774;
   border-radius: 0.25rem;
   content: "";
@@ -2039,7 +2035,6 @@ iframe {
   border: 0;
   overflow: hidden;
 }
-
 
 ::-webkit-scrollbar {
   width: 6px;
@@ -2088,7 +2083,6 @@ iframe {
   height: 75rem auto !important;
 }
 
-
 .field-label1 {
   font-size: 18px;
   color: #000;
@@ -2122,6 +2116,13 @@ iframe {
   box-shadow: 0 0 15px #0000002e;
   cursor: pointer;
   /* min-height: 160px; */
+}
+
+.naya-all:hover {
+  /* background: #f0f0f0; Slightly darker background on hover */
+  box-shadow: 0 0 20px #00000050; /* Increase shadow intensity */
+  transform: scale(1.03); /* Slightly enlarge the element */
+  transition: all 0.3s ease; /* Smooth transition effect */
 }
 
 .naya-all .naya-icon {
