@@ -27,7 +27,7 @@ const WhitePapersMst = (props) => {
     const [updateHistoryData, setUpdateHistoryData] = useState([]);
     const [modalHeading, setModalHeading] = useState('');
     const getUpdatedHistoryDetails = (csTxnId, heading) => {
-        masterService.getUpdatedHistoryDetails(csTxnId, 5).then(res => {
+        masterService.getUpdatedHistoryDetails(csTxnId, 4).then(res => {
             setUpdateHistoryData(res?.data)
             setModalHeading(heading)
         })
@@ -401,7 +401,7 @@ const WhitePapersMst = (props) => {
     return (
         <>
             <FormHeader formHeading=""></FormHeader>
-            <Container className='outer-page-content-container-big-large-withoutstyle'>
+            <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
                 <Row className='mb-4'>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
                         <div className="inner-herbpage-service-title-menu m-0">
@@ -723,7 +723,7 @@ const WhitePapersMst = (props) => {
                     <Modal.Header>
                         <Col xs={12} sm={12} md={11} lg={11} xl={11} xxl={11}>
                             <Modal.Title>
-                                {modalHeading}
+                                Change History
                             </Modal.Title>
                         </Col>
                         <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} className='text-end'>
