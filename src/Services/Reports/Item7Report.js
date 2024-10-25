@@ -323,7 +323,7 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                                     data.map((x, index) => <>
                                                         <tr>
                                                             <td style={{ textAlign: "center" }}>{index + 1}</td>
-                                                            <td>{`${x.scheme}. ${x.institute}`}</td>
+                                                            <td>{`${x.institute}`}</td>
                                                             <td style={{ textAlign: "center" }}>
                                                                 <span
                                                                     className='hover-color'
@@ -387,7 +387,7 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                                     data.map((x, index) => <>
                                                         <tr>
                                                             <td style={{ textAlign: "center" }}>{index + 1}</td>
-                                                            <td>{`${x.scheme}. ${x.project}`}</td>
+                                                            <td>{`${x.project}`}</td>
                                                             <td style={{ textAlign: "center" }}>
                                                                 <span
                                                                     className='hover-color'
