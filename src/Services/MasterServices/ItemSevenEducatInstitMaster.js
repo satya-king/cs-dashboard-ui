@@ -14,13 +14,18 @@ const ItemSevenEducatInstitMaster = (props) => {
     const [showModal, setshowModal] = useState(false);
     const [csTxIdData, setCsTxnId] = useState("");
     const [deptListForItemSixMst, setDeptListForItemSixMst] = useState([])
+    const [statusList, setStatusList] = useState([])
 
     const [initialValues, setInitialValues] = useState({
         isEdit: false,
         deptId: '',
-        summary: '',
-        issue: '',
-        nextSteps: '',
+        itemId: '',
+        subItemId: '',
+        subItemAdd: '',
+        subItemName: '',
+        apReOrgIssue: '',
+        currentStatus: '',
+        statusId: '',
     })
 
     const columns = [
@@ -35,30 +40,58 @@ const ItemSevenEducatInstitMaster = (props) => {
             id: "Department",
             Header: () => <div style={{ textAlign: "center" }}>Department</div>,
             Footer: '',
-            accessor: (originalRow, index) => originalRow?.deptName,
-            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
+            accessor: (originalRow, index) => originalRow?.deptId,
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{getDeptNameById(value)}</div>)
         },
         {
-            id: "Issue",
-            Header: () => <div style={{ textAlign: "center" }}>Issue</div>,
+            id: "ItemId",
+            Header: () => <div style={{ textAlign: "center" }}>ItemId</div>,
             Footer: '',
-            accessor: (originalRow, index) => originalRow?.issue,
-            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
+            accessor: (originalRow, index) => originalRow?.itemId,
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value}</div>)
         },
         {
-            id: "Summary",
-            Header: () => <div style={{ textAlign: "left" }}>Summary</div>,
+            id: "SubItemId",
+            Header: () => <div style={{ textAlign: "center" }}>SubItemId</div>,
             Footer: '',
-            accessor: (originalRow, index) => originalRow?.summary,
-            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
+            accessor: (originalRow, index) => originalRow?.subItemId,
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value}</div>)
         },
 
         {
-            id: "Next Steps",
-            Header: () => <div style={{ textAlign: "left" }}>Next Steps</div>,
+            id: "SubItemId Add",
+            Header: () => <div style={{ textAlign: "center" }}>SubItemId Add</div>,
             Footer: '',
-            accessor: (originalRow, index) => originalRow?.nextSteps,
+            accessor: (originalRow, index) => originalRow?.subItemAdd,
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value || '-'}</div>)
+        },
+        {
+            id: "SubItemName",
+            Header: () => <div style={{ textAlign: "left" }}>SubItem Name</div>,
+            Footer: '',
+            accessor: (originalRow, index) => originalRow?.subItemName,
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value || '-'}</div>)
+        },
+        {
+            id: "Ap ReOrg Issue",
+            Header: () => <div style={{ textAlign: "left" }}>Ap ReOrg Issue</div>,
+            Footer: '',
+            accessor: (originalRow, index) => originalRow?.apReOrgIssue,
             Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
+        },
+        {
+            id: "Current Status",
+            Header: () => <div style={{ textAlign: "left" }}>Current Status</div>,
+            Footer: '',
+            accessor: (originalRow, index) => originalRow?.currentStatus,
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
+        },
+        {
+            id: "Status",
+            Header: () => <div style={{ textAlign: "left" }}>Status</div>,
+            Footer: '',
+            accessor: (originalRow, index) => originalRow?.statusDesc,
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value }</div>)
         },
 
         {
@@ -67,12 +100,13 @@ const ItemSevenEducatInstitMaster = (props) => {
             accessor: (originalRow, index) =>
                 <div style={{ textAlign: "center" }}>
 
-                    <EDIT_ICON size="20" className="text-primary" onClick={() => { onEditClick(originalRow) 
-                        setCsTxnId(originalRow?.csTxnId)
-                        console.log("Alli++++++++++++++++++++===",originalRow?.csTxnId)
+                    <EDIT_ICON size="20" className="text-primary" onClick={() => {
+                        onEditClick(originalRow)
+                        setCsTxnId(originalRow?.cxTxnId)
+                        console.log("Alli++++++++++++++++++++===", originalRow?.csTxnId)
                     }} />
                     <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON size="20" className="text-danger" /></>} confirm={() => {
-                        onClickDeleteData(originalRow?.csTxnId)
+                        onClickDeleteData(originalRow?.cxTxnId)
 
 
                     }} />
@@ -82,8 +116,14 @@ const ItemSevenEducatInstitMaster = (props) => {
         }
     ]
 
+
+    const getDeptNameById = (id) => {
+        return deptListForItemSixMst?.filter(x =>  x?.deptId == id)[0]?.descriptionLong || 0
+    }
+ 
+
     const geteducatInstituteList = () => {
-        masterService.geteducatInstituteList().then(res => {
+        masterService.getEducationalInstitItemSevenMst().then(res => {
             setEducatInstituteList(res?.data)
         })
     }
@@ -93,6 +133,12 @@ const ItemSevenEducatInstitMaster = (props) => {
             setDeptListForItemSixMst(res?.data)
         })
     }
+    const getStatusList = (itemId) => {
+      
+        masterService.getStatusMstByItemIdSeven(itemId).then(res => {
+            setStatusList(res?.data)
+        })
+    }
     useEffect(() => {
         geteducatInstituteList();
         getDeptListForItemSixMst();
@@ -100,8 +146,8 @@ const ItemSevenEducatInstitMaster = (props) => {
 
     const OnClickSave = (values) => {
         if (values?.isEdit) {
-            console.log("AlliEdit-----------------",csTxIdData)
-            masterService.updateBileratalIssuesItemSixMst(csTxIdData, values).then(res => {
+            console.log("AlliEdit-----------------", csTxIdData)
+            masterService.updateEducationalInstitItemSevenMst(csTxIdData, values).then(res => {
                 if (res?.data?.status === 'success') {
                     showNotification('success', res?.data?.message)
                     geteducatInstituteList();
@@ -113,7 +159,9 @@ const ItemSevenEducatInstitMaster = (props) => {
             })
         }
         else {
-            masterService.saveBileratalIssuesItemSixMst(values).then(res => {
+            masterService.saveEducationalInstitItemSevenMst(values).then(res => {
+
+                console.log("Alekya------------------",values)
                 if (res?.data?.status === 'success') {
                     showNotification('success', res?.data?.message)
                     geteducatInstituteList();
@@ -131,9 +179,13 @@ const ItemSevenEducatInstitMaster = (props) => {
         setInitialValues({
             ...initialValues,
             deptId: '',
-            summary: '',
-            issue: '',
-            nextSteps: '',
+            itemId: '',
+            subItemId: '',
+            subItemAdd: '',
+            subItemName: '',
+            apReOrgIssue: '',
+            currentStatus: '',
+            statusId: '',
             isEdit: false,
 
         })
@@ -144,9 +196,13 @@ const ItemSevenEducatInstitMaster = (props) => {
         setInitialValues({
             ...initialValues,
             deptId: originalRow?.deptId,
-            summary: originalRow?.summary,
-            issue: originalRow?.issue,
-            nextSteps: originalRow?.nextSteps,
+            itemId: originalRow?.itemId,
+            subItemId: originalRow?.subItemId,
+            subItemAdd: originalRow?.subItemAdd,
+            subItemName: originalRow?.subItemName,
+            apReOrgIssue: originalRow?.apReOrgIssue,
+            currentStatus: originalRow?.currentStatus,
+            statusId: originalRow?.statusId,
             isEdit: true,
 
         })
@@ -154,7 +210,7 @@ const ItemSevenEducatInstitMaster = (props) => {
     }
 
     const onClickDeleteData = (csTxId) => {
-        masterService.deleteBileratalIssuesItemSixMst(csTxId).then(res => {
+        masterService.deleteEducationalInstitItemSevenMst(csTxId).then(res => {
             if (res?.data?.status === 'success') {
                 showNotification("success", res.data.message)
                 geteducatInstituteList();
@@ -215,9 +271,13 @@ const ItemSevenEducatInstitMaster = (props) => {
                                     validationSchema={
                                         Yup.object().shape({
                                             deptId: Yup.number().nullable().required("Required"),
-                                            issue: Yup.string().nullable().required("Required"),
-                                            summary: Yup.string().nullable().required('Required'),
-                                            nextSteps: Yup.string().nullable().required("Required"),
+                                            itemId: Yup.string().nullable().required("Required"),
+                                            subItemId: Yup.string().nullable().required('Required'),
+                                            subItemAdd: Yup.string().nullable().required('Required'),
+                                            subItemName: Yup.string().nullable().required("Required"),
+                                            apReOrgIssue: Yup.string().nullable().required("Required"),
+                                            currentStatus: Yup.string().nullable().required("Required"),
+                                            statusId: Yup.string().nullable().required("Required"),
                                         })}
 
                                     onSubmit={(values, { resetForm }) => {
@@ -250,34 +310,130 @@ const ItemSevenEducatInstitMaster = (props) => {
                                                     {touched.deptId && errors.deptId && <small className="text-danger form-text">{errors.deptId}</small>}
 
                                                 </Col>
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                    <label htmlFor="itemId"><b>Item:</b> <span className="text-danger">*</span></label>
+                                                    <Field name="itemId">
+                                                        {({ field, form }) => (
+                                                            <Form.Select
+                                                                {...field}
+                                                                onChange={(e) => {
+                                                                    const { name, value } = e.target
+                                                                    handleChange(e)
+                                                                    getStatusList(e.target.value)
+                                                                }}
+                                                            >
+                                                                <option value="">Select</option>
+                                                                <option value="7A"> 7A </option>
+                                                                <option value="7B"> 7B </option>
+
+                                                            </Form.Select>
+                                                        )}
+                                                    </Field>
+                                                    {touched.itemId && errors.itemId && <small className="text-danger form-text">{errors.itemId}</small>}
+
+                                                </Col>
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                    <label htmlFor='subItemId'><b>Sub Item Id:</b> <span className="text-danger">*</span></label>
+                                                    <Field
+                                                        type="text"
+                                                        name="subItemId"
+                                                        value={values?.subItemId}
+                                                        className="form-control"
+
+                                                        onChange={(e) => {
+                                                            if (isValidNumberWithZero(e.target.value)) {
+                                                                handleChange(e)
+                                                            }
+                                                        }}
+
+                                                    />
+                                                    {touched.subItemId && errors.subItemId && <small className="text-danger form-text">{errors.subItemId}</small>}
+
+                                                </Col>
                                             </Row>
                                             <Row className='m-3'>
-                                                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                                    <label><b>Issue{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.issue)} :</b><span className="text-danger">*</span></label>
-                                                    <Field as="textarea" name="issue" value={values?.issue}
-                                                        className="form-control" maxLength={DETAILS_OF_WORK_LENGTH} />
-                                                    {touched.issue && errors.issue && <small className="text-danger form-text">
-                                                        {errors.issue}</small>}
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                    <label htmlFor="subItemAdd">
+                                                       <b>Sub Item Id Add:</b> <span className="text-danger">*</span>
+                                                    </label>
+                                                    <Field
+                                                        type="text"
+                                                        name="subItemAdd"
+                                                        value={values?.subItemAdd}
+                                                        className="form-control"
+                                                        // maxLength={10}
+                                                        onChange={(e) => {
+                                                            handleChange(e);
+                                                        }}
+                                                    />
+                                                    {touched.subItemAdd && errors.subItemAdd && (
+                                                        <small className="text-danger form-text">
+                                                            {errors.subItemAdd}
+                                                        </small>
+                                                    )}
+                                                </Col>
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                    <label htmlFor="subItemName">
+                                                        <b>Sub Item Name:</b><span className="text-danger">*</span>
+                                                    </label>
+                                                    <Field
+                                                        type="text"
+                                                        name="subItemName"
+                                                        value={values?.subItemName}
+                                                        className="form-control"
+                                                        // maxLength={10}
+                                                        onChange={(e) => {
+                                                            handleChange(e);
+                                                        }}
+                                                    />
+                                                    {touched.subItemName && errors.subItemName && (
+                                                        <small className="text-danger form-text">
+                                                            {errors.subItemName}
+                                                        </small>
+                                                    )}
+                                                </Col>
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                    <label htmlFor="statusId"><b>Status:</b> <span className="text-danger">*</span></label>
+                                                    <Field name="statusId">
+                                                        {({ field, form }) => (
+                                                            <Form.Select
+                                                                {...field}
+                                                                onChange={(e) => {
+                                                                    const { name, value } = e.target
+                                                                    handleChange(e)
+                                                                }}
+                                                            >
+                                                                <option value="">Select</option>
+                                                                {statusList?.map((option, i) => (
+                                                                    <option key={i} value={option?.statusId}>{option?.statusDesc}</option>
+                                                                ))}
+                                                            </Form.Select>
+                                                        )}
+                                                    </Field>
+                                                    {touched.statusId && errors.statusId && <small className="text-danger form-text">{errors.statusId}</small>}
+
                                                 </Col>
                                             </Row>
                                             <Row className='m-3'>
                                                 <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                                    <label><b>Summary{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.summary)} :</b><span className="text-danger">*</span></label>
-                                                    <Field as="textarea" name="summary" value={values?.summary}
+                                                    <label><b>Ap Re Org Issue{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.apReOrgIssue)} :</b><span className="text-danger">*</span></label>
+                                                    <Field as="textarea" name="apReOrgIssue" value={values?.apReOrgIssue}
                                                         className="form-control" maxLength={DETAILS_OF_WORK_LENGTH} />
-                                                    {touched.summary && errors.summary && <small className="text-danger form-text">
-                                                        {errors.summary}</small>}
+                                                    {touched.apReOrgIssue && errors.apReOrgIssue && <small className="text-danger form-text">
+                                                        {errors.apReOrgIssue}</small>}
                                                 </Col>
                                             </Row>
                                             <Row className='m-3'>
                                                 <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                                    <label><b>Next Steps{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.nextSteps)} :</b><span className="text-danger">*</span></label>
-                                                    <Field as="textarea" name="nextSteps" value={values?.nextSteps}
+                                                    <label><b>Current Status{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.currentStatus)} :</b><span className="text-danger">*</span></label>
+                                                    <Field as="textarea" name="currentStatus" value={values?.currentStatus}
                                                         className="form-control" maxLength={DETAILS_OF_WORK_LENGTH} />
-                                                    {touched.nextSteps && errors.nextSteps && <small className="text-danger form-text">
-                                                        {errors.nextSteps}</small>}
+                                                    {touched.currentStatus && errors.currentStatus && <small className="text-danger form-text">
+                                                        {errors.currentStatus}</small>}
                                                 </Col>
+
                                             </Row>
+
 
 
                                             <Row>
