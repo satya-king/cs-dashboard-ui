@@ -129,7 +129,7 @@ const Item7Report = () => {
                 <Row className='mb-4'>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
                         <div className="inner-herbpage-service-title-menu m-0">
-                            <h1 className=''>Follow up on AP Reorganisation Act - Schedule 13 (Educational Institutions / Infrastructure Projects) with Government of India</h1>
+                            <h1 className=''>AP Reorganisation Act - Educational Institutions and Infrastructure Projects</h1>
                         </div>
                     </Col>
                 </Row>
@@ -323,7 +323,7 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                                     data.map((x, index) => <>
                                                         <tr>
                                                             <td style={{ textAlign: "center" }}>{index + 1}</td>
-                                                            <td>{x.institute}</td>
+                                                            <td>{`${x.scheme}. ${x.institute}`}</td>
                                                             <td style={{ textAlign: "center" }}>
                                                                 <span
                                                                     className='hover-color'
@@ -387,7 +387,7 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                                     data.map((x, index) => <>
                                                         <tr>
                                                             <td style={{ textAlign: "center" }}>{index + 1}</td>
-                                                            <td>{x.project}</td>
+                                                            <td>{`${x.scheme}. ${x.project}`}</td>
                                                             <td style={{ textAlign: "center" }}>
                                                                 <span
                                                                     className='hover-color'
