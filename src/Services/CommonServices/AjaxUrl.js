@@ -181,6 +181,14 @@ export const SAVE_BILETERAL_ISSUES_ITEM_SIX_MST = API_URL + "/saveBileteralIssue
 export const UPDATE_BILETERAL_ISSUES_ITEM_SIX_MST = API_URL + "/updateBileratalIssuesItemSixMst/"
 export const DELETE_BILETERAL_ISSUES_ITEM_SIX_MST = API_URL + "/deleteBileratalIssuesItemSixMst/"
 
+
+//Item Seven  Master  (Educational Institutes)
+export const GET_STATUS_BY_ITEM_SEVEN_MST = API_URL + "/getStatusMstByItemIdSeven"
+export const GET_EDUCATIONAL_INSTITUTES_ITEM_SEVEN_MST = API_URL + "/getEducationalInstitItemSevenMst"
+export const SAVE_EDUCATIONAL_INSTITUTES_ITEM_SEVEN_MST = API_URL + "/saveEducationalInstitItemSevenMst"
+export const UPDATE_EDUCATIONAL_INSTITUTES_ITEM_SEVEN_MST = API_URL + "/updateEducationalInstitItemSevenMst/"
+export const DELETE_EDUCATIONAL_INSTITUTES_ITEM_SEVEN_MST = API_URL + "/deleteEducationalInstitItemSevenMst/"
+
 // Example Report
 
 export const GET_SCHEME_3_SUMMARYA = API_URL + "/get4SchemeSummary"
