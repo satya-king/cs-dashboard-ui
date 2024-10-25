@@ -187,6 +187,7 @@ const EarlierProgramsMaster = (props) => {
         })
         setDeptFilters(departmentFilters)
     }
+    
     const sortData = (dept) => {
         if (dept == 'all') {
             setFilteredData(earlierData)
