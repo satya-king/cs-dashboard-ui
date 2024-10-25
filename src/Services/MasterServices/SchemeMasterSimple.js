@@ -1028,7 +1028,7 @@ const SchemeMasterSimple = (props) => {
                     <Modal.Header>
                         <Col xs={12} sm={12} md={11} lg={11} xl={11} xxl={11}>
                             <Modal.Title>
-                                {modalHeading}
+                            {modalHeading}
                             </Modal.Title>
                         </Col>
                         <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} className='text-end'>
