@@ -77,35 +77,35 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             Header: () => <div style={{ textAlign: "center" }}>Action</div>,
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
-                    {[1, 2, 3, 4, 5, 6,7].includes(originalRow?.itemId) ?
-                    <Button size='sm' data-tip="View" variant="primary"
-                        onClick={() => {
-                            if (originalRow?.itemId === 1) {
-                                history.push("/ItemOneReport");
-                            }
-                            else if (originalRow?.itemId === 2){
-                                history.push("/PSWiseReport")
-                            }
-                            else if (originalRow?.itemId === 3){
-                                history.push("/ItemThreeReport")
-                            }
-                            else if (originalRow?.itemId === 4){
-                                history.push("/ItemFourReport")
-                            }
-                            else if (originalRow?.itemId === 5){
-                                history.push("/ItemFiveReport")
-                            }
-                            else if (originalRow?.itemId === 6){
-                                history.push("/ItemSixReport")
-                            }                         
-                            else if (originalRow?.itemId === 7){
-                                history.push("/ItemSevenReport")
-                            }                         
-                        }}
-                    >
-                      {[1, 2, 3, 4, 5, 6,7].includes(originalRow?.itemId) &&  <VIEW_ICON />} 
-                    </Button>
-                    : '-'}
+                    {[1, 2, 3, 4, 5, 6, 7].includes(originalRow?.itemId) ?
+                        <Button size='sm' data-tip="View" variant="primary"
+                            onClick={() => {
+                                if (originalRow?.itemId === 1) {
+                                    history.push("/ItemOneReport");
+                                }
+                                else if (originalRow?.itemId === 2) {
+                                    history.push("/PSWiseReport")
+                                }
+                                else if (originalRow?.itemId === 3) {
+                                    history.push("/ItemThreeReport")
+                                }
+                                else if (originalRow?.itemId === 4) {
+                                    history.push("/ItemFourReport")
+                                }
+                                else if (originalRow?.itemId === 5) {
+                                    history.push("/ItemFiveReport")
+                                }
+                                else if (originalRow?.itemId === 6) {
+                                    history.push("/ItemSixReport")
+                                }
+                                else if (originalRow?.itemId === 7) {
+                                    history.push("/ItemSevenReport")
+                                }
+                            }}
+                        >
+                            {[1, 2, 3, 4, 5, 6, 7].includes(originalRow?.itemId) && <VIEW_ICON />}
+                        </Button>
+                        : '-'}
                 </div>
             ),
             button: true,
