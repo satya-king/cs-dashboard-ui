@@ -176,9 +176,18 @@ export const GET_SCHEME_5_DETAILS = API_URL + "/get5SchemeDetailsByStatus"
 export const GET_BI_LITERAL_ISSUES_LIST = API_URL + "/getBileteralIssuesList"
 
 //Follow-up action on Bilateral Issues with Telangana Master
-export const GET_DEPT_LIST_FOR_ITEM_SIX_MST = API_URL + "/getDeptListForItemSixMst"
+export const GET_BILETERAL_ISSUES_ITEM_SIX_MST = API_URL + "/getBileteralIssuesItemSixMst"
 export const SAVE_BILETERAL_ISSUES_ITEM_SIX_MST = API_URL + "/saveBileteralIssuesItemSixMst"
-export const UPDATE_BILETERAL_ISSUES_ITEM_SIX_MST = API_URL + "/updateBileteralIssuesItemSixMst"
+export const UPDATE_BILETERAL_ISSUES_ITEM_SIX_MST = API_URL + "/updateBileratalIssuesItemSixMst/"
+export const DELETE_BILETERAL_ISSUES_ITEM_SIX_MST = API_URL + "/deleteBileratalIssuesItemSixMst/"
+
+
+//Item Seven  Master  (Educational Institutes)
+export const GET_STATUS_BY_ITEM_SEVEN_MST = API_URL + "/getStatusMstByItemIdSeven"
+export const GET_EDUCATIONAL_INSTITUTES_ITEM_SEVEN_MST = API_URL + "/getEducationalInstitItemSevenMst"
+export const SAVE_EDUCATIONAL_INSTITUTES_ITEM_SEVEN_MST = API_URL + "/saveEducationalInstitItemSevenMst"
+export const UPDATE_EDUCATIONAL_INSTITUTES_ITEM_SEVEN_MST = API_URL + "/updateEducationalInstitItemSevenMst/"
+export const DELETE_EDUCATIONAL_INSTITUTES_ITEM_SEVEN_MST = API_URL + "/deleteEducationalInstitItemSevenMst/"
 
 // Example Report
 
@@ -194,3 +203,6 @@ export const SAVE_FORGET_PASSWORD_VERIFICATION = API_URL + '/auth/generateOTP'
 
 ///Item 7
 export const GET_ITEM_7_NAMES = API_URL + '/getItem7Names'
+export const GET_ITEM_7_SUMMARY = API_URL + "/getItem7Summary"
+export const GET_ITEM_7_DETAILS = API_URL + "/getItem7DataForReport"
+

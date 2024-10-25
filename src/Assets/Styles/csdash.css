@@ -5,8 +5,6 @@
   --blue: #1e3770;
   --light-blue: #fdad2c;
   /* --light-blue: #3c40c6; */
-  --light-blue: #fdad2c;
-  /* --light-blue: #3c40c6; */
   --info: #2f77fd;
   --white: #ffffff;
   --white-smoke: #efefef;
@@ -21,22 +19,11 @@
   /* --warning: #fdad2c; */
   --success: #4ea53c;
   /* --success: #5cb85c; */
-  --warning: #c75a01;
-  /* --warning: #FF9A26; */
-  /* --warning: #fdad2c; */
-  --success: #4ea53c;
-  /* --success: #5cb85c; */
   --dark-gray: #212529;
   --base-font-size: 14px;
   --base-font-family: "Poppins", sans-serif;
   --titles-serif-font: "DM Serif Text", serif;
   --side-panel-header-bg: #d7e2ed;
-}
-
-.btn-warning {
-  --bs-btn-color: #fff !important;
-  --bs-btn-bg: #c75a01 !important;
-  --bs-btn-hover-bg: #c75a01 !important;
 }
 
 .btn-warning {
@@ -95,35 +82,6 @@ body {
   width: auto !important;
 }
 
-.react-tabs__tab {
-  display: inline-block;
-  border: 1px solid transparent;
-  border-bottom: none;
-  bottom: -1px;
-  position: relative;
-  list-style: none;
-  padding: 6px 12px;
-  cursor: pointer;
-  min-width: 80px;
-  text-align: center;
-  background: var(--white);
-}
-
-.react-tabs__tab-list {
-  border-bottom: 1px solid var(--white-smoke-light) !important;
-  margin: 0 0 10px;
-  padding: 0;
-}
-
-.react-tabs__tab {
-  font-size: 12px;
-  border-bottom: 1px solid #ddd !important;
-  text-transform: uppercase !important;
-  color: var(--gray) !important;
-  border: 1px solid var(--white-smoke-light) !important;
-  width: auto !important;
-}
-
 .react-tabs__tab--selected {
   color: var(--white) !important;
   background-color: var(--blue) !important;
@@ -151,12 +109,6 @@ body {
   margin: 0 auto;
   font-size: 18px;
   color: #ffffff;
-}
-
-.top-button-strip {
-  background: var(--blue);
-  margin-bottom: 15px;
-  padding: 10px;
 }
 
 .top-button-strip {
@@ -235,7 +187,7 @@ body {
   font-family: var(--titles-serif-font);
 }
 
-.herbpage-service-title h1:before {
+.herbpage-service-title h1:befo {
   background-color: var(--white);
   border-radius: 0.25rem;
   content: "";
@@ -256,7 +208,7 @@ body {
   font-family: var(--titles-serif-font);
 }
 
-.inner-herbpage-service-title h1:before {
+.inner-herbpage-service-title h1:bef {
   background-color: var(--white);
   border-radius: 0.25rem;
   content: "";
@@ -296,10 +248,6 @@ body {
   padding-right: 0.5rem;
   color: var(--white-smoke) !important;
   content: "/";
-}
-
-.form-control {
-  border-radius: 0px !important;
 }
 
 .form-control {
@@ -502,19 +450,8 @@ body {
   height: 50px;
   font-size: 17px !important;
   font-weight: 600;
-  background: #f4e0cc;
-  /* background: var(--blue); 
-  color: var(--white) !important;*/
-  color: #444 !important;
-  height: 50px;
-  font-size: 17px !important;
-  font-weight: 600;
   border-radius: 0px;
   border-bottom: 0px !important;
-}
-
-.modal-header .modal-title {
-  font-size: 17px !important;
 }
 
 .modal-header .modal-title {
@@ -683,14 +620,6 @@ body {
 .stepper__list__icon ellipse,
 .stepper__list__icon circle {
   stroke: currentColor;
-}
-
-.btn {
-  border-radius: 0px !important;
-}
-
-.stepicon {
-  font-size: 30px;
 }
 
 .btn {
@@ -1022,7 +951,7 @@ body {
   font-family: var(--titles-serif-font);
 }
 
-.inner-herbpage-service-nodual-header-title1 h1:before {
+.inner-herbpage-service-nodual-header-title1 h1:befo {
   background-color: var(--warning);
   border-radius: 0.25rem;
   content: "";
@@ -1051,17 +980,12 @@ body {
   /* color: var(--blue); */
   padding-top: 0px !important;
   /* padding-top: 40px !important; */
-  color: var(--success);
-  /* color: var(--blue); */
-  padding-top: 0px !important;
-  /* padding-top: 40px !important; */
   padding-bottom: 5px;
-  /* padding-left: 70px; */
   /* padding-left: 70px; */
   font-family: var(--titles-serif-font);
 }
 
-.inner-herbpage-service-title1 h1:before {
+.inner-herbpage-service-title1 h1:befo {
   background-color: var(--warning);
   border-radius: 0.25rem;
   content: "";
@@ -1071,7 +995,7 @@ body {
   margin-bottom: 0.25rem;
 }
 
-.inner-herbpage-service-title-menu h1:before {
+.inner-herbpage-service-title-menu h1:befo {
   background-color: var(--warning);
   border-radius: 0.25rem;
   content: "";
@@ -1091,7 +1015,7 @@ body {
   font-family: var(--titles-serif-font);
 }
 
-.inner-herbpage-service-title-sub h1:before {
+.inner-herbpage-service-title-sub h1:befo {
   background-color: var(--success);
   border-radius: 0.25rem;
   content: "";
@@ -1268,7 +1192,6 @@ ul.sticky-header a {
 a {
   text-decoration: none;
   /* padding-left: 6px; */
-  /* padding-left: 6px; */
   color: #3c40c6;
 }
 
@@ -1276,6 +1199,8 @@ a {
   padding-top: 50px;
   margin-bottom: 30px;
   padding-bottom: 20px;
+
+  padding-top: 0 !important;
   margin-top: 0 !important;
 }
 
@@ -1298,12 +1223,6 @@ a {
 .outer-page-content-container-big-large-withoutstyle label {
   font-size: 15px;
   font-weight: 500 !important;
-  /* max-width: 95% !important; */
-}
-
-.outer-page-content-container-big-large-withoutstyle label {
-  font-size: 15px;
-  font-weight: 500 !important;
 }
 
 .outer-page-content-container {
@@ -1317,21 +1236,15 @@ a {
   margin-left: 0;
   max-width: 99% !important;
   /* max-width: 85% !important; */
-  margin-left: 0;
-  max-width: 99% !important;
-  /* max-width: 85% !important; */
 }
 
 .outer-page-content-container-ForTabs {
   min-height: 0px;
   /* box-shadow: 0 5px 10px rgb(0 0 0 / 5%), 0 15px 10px rgb(0 0 0 / 5%); */
-  /* box-shadow: 0 5px 10px rgb(0 0 0 / 5%), 0 15px 10px rgb(0 0 0 / 5%); */
   margin-bottom: 0px;
   padding: 0px;
   border-radius: 7px;
   margin-top: -50px;
-  max-width: 99% !important;
-  /* max-width: 85% !important; */
   max-width: 99% !important;
   /* max-width: 85% !important; */
 }
@@ -1346,8 +1259,6 @@ a {
   margin-top: -50px;
   max-width: 99% !important;
   /* max-width: 85% !important; */
-  max-width: 99% !important;
-  /* max-width: 85% !important; */
 }
 
 .outer-page-content-container-big-large {
@@ -1358,8 +1269,6 @@ a {
   padding: 10px;
   border-radius: 7px;
   margin-top: -50px;
-  max-width: 100% !important;
-  /* max-width: 85% !important; */
   max-width: 100% !important;
   /* max-width: 85% !important; */
 }
@@ -1386,17 +1295,6 @@ a {
   padding: 10px;
   border-radius: 5px;
   margin-top: -65px;
-}
-
-.table > thead {
-  vertical-align: bottom;
-  background: #eaeffd;
-  font-size: 14px;
-  text-align: center;
-  border-bottom: 0px;
-  color: var(--blue);
-  margin-top: 10px;
-  margin-bottom: 10px;
 }
 
 .table > thead {
@@ -1506,20 +1404,6 @@ a {
   font-size: 30px;
   margin-bottom: 5px;
 }
-.react-tabs__tab--selected {
-  color: var(--white) !important;
-  background-color: var(--blue) !important;
-  border-color: var(--light-gray);
-  border-radius: 0px !important;
-}
-
-.tabicon {
-  display: block;
-  text-align: center;
-  margin: 0 auto;
-  font-size: 30px;
-  margin-bottom: 5px;
-}
 
 .tabiconagre {
   display: block;
@@ -1529,8 +1413,6 @@ a {
 }
 
 .top-button-strip {
-  background: #fff3cd !important;
-  /* background: var(--blue); */
   background: #fff3cd !important;
   /* background: var(--blue); */
   padding: 10px;
@@ -1844,8 +1726,6 @@ a {
   text-align: center;
   background: #fff3cd;
   /* background: #e5ebff; */
-  background: #fff3cd;
-  /* background: #e5ebff; */
   border-radius: 15px;
   padding-right: 10px;
   font-weight: bold;
@@ -2019,7 +1899,7 @@ a {
   font-family: var(--titles-serif-font);
 }
 
-.inner-herbpage-service-title3 h1:before {
+.inner-herbpage-service-title3 h1:befo {
   background-color: #e7a774;
   border-radius: 0.25rem;
   content: "";
@@ -2090,9 +1970,7 @@ iframe {
 }
 
 /* ============================================= */
-/* ============================================= */
 .img-box {
-  /* margin: auto; */
   /* margin: auto; */
   padding: 60px 40px;
   border-right: 1px solid #dee2e6;
@@ -2173,7 +2051,7 @@ iframe {
 }
 
 .secondPopup.modal {
-  /* z-index: 9999 !important; */
+  z-index: 9999 !important;
   --bs-backdrop-zindex: 1050;
   --bs-backdrop-bg: #000;
   --bs-backdrop-opacity: 0.5;
@@ -2201,7 +2079,7 @@ aside {
   height: 100vh;
   z-index: 99;
   /* background: #444b55 !important; */
-  /* height: 100%; */
+  height: 100%;
 }
 
 main {

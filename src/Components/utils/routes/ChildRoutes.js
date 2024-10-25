@@ -34,6 +34,7 @@ import ItemSixBileteralIssuesMaster from '../../../Services/MasterServices/ItemS
 import ContextOfItemsReport from '../../../Services/Reports/ContextOfItemsReport'
 import Item7Report from '../../../Services/Reports/Item7Report'
 import Item1Report from '../../../Services/Reports/Item1Report'
+import ItemSevenEducatInstitMaster from '../../../Services/MasterServices/ItemSevenEducatInstitMaster'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -55,6 +56,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/UpdateCsOfficerDetailsMaster"><UpdateCsOfficerDetailsMaster /></Route>
             <Route path="/CsOfficePsAndItemsMapping"><CsOfficePsAndItemsMapping /></Route>
             <Route path="/ItemSixBileteralIssuesMaster"><ItemSixBileteralIssuesMaster /></Route>
+            <Route path="/ItemSevenEducatInstitMaster"><ItemSevenEducatInstitMaster /></Route>
 
 
             <Route path="/DownloadFiles"><DownloadFiles /></Route>
