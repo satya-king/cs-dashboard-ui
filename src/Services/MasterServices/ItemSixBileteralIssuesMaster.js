@@ -12,11 +12,12 @@ import REGTable from '../Tables/RegularTable';
 const ItemSixBileteralIssuesMaster = (props) => {
     const [bileteralIssuesList, setBileteralIssuesList] = useState([]);
     const [showModal, setshowModal] = useState(false);
+    const [csTxIdData, setCsTxnId] = useState("");
     const [deptListForItemSixMst, setDeptListForItemSixMst] = useState([])
 
     const [initialValues, setInitialValues] = useState({
         isEdit: false,
-        dept: '',
+        deptId: '',
         summary: '',
         issue: '',
         nextSteps: '',
@@ -34,8 +35,8 @@ const ItemSixBileteralIssuesMaster = (props) => {
             id: "Department",
             Header: () => <div style={{ textAlign: "center" }}>Department</div>,
             Footer: '',
-            accessor: (originalRow, index) => originalRow?.dept,
-            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
+            accessor: (originalRow, index) => originalRow?.deptId,
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{getDeptNameById(value)}</div>)
         },
         {
             id: "Issue",
@@ -66,9 +67,12 @@ const ItemSixBileteralIssuesMaster = (props) => {
             accessor: (originalRow, index) =>
                 <div style={{ textAlign: "center" }}>
 
-                    <EDIT_ICON size="20" className="text-primary" onClick={() => { onEditClick(originalRow) }} />
+                    <EDIT_ICON size="20" className="text-primary" onClick={() => { onEditClick(originalRow) 
+                        setCsTxnId(originalRow?.csTxnId)
+                        console.log("Alli++++++++++++++++++++===",originalRow?.csTxnId)
+                    }} />
                     <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON size="20" className="text-danger" /></>} confirm={() => {
-                        onClickDeleteData(originalRow?.slNo)
+                        onClickDeleteData(originalRow?.csTxnId)
 
 
                     }} />
@@ -79,15 +83,18 @@ const ItemSixBileteralIssuesMaster = (props) => {
     ]
 
     const getBileteralIssuesList = () => {
-        masterService.getBileteralIssuesList().then(res => {
+        masterService.getBileratalIssuesItemSixMst().then(res => {
             setBileteralIssuesList(res?.data)
         })
     }
 
     const getDeptListForItemSixMst = () => {
-        masterService.getDeptListForItemSixMst().then(res => {
+        masterService.getDeptListMaster().then(res => {
             setDeptListForItemSixMst(res?.data)
         })
+    }
+    const getDeptNameById = (id) => {
+        return deptListForItemSixMst?.filter(x =>  x?.deptId == id)[0]?.descriptionLong || 0
     }
     useEffect(() => {
         getBileteralIssuesList();
@@ -96,7 +103,8 @@ const ItemSixBileteralIssuesMaster = (props) => {
 
     const OnClickSave = (values) => {
         if (values?.isEdit) {
-            masterService.updateBileratalIssuesItemSixMst(values?.slNo, values).then(res => {
+            console.log("AlliEdit-----------------",csTxIdData)
+            masterService.updateBileratalIssuesItemSixMst(csTxIdData, values).then(res => {
                 if (res?.data?.status === 'success') {
                     showNotification('success', res?.data?.message)
                     getBileteralIssuesList();
@@ -125,7 +133,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
     const onClickAdd = () => {
         setInitialValues({
             ...initialValues,
-            dept: '',
+            deptId: '',
             summary: '',
             issue: '',
             nextSteps: '',
@@ -138,7 +146,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
     const onEditClick = (originalRow) => {
         setInitialValues({
             ...initialValues,
-            dept: originalRow?.dept,
+            deptId: originalRow?.deptId,
             summary: originalRow?.summary,
             issue: originalRow?.issue,
             nextSteps: originalRow?.nextSteps,
@@ -148,8 +156,8 @@ const ItemSixBileteralIssuesMaster = (props) => {
         setshowModal(true)
     }
 
-    const onClickDeleteData = (slNo) => {
-        masterService.DeleteServiceMaster(slNo).then(res => {
+    const onClickDeleteData = (csTxId) => {
+        masterService.deleteBileratalIssuesItemSixMst(csTxId).then(res => {
             if (res?.data?.status === 'success') {
                 showNotification("success", res.data.message)
                 getBileteralIssuesList();
@@ -164,7 +172,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
         <>
             <div>
                 <FormHeader formHeading=""></FormHeader>
-                <Container className='outer-page-content-container-big-large-withoutstyle'>
+                <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
                     <Row className='mb-4'>
                         <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
                             <div className="inner-herbpage-service-title-menu m-0">
@@ -176,8 +184,8 @@ const ItemSixBileteralIssuesMaster = (props) => {
                 <Container className="outer-page-content-container-big-large">
                     <StickyRowTopStrip />
                     <Row className="m-2 mb-2">
-                     
-                        <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} style={{ textAlign: 'right' }} >
+
+                        <Col xs={12} sm={12} md={4} lg={12} xl={12} xxl={12} style={{ textAlign: 'right' }} >
                             <Button size='sm' variant="primary" onClick={() => {
                                 onClickAdd()
                             }}> <BiPlusCircle />Add </Button>&nbsp;
@@ -209,7 +217,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                     enableReinitialize={true}
                                     validationSchema={
                                         Yup.object().shape({
-                                            dept: Yup.number().nullable().required("Required"),
+                                            deptId: Yup.number().nullable().required("Required"),
                                             issue: Yup.string().nullable().required("Required"),
                                             summary: Yup.string().nullable().required('Required'),
                                             nextSteps: Yup.string().nullable().required("Required"),
@@ -225,8 +233,8 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                         >
                                             <Row className='m-3'>
                                                 <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                    <label htmlFor="dept">Department: <span className="text-danger">*</span></label>
-                                                    <Field name="dept">
+                                                    <label htmlFor="deptId"><b>Department:</b> <span className="text-danger">*</span></label>
+                                                    <Field name="deptId">
                                                         {({ field, form }) => (
                                                             <Form.Select
                                                                 {...field}
@@ -237,15 +245,16 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                                             >
                                                                 <option value="">Select</option>
                                                                 {deptListForItemSixMst?.map((option, i) => (
-                                                                    <option key={i} value={option?.dept}>{option?.psName}</option>
+                                                                    <option key={i} value={option?.deptId}>{option?.descriptionLong}</option>
                                                                 ))}
                                                             </Form.Select>
                                                         )}
                                                     </Field>
-                                                    {touched.dept && errors.dept && <small className="text-danger form-text">{errors.dept}</small>}
+                                                    {touched.deptId && errors.deptId && <small className="text-danger form-text">{errors.deptId}</small>}
 
                                                 </Col>
-
+                                            </Row>
+                                            <Row className='m-3'>
                                                 <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                                     <label><b>Issue{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.issue)} :</b><span className="text-danger">*</span></label>
                                                     <Field as="textarea" name="issue" value={values?.issue}
@@ -253,6 +262,8 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                                     {touched.issue && errors.issue && <small className="text-danger form-text">
                                                         {errors.issue}</small>}
                                                 </Col>
+                                            </Row>
+                                            <Row className='m-3'>
                                                 <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                                     <label><b>Summary{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.summary)} :</b><span className="text-danger">*</span></label>
                                                     <Field as="textarea" name="summary" value={values?.summary}
@@ -260,6 +271,8 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                                     {touched.summary && errors.summary && <small className="text-danger form-text">
                                                         {errors.summary}</small>}
                                                 </Col>
+                                            </Row>
+                                            <Row className='m-3'>
                                                 <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                                     <label><b>Next Steps{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.nextSteps)} :</b><span className="text-danger">*</span></label>
                                                     <Field as="textarea" name="nextSteps" value={values?.nextSteps}
@@ -267,8 +280,6 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                                     {touched.nextSteps && errors.nextSteps && <small className="text-danger form-text">
                                                         {errors.nextSteps}</small>}
                                                 </Col>
-
-
                                             </Row>
 
 
