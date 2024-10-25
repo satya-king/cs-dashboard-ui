@@ -165,11 +165,9 @@ const ItemSixBileteralIssuesMaster = (props) => {
                         setCsTxnId(originalRow?.csTxnId)
                         console.log("Alli++++++++++++++++++++===",originalRow?.csTxnId)
                     }} />
-                    <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON size="20" className="text-danger" /></>} confirm={() => {
+                    {/* <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON size="20" className="text-danger" /></>} confirm={() => {
                         onClickDeleteData(originalRow?.csTxnId)
-
-
-                    }} />
+                    }} /> */}
 
                 </div>,
             button: true,
