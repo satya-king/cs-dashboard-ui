@@ -23,6 +23,7 @@ const EarlierProgramsMaster = (props) => {
     const [departments, setDepartments] = useState([]);
     const [deptFilters, setDeptFilters] = useState('')
     const [filteredData, setFilteredData] = useState([]);
+    const [dept, setDept] = useState('all');
 
     const deptCode = localStorage.getItem("deptCode")
 
@@ -115,8 +116,16 @@ const EarlierProgramsMaster = (props) => {
             Header: 'e-File No',
             accessor: 'efileNo',
             Cell: ({ value }) => <div style={{ textAlign: 'center' }}>{value === "" ? "-" : value}</div>
-        }
-        ,
+        },
+        {
+            Header: 'Department',
+            accessor: 'deptId',
+            Cell: ({ cell: { value } }) => (< div className="">
+                <b>
+                    {departments?.filter(x => x.deptId == value)[0]?.descriptionLong || "-"}
+                </b>
+            </div>),
+        },
         {
             Header: 'Weather Review is Completed',
             accessor: 'status',
@@ -170,11 +179,39 @@ const EarlierProgramsMaster = (props) => {
         }
     }
 
+    const getFilters = (data) => {
+        let departmentFilters = [];
+        data.map(x => {
+            if (!departmentFilters.includes(x?.deptId))
+                departmentFilters.push(x?.deptId)
+        })
+        setDeptFilters(departmentFilters)
+    }
+    const sortData = (dept) => {
+        if (dept == 'all') {
+            setFilteredData(earlierData)
+        } else {
+            setFilteredData(earlierData?.filter(x => x.deptId == dept))
+        }
+    }
+
+    const sortDataLoaded = (dept, data) => {
+        if (dept == 'all') {
+            setFilteredData(data)
+        } else {
+            setFilteredData(data?.filter(x => x.deptId == dept))
+        }
+    }
+
     const getEarlierData = () => {
         masterService.getEarlierMstData().then((res) => {
             setEarlierData(res?.data);
             console.log('getdata', res?.data);
-
+            getFilters(res?.data)
+            if (deptCode == 0)
+                sortDataLoaded(dept, res?.data)
+            else
+                sortDataLoaded(deptCode, res?.data)
         });
     };
     const getEarlyMaxIdId = () => {
@@ -308,14 +345,38 @@ const EarlierProgramsMaster = (props) => {
                 <StickyRowTopStrip />
                 {/* for select boxes */}
                 <Row className="m-2 mb-2">
-                    <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6}> </Col>
+                    <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6}>
+                        <Col xs={12} sm={12} md={10} lg={10} xl={10} xxl={10}>
+                            <label class="fw-bold" htmlFor="filter2"> Department: </label>
+                            <select
+                                className="form-control"
+                                name='filter2'
+                                onChange={e => {
+                                    sortData(e.target.value)
+                                    setDept(e.target.value);
+                                }}
+                                disabled={departments.length == 1}
+                            >
+                                {departments.length == 1 ? <><option value='all'>{departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option></> : <><option value='all'>ALL</option></>}
+                                {
+                                    departments.filter(x => deptFilters.includes(x?.deptId)).map(x => <>
+                                        <option value={x?.deptId}>{x?.descriptionLong}</option>
+                                    </>)
+                                }
+                            </select>
+                        </Col>
+                    </Col>
                     <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} className='d-flex justify-content-end'>
-                        <button onClick={() => { onAddClick() }} className='btn btn-warning'>
-                            <BsFillPlusCircleFill className='me-2 fs-6' />Add Program
-                        </button>
-                        {/* <Button size='sm' variant="primary" onClick={() => {
-                            onAddClick()
-                        }}> <BsFillPlusCircleFill className='me-2 fs-6' />&nbsp;Add Program</Button>&nbsp; */}
+                        {
+                            (deptCode == 0) && <>
+                                <button onClick={() => { onAddClick() }} className='btn btn-warning'>
+                                    <BsFillPlusCircleFill className='me-2 fs-6' />Add Program
+                                </button>
+                                {/* <Button size='sm' variant="primary" onClick={() => {
+                                onAddClick()
+                                }}> <BsFillPlusCircleFill className='me-2 fs-6' />&nbsp;Add Program</Button>&nbsp; */}
+                            </>
+                        }
                     </Col>
                 </Row>
 
@@ -324,7 +385,7 @@ const EarlierProgramsMaster = (props) => {
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                         <REGTable
                             columns={columns}
-                            data={earlierData}
+                            data={filteredData}
                         //pagination={true}
                         //paginationPerPage="10"
                         //persistTableHead={true}
@@ -423,6 +484,7 @@ const EarlierProgramsMaster = (props) => {
 
                                                                 handleChange(e)
                                                             }}
+                                                            disabled={departments.length == 1}
                                                         >
                                                             <option value="">Select</option>
                                                             {departments?.map((option, i) => (

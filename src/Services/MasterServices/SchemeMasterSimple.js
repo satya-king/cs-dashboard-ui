@@ -42,7 +42,7 @@ const SchemeMasterSimple = (props) => {
         })
     }
     const getUpdatedHistoryDetails = (csTxnId, heading) => {
-        masterService.getUpdatedHistoryDetails(csTxnId).then(res => {
+        masterService.getUpdatedHistoryDetails(csTxnId, 2).then(res => {
             setUpdateHistoryData(res?.data)
             setModalHeading(heading)
         })
@@ -346,20 +346,11 @@ const SchemeMasterSimple = (props) => {
     ];
 
     const getFilters = (data) => {
-        // let schemes = [];
-        // data.map(x => {
-        //     if (!schemes.includes(x?.itemId))
-        //         schemes.push(x?.itemId)
-        // })
-        // console.log("xyz", schemes);
-        // setFilters(schemes)
-
         let departmentFilters = [];
         data.map(x => {
             if (!departmentFilters.includes(x?.deptId))
                 departmentFilters.push(x?.deptId)
         })
-        // console.log("xyz", departmentFilters);
         setDeptFilters(departmentFilters)
     }
 

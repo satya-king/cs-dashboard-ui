@@ -243,8 +243,8 @@ class masterService {
     return axiosLoaderServices.delete(DELETE_ANNEXURE_MST + id);
   }
 
-  getUpdatedHistoryDetails(csTxnId) {
-    return axiosLoaderServices.get(GET_UPDATED_HISTORY, { params: { csTxnId: csTxnId } });
+  getUpdatedHistoryDetails(csTxnId, activity) {
+    return axiosLoaderServices.get(GET_UPDATED_HISTORY, { params: { csTxnId: csTxnId, activity: activity } });
   }
 
   getDeptListMaster() {
