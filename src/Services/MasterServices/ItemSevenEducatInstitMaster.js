@@ -229,7 +229,7 @@ const ItemSevenEducatInstitMaster = (props) => {
                     <Row className='mb-4'>
                         <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
                             <div className="inner-herbpage-service-title-menu m-0">
-                                <h1 className=''>Follow up on AP Reorganisation Act - Schedule 13 With Government India Master</h1>
+                                <h1 className=''>AP Reorg Act on Educational Institutions & Infrastructure Projects Master</h1>
                             </div>
                         </Col>
                     </Row>
