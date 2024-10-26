@@ -36,6 +36,7 @@ import Item7Report from '../../../Services/Reports/Item7Report'
 import Item1Report from '../../../Services/Reports/Item1Report'
 import ItemSevenEducatInstitMaster from '../../../Services/MasterServices/ItemSevenEducatInstitMaster'
 import ItemFivePostsVisitsOfHcm from '../../../Services/MasterServices/ItemFivePostsVisitsOfHcm'
+import VisionMaster from '../../../Services/MasterServices/VisionMaster'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -89,6 +90,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/SupersetDashboard"><SupersetDashboard /></Route>
             <Route path="/EarlierProgramsMaster"><EarlierProgramsMaster /></Route>
             <Route path="/ItemFivePostsVisitsOfHcm"><ItemFivePostsVisitsOfHcm /></Route>
+            <Route path="/VisionMaster"><VisionMaster /></Route>
 
             {/* Reports */}
             <Route path="/PSWiseReport"><PSWiseReport /></Route>
