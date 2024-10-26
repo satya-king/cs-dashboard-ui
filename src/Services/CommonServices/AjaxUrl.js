@@ -199,6 +199,12 @@ export const GET_SCHEME_3_DETAILSA = API_URL + "/get3SchemeDetailsByStatus"
 export const KEY_CLOCK_CREATE_USER = API_URL + '/auth/createUser'
 export const KEY_CLOCK_RESET_PASSWORD = API_URL + '/auth/resetUserPassword'
 export const SAVE_FORGET_PASSWORD_VERIFICATION = API_URL + '/auth/generateOTP'
+///item 5
+export const SAVE_ITEM_FIVE_MST = API_URL + '/saveActivity5Mst'
+export const UPDATE_ITEM_FIVE_MST = API_URL + '/updateActivity5Mst/'
+export const DELETE_ITEM_FIVE_MST = API_URL + '/deleteActivity5Mst/'
+export const GET_ITEM_FIVE_MAX_ID = API_URL + '/getActivity5MaxIdMst'
+export const GET_ITEM_FIVE_MST_DATA = API_URL + '/getActivity5Mst'
 
 
 ///Item 7
