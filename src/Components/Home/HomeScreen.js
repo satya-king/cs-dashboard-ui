@@ -23,7 +23,7 @@ const HomeScreen = (children) => {
                     <Row className='mb-4'>
                         <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
                             <div className="inner-herbpage-service-title-menu m-0">
-                                <h1 className=''>Welcome</h1>
+                                <h1 className=''>Home</h1>
                             </div>
                         </Col>
                     </Row>
@@ -36,7 +36,7 @@ const HomeScreen = (children) => {
                     <SupersetDashboard /> :
                     <Container className="outer-page-content-container-big-large ">
                         <Row className="mt-5">
-                            <h1 style={{ textAlign: 'center', fontfamily: 'Moulpali, sans-serif', lineHeight: '1.6' }}>
+                            <h1 className="noto-serif-ahom-regular" style={{}}>
                                 Welcome <br />to<br /> Chief Secretary - Review Reports
                             </h1>
                         </Row>
