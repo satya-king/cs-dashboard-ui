@@ -1996,6 +1996,13 @@ iframe {
   /* min-height: 160px; */
 }
 
+.naya-all:hover {
+  /* background: #f0f0f0; Slightly darker background on hover */
+  box-shadow: 0 0 20px #00000050; /* Increase shadow intensity */
+  transform: scale(1.03); /* Slightly enlarge the element */
+  transition: all 0.3s ease; /* Smooth transition effect */
+}
+
 .naya-all .naya-icon {
   height: 70px;
   width: 70px;

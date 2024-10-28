@@ -11,7 +11,7 @@ import { BACK_ICON, HOME_ICON } from '../../Services/CommonServices/commonFuncti
 // import { LOGIN_DASHBOARD_URL } from './URL/UIURLS';
 import { LOGIN_DASHBOARD_URL } from '../../Components/utils/URL/UIURLS';
 import { Button } from 'react-bootstrap';
-import { GrServices } from 'react-icons/gr';
+import { GrDocumentText, GrServices } from 'react-icons/gr';
 
 
 
@@ -81,9 +81,9 @@ const MenuForFinalChilds = ({ homeScreen }) => {
                                 //         </div>
                                 //     </div>
                                 // </Col>
-                                <Col xs={12} sm={6} md={3} lg={3} xl={3} xxl={3}>
+                                <Col xs={12} sm={6} md={3} lg={3} xl={3} xxl={3} className='mb-3'>
                                     <div className='naya-all' onClick={() => onClickTile(item?.serviceUrl)}>
-                                        <div className='naya-icon'><GrServices className='' /></div>
+                                        <div className='naya-icon'><GrDocumentText /></div>
                                         <div className='naya-card'>
                                             <h3>{item?.serviceName}</h3>
                                         </div>

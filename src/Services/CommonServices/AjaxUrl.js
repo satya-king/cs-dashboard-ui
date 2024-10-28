@@ -112,20 +112,25 @@ export const SCHEME_COMBINED_PDF = API_URL + "/getItemPdf"
 export const GET_SCHEME_MST = API_URL + '/getNewSchemeMst'
 export const SAVE_SCHEME_MST = API_URL + '/saveNewSchemeMst'
 export const SAVE_EARLIER_MST = API_URL + '/saveActivity3Mst'
+export const SAVE_VISION_MST = API_URL + '/saveItemOneVisionMaster'
 export const SAVE_ANNEXURE_MST = API_URL + '/saveActivity4Mst'
 export const UPDATE_ANNEXURE_MST = API_URL + '/updateActivity4Mst/'
 export const UPDATE_SCHEME_MST = API_URL + '/updateNewSchemeMst/'
 export const UPDATE_EARLIER_MST = API_URL + '/updateActivity3Mst/'
+export const UPDATE_VISION_MST = API_URL + '/updateItemOneVisionMaster/'
 export const DELETE_SCHEME_MST = API_URL + '/deleteNewSchemeMst/'
 export const DELETE_EARLIER_MST = API_URL + '/deleteActivity3Mst/'
 export const DELETE_ANNEXURE_MST = API_URL + '/deleteActivity4Mst/'
 export const GET_SCHEME_MAX_ID = API_URL + '/getMaxSchemeId'
 export const GET_EARLIER_MAX_ID = API_URL + '/getActivity3MaxIdMst'
+export const GET_VISION_MAX_ID = API_URL + '/getMaxCsTxnId'
 export const GET_ANNEXURE_MAX_ID = API_URL + '/getActivity4MaxIdMst'
 export const GET_UPDATED_HISTORY = API_URL + '/getUpdatedHistory'
 
 export const GET_PDF_SCHEME_ITEMS = API_URL + '/getPdfSchemeItems'
 export const GET_EARLIER_MST_DATA = API_URL + '/getActivity3Mst'
+export const GET_VISIONALL_MST_DATA = API_URL + '/getMainItemOneTableVisionMaster'
+export const GET_VISION_MST_DATA = API_URL + '/getItemOneVisionMaster'
 export const GET_ANNEXURE_MST_DATA = API_URL + '/getActivity4Mst'
 export const GET_DEPTLIST_MST = API_URL + "/deptList";
 export const GET_ANEXLIST_MST = API_URL + "/annexList";
@@ -176,9 +181,18 @@ export const GET_SCHEME_5_DETAILS = API_URL + "/get5SchemeDetailsByStatus"
 export const GET_BI_LITERAL_ISSUES_LIST = API_URL + "/getBileteralIssuesList"
 
 //Follow-up action on Bilateral Issues with Telangana Master
-export const GET_DEPT_LIST_FOR_ITEM_SIX_MST = API_URL + "/getDeptListForItemSixMst"
+export const GET_BILETERAL_ISSUES_ITEM_SIX_MST = API_URL + "/getBileteralIssuesItemSixMst"
 export const SAVE_BILETERAL_ISSUES_ITEM_SIX_MST = API_URL + "/saveBileteralIssuesItemSixMst"
-export const UPDATE_BILETERAL_ISSUES_ITEM_SIX_MST = API_URL + "/updateBileteralIssuesItemSixMst"
+export const UPDATE_BILETERAL_ISSUES_ITEM_SIX_MST = API_URL + "/updateBileratalIssuesItemSixMst/"
+export const DELETE_BILETERAL_ISSUES_ITEM_SIX_MST = API_URL + "/deleteBileratalIssuesItemSixMst/"
+
+
+//Item Seven  Master  (Educational Institutes)
+export const GET_STATUS_BY_ITEM_SEVEN_MST = API_URL + "/getStatusMstByItemIdSeven"
+export const GET_EDUCATIONAL_INSTITUTES_ITEM_SEVEN_MST = API_URL + "/getEducationalInstitItemSevenMst"
+export const SAVE_EDUCATIONAL_INSTITUTES_ITEM_SEVEN_MST = API_URL + "/saveEducationalInstitItemSevenMst"
+export const UPDATE_EDUCATIONAL_INSTITUTES_ITEM_SEVEN_MST = API_URL + "/updateEducationalInstitItemSevenMst/"
+export const DELETE_EDUCATIONAL_INSTITUTES_ITEM_SEVEN_MST = API_URL + "/deleteEducationalInstitItemSevenMst/"
 
 // Example Report
 
@@ -190,6 +204,12 @@ export const GET_SCHEME_3_DETAILSA = API_URL + "/get3SchemeDetailsByStatus"
 export const KEY_CLOCK_CREATE_USER = API_URL + '/auth/createUser'
 export const KEY_CLOCK_RESET_PASSWORD = API_URL + '/auth/resetUserPassword'
 export const SAVE_FORGET_PASSWORD_VERIFICATION = API_URL + '/auth/generateOTP'
+///item 5
+export const SAVE_ITEM_FIVE_MST = API_URL + '/saveActivity5Mst'
+export const UPDATE_ITEM_FIVE_MST = API_URL + '/updateActivity5Mst/'
+export const DELETE_ITEM_FIVE_MST = API_URL + '/deleteActivity5Mst/'
+export const GET_ITEM_FIVE_MAX_ID = API_URL + '/getActivity5MaxIdMst'
+export const GET_ITEM_FIVE_MST_DATA = API_URL + '/getActivity5Mst'
 
 
 ///Item 7

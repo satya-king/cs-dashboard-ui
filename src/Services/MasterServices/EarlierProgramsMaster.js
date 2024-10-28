@@ -1,16 +1,17 @@
 import { DatePicker } from 'antd';
 import { Field, Formik } from 'formik';
 import React, { useEffect, useState } from 'react';
-import { Button, Col, Container, Form, Modal, Row } from "react-bootstrap";
+import { Button, Col, Container, Form, Modal, OverlayTrigger, Row, Tooltip } from "react-bootstrap";
 import { BiPlusCircle } from 'react-icons/bi';
 import * as Yup from 'yup';
 import FormHeader from '../../Components/Header/FormHeader';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 import ConfirmationModal from '../CommonServices/ConfirmationDialog';
-import { dateFormatStringWithoutTimeStamp, DETAILS_OF_WORK_LENGTH, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, REMOVE_ICON, showNotification } from '../CommonServices/commonFunctions';
+import { dateFormatStringWithoutTimeStamp, DETAILS_OF_WORK_LENGTH, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, REMOVE_ICON, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
 import masterService from '../CommonServices/masterService';
 import REGTable from '../Tables/RegularTable';
 import { BsFillPlusCircleFill } from 'react-icons/bs';
+import { MdClose } from 'react-icons/md';
 
 
 const EarlierProgramsMaster = (props) => {
@@ -23,6 +24,100 @@ const EarlierProgramsMaster = (props) => {
     const [departments, setDepartments] = useState([]);
     const [deptFilters, setDeptFilters] = useState('')
     const [filteredData, setFilteredData] = useState([]);
+    const [dept, setDept] = useState('all');
+    const [updateHistoryModal, setUpdateHistoryModal] = useState(false);
+    const [updateHistoryData, setUpdateHistoryData] = useState([]);
+    const [modalHeading, setModalHeading] = useState('');
+    const getUpdatedHistoryDetails = (csTxnId, heading) => {
+        masterService.getUpdatedHistoryDetails(csTxnId, 3).then(res => {
+            setUpdateHistoryData(res?.data)
+            setModalHeading(heading)
+        })
+    }
+
+    const updateHistoryColumns = [
+        {
+            id: "S.No",
+            Header: () => <div style={{ textAlign: "center" }}>S.No</div>,
+
+            Footer: "",
+            accessor: (originalRow, index) => index + 1,
+            Cell: ({ cell: { value } }) => (
+                <div style={{ textAlign: "center" }}>{value}</div>
+            ),
+        },
+        {
+            Header: 'Updated On',
+            accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) || "-",
+            Cell: ({ cell: { value } }) => (< div className="text-center">{value}</div>),
+        },
+        {
+            Header: 'Justification',
+            accessor: 'actionTaken',
+            width: 180,
+            Cell: ({ cell: { value } }) => {
+                const words = value ? value?.split(' ') : [];
+                const shortDescription = words?.slice(0, 2).join(' ');
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+
+                return (
+                    <OverlayTrigger
+                        placement="right"
+                        width='10rem'
+                        overlay={
+                            <Tooltip id={`tooltip-${value}`}>
+                                {value}
+                            </Tooltip>
+                        }
+                    >
+                        <div className="d-flex align-items-center">
+                            {displayDescription || '-'}
+                        </div>
+                    </OverlayTrigger>
+                );
+            },
+        },
+        // {
+        //     Header: 'Remarks',
+        //     accessor: 'remarks',
+        //     width: 180,
+        //     Cell: ({ cell: { value } }) => {
+        //         const words = value ? value?.split(' ') : [];
+        //         const shortDescription = words?.slice(0, 2).join(' ');
+        //         const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+
+        //         return (
+        //             <OverlayTrigger
+        //                 placement="right"
+        //                 width='10rem'
+        //                 overlay={
+        //                     <Tooltip id={`tooltip-${value}`}>
+        //                         {value}
+        //                     </Tooltip>
+        //                 }
+        //             >
+        //                 <div className="d-flex align-items-center">
+        //                     {displayDescription || '-'}
+        //                 </div>
+        //             </OverlayTrigger>
+        //         );
+        //     },
+        // },
+        {
+            Header: 'Weather Action is Completed',
+            accessor: 'status',
+            Cell: ({ cell: { value } }) => (< div className="">
+                <b>
+                    {value == 0 ? "Not Started" : value == 1 ? "Work in progress" : value == 9 ? "Completed" : value}
+                </b>
+            </div>),
+        },
+        // {
+        //     Header: 'e-File No',
+        //     accessor: 'efileNo',
+        //     Cell: ({ value }) => <div style={{ textAlign: 'center' }}>{value === "" ? "-" : value}</div>
+        // },
+    ];
 
     const deptCode = localStorage.getItem("deptCode")
 
@@ -115,8 +210,16 @@ const EarlierProgramsMaster = (props) => {
             Header: 'e-File No',
             accessor: 'efileNo',
             Cell: ({ value }) => <div style={{ textAlign: 'center' }}>{value === "" ? "-" : value}</div>
-        }
-        ,
+        },
+        {
+            Header: 'Department',
+            accessor: 'deptId',
+            Cell: ({ cell: { value } }) => (< div className="">
+                <b>
+                    {departments?.filter(x => x.deptId == value)[0]?.descriptionLong || "-"}
+                </b>
+            </div>),
+        },
         {
             Header: 'Weather Review is Completed',
             accessor: 'status',
@@ -154,8 +257,24 @@ const EarlierProgramsMaster = (props) => {
             ),
             button: true,
         },
+        {
+            id: "View",
+            Header: () => <div style={{ textAlign: "center" }}>View</div>,
 
-
+            accessor: (originalRow, index) => (
+                <div style={{ textAlign: "center" }}>
+                    <VIEW_ICON
+                        size="20"
+                        className="text-primary"
+                        onClick={() => {
+                            getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
+                            setUpdateHistoryModal(true);
+                        }}
+                    />
+                </div>
+            ),
+            button: true,
+        },
     ]
 
     const getDeptListMaster = () => {
@@ -170,11 +289,40 @@ const EarlierProgramsMaster = (props) => {
         }
     }
 
+    const getFilters = (data) => {
+        let departmentFilters = [];
+        data.map(x => {
+            if (!departmentFilters.includes(x?.deptId))
+                departmentFilters.push(x?.deptId)
+        })
+        setDeptFilters(departmentFilters)
+    }
+    
+    const sortData = (dept) => {
+        if (dept == 'all') {
+            setFilteredData(earlierData)
+        } else {
+            setFilteredData(earlierData?.filter(x => x.deptId == dept))
+        }
+    }
+
+    const sortDataLoaded = (dept, data) => {
+        if (dept == 'all') {
+            setFilteredData(data)
+        } else {
+            setFilteredData(data?.filter(x => x.deptId == dept))
+        }
+    }
+
     const getEarlierData = () => {
         masterService.getEarlierMstData().then((res) => {
             setEarlierData(res?.data);
             console.log('getdata', res?.data);
-
+            getFilters(res?.data)
+            if (deptCode == 0)
+                sortDataLoaded(dept, res?.data)
+            else
+                sortDataLoaded(deptCode, res?.data)
         });
     };
     const getEarlyMaxIdId = () => {
@@ -308,14 +456,38 @@ const EarlierProgramsMaster = (props) => {
                 <StickyRowTopStrip />
                 {/* for select boxes */}
                 <Row className="m-2 mb-2">
-                    <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6}> </Col>
+                    <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6}>
+                        <Col xs={12} sm={12} md={10} lg={10} xl={10} xxl={10}>
+                            <label class="fw-bold" htmlFor="filter2"> Department: </label>
+                            <select
+                                className="form-control"
+                                name='filter2'
+                                onChange={e => {
+                                    sortData(e.target.value)
+                                    setDept(e.target.value);
+                                }}
+                                disabled={departments.length == 1}
+                            >
+                                {departments.length == 1 ? <><option value='all'>{departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option></> : <><option value='all'>ALL</option></>}
+                                {
+                                    departments.filter(x => deptFilters.includes(x?.deptId)).map(x => <>
+                                        <option value={x?.deptId}>{x?.descriptionLong}</option>
+                                    </>)
+                                }
+                            </select>
+                        </Col>
+                    </Col>
                     <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} className='d-flex justify-content-end'>
-                        <button onClick={() => { onAddClick() }} className='btn btn-warning'>
-                            <BsFillPlusCircleFill className='me-2 fs-6' />Add Program
-                        </button>
-                        {/* <Button size='sm' variant="primary" onClick={() => {
-                            onAddClick()
-                        }}> <BsFillPlusCircleFill className='me-2 fs-6' />&nbsp;Add Program</Button>&nbsp; */}
+                        {
+                            (deptCode == 0) && <>
+                                <button onClick={() => { onAddClick() }} className='btn btn-warning'>
+                                    <BsFillPlusCircleFill className='me-2 fs-6' />Add Program
+                                </button>
+                                {/* <Button size='sm' variant="primary" onClick={() => {
+                                onAddClick()
+                                }}> <BsFillPlusCircleFill className='me-2 fs-6' />&nbsp;Add Program</Button>&nbsp; */}
+                            </>
+                        }
                     </Col>
                 </Row>
 
@@ -324,7 +496,7 @@ const EarlierProgramsMaster = (props) => {
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                         <REGTable
                             columns={columns}
-                            data={earlierData}
+                            data={filteredData}
                         //pagination={true}
                         //paginationPerPage="10"
                         //persistTableHead={true}
@@ -423,6 +595,7 @@ const EarlierProgramsMaster = (props) => {
 
                                                                 handleChange(e)
                                                             }}
+                                                            disabled={departments.length == 1}
                                                         >
                                                             <option value="">Select</option>
                                                             {departments?.map((option, i) => (
@@ -698,6 +871,63 @@ const EarlierProgramsMaster = (props) => {
                                     </form>
                                 )}
                             </Formik>
+                        </Container>
+                    </Modal.Body>
+                </Modal>
+
+                <Modal
+                    size="xl"
+                    aria-labelledby="contained-modal-title-vcenter"
+                    centered
+                    show={updateHistoryModal}
+                >
+
+                    <Modal.Header>
+                        <Col xs={12} sm={12} md={11} lg={11} xl={11} xxl={11}>
+                            <Modal.Title>
+                                Change History
+                            </Modal.Title>
+                        </Col>
+                        <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} className='text-end'>
+                            <Button
+                                type="button"
+                                variant="secondary"
+                                onClick={() => {
+                                    setUpdateHistoryModal(false);
+                                }}
+                            >
+                                <MdClose />
+                            </Button>
+                        </Col>
+                    </Modal.Header>
+                    <Modal.Body>
+                        <Container className='outer-page-content-container-big-large-withoutstyle'>
+                            {
+                                updateHistoryData?.length > 0 ?
+                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                        <REGTable
+                                            columns={updateHistoryColumns}
+                                            data={updateHistoryData}
+                                            pagination={true}
+                                            paginationPerPage="10"
+                                            persistTableHead={true}
+                                        />
+                                    </Col>
+                                    :
+                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                        <h5 style={{ textAlign: 'center' }}>There is No History Available For Priority Subjects</h5>
+                                    </Col>}
+                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="my-3 text-end">
+                                <Button
+                                    type="button" size='sm'
+                                    variant="warning"
+                                    onClick={() => {
+                                        setUpdateHistoryModal(false);
+                                    }}
+                                >
+                                    Cancel
+                                </Button>
+                            </Col>
                         </Container>
                     </Modal.Body>
                 </Modal>

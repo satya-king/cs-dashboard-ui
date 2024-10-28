@@ -57,7 +57,7 @@
 }
 
 .menu-item {
-  background: #D9702B;
+  background: #d9702b;
   color: #fff;
 }
 
@@ -114,7 +114,6 @@
 }
 
 @keyframes scale-up-down {
-
   0%,
   100% {
     transform: scale(1);
@@ -152,10 +151,11 @@
   width: 30px;
   border-radius: 3px;
   border: 0px solid #cf9c02;
+  size: 10em;
 }
 
 .arrows-button {
-  background: #4EA53C !important;
+  background: #4ea53c !important;
   color: #fff !important;
   font-size: 20px !important;
 }

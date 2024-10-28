@@ -34,6 +34,9 @@ import ItemSixBileteralIssuesMaster from '../../../Services/MasterServices/ItemS
 import ContextOfItemsReport from '../../../Services/Reports/ContextOfItemsReport'
 import Item7Report from '../../../Services/Reports/Item7Report'
 import Item1Report from '../../../Services/Reports/Item1Report'
+import ItemSevenEducatInstitMaster from '../../../Services/MasterServices/ItemSevenEducatInstitMaster'
+import ItemFivePostsVisitsOfHcm from '../../../Services/MasterServices/ItemFivePostsVisitsOfHcm'
+import VisionMaster from '../../../Services/MasterServices/VisionMaster'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -55,6 +58,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/UpdateCsOfficerDetailsMaster"><UpdateCsOfficerDetailsMaster /></Route>
             <Route path="/CsOfficePsAndItemsMapping"><CsOfficePsAndItemsMapping /></Route>
             <Route path="/ItemSixBileteralIssuesMaster"><ItemSixBileteralIssuesMaster /></Route>
+            <Route path="/ItemSevenEducatInstitMaster"><ItemSevenEducatInstitMaster /></Route>
 
 
             <Route path="/DownloadFiles"><DownloadFiles /></Route>
@@ -74,8 +78,8 @@ const ChildRoutes = ({ AdminRoute }) => {
             {/* Scheme and Items */}
             <Route path="/SchemesItemMaster"><SchemesItemMaster /></Route>
             <Route path="/SchemeMaster"><SchemeMasterSimple /></Route>
-            <Route path="/WhitePapersMst">< WhitePapersMst/></Route>
-           
+            <Route path="/WhitePapersMst">< WhitePapersMst /></Route>
+
             <Route path="/SchemesPdf"><SchemesPdf /></Route>
 
             {/* Upload File at Department Login */}
@@ -85,6 +89,8 @@ const ChildRoutes = ({ AdminRoute }) => {
             {/* SUPER SET */}
             <Route path="/SupersetDashboard"><SupersetDashboard /></Route>
             <Route path="/EarlierProgramsMaster"><EarlierProgramsMaster /></Route>
+            <Route path="/ItemFivePostsVisitsOfHcm"><ItemFivePostsVisitsOfHcm /></Route>
+            <Route path="/VisionStatus"><VisionMaster /></Route>
 
             {/* Reports */}
             <Route path="/PSWiseReport"><PSWiseReport /></Route>
@@ -96,7 +102,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/ContextOfItemsReport"><ContextOfItemsReport /></Route>
             <Route path="/ItemSevenReport"><Item7Report /></Route>
             <Route path="/ItemOneReport"><Item1Report /></Route>
-            
+
         </>
     )
 }
