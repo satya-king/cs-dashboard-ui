@@ -52,7 +52,7 @@ const EarlierProgramsMaster = (props) => {
             Cell: ({ cell: { value } }) => (< div className="text-center">{value}</div>),
         },
         {
-            Header: 'Status of the Action Taken',
+            Header: 'Justification',
             accessor: 'actionTaken',
             width: 180,
             Cell: ({ cell: { value } }) => {
@@ -77,32 +77,32 @@ const EarlierProgramsMaster = (props) => {
                 );
             },
         },
-        {
-            Header: 'Remarks',
-            accessor: 'remarks',
-            width: 180,
-            Cell: ({ cell: { value } }) => {
-                const words = value ? value?.split(' ') : [];
-                const shortDescription = words?.slice(0, 2).join(' ');
-                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+        // {
+        //     Header: 'Remarks',
+        //     accessor: 'remarks',
+        //     width: 180,
+        //     Cell: ({ cell: { value } }) => {
+        //         const words = value ? value?.split(' ') : [];
+        //         const shortDescription = words?.slice(0, 2).join(' ');
+        //         const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
 
-                return (
-                    <OverlayTrigger
-                        placement="right"
-                        width='10rem'
-                        overlay={
-                            <Tooltip id={`tooltip-${value}`}>
-                                {value}
-                            </Tooltip>
-                        }
-                    >
-                        <div className="d-flex align-items-center">
-                            {displayDescription || '-'}
-                        </div>
-                    </OverlayTrigger>
-                );
-            },
-        },
+        //         return (
+        //             <OverlayTrigger
+        //                 placement="right"
+        //                 width='10rem'
+        //                 overlay={
+        //                     <Tooltip id={`tooltip-${value}`}>
+        //                         {value}
+        //                     </Tooltip>
+        //                 }
+        //             >
+        //                 <div className="d-flex align-items-center">
+        //                     {displayDescription || '-'}
+        //                 </div>
+        //             </OverlayTrigger>
+        //         );
+        //     },
+        // },
         {
             Header: 'Weather Action is Completed',
             accessor: 'status',
@@ -112,11 +112,11 @@ const EarlierProgramsMaster = (props) => {
                 </b>
             </div>),
         },
-        {
-            Header: 'e-File No',
-            accessor: 'efileNo',
-            Cell: ({ value }) => <div style={{ textAlign: 'center' }}>{value === "" ? "-" : value}</div>
-        },
+        // {
+        //     Header: 'e-File No',
+        //     accessor: 'efileNo',
+        //     Cell: ({ value }) => <div style={{ textAlign: 'center' }}>{value === "" ? "-" : value}</div>
+        // },
     ];
 
     const deptCode = localStorage.getItem("deptCode")

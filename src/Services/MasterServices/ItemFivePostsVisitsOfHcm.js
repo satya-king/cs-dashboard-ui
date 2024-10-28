@@ -114,11 +114,11 @@ function ItemFivePostsVisitsOfHcm() {
                 </b>
             </div>),
         },
-        {
-            Header: 'e-File No',
-            accessor: 'efileNo',
-            Cell: ({ value }) => <div style={{ textAlign: 'center' }}>{value === "" ? "-" : value}</div>
-        },
+        // {
+        //     Header: 'e-File No',
+        //     accessor: 'efileNo',
+        //     Cell: ({ value }) => <div style={{ textAlign: 'center' }}>{value === "" ? "-" : value}</div>
+        // },
     ];
 
     const deptCode = localStorage.getItem("deptCode")
@@ -548,7 +548,7 @@ function ItemFivePostsVisitsOfHcm() {
                         </select>
                     </Col>
                     <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} style={{ textAlign: 'left', marginTop: '1.5em' }} >
-                     
+
                     </Col>
                     {
                         deptCode == 0 &&
@@ -563,10 +563,21 @@ function ItemFivePostsVisitsOfHcm() {
 
                 <Row className="mt-2 ">
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='daitable'>
-                        <REGTable
-                            columns={columns}
-                            data={filteredData}
-                        />
+                        {
+                            (filteredData.length == 0) ? <>
+                                <Row>
+                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                        <h1 className='text-danger p-5' style={{ textAlign: "center" }}>No Data Found</h1>
+                                    </Col>
+                                </Row>
+                            </> :
+                                <>
+                                    <REGTable
+                                        columns={columns}
+                                        data={filteredData}
+                                    />
+                                </>
+                        }
                     </Col>
                 </Row>
                 <Modal
@@ -779,7 +790,7 @@ function ItemFivePostsVisitsOfHcm() {
                     }}
                 />
 
-<Modal
+                <Modal
                     size="xl"
                     aria-labelledby="contained-modal-title-vcenter"
                     centered
