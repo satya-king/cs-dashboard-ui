@@ -16,6 +16,47 @@ const ItemSevenEducatInstitMaster = (props) => {
     const [csTxIdData, setCsTxnId] = useState("");
     const [deptListForItemSixMst, setDeptListForItemSixMst] = useState([])
     const [statusList, setStatusList] = useState([])
+    const [departments, setDepartments] = useState([]);
+    const [deptFilters, setDeptFilters] = useState('')
+    const [filteredData, setFilteredData] = useState([]);
+    const [dept, setDept] = useState('all');
+    const deptCode = localStorage.getItem("deptCode")
+    const getDeptListMaster = () => {
+        if (deptCode == 0) {
+            masterService.getDeptListMaster().then(res => {
+                setDepartments(res.data)
+            })
+        } else {
+            masterService.getDeptListMasterByCode(deptCode).then(res => {
+                setDepartments(res.data)
+            })
+        }
+    }
+    const getFilters = (data) => {
+        let departmentFilters = [];
+        data.map(x => {
+            if (!departmentFilters.includes(x?.deptId))
+                departmentFilters.push(x?.deptId)
+        })
+        setDeptFilters(departmentFilters)
+    }
+
+    const sortData = (dept) => {
+        if (dept == 'all') {
+            setFilteredData(educatInstituteList)
+        } else {
+            setFilteredData(educatInstituteList?.filter(x => x.deptId == dept))
+        }
+    }
+
+    const sortDataLoaded = (dept, data) => {
+        if (dept == 'all') {
+            setFilteredData(data)
+        } else {
+            setFilteredData(data?.filter(x => x.deptId == dept))
+        }
+    }
+
     const [updateHistoryModal, setUpdateHistoryModal] = useState(false);
     const [updateHistoryData, setUpdateHistoryData] = useState([]);
     const [modalHeading, setModalHeading] = useState('');
@@ -103,11 +144,11 @@ const ItemSevenEducatInstitMaster = (props) => {
                 </b>
             </div>),
         },
-        {
-            Header: 'e-File No',
-            accessor: 'efileNo',
-            Cell: ({ value }) => <div style={{ textAlign: 'center' }}>{value === "" ? "-" : value}</div>
-        },
+        // {
+        //     Header: 'e-File No',
+        //     accessor: 'efileNo',
+        //     Cell: ({ value }) => <div style={{ textAlign: 'center' }}>{value === "" ? "-" : value}</div>
+        // },
     ];
 
     const [initialValues, setInitialValues] = useState({
@@ -185,7 +226,7 @@ const ItemSevenEducatInstitMaster = (props) => {
             Header: () => <div style={{ textAlign: "left" }}>Status</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.statusDesc,
-            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value }</div>)
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
         },
 
         {
@@ -228,13 +269,19 @@ const ItemSevenEducatInstitMaster = (props) => {
 
 
     const getDeptNameById = (id) => {
-        return deptListForItemSixMst?.filter(x =>  x?.deptId == id)[0]?.descriptionLong || 0
+        return deptListForItemSixMst?.filter(x => x?.deptId == id)[0]?.descriptionLong || 0
     }
- 
+
 
     const geteducatInstituteList = () => {
         masterService.getEducationalInstitItemSevenMst().then(res => {
             setEducatInstituteList(res?.data)
+            console.log('getdata', res?.data);
+            getFilters(res?.data)
+            if (deptCode == 0)
+                sortDataLoaded(dept, res?.data)
+            else
+                sortDataLoaded(deptCode, res?.data)
         })
     }
 
@@ -244,7 +291,7 @@ const ItemSevenEducatInstitMaster = (props) => {
         })
     }
     const getStatusList = (itemId) => {
-      
+
         masterService.getStatusMstByItemIdSeven(itemId).then(res => {
             setStatusList(res?.data)
         })
@@ -252,6 +299,7 @@ const ItemSevenEducatInstitMaster = (props) => {
     useEffect(() => {
         geteducatInstituteList();
         getDeptListForItemSixMst();
+        getDeptListMaster();
     }, [])
 
     const OnClickSave = (values) => {
@@ -271,7 +319,7 @@ const ItemSevenEducatInstitMaster = (props) => {
         else {
             masterService.saveEducationalInstitItemSevenMst(values).then(res => {
 
-                console.log("Alekya------------------",values)
+                console.log("Alekya------------------", values)
                 if (res?.data?.status === 'success') {
                     showNotification('success', res?.data?.message)
                     geteducatInstituteList();
@@ -347,23 +395,62 @@ const ItemSevenEducatInstitMaster = (props) => {
                 <Container className="outer-page-content-container-big-large">
                     <StickyRowTopStrip />
                     <Row className="m-2 mb-2">
-
-                        <Col xs={12} sm={12} md={4} lg={12} xl={12} xxl={12} style={{ textAlign: 'right' }} >
-                            <Button size='sm' variant="primary" onClick={() => {
-                                onClickAdd()
-                            }}> <BiPlusCircle />Add </Button>&nbsp;
+                        <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6}>
+                            <Col xs={12} sm={12} md={10} lg={10} xl={10} xxl={10}>
+                                <label class="fw-bold" htmlFor="filter2"> Department: </label>
+                                <select
+                                    className="form-control"
+                                    name='filter2'
+                                    onChange={e => {
+                                        sortData(e.target.value)
+                                        setDept(e.target.value);
+                                    }}
+                                    disabled={departments.length == 1}
+                                >
+                                    {departments.length == 1 ? <><option value='all'>{departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option></> : <><option value='all'>ALL</option></>}
+                                    {
+                                        departments
+                                            .filter(x => deptFilters.includes(x?.deptId))
+                                            .map(x => <>
+                                                <option value={x?.deptId}>{x?.descriptionLong}</option>
+                                            </>)
+                                    }
+                                </select>
+                            </Col>
+                        </Col>
+                        <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} style={{ textAlign: 'right' }} >
+                            <Col xs={12} sm={12} md={4} lg={12} xl={12} xxl={12} style={{ textAlign: 'right' }} >
+                                {
+                                    deptCode == 0 ? <>
+                                        <Button size='sm' variant="primary" onClick={() => {
+                                            onClickAdd()
+                                        }}> <BiPlusCircle />Add </Button>&nbsp;
+                                    </> : <></>
+                                }
+                            </Col>
                         </Col>
                     </Row>
                     <Row className="mt-2">
                         <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9}></Col>
                         <div >
                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                <REGTable
-                                    columns={columns}
-                                    data={educatInstituteList}
-                                    persistTableHead={true}
-                                    enableStickyHeader={true}
-                                />
+                                {
+                                    (filteredData.length == 0) ? <>
+                                        <Row>
+                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                                <h1 className='text-danger p-5' style={{ textAlign: "center" }}>No Data Found</h1>
+                                            </Col>
+                                        </Row>
+                                    </> :
+                                        <>
+                                            <REGTable
+                                                columns={columns}
+                                                data={filteredData}
+                                                persistTableHead={true}
+                                                enableStickyHeader={true}
+                                            />
+                                        </>
+                                }
                             </Col>
                         </div>
                     </Row>
@@ -464,7 +551,7 @@ const ItemSevenEducatInstitMaster = (props) => {
                                             <Row className='m-3'>
                                                 <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                     <label htmlFor="subItemAdd">
-                                                       <b>Sub Item Id Add:</b> <span className="text-danger">*</span>
+                                                        <b>Sub Item Id Add:</b> <span className="text-danger">*</span>
                                                     </label>
                                                     <Field
                                                         type="text"
@@ -565,61 +652,61 @@ const ItemSevenEducatInstitMaster = (props) => {
                     </Modal>
 
                     <Modal
-                    size="xl"
-                    aria-labelledby="contained-modal-title-vcenter"
-                    centered
-                    show={updateHistoryModal}
-                >
+                        size="xl"
+                        aria-labelledby="contained-modal-title-vcenter"
+                        centered
+                        show={updateHistoryModal}
+                    >
 
-                    <Modal.Header>
-                        <Col xs={12} sm={12} md={11} lg={11} xl={11} xxl={11}>
-                            <Modal.Title>
-                                Change History
-                            </Modal.Title>
-                        </Col>
-                        <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} className='text-end'>
-                            <Button
-                                type="button"
-                                variant="secondary"
-                                onClick={() => {
-                                    setUpdateHistoryModal(false);
-                                }}
-                            >
-                                <MdClose />
-                            </Button>
-                        </Col>
-                    </Modal.Header>
-                    <Modal.Body>
-                        <Container className='outer-page-content-container-big-large-withoutstyle'>
-                            {
-                                updateHistoryData?.length > 0 ?
-                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                        <REGTable
-                                            columns={updateHistoryColumns}
-                                            data={updateHistoryData}
-                                            pagination={true}
-                                            paginationPerPage="10"
-                                            persistTableHead={true}
-                                        />
-                                    </Col>
-                                    :
-                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                        <h5 style={{ textAlign: 'center' }}>There is No History Available For Priority Subjects</h5>
-                                    </Col>}
-                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="my-3 text-end">
+                        <Modal.Header>
+                            <Col xs={12} sm={12} md={11} lg={11} xl={11} xxl={11}>
+                                <Modal.Title>
+                                    Change History
+                                </Modal.Title>
+                            </Col>
+                            <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} className='text-end'>
                                 <Button
-                                    type="button" size='sm'
-                                    variant="warning"
+                                    type="button"
+                                    variant="secondary"
                                     onClick={() => {
                                         setUpdateHistoryModal(false);
                                     }}
                                 >
-                                    Cancel
+                                    <MdClose />
                                 </Button>
                             </Col>
-                        </Container>
-                    </Modal.Body>
-                </Modal>
+                        </Modal.Header>
+                        <Modal.Body>
+                            <Container className='outer-page-content-container-big-large-withoutstyle'>
+                                {
+                                    updateHistoryData?.length > 0 ?
+                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                            <REGTable
+                                                columns={updateHistoryColumns}
+                                                data={updateHistoryData}
+                                                pagination={true}
+                                                paginationPerPage="10"
+                                                persistTableHead={true}
+                                            />
+                                        </Col>
+                                        :
+                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                            <h5 style={{ textAlign: 'center' }}>There is No History Available For Priority Subjects</h5>
+                                        </Col>}
+                                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="my-3 text-end">
+                                    <Button
+                                        type="button" size='sm'
+                                        variant="warning"
+                                        onClick={() => {
+                                            setUpdateHistoryModal(false);
+                                        }}
+                                    >
+                                        Cancel
+                                    </Button>
+                                </Col>
+                            </Container>
+                        </Modal.Body>
+                    </Modal>
 
                 </Container>
             </div>

@@ -76,7 +76,7 @@ const WhitePapersMst = (props) => {
             },
         },
         {
-            Header: 'Remarks',
+            Header: 'Status',
             accessor: 'remarks',
             width: 180,
             Cell: ({ cell: { value } }) => {
@@ -110,11 +110,11 @@ const WhitePapersMst = (props) => {
                 </b>
             </div>),
         },
-        {
-            Header: 'e-File No',
-            accessor: 'efileNo',
-            Cell: ({ value }) => <div style={{ textAlign: 'center' }}>{value === "" ? "-" : value}</div>
-        },
+        // {
+        //     Header: 'e-File No',
+        //     accessor: 'efileNo',
+        //     Cell: ({ value }) => <div style={{ textAlign: 'center' }}>{value === "" ? "-" : value}</div>
+        // },
     ];
 
     const deptCode = localStorage.getItem("deptCode")

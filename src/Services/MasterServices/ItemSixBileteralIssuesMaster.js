@@ -15,6 +15,46 @@ const ItemSixBileteralIssuesMaster = (props) => {
     const [showModal, setshowModal] = useState(false);
     const [csTxIdData, setCsTxnId] = useState("");
     const [deptListForItemSixMst, setDeptListForItemSixMst] = useState([])
+    const [departments, setDepartments] = useState([]);
+    const [deptFilters, setDeptFilters] = useState('')
+    const [filteredData, setFilteredData] = useState([]);
+    const [dept, setDept] = useState('all');
+    const deptCode = localStorage.getItem("deptCode")
+    const getDeptListMaster = () => {
+        if (deptCode == 0) {
+            masterService.getDeptListMaster().then(res => {
+                setDepartments(res.data)
+            })
+        } else {
+            masterService.getDeptListMasterByCode(deptCode).then(res => {
+                setDepartments(res.data)
+            })
+        }
+    }
+    const getFilters = (data) => {
+        let departmentFilters = [];
+        data.map(x => {
+            if (!departmentFilters.includes(x?.deptId))
+                departmentFilters.push(x?.deptId)
+        })
+        setDeptFilters(departmentFilters)
+    }
+
+    const sortData = (dept) => {
+        if (dept == 'all') {
+            setFilteredData(bileteralIssuesList)
+        } else {
+            setFilteredData(bileteralIssuesList?.filter(x => x.deptId == dept))
+        }
+    }
+
+    const sortDataLoaded = (dept, data) => {
+        if (dept == 'all') {
+            setFilteredData(data)
+        } else {
+            setFilteredData(data?.filter(x => x.deptId == dept))
+        }
+    }
     const [updateHistoryModal, setUpdateHistoryModal] = useState(false);
     const [updateHistoryData, setUpdateHistoryData] = useState([]);
     const [modalHeading, setModalHeading] = useState('');
@@ -102,11 +142,11 @@ const ItemSixBileteralIssuesMaster = (props) => {
                 </b>
             </div>),
         },
-        {
-            Header: 'e-File No',
-            accessor: 'efileNo',
-            Cell: ({ value }) => <div style={{ textAlign: 'center' }}>{value === "" ? "-" : value}</div>
-        },
+        // {
+        //     Header: 'e-File No',
+        //     accessor: 'efileNo',
+        //     Cell: ({ value }) => <div style={{ textAlign: 'center' }}>{value === "" ? "-" : value}</div>
+        // },
     ];
 
     const [initialValues, setInitialValues] = useState({
@@ -161,9 +201,10 @@ const ItemSixBileteralIssuesMaster = (props) => {
             accessor: (originalRow, index) =>
                 <div style={{ textAlign: "center" }}>
 
-                    <EDIT_ICON size="20" className="text-primary" onClick={() => { onEditClick(originalRow) 
+                    <EDIT_ICON size="20" className="text-primary" onClick={() => {
+                        onEditClick(originalRow)
                         setCsTxnId(originalRow?.csTxnId)
-                        console.log("Alli++++++++++++++++++++===",originalRow?.csTxnId)
+                        console.log("Alli++++++++++++++++++++===", originalRow?.csTxnId)
                     }} />
                     {/* <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON size="20" className="text-danger" /></>} confirm={() => {
                         onClickDeleteData(originalRow?.csTxnId)
@@ -195,6 +236,12 @@ const ItemSixBileteralIssuesMaster = (props) => {
     const getBileteralIssuesList = () => {
         masterService.getBileratalIssuesItemSixMst().then(res => {
             setBileteralIssuesList(res?.data)
+            console.log('getdata', res?.data);
+            getFilters(res?.data)
+            if (deptCode == 0)
+                sortDataLoaded(dept, res?.data)
+            else
+                sortDataLoaded(deptCode, res?.data)
         })
     }
 
@@ -204,16 +251,17 @@ const ItemSixBileteralIssuesMaster = (props) => {
         })
     }
     const getDeptNameById = (id) => {
-        return deptListForItemSixMst?.filter(x =>  x?.deptId == id)[0]?.descriptionLong || 0
+        return deptListForItemSixMst?.filter(x => x?.deptId == id)[0]?.descriptionLong || 0
     }
     useEffect(() => {
         getBileteralIssuesList();
         getDeptListForItemSixMst();
+        getDeptListMaster();
     }, [])
 
     const OnClickSave = (values) => {
         if (values?.isEdit) {
-            console.log("AlliEdit-----------------",csTxIdData)
+            console.log("AlliEdit-----------------", csTxIdData)
             masterService.updateBileratalIssuesItemSixMst(csTxIdData, values).then(res => {
                 if (res?.data?.status === 'success') {
                     showNotification('success', res?.data?.message)
@@ -294,23 +342,62 @@ const ItemSixBileteralIssuesMaster = (props) => {
                 <Container className="outer-page-content-container-big-large">
                     <StickyRowTopStrip />
                     <Row className="m-2 mb-2">
-
-                        <Col xs={12} sm={12} md={4} lg={12} xl={12} xxl={12} style={{ textAlign: 'right' }} >
-                            <Button size='sm' variant="primary" onClick={() => {
-                                onClickAdd()
-                            }}> <BiPlusCircle />Add </Button>&nbsp;
+                        <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6}>
+                            <Col xs={12} sm={12} md={10} lg={10} xl={10} xxl={10}>
+                                <label class="fw-bold" htmlFor="filter2"> Department: </label>
+                                <select
+                                    className="form-control"
+                                    name='filter2'
+                                    onChange={e => {
+                                        sortData(e.target.value)
+                                        setDept(e.target.value);
+                                    }}
+                                    disabled={departments.length == 1}
+                                >
+                                    {departments.length == 1 ? <><option value='all'>{departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option></> : <><option value='all'>ALL</option></>}
+                                    {
+                                        departments
+                                            .filter(x => deptFilters.includes(x?.deptId))
+                                            .map(x => <>
+                                                <option value={x?.deptId}>{x?.descriptionLong}</option>
+                                            </>)
+                                    }
+                                </select>
+                            </Col>
+                        </Col>
+                        <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} style={{ textAlign: 'right' }} >
+                            <Col xs={12} sm={12} md={4} lg={12} xl={12} xxl={12} style={{ textAlign: 'right' }} >
+                                {
+                                    deptCode == 0 ? <>
+                                        <Button size='sm' variant="primary" onClick={() => {
+                                            onClickAdd()
+                                        }}> <BiPlusCircle />Add </Button>&nbsp;
+                                    </> : <></>
+                                }
+                            </Col>
                         </Col>
                     </Row>
                     <Row className="mt-2">
                         <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9}></Col>
                         <div >
                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                <REGTable
-                                    columns={columns}
-                                    data={bileteralIssuesList}
-                                    persistTableHead={true}
-                                    enableStickyHeader={true}
-                                />
+                                {
+                                    (filteredData.length == 0) ? <>
+                                        <Row>
+                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                                <h1 className='text-danger p-5' style={{ textAlign: "center" }}>No Data Found</h1>
+                                            </Col>
+                                        </Row>
+                                    </> :
+                                        <>
+                                            <REGTable
+                                                columns={columns}
+                                                data={filteredData}
+                                                persistTableHead={true}
+                                                enableStickyHeader={true}
+                                            />
+                                        </>
+                                }
                             </Col>
                         </div>
                     </Row>
