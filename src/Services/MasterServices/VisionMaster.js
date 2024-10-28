@@ -149,7 +149,7 @@ function VisionMaster() {
 
 
     const getVisionMasterData = () => {
-        masterService.getVisionMstData().then((res) => {
+        masterService.getItemOneMst().then((res) => {
             setVisionData(res?.data);
             console.log('getvisiondata', res?.data);
             // getFilters(res?.data)
