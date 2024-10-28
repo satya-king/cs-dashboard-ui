@@ -78,8 +78,8 @@ const ChildRoutes = ({ AdminRoute }) => {
             {/* Scheme and Items */}
             <Route path="/SchemesItemMaster"><SchemesItemMaster /></Route>
             <Route path="/SchemeMaster"><SchemeMasterSimple /></Route>
-            <Route path="/WhitePapersMst">< WhitePapersMst/></Route>
-           
+            <Route path="/WhitePapersMst">< WhitePapersMst /></Route>
+
             <Route path="/SchemesPdf"><SchemesPdf /></Route>
 
             {/* Upload File at Department Login */}
@@ -90,7 +90,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/SupersetDashboard"><SupersetDashboard /></Route>
             <Route path="/EarlierProgramsMaster"><EarlierProgramsMaster /></Route>
             <Route path="/ItemFivePostsVisitsOfHcm"><ItemFivePostsVisitsOfHcm /></Route>
-            <Route path="/VisionMaster"><VisionMaster /></Route>
+            <Route path="/VisionStatus"><VisionMaster /></Route>
 
             {/* Reports */}
             <Route path="/PSWiseReport"><PSWiseReport /></Route>
@@ -102,7 +102,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/ContextOfItemsReport"><ContextOfItemsReport /></Route>
             <Route path="/ItemSevenReport"><Item7Report /></Route>
             <Route path="/ItemOneReport"><Item1Report /></Route>
-            
+
         </>
     )
 }

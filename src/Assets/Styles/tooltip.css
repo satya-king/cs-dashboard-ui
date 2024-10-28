@@ -1,0 +1,56 @@
+/* tooltip.css */
+
+.tooltip {
+  background-color: #333; /* Background color */
+  color: #fff; /* Text color */
+  border-radius: 5px; /* Rounded corners */
+  padding: 8px 12px; /* Padding */
+  font-size: 18px !important; /* Font size */
+  z-index: 1000; /* Ensure tooltip is above other elements */
+  font-weight: 600 !important;
+}
+
+.tooltip::after {
+  border-top-color: #333; /* Tooltip arrow color */
+}
+
+/* Optional: Adjust tooltip placement */
+.tooltip-top .tooltip-arrow {
+  bottom: -5px; /* Arrow position */
+}
+
+.tooltip-right .tooltip-arrow {
+  left: -5px; /* Arrow position */
+}
+
+.tooltip-bottom .tooltip-arrow {
+  top: -5px; /* Arrow position */
+}
+
+.tooltip-left .tooltip-arrow {
+  right: -5px; /* Arrow position */
+}
+
+/* .tooltip {
+  transition: opacity 0.2s ease-in-out;
+  opacity: 0;
+}
+
+.tooltip.show {
+  opacity: 1;
+} */
+
+.icon-collapsed {
+  font-size: 30px; /* Icon size when collapsed */
+  color: #fff; /* Change color if needed */
+}
+.submenu-collapsed {
+  display: flex !important; /* Use flexbox */
+  justify-content: center !important; /* Center content */
+  align-items: center !important; /* Center content vertically */
+}
+
+.icon-expanded {
+  font-size: 24px; /* Icon size when expanded *4
+  color: #fff; /* Change color if needed */
+}
