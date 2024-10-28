@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { OverlayTrigger, Tooltip } from "react-bootstrap";
-import { FaRegListAlt } from 'react-icons/fa';
-import { GrServices } from "react-icons/gr";
+import { FaRegListAlt, FaUserAlt, FaUserAltSlash, FaUserAstronaut, FaUserCheck, FaUserCircle, FaUserGraduate } from 'react-icons/fa';
+import { GrServices, GrUserAdmin } from "react-icons/gr";
 import { MdSpaceDashboard } from "react-icons/md";
 import { TbArrowsExchange, TbReportSearch } from 'react-icons/tb';
 import { Menu, Sidebar, useProSidebar } from 'react-pro-sidebar';
@@ -88,6 +88,7 @@ const SideBarMenu = ({ AdminRoute }) => {
     // };
 
     const iconMap = {
+        2: FaUserAlt,
         6: MdSpaceDashboard,
         12: TbReportSearch,
         13: GrServices,

@@ -91,9 +91,9 @@ function VisionMaster() {
         {
             Header: ' Description Status',
             accessor: 'descStatus',
-            Cell: ({ cell: { value } }) => (< div className="">
-                {value == true ? "Yes" : "No"}
-            </div>),
+            Cell: ({ cell: { value } }) => (
+                <div> {value == true ? "Yes" : "No"} </div>
+            ),
         },
         {
             Header: 'Remarks',
@@ -297,40 +297,38 @@ function VisionMaster() {
             </Container>
             <Container className="outer-page-content-container-big-large ">
                 <StickyRowTopStrip />
-                <Row className="m-2 mb-2">
-                    <Row className="m-2 mb-2">
-                       
 
-                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                <label class="fw-bold" htmlFor="filter2"> Department: </label>
-                                <select
-                                    className="form-control"
-                                    name='filter2'
-                                    onChange={e => {
-                                        sortData(e.target.value)
-                                        setDept(e.target.value);
-                                    }}
-                                    disabled={departments.length == 1}
-                                >
-                                    {departments.length == 1 ? <><option value='all'>{departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option></> : <><option value='all'>ALL</option></>}
-                                    {
-                                        departments.map(x => <>
-                                            <option value={x?.deptId}>{x?.descriptionLong}</option>
-                                        </>)
-                                    }
-                                </select>
-                            </Col>
-                            <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} className='d-flex justify-content-end'>
+                <Row >
+                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                        <label className="fw-bold" htmlFor="filter2"> Department: </label>
+                        <select
+                            className="form-control"
+                            name='filter2'
+                            onChange={e => {
+                                sortData(e.target.value)
+                                setDept(e.target.value);
+                            }}
+                            disabled={departments.length == 1}
+                        >
+                            {departments.length == 1 ? <><option value='all'>{departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option></> : <><option value='all'>ALL</option></>}
+                            {
+                                departments.map(x => <>
+                                    <option value={x?.deptId}>{x?.descriptionLong}</option>
+                                </>)
+                            }
+                        </select>
+                    </Col>
 
-                                <button onClick={() => { onAddClick() }} className='btn btn-warning'>
-                                    <BsFillPlusCircleFill className='me-2 fs-6' />Add Questions
-                                </button>
-                    
+                    <Col xs={12} sm={12} md={6} lg={6} xl={6} xxl={6}></Col>
 
-                            </Col>
-                    </Row>
-
+                    <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2}>
+                        <Button variant='warning' onClick={() => { onAddClick() }} style={{ float: 'right' }}>
+                            <BsFillPlusCircleFill /> Enter the Status
+                        </Button>
+                    </Col>
                 </Row>
+
+
                 {/* table data */}
                 <Row className="mt-2">
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
@@ -348,7 +346,7 @@ function VisionMaster() {
                 >
                     <Modal.Header>
                         <Modal.Title>
-                            {initialValues?.isEdit === true ? "Edit Questions " : "Add Questions "}
+                            {initialValues?.isEdit === true ? "Edit the Status " : "Enter the Status"}
                         </Modal.Title>
                     </Modal.Header>
                     <Modal.Body>
@@ -373,8 +371,8 @@ function VisionMaster() {
                                     setValues,
                                 }) => (
                                     <form noValidate onSubmit={handleSubmit}>
-                                        <Row className="m-3">
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                        <Row className="mb-3">
+                                            {/* <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                 <label class="fw-bold" htmlFor="csTxnId">
                                                     Txn ID:<span className="text-danger">*</span>
                                                 </label>
@@ -394,7 +392,7 @@ function VisionMaster() {
                                                         {errors.csTxnId}
                                                     </small>
                                                 )}
-                                            </Col>
+                                            </Col> */}
                                             {/* <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                 <label htmlFor="itemType">Type Of Item: <span className="text-danger">*</span></label>
                                                 <Field name="itemType">
@@ -482,7 +480,9 @@ function VisionMaster() {
                                                 {touched.itemSlNo && errors.itemSlNo && <small className="text-danger form-text">{errors.itemSlNo}</small>}
 
                                             </Col>
+                                        </Row>
 
+                                        <Row>
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                 <label class="fw-bold" htmlFor='descStatus'>Description Status :<span className="text-danger">*</span></label>
                                                 <Field name="descStatus">
