@@ -124,7 +124,7 @@ const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
                                                             <div className='d-flex'>
                                                                 <img src="../../../ap.png" alt="AP_Logo" className='aplogo' />
                                                                 <div className='my-auto'>
-                                                                    <p>CS Reports</p>
+                                                                    <p>CS Review Reports</p>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -164,7 +164,7 @@ const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
                                                             <div className='d-flex'>
                                                                 <img src="../../../ap.png" alt="AP_Logo" className='aplogo' />
                                                                 <div className='my-auto'>
-                                                                    <p>CS Reports</p>
+                                                                    <p>CS Review Reports</p>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -174,7 +174,7 @@ const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
                                                         <div className='d-flex'>
                                                             <img src="../../../ap.png" alt="AP_Logo" className='aplogo' />
                                                             <div className='my-auto'>
-                                                                <p>CS Reports</p>
+                                                                <p>CS Review Reports</p>
                                                             </div>
                                                         </div>
                                                     </div>
