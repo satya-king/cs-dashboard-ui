@@ -227,19 +227,23 @@ const ItemOneItemAddingMaster = (props) => {
                                     {({ errors, handleSubmit, touched, values, setFieldValue, handleChange, setValues }) => (
                                         <form noValidate onSubmit={handleSubmit}
                                         >
-
+                                            <Row className='m-3'>
+                                                <Col xs={12} sm={12} md={6} lg={6} xl={6} xxl={6}>
+                                                    <p style={{ color: 'red' }}><b>Note :</b>Click Add icon To add New item Id and Item Name</p>
+                                                </Col>
+                                            </Row>
                                             <Row className='m-3'>
                                                 {showItemIdTextField == false ? (
-                                                  <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                  <label htmlFor="itemId">
-                                                      <b> Item Id :</b><span className="text-danger">*</span>
-                                                  </label>
+                                                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                        <label htmlFor="itemId">
+                                                            <b> Item Id :</b><span className="text-danger">*</span>
+                                                        </label>
                                                         <Field name="itemId">
                                                             {({ field }) => (
                                                                 <div className="d-flex align-items-center">
                                                                     <Form.Select
                                                                         {...field}
-                                                                      
+
                                                                         onChange={(e) => {
                                                                             const selectedValue = e.target.value;
                                                                             setFieldValue("itemId", selectedValue);
@@ -260,7 +264,7 @@ const ItemOneItemAddingMaster = (props) => {
                                                                             <option key={i} value={option?.itemId}>{option?.itemId}</option>
                                                                         ))}
                                                                     </Form.Select>
-                                                                 
+
                                                                     <ADD_ICON
                                                                         size="20px"
                                                                         onClick={() => {
@@ -271,7 +275,7 @@ const ItemOneItemAddingMaster = (props) => {
                                                                         }}
                                                                         style={{ cursor: "pointer" }}
                                                                     />
-                                                                
+
                                                                 </div>
                                                             )}
                                                         </Field>
@@ -281,9 +285,9 @@ const ItemOneItemAddingMaster = (props) => {
                                                     </Col>
                                                 ) : (
                                                     <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                    <label htmlFor="itemId">
-                                                        <b> Item Id :</b><span className="text-danger">*</span>
-                                                    </label>
+                                                        <label htmlFor="itemId">
+                                                            <b> Item Id :</b><span className="text-danger">*</span>
+                                                        </label>
                                                         <Field
                                                             type="text"
                                                             name="itemId"
@@ -302,10 +306,10 @@ const ItemOneItemAddingMaster = (props) => {
                                                     </Col>
                                                 )}
                                                 {showItemNameTextField == false ?
-                                                  <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                  <label htmlFor="itemName">
-                                                      <b> Item Name :</b><span className="text-danger">*</span>
-                                                  </label>
+                                                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                        <label htmlFor="itemName">
+                                                            <b> Item Name :</b><span className="text-danger">*</span>
+                                                        </label>
                                                         <Field name="itemName">
                                                             {({ field }) => (
                                                                 <div className="d-flex align-items-center">
@@ -322,7 +326,7 @@ const ItemOneItemAddingMaster = (props) => {
                                                                             <option key={i} value={option?.itemName}>{option?.itemName}</option>
                                                                         ))}
                                                                     </Form.Select>
-                                                               
+
                                                                     <ADD_ICON
                                                                         size="20px"
                                                                         onClick={() => {
@@ -333,7 +337,7 @@ const ItemOneItemAddingMaster = (props) => {
                                                                         }
                                                                         style={{ cursor: "pointer" }}
                                                                     />
-                                                                   
+
                                                                 </div>
                                                             )}
                                                         </Field>
@@ -344,9 +348,9 @@ const ItemOneItemAddingMaster = (props) => {
 
                                                     :
                                                     <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                    <label htmlFor="itemName">
-                                                        <b> Item Name :</b><span className="text-danger">*</span>
-                                                    </label>
+                                                        <label htmlFor="itemName">
+                                                            <b> Item Name :</b><span className="text-danger">*</span>
+                                                        </label>
                                                         <Field
                                                             type="text"
                                                             name="itemName"
@@ -363,7 +367,7 @@ const ItemOneItemAddingMaster = (props) => {
                                                         )}
                                                     </Col>
                                                 }
-                                              <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                     <label htmlFor="itemNo">
                                                         <b> Item No :</b><span className="text-danger">*</span>
                                                     </label>
