@@ -131,7 +131,8 @@ const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
                                                         <div className='mt-3 me-4'><img src="../../../cm-img.png" alt="AP_cm" className='ap CM' width='300' /></div>
                                                     </div>
                                                     <div className='left-col-part'>
-                                                        <img src="../login-img2.gif" alt="login-img" className='img-fluid' />
+                                                        <img src="../CBN.png" alt="login-img" className='img-fluid' />
+                                                        {/* <img src="../login-img2.gif" alt="login-img" className='img-fluid' /> */}
                                                     </div>
 
 
