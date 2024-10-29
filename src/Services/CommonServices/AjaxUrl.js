@@ -217,7 +217,9 @@ export const GET_ITEM_7_SUMMARY = API_URL + "/getItem7Summary"
 export const GET_ITEM_7_DETAILS = API_URL + "/getItem7DataForReport"
 
 // Item 1 Master
+export const GET_ITEM_NAME_DROP_DOWN = API_URL + '/getItemNameDropDown'
 export const GET_ITEM_ONE_MST = API_URL + '/getItemOneVisionMaster'
+export const GET_MAX_NO_OF_ITEM = API_URL + '/getMaxNoOfItem'
 export const SAVE_ITEM_ONE_MST= API_URL + '/saveItemOneMst'
 export const UPDATE_ITEM_ONE_MST = API_URL + '/updateItemOneMst/'
 
