@@ -130,7 +130,6 @@ export const GET_UPDATED_HISTORY = API_URL + '/getUpdatedHistory'
 export const GET_PDF_SCHEME_ITEMS = API_URL + '/getPdfSchemeItems'
 export const GET_EARLIER_MST_DATA = API_URL + '/getActivity3Mst'
 export const GET_VISIONALL_MST_DATA = API_URL + '/getMainItemOneTableVisionMaster'
-export const GET_VISION_MST_DATA = API_URL + '/getItemOneVisionMaster'
 export const GET_ANNEXURE_MST_DATA = API_URL + '/getActivity4Mst'
 export const GET_DEPTLIST_MST = API_URL + "/deptList";
 export const GET_ANEXLIST_MST = API_URL + "/annexList";
@@ -216,4 +215,9 @@ export const GET_ITEM_FIVE_MST_DATA = API_URL + '/getActivity5Mst'
 export const GET_ITEM_7_NAMES = API_URL + '/getItem7Names'
 export const GET_ITEM_7_SUMMARY = API_URL + "/getItem7Summary"
 export const GET_ITEM_7_DETAILS = API_URL + "/getItem7DataForReport"
+
+// Item 1 Master
+export const GET_ITEM_ONE_MST = API_URL + '/getItemOneVisionMaster'
+export const SAVE_ITEM_ONE_MST= API_URL + '/saveItemOneMst'
+export const UPDATE_ITEM_ONE_MST = API_URL + '/updateItemOneMst/'
 
