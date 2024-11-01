@@ -523,7 +523,7 @@ function NewVisionMst() {
                                                                                     </td>
 
 
-                                                                                    {values?.rows?.[index]?.descStatus === 'true' && (
+                                                                                    {/* {values?.rows?.[index]?.descStatus === 'true' && ( */}
                                                                                         <td>
                                                                                             <Form.Control
                                                                                                 as="textarea"
@@ -539,7 +539,7 @@ function NewVisionMst() {
                                                                                                 <ErrorMessage name={`rows.${index}.annexRemarks`} />
                                                                                             </small>
                                                                                         </td>
-                                                                                    )}
+                                                                                    {/* )} */}
 
                                                                                 </tr>
                                                                             )}
