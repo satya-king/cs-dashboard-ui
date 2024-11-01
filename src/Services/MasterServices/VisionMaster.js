@@ -320,12 +320,12 @@ function VisionMaster() {
                     </Col>
 
                     <Col xs={12} sm={12} md={6} lg={6} xl={6} xxl={6}></Col>
-
+{/* 
                     <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2}>
                         <Button variant='warning' onClick={() => { onAddClick() }} style={{ float: 'right' }}>
                             <BsFillPlusCircleFill /> Enter the Status
                         </Button>
-                    </Col>
+                    </Col> */}
                 </Row>
 
 
