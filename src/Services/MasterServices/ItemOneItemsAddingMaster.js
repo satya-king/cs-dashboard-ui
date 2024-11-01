@@ -233,28 +233,36 @@ const ItemOneItemAddingMaster = (props) => {
                                                 </Col>
                                             </Row>
                                             <Row className='m-3'>
-                                                {showItemIdTextField == false ? (
-                                                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                        <label htmlFor="itemId">
-                                                            <b> Item Id :</b><span className="text-danger">*</span>
-                                                        </label>
-                                                        <Field name="itemId">
-                                                            {({ field }) => (
-                                                                <div className="d-flex align-items-center">
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                    <label htmlFor="itemId">
+                                                        <b> Item Id :</b><span className="text-danger">*</span>
+                                                    </label>
+                                                    <div className="d-flex align-items-center">
+                                                        {showItemIdTextField ? (
+                                                            <Field
+                                                                type="text"
+                                                                name="itemId"
+                                                                value={values?.itemId || ""}
+                                                                className="form-control me-2"
+                                                                onChange={(e) => {
+                                                                    handleChange(e);
+                                                                    setFieldValue("itemNo", 1);
+                                                                }}
+                                                            />
+                                                        ) : (
+                                                            <Field name="itemId">
+                                                                {({ field }) => (
                                                                     <Form.Select
                                                                         {...field}
-
                                                                         onChange={(e) => {
                                                                             const selectedValue = e.target.value;
                                                                             setFieldValue("itemId", selectedValue);
-                                                                            {
-                                                                                values?.isEdit == false &&
-                                                                                    masterService.getMaxNoOfItem(selectedValue).then((res) => {
-                                                                                        const newItemNo = (res?.data || 0) + 1;
-                                                                                        setFieldValue("itemNo", newItemNo);
-                                                                                    });
+                                                                            if (values?.isEdit === false) {
+                                                                                masterService.getMaxNoOfItem(selectedValue).then((res) => {
+                                                                                    const newItemNo = (res?.data || 0) + 1;
+                                                                                    setFieldValue("itemNo", newItemNo);
+                                                                                });
                                                                             }
-
                                                                         }}
                                                                         value={values?.itemId}
                                                                         className="me-2"
@@ -264,55 +272,44 @@ const ItemOneItemAddingMaster = (props) => {
                                                                             <option key={i} value={option?.itemId}>{option?.itemId}</option>
                                                                         ))}
                                                                     </Form.Select>
-
-                                                                    <ADD_ICON
-                                                                        size="20px"
-                                                                        onClick={() => {
-                                                                            setShowItemIdTextField(true)
-                                                                            setFieldValue("itemId", "")
-                                                                            setFieldValue("itemNo", "")
-                                                                            setFieldValue("itemName", "")
-                                                                        }}
-                                                                        style={{ cursor: "pointer" }}
-                                                                    />
-
-                                                                </div>
-                                                            )}
-                                                        </Field>
-                                                        {touched.itemId && errors.itemId && (
-                                                            <small className="text-danger form-text">{errors.itemId}</small>
+                                                                )}
+                                                            </Field>
                                                         )}
-                                                    </Col>
-                                                ) : (
-                                                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                        <label htmlFor="itemId">
-                                                            <b> Item Id :</b><span className="text-danger">*</span>
-                                                        </label>
-                                                        <Field
-                                                            type="text"
-                                                            name="itemId"
-                                                            value={values?.itemId || ""}
-                                                            className="form-control"
-                                                            onChange={(e) => {
-                                                                handleChange(e);
-                                                                setFieldValue("itemNo", 1)
+
+                                                        <ADD_ICON
+                                                            size="20px"
+                                                            onClick={() => {
+                                                                setFieldValue("itemId", "");
+                                                                
+                                                                setShowItemIdTextField((prev) => !prev);
+                                                                if (showItemIdTextField) {
+                                                                    setFieldValue("itemId", "");
+                                                                }
                                                             }}
+                                                            style={{ cursor: "pointer" }}
                                                         />
-                                                        {touched.itemId && errors.itemId && (
-                                                            <small className="text-danger form-text">
-                                                                {errors.itemId}
-                                                            </small>
-                                                        )}
-                                                    </Col>
-                                                )}
-                                                {showItemNameTextField == false ?
-                                                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                        <label htmlFor="itemName">
-                                                            <b> Item Name :</b><span className="text-danger">*</span>
-                                                        </label>
-                                                        <Field name="itemName">
-                                                            {({ field }) => (
-                                                                <div className="d-flex align-items-center">
+                                                    </div>
+                                                    {touched.itemId && errors.itemId && (
+                                                        <small className="text-danger form-text">{errors.itemId}</small>
+                                                    )}
+                                                </Col>
+
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                    <label htmlFor="itemName">
+                                                        <b> Item Name :</b><span className="text-danger">*</span>
+                                                    </label>
+                                                    <div className="d-flex align-items-center">
+                                                        {showItemNameTextField ? (
+                                                            <Field
+                                                                type="text"
+                                                                name="itemName"
+                                                                value={values?.itemName || ""}
+                                                                className="form-control me-2"
+                                                                onChange={handleChange}
+                                                            />
+                                                        ) : (
+                                                            <Field name="itemName">
+                                                                {({ field }) => (
                                                                     <Form.Select
                                                                         {...field}
                                                                         onChange={(e) => {
@@ -326,47 +323,27 @@ const ItemOneItemAddingMaster = (props) => {
                                                                             <option key={i} value={option?.itemName}>{option?.itemName}</option>
                                                                         ))}
                                                                     </Form.Select>
-
-                                                                    <ADD_ICON
-                                                                        size="20px"
-                                                                        onClick={() => {
-                                                                            setShowItemNameTextField(true)
-                                                                            setFieldValue("itemName", "")
-                                                                            // setFieldValue("itemId", "")
-                                                                        }
-                                                                        }
-                                                                        style={{ cursor: "pointer" }}
-                                                                    />
-
-                                                                </div>
-                                                            )}
-                                                        </Field>
-                                                        {touched.itemName && errors.itemName && (
-                                                            <small className="text-danger form-text">{errors.itemName}</small>
+                                                                )}
+                                                            </Field>
                                                         )}
-                                                    </Col>
 
-                                                    :
-                                                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                        <label htmlFor="itemName">
-                                                            <b> Item Name :</b><span className="text-danger">*</span>
-                                                        </label>
-                                                        <Field
-                                                            type="text"
-                                                            name="itemName"
-                                                            value={values?.itemName || ""}
-                                                            className="form-control"
-                                                            onChange={(e) => {
-                                                                handleChange(e);
+                                                        <ADD_ICON
+                                                            size="20px"
+                                                            onClick={() => {
+                                                                setFieldValue("itemName", "");
+                                                                setShowItemNameTextField((prev) => !prev);
+                                                                if (showItemNameTextField) {
+                                                                    setFieldValue("itemName", "");
+                                                                }
                                                             }}
+                                                            style={{ cursor: "pointer" }}
                                                         />
-                                                        {touched.itemName && errors.itemName && (
-                                                            <small className="text-danger form-text">
-                                                                {errors.itemName}
-                                                            </small>
-                                                        )}
-                                                    </Col>
-                                                }
+                                                    </div>
+                                                    {touched.itemName && errors.itemName && (
+                                                        <small className="text-danger form-text">{errors.itemName}</small>
+                                                    )}
+                                                </Col>
+
                                                 <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                     <label htmlFor="itemNo">
                                                         <b> Item No :</b><span className="text-danger">*</span>
