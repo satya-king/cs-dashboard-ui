@@ -4,8 +4,9 @@ import FormHeader from '../../Components/Header/FormHeader';
 import { Col, Container, Row, Button } from 'react-bootstrap';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 import REGTable from '../Tables/RegularTable';
-import { PDF_ICON } from '../CommonServices/commonFunctions';
+import { EXECEL_ICON, PDF_ICON } from '../CommonServices/commonFunctions';
 import { useReactToPrint } from 'react-to-print';
+import XLSX from "xlsx";
 
 const VisionStatusReport = () => {
 
@@ -154,6 +155,47 @@ const VisionStatusReport = () => {
 
     ]
 
+    function getExportFileBlob({ columns, data, fileType }) {
+
+        const fileName = "Item One";
+        const sheetName = "ItemOne";
+
+        if (fileType === "xlsx") {
+            /// Headers of excel  columns
+            const header = [
+                "SNo",
+                "Description",
+                "Description Status",
+                "Remarks",
+            ]
+            /// same as accessor in columns
+            const columnsIds = {
+                "Description": 'itemDesc',
+                "Description Status": 'status',
+                "Remarks": 'annexRemarks',
+            }
+            const compatibleData = data.map((row) => {
+                const obj = {};
+                header.forEach((col, index) => {
+                    console.log("xyz", row);
+                    console.log("xyz", columnsIds[col]);
+
+                    if (col != "SNo")
+                        obj[col] = row[columnsIds[col]] || '';
+                    else
+                        obj[col] = index + 1;
+                });
+                return obj;
+            });
+
+            let wb = XLSX.utils.book_new();
+            let ws1 = XLSX.utils.json_to_sheet(compatibleData, { header });
+            XLSX.utils.book_append_sheet(wb, ws1, sheetName);
+            XLSX.writeFile(wb, `${fileName || 'Data'}.xlsx`);
+        }
+        return false;
+    }
+
 
     const componentRef = useRef();
 
@@ -193,6 +235,18 @@ const VisionStatusReport = () => {
                             >
                                 <PDF_ICON />
                             </Button>
+                            <Button
+                                variant="outline-success"
+                                size='lg'
+                                onClick={() => {
+                                    getExportFileBlob({
+                                        columns: columns,
+                                        data: visionList,
+                                        fileType: 'xlsx'
+                                    })
+                                }} >
+                                <EXECEL_ICON />
+                            </Button>{' '}
                         </Col>
                     </Row>&nbsp;
 
@@ -201,7 +255,7 @@ const VisionStatusReport = () => {
                             <>
                                 <div className="border: 3px solid #3498db; background-color: #d4edda; padding: 10px; display: inline-block; margin: 20px;">
                                     {/* <h2 className="margin: 0; font-size: 24px; color: #333;"><b>{x}</b></h2> */}
-                                    <h2 className="margin: 20px;" style={{backgroundColor:'whitesmoke',color:'GrayText'}}>
+                                    <h2 className="margin: 20px;" style={{ backgroundColor: 'whitesmoke', color: 'GrayText' }}>
                                         <span className="border: 2px solid #dc3545; background-color: #f8d7da; padding: 5px; border-radius: 4px; color: #dc3545;">
                                             <b><u>{x} :</u></b>
                                         </span>
@@ -211,9 +265,9 @@ const VisionStatusReport = () => {
                                     <h2><b><u>{x}</u></b></h2>
                                 </div> */}
 
-                                <h3> 
-                                    <span style={{border: '0px solid',color:'rosybrown',backgroundColor:'whitesmoke',fontStyle:'italic'}}>{`(1A) - Vision Document`}</span>
-                                    </h3>
+                                <h3>
+                                    <span style={{ border: '0px solid', color: 'rosybrown', backgroundColor: 'whitesmoke', fontStyle: 'italic' }}>{`(1A) - Vision Document`}</span>
+                                </h3>
                                 <Row className="mt-2">
                                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                         <REGTable
@@ -226,7 +280,7 @@ const VisionStatusReport = () => {
                                     </Col>
                                 </Row>
                                 <h3>
-                                <span style={{border: '0px solid',color:'sandybrown',backgroundColor:'whitesmoke',fontStyle:'italic'}}>{`(1B) - GSDP Sensation`}</span>
+                                    <span style={{ border: '0px solid', color: 'sandybrown', backgroundColor: 'whitesmoke', fontStyle: 'italic' }}>{`(1B) - GSDP Sensation`}</span>
                                 </h3>
                                 <Row className="mt-2">
                                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
