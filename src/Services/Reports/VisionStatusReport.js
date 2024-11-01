@@ -154,7 +154,7 @@ const VisionStatusReport = () => {
         ,
 
     ]
-
+    //for excell
     function getExportFileBlob({ columns, data, fileType }) {
 
         const fileName = "Item One";
@@ -196,9 +196,8 @@ const VisionStatusReport = () => {
         return false;
     }
 
-
+    //for pdf
     const componentRef = useRef();
-
     const handlePrint = useReactToPrint({
         content: () => componentRef?.current,
         documentTitle: 'ITEM 1',
@@ -228,6 +227,7 @@ const VisionStatusReport = () => {
                         <Col xs={12} sm={12} md={5} lg={5} xl={5} xxl={5}>
                         </Col>
                         <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2} className='d-flex justify-content-end align-items-center'>
+                            {/* pdf button */}
                             <Button
                                 variant="outline-danger"
                                 size='lg'
@@ -235,6 +235,7 @@ const VisionStatusReport = () => {
                             >
                                 <PDF_ICON />
                             </Button>
+                            {/*excell button */}
                             <Button
                                 variant="outline-success"
                                 size='lg'
