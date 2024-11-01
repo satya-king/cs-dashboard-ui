@@ -40,6 +40,7 @@ import VisionMaster from '../../../Services/MasterServices/VisionMaster'
 import VisionView from '../../../Services/MasterServices/VisionView'
 import ItemOneItemAddingMaster from '../../../Services/MasterServices/ItemOneItemsAddingMaster'
 import NewVisionMst from '../../../Services/MasterServices/NewVisionMst'
+import VisionStatusReport from '../../../Services/Reports/VisionStatusReport'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -98,6 +99,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/EarlierProgramsMaster"><EarlierProgramsMaster /></Route>
             <Route path="/ItemFivePostsVisitsOfHcm"><ItemFivePostsVisitsOfHcm /></Route>
             <Route path="/VisionStatus"><VisionMaster /></Route>
+            <Route path="/VisionStatusReport"><VisionStatusReport /></Route>
             <Route path="/VisionView"><VisionView /></Route>
 
             {/* Reports */}
