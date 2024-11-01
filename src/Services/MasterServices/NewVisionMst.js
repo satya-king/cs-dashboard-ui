@@ -41,7 +41,7 @@ function NewVisionMst() {
     })
 
 
-    
+
     const [rows, setRows] = useState([initialValues]);
 
 
@@ -237,8 +237,8 @@ function NewVisionMst() {
         setInitialValues({
             ...initialValues,
             csTxnId: originalRow?.csTxnId,
-            itemId: originalRow?.itemId,
-            deptId: originalRow?.deptId,
+            // itemId: originalRow?.itemId,
+            // deptId: originalRow?.deptId,
             annexRemarks: originalRow?.annexRemarks,
             descStatus: originalRow?.descStatus,
             itemSlNo: originalRow?.itemSlNo,
@@ -280,7 +280,7 @@ function NewVisionMst() {
             });
         }
 
-       
+
     };
 
     useEffect(() => {
@@ -367,9 +367,9 @@ function NewVisionMst() {
                                     rows: Yup.array().of(
                                         Yup.object().shape({
                                             itemSlNo: Yup.string().nullable().required("Required"),
-                                            descStatus:Yup.string().nullable().required("Required"),
-                                            annexRemarks:Yup.string().nullable().required("Required"),
-                                       
+                                            descStatus: Yup.string().nullable().required("Required"),
+                                            annexRemarks: Yup.string().nullable().required("Required"),
+
                                         })
                                     ).required('At least one objective is required')
                                 })}
@@ -460,25 +460,6 @@ function NewVisionMst() {
 
                                                                                 <tr key={index}>
                                                                                     <td>{index + 1}</td>
-
-
-
-                                                                                    {/* <Field
-                                                                                        type="text"
-                                                                                        className="form-control"
-                                                                                        name={`rows.${index}.itemSlNo`}
-                                                                                        // onChange={(e) => {
-                                                                                        //     setFieldValue(`rows.${index}.itemSlNo`, e.target.value); // Update the form value with itemSlNo
-                                                                                        // }}
-                                                                                        onBlur={() => {
-
-                                                                                        }}
-                                                                                        value={values.rows[index]?.itemSlNo || item.itemDesc}
-
-                                                                                        disabled
-                                                                                    /> */}
-
-
                                                                                     <Field
                                                                                         name={`rows.${index}.itemSlNo`}
 
@@ -524,21 +505,21 @@ function NewVisionMst() {
 
 
                                                                                     {/* {values?.rows?.[index]?.descStatus === 'true' && ( */}
-                                                                                        <td>
-                                                                                            <Form.Control
-                                                                                                as="textarea"
-                                                                                                rows={3}
-                                                                                                name={`rows.${index}.annexRemarks`}
-                                                                                                className="form-control"
-                                                                                                onChange={(e) => {
-                                                                                                    handleChange(e);
-                                                                                                    setFieldValue(`rows.${index}.annexRemarks`, e.target.value);
-                                                                                                }}
-                                                                                            />
-                                                                                            <small className="text-danger form-text">
-                                                                                                <ErrorMessage name={`rows.${index}.annexRemarks`} />
-                                                                                            </small>
-                                                                                        </td>
+                                                                                    <td>
+                                                                                        <Form.Control
+                                                                                            as="textarea"
+                                                                                            rows={3}
+                                                                                            name={`rows.${index}.annexRemarks`}
+                                                                                            className="form-control"
+                                                                                            onChange={(e) => {
+                                                                                                handleChange(e);
+                                                                                                setFieldValue(`rows.${index}.annexRemarks`, e.target.value);
+                                                                                            }}
+                                                                                        />
+                                                                                        <small className="text-danger form-text">
+                                                                                            <ErrorMessage name={`rows.${index}.annexRemarks`} />
+                                                                                        </small>
+                                                                                    </td>
                                                                                     {/* )} */}
 
                                                                                 </tr>
@@ -595,3 +576,19 @@ function NewVisionMst() {
 }
 
 export default NewVisionMst
+
+
+{/* <Field
+                                                                                        type="text"
+                                                                                        className="form-control"
+                                                                                        name={`rows.${index}.itemSlNo`}
+                                                                                        // onChange={(e) => {
+                                                                                        //     setFieldValue(`rows.${index}.itemSlNo`, e.target.value); // Update the form value with itemSlNo
+                                                                                        // }}
+                                                                                        onBlur={() => {
+
+                                                                                        }}
+                                                                                        value={values.rows[index]?.itemSlNo || item.itemDesc}
+
+                                                                                        disabled
+                                                                                    /> */}
