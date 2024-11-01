@@ -39,6 +39,7 @@ import ItemFivePostsVisitsOfHcm from '../../../Services/MasterServices/ItemFiveP
 import VisionMaster from '../../../Services/MasterServices/VisionMaster'
 import VisionView from '../../../Services/MasterServices/VisionView'
 import ItemOneItemAddingMaster from '../../../Services/MasterServices/ItemOneItemsAddingMaster'
+import NewVisionMst from '../../../Services/MasterServices/NewVisionMst'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -89,6 +90,9 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/UploadFileAtDepartmentLogin"><UploadFileAtDepartmentLogin /></Route>
 
 
+
+
+            <Route path="/NewVisionMst"><NewVisionMst /></Route>
             {/* SUPER SET */}
             <Route path="/SupersetDashboard"><SupersetDashboard /></Route>
             <Route path="/EarlierProgramsMaster"><EarlierProgramsMaster /></Route>
