@@ -180,6 +180,7 @@ export const GET_SCHEME_5_DETAILS = API_URL + "/get5SchemeDetailsByStatus"
 
 //Follow-up action on Bilateral Issues with Telangana 
 export const GET_BI_LITERAL_ISSUES_LIST = API_URL + "/getBileteralIssuesList"
+export const GET_VISION_DATA_LIST = API_URL + "/getItemOneReport"
 
 //Follow-up action on Bilateral Issues with Telangana Master
 export const GET_BILETERAL_ISSUES_ITEM_SIX_MST = API_URL + "/getBileteralIssuesItemSixMst"
