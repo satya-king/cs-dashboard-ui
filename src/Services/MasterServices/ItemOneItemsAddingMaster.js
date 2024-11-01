@@ -358,6 +358,7 @@ const ItemOneItemAddingMaster = (props) => {
                                                             handleChange(e);
 
                                                         }}
+                                                        disabled
                                                     />
                                                     {touched.itemNo && errors.itemNo && (
                                                         <small className="text-danger form-text">
