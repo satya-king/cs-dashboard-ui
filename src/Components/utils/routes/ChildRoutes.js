@@ -84,15 +84,10 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/SchemesItemMaster"><SchemesItemMaster /></Route>
             <Route path="/SchemeMaster"><SchemeMasterSimple /></Route>
             <Route path="/WhitePapersMst">< WhitePapersMst /></Route>
-
             <Route path="/SchemesPdf"><SchemesPdf /></Route>
 
             {/* Upload File at Department Login */}
             <Route path="/UploadFileAtDepartmentLogin"><UploadFileAtDepartmentLogin /></Route>
-
-
-
-
             <Route path="/NewVisionMst"><NewVisionMst /></Route>
             {/* SUPER SET */}
             <Route path="/SupersetDashboard"><SupersetDashboard /></Route>
