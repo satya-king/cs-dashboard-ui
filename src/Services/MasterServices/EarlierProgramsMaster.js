@@ -51,32 +51,32 @@ const EarlierProgramsMaster = (props) => {
             accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) || "-",
             Cell: ({ cell: { value } }) => (< div className="text-center">{value}</div>),
         },
-        {
-            Header: 'Justification',
-            accessor: 'actionTaken',
-            width: 180,
-            Cell: ({ cell: { value } }) => {
-                const words = value ? value?.split(' ') : [];
-                const shortDescription = words?.slice(0, 2).join(' ');
-                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+        // {
+        //     Header: 'Justification',
+        //     accessor: 'actionTaken',
+        //     width: 180,
+        //     Cell: ({ cell: { value } }) => {
+        //         const words = value ? value?.split(' ') : [];
+        //         const shortDescription = words?.slice(0, 2).join(' ');
+        //         const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
 
-                return (
-                    <OverlayTrigger
-                        placement="right"
-                        width='10rem'
-                        overlay={
-                            <Tooltip id={`tooltip-${value}`}>
-                                {value}
-                            </Tooltip>
-                        }
-                    >
-                        <div className="d-flex align-items-center">
-                            {displayDescription || '-'}
-                        </div>
-                    </OverlayTrigger>
-                );
-            },
-        },
+        //         return (
+        //             <OverlayTrigger
+        //                 placement="right"
+        //                 width='10rem'
+        //                 overlay={
+        //                     <Tooltip id={`tooltip-${value}`}>
+        //                         {value}
+        //                     </Tooltip>
+        //                 }
+        //             >
+        //                 <div className="d-flex align-items-center">
+        //                     {displayDescription || '-'}
+        //                 </div>
+        //             </OverlayTrigger>
+        //         );
+        //     },
+        // },
         // {
         //     Header: 'Remarks',
         //     accessor: 'remarks',
@@ -151,6 +151,15 @@ const EarlierProgramsMaster = (props) => {
             ),
         },
         {
+            Header: 'Department',
+            accessor: 'deptId',
+            Cell: ({ cell: { value } }) => (< div className="">
+                <b>
+                    {departments?.filter(x => x.deptId == value)[0]?.descriptionLong || "-"}
+                </b>
+            </div>),
+        },
+        {
             id: "Name of the Program",
             Header: () => <div style={{ textAlign: "center" }}>Name of the Program</div>,
             Footer: "",
@@ -164,7 +173,7 @@ const EarlierProgramsMaster = (props) => {
             Header: () => <div style={{ textAlign: "center" }}>Start Date</div>,
 
             Footer: "",
-            accessor: (originalRow, index) => dateFormatStringWithoutTimeStamp(originalRow?.startDate),
+            accessor: (originalRow, index) =>originalRow?.startDate,
             Cell: ({ cell: { value } }) => (
                 <div style={{ textAlign: "center" }}>{value}</div>
             ),
@@ -192,34 +201,26 @@ const EarlierProgramsMaster = (props) => {
         //     ),
         // },
 
-        {
-            id: "Justification",
-            Header: () => <div style={{ textAlign: "center" }}>Justification</div>,
-            accessor: row => row?.justification,
-            Cell: ({ row, value }) => {
-                let temp = ''
-                temp = value
-                return <div style={{ textAlign: 'left', minWidth: "190px" }}>
-                    {/* {JSON.stringify(value?.reduce((i, j) => i?.lenderName + ', ' + j?.lenderName))} */}
-                    {value?.split(',').map(item => (<div>{item},</div>))}
-                </div>
-            }
-        },
+        // {
+        //     id: "Justification",
+        //     Header: () => <div style={{ textAlign: "center" }}>Justification</div>,
+        //     accessor: row => row?.justification,
+        //     Cell: ({ row, value }) => {
+        //         let temp = ''
+        //         temp = value
+        //         return <div style={{ textAlign: 'left', minWidth: "190px" }}>
+        //             {/* {JSON.stringify(value?.reduce((i, j) => i?.lenderName + ', ' + j?.lenderName))} */}
+        //             {value?.split(',').map(item => (<div>{item},</div>))}
+        //         </div>
+        //     }
+        // },
 
         {
             Header: 'e-File No',
             accessor: 'efileNo',
             Cell: ({ value }) => <div style={{ textAlign: 'center' }}>{value === "" ? "-" : value}</div>
         },
-        {
-            Header: 'Department',
-            accessor: 'deptId',
-            Cell: ({ cell: { value } }) => (< div className="">
-                <b>
-                    {departments?.filter(x => x.deptId == value)[0]?.descriptionLong || "-"}
-                </b>
-            </div>),
-        },
+      
         {
             Header: 'Weather Review is Completed',
             accessor: 'status',
@@ -373,15 +374,15 @@ const EarlierProgramsMaster = (props) => {
             csTxnId: earlyMaxId,
             startDate: '',
             remarks: '',
-            deptRemarks: '',
+            // deptRemarks: '',
             efileNo: '',
             schemeNamedReviewStatus: '',
             revisedSchemeName: '',
             status: '',
-            conseq: '',
-            justification: '',
+            // conseq: '',
+            // justification: '',
             operationalCost: '',
-            targetPop: '',
+            // targetPop: '',
             programeName: '',
             deptId: "",
             isEdit: false,
@@ -410,15 +411,15 @@ const EarlierProgramsMaster = (props) => {
             csTxnId: originalRow?.csTxnId,
             startDate: originalRow?.startDate,
             remarks: originalRow?.remarks,
-            deptRemarks: originalRow?.deptRemarks,
+            // deptRemarks: originalRow?.deptRemarks,
             efileNo: originalRow?.efileNo,
             schemeNamedReviewStatus: originalRow?.schemeNamedReviewStatus,
             revisedSchemeName: originalRow?.revisedSchemeName,
             status: originalRow?.status,
-            conseq: originalRow?.conseq,
-            justification: originalRow?.justification,
+            // conseq: originalRow?.conseq,
+            // justification: originalRow?.justification,
             operationalCost: originalRow?.operationalCost,
-            targetPop: originalRow?.targetPop,
+            // targetPop: originalRow?.targetPop,
             programeName: originalRow?.programeName,
             deptId: originalRow?.deptId,
             isEdit: true,
@@ -648,7 +649,7 @@ const EarlierProgramsMaster = (props) => {
                                                     </small>
                                                 )}
                                             </Col>
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                            {/* <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                 <label class="fw-bold" htmlFor="targetPop">
                                                     Targeted Population:
                                                 </label>
@@ -667,7 +668,7 @@ const EarlierProgramsMaster = (props) => {
                                                         {errors.targetPop}
                                                     </small>
                                                 )}
-                                            </Col>
+                                            </Col> */}
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                 <label class="fw-bold" htmlFor="operationalCost">
                                                     Operational Cost:
@@ -688,7 +689,7 @@ const EarlierProgramsMaster = (props) => {
                                                     </small>
                                                 )}
                                             </Col>
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                            {/* <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                 <label class="fw-bold" htmlFor="justification">
                                                     Justification:
                                                 </label>
@@ -727,7 +728,7 @@ const EarlierProgramsMaster = (props) => {
                                                         {errors.conseq}
                                                     </small>
                                                 )}
-                                            </Col>
+                                            </Col> */}
 
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                 <label class="fw-bold" htmlFor='actionReviewstatus'>Weather Action is Completed :<span className="text-danger">*</span></label>
@@ -813,7 +814,7 @@ const EarlierProgramsMaster = (props) => {
                                                     </small>
                                                 )}
                                             </Col>
-                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                            {/* <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                                 <label class="fw-bold" htmlFor="deptRemarks">
                                                     Brief Details of Programe:{remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.deptRemarks)}
                                                 </label>
@@ -831,7 +832,7 @@ const EarlierProgramsMaster = (props) => {
                                                         {errors.deptRemarks}
                                                     </small>
                                                 )}
-                                            </Col>
+                                            </Col> */}
                                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                                 <label class="fw-bold" htmlFor="remarks">
                                                     Remarks:{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.remarks)}

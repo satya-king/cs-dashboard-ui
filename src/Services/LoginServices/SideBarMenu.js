@@ -1,16 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { OverlayTrigger, Tooltip } from "react-bootstrap";
-import { FaRegListAlt, FaUserAlt, FaUserAltSlash, FaUserAstronaut, FaUserCheck, FaUserCircle, FaUserGraduate } from 'react-icons/fa';
-import { GrServices, GrUserAdmin } from "react-icons/gr";
+import { FaRegListAlt, FaUserAlt } from 'react-icons/fa';
+import { GrServices } from "react-icons/gr";
 import { MdSpaceDashboard } from "react-icons/md";
 import { TbArrowsExchange, TbReportSearch } from 'react-icons/tb';
 import { Menu, Sidebar, useProSidebar } from 'react-pro-sidebar';
 import { Switch, useHistory } from "react-router-dom";
 import { ToastContainer } from 'react-toastify';
+import '../../Assets/Styles/tooltip.css';
 import Header from '../../Components/Header/Header';
 import ChildRoutes from '../../Components/utils/routes/ChildRoutes';
 import masterService from '../CommonServices/masterService';
-import '../../Assets/Styles/tooltip.css';
 
 
 

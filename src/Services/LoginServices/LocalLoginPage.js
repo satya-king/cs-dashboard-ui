@@ -124,15 +124,31 @@ const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
                                                             <div className='d-flex'>
                                                                 <img src="../../../ap.png" alt="AP_Logo" className='aplogo' />
                                                                 <div className='my-auto'>
-                                                                    <p>CS Reports</p>
+                                                                    {/* <p>CS Review Reports</p> */}
+                                                                    {/* <p>Government of AP</p> */}
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <div className='mt-3 me-4'><img src="../../../cm-img.png" alt="AP_cm" className='ap CM' width='300' /></div>
+                                                        <div className='mt-3 me-4'><img src="../../../cm-img.png" alt="AP_cm" className='ap CM' width='460' /></div>
+                                                        {/* <div className='mt-3 me-4'><img src="../../../cm-img.png" alt="AP_cm" className='ap CM' width='300' /></div> */}
                                                     </div>
-                                                    <div className='left-col-part'>
-                                                        <img src="../login-img2.gif" alt="login-img" className='img-fluid' />
-                                                    </div>
+
+                                                    {/* <div className='left-col-part'>
+                                                        <img src="../CBN.png" alt="login-img" className='img-fluid' /> */}
+                                                    {/* <img src="../login-img2.gif" alt="login-img" className='img-fluid' /> */}
+                                                    {/* </div> */}
+
+                                                    {/* <div className='left-col-part'>
+                                                        <h1>Welcome<br />to<br />Chief Secretary Review Reports</h1>
+                                                    </div> */}
+
+                                                    <Row className="mt-5">
+                                                        <h1 className="noto-serif-ahom-regular" style={{ fontSize: '4em' }}>
+                                                            Welcome <br />to<br /> Chief Secretary - Review Reports
+                                                        </h1>
+                                                    </Row>
+
+
 
 
 
@@ -164,7 +180,7 @@ const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
                                                             <div className='d-flex'>
                                                                 <img src="../../../ap.png" alt="AP_Logo" className='aplogo' />
                                                                 <div className='my-auto'>
-                                                                    <p>CS Reports</p>
+                                                                    <p>CS Review Reports</p>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -174,7 +190,7 @@ const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
                                                         <div className='d-flex'>
                                                             <img src="../../../ap.png" alt="AP_Logo" className='aplogo' />
                                                             <div className='my-auto'>
-                                                                <p>CS Reports</p>
+                                                                <p>CS Review Reports</p>
                                                             </div>
                                                         </div>
                                                     </div>

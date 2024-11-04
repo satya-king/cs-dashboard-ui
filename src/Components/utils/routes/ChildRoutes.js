@@ -37,6 +37,10 @@ import Item1Report from '../../../Services/Reports/Item1Report'
 import ItemSevenEducatInstitMaster from '../../../Services/MasterServices/ItemSevenEducatInstitMaster'
 import ItemFivePostsVisitsOfHcm from '../../../Services/MasterServices/ItemFivePostsVisitsOfHcm'
 import VisionMaster from '../../../Services/MasterServices/VisionMaster'
+import VisionView from '../../../Services/MasterServices/VisionView'
+import ItemOneItemAddingMaster from '../../../Services/MasterServices/ItemOneItemsAddingMaster'
+import NewVisionMst from '../../../Services/MasterServices/NewVisionMst'
+import VisionStatusReport from '../../../Services/Reports/VisionStatusReport'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -59,6 +63,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/CsOfficePsAndItemsMapping"><CsOfficePsAndItemsMapping /></Route>
             <Route path="/ItemSixBileteralIssuesMaster"><ItemSixBileteralIssuesMaster /></Route>
             <Route path="/ItemSevenEducatInstitMaster"><ItemSevenEducatInstitMaster /></Route>
+            <Route path="/ItemOneMaster"><ItemOneItemAddingMaster /></Route>
 
 
             <Route path="/DownloadFiles"><DownloadFiles /></Route>
@@ -86,11 +91,16 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/UploadFileAtDepartmentLogin"><UploadFileAtDepartmentLogin /></Route>
 
 
+
+
+            <Route path="/NewVisionMst"><NewVisionMst /></Route>
             {/* SUPER SET */}
             <Route path="/SupersetDashboard"><SupersetDashboard /></Route>
             <Route path="/EarlierProgramsMaster"><EarlierProgramsMaster /></Route>
             <Route path="/ItemFivePostsVisitsOfHcm"><ItemFivePostsVisitsOfHcm /></Route>
             <Route path="/VisionStatus"><VisionMaster /></Route>
+            <Route path="/VisionStatusReport"><VisionStatusReport /></Route>
+            <Route path="/VisionView"><VisionView /></Route>
 
             {/* Reports */}
             <Route path="/PSWiseReport"><PSWiseReport /></Route>

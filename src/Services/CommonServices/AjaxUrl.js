@@ -113,6 +113,8 @@ export const GET_SCHEME_MST = API_URL + '/getNewSchemeMst'
 export const SAVE_SCHEME_MST = API_URL + '/saveNewSchemeMst'
 export const SAVE_EARLIER_MST = API_URL + '/saveActivity3Mst'
 export const SAVE_VISION_MST = API_URL + '/saveItemOneVisionMaster'
+export const SAVE_VISION_MST1 = API_URL + '/saveItemOneVisionMaster1'
+export const UPDATE_VISION_MST1 = API_URL + '/updateItemOneVisionMaster/'
 export const SAVE_ANNEXURE_MST = API_URL + '/saveActivity4Mst'
 export const UPDATE_ANNEXURE_MST = API_URL + '/updateActivity4Mst/'
 export const UPDATE_SCHEME_MST = API_URL + '/updateNewSchemeMst/'
@@ -130,7 +132,6 @@ export const GET_UPDATED_HISTORY = API_URL + '/getUpdatedHistory'
 export const GET_PDF_SCHEME_ITEMS = API_URL + '/getPdfSchemeItems'
 export const GET_EARLIER_MST_DATA = API_URL + '/getActivity3Mst'
 export const GET_VISIONALL_MST_DATA = API_URL + '/getMainItemOneTableVisionMaster'
-export const GET_VISION_MST_DATA = API_URL + '/getItemOneVisionMaster'
 export const GET_ANNEXURE_MST_DATA = API_URL + '/getActivity4Mst'
 export const GET_DEPTLIST_MST = API_URL + "/deptList";
 export const GET_ANEXLIST_MST = API_URL + "/annexList";
@@ -179,6 +180,7 @@ export const GET_SCHEME_5_DETAILS = API_URL + "/get5SchemeDetailsByStatus"
 
 //Follow-up action on Bilateral Issues with Telangana 
 export const GET_BI_LITERAL_ISSUES_LIST = API_URL + "/getBileteralIssuesList"
+export const GET_VISION_DATA_LIST = API_URL + "/getItemOneReport"
 
 //Follow-up action on Bilateral Issues with Telangana Master
 export const GET_BILETERAL_ISSUES_ITEM_SIX_MST = API_URL + "/getBileteralIssuesItemSixMst"
@@ -216,4 +218,11 @@ export const GET_ITEM_FIVE_MST_DATA = API_URL + '/getActivity5Mst'
 export const GET_ITEM_7_NAMES = API_URL + '/getItem7Names'
 export const GET_ITEM_7_SUMMARY = API_URL + "/getItem7Summary"
 export const GET_ITEM_7_DETAILS = API_URL + "/getItem7DataForReport"
+
+// Item 1 Master
+export const GET_ITEM_NAME_DROP_DOWN = API_URL + '/getItemNameDropDown'
+export const GET_ITEM_ONE_MST = API_URL + '/getItemOneVisionMaster'
+export const GET_MAX_NO_OF_ITEM = API_URL + '/getMaxNoOfItem'
+export const SAVE_ITEM_ONE_MST= API_URL + '/saveItemOneMst'
+export const UPDATE_ITEM_ONE_MST = API_URL + '/updateItemOneMst/'
 
