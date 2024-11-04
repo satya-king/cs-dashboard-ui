@@ -127,11 +127,11 @@ function RoleServiceMap() {
         <>
             <div>
                 <FormHeader formHeading=""></FormHeader>
-                <Container className='outer-page-content-container-big-large-withoutstyle'>
+                <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
                     <Row className='mb-4'>
                         <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
                             <div className="inner-herbpage-service-title-menu m-0">
-                                <h1 className=''>Role - Service Mapping</h1>
+                                <h1 className=''>Role Service Mapping</h1>
                             </div>
                         </Col>
                     </Row>

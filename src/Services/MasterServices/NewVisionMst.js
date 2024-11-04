@@ -307,7 +307,7 @@ function NewVisionMst() {
                 <Row className='mb-4'>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
                         <div className="inner-herbpage-service-title-menu m-0">
-                            <h1></h1>
+                            <h1>Vision Documents</h1>
                         </div>
                     </Col>
                 </Row>
@@ -352,15 +352,21 @@ function NewVisionMst() {
                     </Row>
 
                 </Row>
-
-                <Row className="mt-2">
-                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                        <REGTable
-                            columns={columns}
-                            data={filteredData}
-                        />
-                    </Col>
-                </Row>
+                {filteredData?.length > 0 ?
+                    <Row className="mt-2">
+                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                            <REGTable
+                                columns={columns}
+                                data={filteredData}
+                            />
+                        </Col>
+                    </Row>
+                    : <Row>
+                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                            <h1 className='text-danger p-5' style={{ textAlign: "center" }}>No Data Found</h1>
+                        </Col>
+                    </Row>
+                }
                 <Modal
                     size="xl"
                     aria-labelledby="contained-modal-title-vcenter"
@@ -389,7 +395,7 @@ function NewVisionMst() {
                                     ).required('At least one objective is required')
                                 })}
                                 onSubmit={(values, { resetForm }) => {
-                                    console.log("Form submitted with values:", values); 
+                                    console.log("Form submitted with values:", values);
                                     onClickSaveData(values);
                                 }}
 

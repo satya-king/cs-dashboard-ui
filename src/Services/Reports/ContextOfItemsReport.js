@@ -81,7 +81,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                         <Button size='sm' data-tip="View" variant="primary"
                             onClick={() => {
                                 if (originalRow?.itemId === 1) {
-                                    history.push("/ItemOneReport");
+                                    history.push("/ItemOneStatusReport");
                                 }
                                 else if (originalRow?.itemId === 2) {
                                     history.push("/PSWiseReport")
