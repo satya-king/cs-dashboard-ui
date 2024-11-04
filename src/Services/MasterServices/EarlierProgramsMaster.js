@@ -1,17 +1,16 @@
 import { DatePicker } from 'antd';
 import { Field, Formik } from 'formik';
 import React, { useEffect, useState } from 'react';
-import { Button, Col, Container, Form, Modal, OverlayTrigger, Row, Tooltip } from "react-bootstrap";
-import { BiPlusCircle } from 'react-icons/bi';
+import { Button, Col, Container, Form, Modal, Row } from "react-bootstrap";
+import { BsFillPlusCircleFill } from 'react-icons/bs';
+import { MdClose } from 'react-icons/md';
 import * as Yup from 'yup';
 import FormHeader from '../../Components/Header/FormHeader';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 import ConfirmationModal from '../CommonServices/ConfirmationDialog';
-import { dateFormatStringWithoutTimeStamp, DETAILS_OF_WORK_LENGTH, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, REMOVE_ICON, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
+import { dateFormatStringWithoutTimeStamp, DETAILS_OF_WORK_LENGTH, EDIT_ICON, remaininCharacters, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
 import masterService from '../CommonServices/masterService';
 import REGTable from '../Tables/RegularTable';
-import { BsFillPlusCircleFill } from 'react-icons/bs';
-import { MdClose } from 'react-icons/md';
 
 
 const EarlierProgramsMaster = (props) => {
@@ -814,25 +813,7 @@ const EarlierProgramsMaster = (props) => {
                                                     </small>
                                                 )}
                                             </Col>
-                                            {/* <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                                <label class="fw-bold" htmlFor="deptRemarks">
-                                                    Brief Details of Programe:{remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.deptRemarks)}
-                                                </label>
-                                                <Form.Control as="textarea" rows={3}
-                                                    name="deptRemarks"
-                                                    value={values?.deptRemarks}
-                                                    className="form-control"
-                                                    // maxLength={10}
-                                                    onChange={(e) => {
-                                                        handleChange(e);
-                                                    }}
-                                                />
-                                                {touched.deptRemarks && errors.deptRemarks && (
-                                                    <small className="text-danger form-text">
-                                                        {errors.deptRemarks}
-                                                    </small>
-                                                )}
-                                            </Col> */}
+                                           
                                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                                 <label class="fw-bold" htmlFor="remarks">
                                                     Remarks:{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.remarks)}
