@@ -342,13 +342,13 @@ function NewVisionMst() {
                                 }
                             </select>
                         </Col>
-                        {deptCode != 0 &&
+                        {/* {deptCode != 0 && */}
                             <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} className='d-flex justify-content-end'>
                                 <button onClick={() => { onAddClick() }} className='btn btn-warning'>
                                     <BsFillPlusCircleFill className='me-2 fs-6' />Add Questions
                                 </button>
                             </Col>
-                        }
+                        {/* } */}
                     </Row>
 
                 </Row>
