@@ -94,6 +94,7 @@ const DeptPSMapping = (props) => {
             masterService.savePSMappedData(td, selectedPS).then(res => {
                 if (res?.data?.status === 'success') {
                     showNotification('success', res?.data?.message)
+                    onClickGet(values)
                 }
                 else if (res?.data?.status === 'error') {
                     showNotification("error", res?.data?.message)
