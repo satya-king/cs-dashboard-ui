@@ -260,7 +260,7 @@ function NewVisionMst() {
 
     const onClickSaveData = (values) => {
         let formData = { ...values };
-        values["deptId"] = values?.deptId
+        // values["deptId"] = values?.deptId
         console.log('save values', values)
         let totalField = 0;
         values.rows.forEach(row => {
@@ -415,7 +415,7 @@ function NewVisionMst() {
                                                         sortData(e.target.value)
                                                         setDept(e.target.value);
                                                         if (departments.length == 1) {
-                                                            getVisionMasterData(e.target.value)
+                                                            getVisionMasterData()
                                                         }
                                                     }}
                                                     disabled={departments.length == 1}
