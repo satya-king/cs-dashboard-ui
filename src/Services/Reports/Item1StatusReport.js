@@ -1,0 +1,177 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { Button, Col, Container, Row } from "react-bootstrap";
+import FormHeader from '../../Components/Header/FormHeader';
+import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
+import masterService from '../CommonServices/masterService';
+import { getItem_4_GrandTotalsColumns, getItem_4_ModalTable, getItem_4_TotalColumns, getItem_4_ValueColumns, numberToLetter } from './ItemReportsHelper';
+import SchemeThreeFourCoreReport from './SchemeThreeFourCoreReport';
+import { useReactToPrint } from 'react-to-print';
+import { PDF_ICON } from '../CommonServices/commonFunctions';
+
+const Item1StatusReport = () => {
+
+    const [data, setData] = useState({});
+    const [modalData, setModalData] = useState({});
+    const [showModal, setShowModal] = useState(false);
+    const title = "DEPARTMENT WISE Summary on VISION DOCUMENT & GSDP Sensitization STATUS 								";
+    const heading = "DEPARTMENT WISE Summary on VISION DOCUMENT & GSDP Sensitization STATUS 								";
+
+    useEffect(() => {
+        masterService.getItem1Summary('1A').then(res => {
+            console.log('xyz', res.data);
+            setData(res.data)
+        })
+    }, [])
+
+    const getDetailsData4 = ({ cmo, status, deptId }) => {
+        // getScheme4Report({
+        //     cmo: cmo,
+        //     status: status,
+        //     deptId: deptId
+        // });
+        // setShowModal(true)
+    }
+
+    const componentRef = useRef();
+
+    const handlePrint = useReactToPrint({
+        content: () => componentRef?.current,
+        documentTitle: heading,
+        pageStyle: { size: 'A4' }
+    });
+
+    const getCmoTotal = (data, key) => {
+        return data.map(x => (x[key] == "YES" ? 1 : 0)).reduce((i, j) => parseFloat(i) + parseFloat(j))
+    }
+
+    const getGrandTotal = (data, key) => {
+        return data.names.map(y => {
+            return data.collect[y].map(x => (x[key] == "YES" ? 1 : 0)).reduce((i, j) => parseFloat(i) + parseFloat(j))
+        }).reduce((i, j) => parseFloat(i) + parseFloat(j))
+    }
+
+    const getPdf = () => {
+        masterService.viewItemOnePdf().then(res => {
+            if (res.data) {
+                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
+                let tab = window.open();
+                tab.location.href = url;
+            }
+        });
+    };
+
+    return (<>
+        <FormHeader formHeading=""></FormHeader>
+        <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
+            <Row className='mb-4'>
+                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
+                    <div className="inner-herbpage-service-title-menu m-0">
+                        <h1 className=''>{title}</h1>
+                    </div>
+                </Col>
+            </Row>
+        </Container>
+        <Container className="outer-page-content-container-big-large">
+            <StickyRowTopStrip />
+            <Row className='mb-2'>
+                <Col xs={12} sm={12} md={10} lg={10} xl={10} xxl={10}>
+                </Col>
+                <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2}>
+                    <div className='d-flex justify-content-end align-items-center'>
+                        <Button className='me-3' variant='outline-danger' onClick={() => { getPdf() }}> <PDF_ICON /> </Button>
+                    </div>
+                </Col>
+            </Row>
+
+            <div className="daitable" ref={componentRef}>
+                {
+                    (data.names && data.collect) && <table className="table table-bordered table-hover" size="xl">
+                        <thead>
+                            <tr>
+                                <th className='p-3' rowSpan={2}>S.No.</th>
+                                <th className='p-3' rowSpan={2}>Name of the GoAP Department</th>
+
+                                <th className='p-3' colSpan={3}>(A) Vision Document</th>
+
+                                <th className='p-3' colSpan={4}>(B) GSDP Sensitization</th>
+                            </tr>
+
+                            <tr>
+                                <th className='p-3'>Draft Vision Document received </th>
+                                <th className='p-3'>Feedback on Vision document submitted</th>
+                                <th className='p-3'>Vision Action Plan for Swarna Andhra @ 2047 prepared</th>
+
+                                <th className='p-3'>GSDP calculation done</th>
+                                <th className='p-3'>Identified any Economic Indicators</th>
+                                <th className='p-3'>Identified any Social Indicators</th>
+                                <th className='p-3'>Deparment monitorning the progress every quarter with Planning Department</th>
+                            </tr>
+
+                        </thead>
+                        <tbody>
+                            {
+                                data?.names.map((x, index) => <>
+                                    <tr>
+                                        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>{numberToLetter(index + 1)}</td>
+                                        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "left" }}><span
+                                        >{x}</span></td>
+
+                                        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>{getCmoTotal(data.collect[x], `q1status`)}</td>
+                                        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>{getCmoTotal(data.collect[x], `q2status`)}</td>
+                                        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>{getCmoTotal(data.collect[x], `q3status`)}</td>
+
+                                        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>{getCmoTotal(data.collect[x], `q4status`)}</td>
+                                        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>{getCmoTotal(data.collect[x], `q5status`)}</td>
+                                        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>{getCmoTotal(data.collect[x], `q6status`)}</td>
+                                        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>{getCmoTotal(data.collect[x], `q7status`)}</td>
+
+                                    </tr>
+                                    {
+                                        data.collect[x].map((y, id) => <>
+                                            <tr>
+                                                <td style={{ textAlign: "center" }}>{id + 1}</td>
+                                                <td>{y?.descriptionLong}</td>
+
+                                                <td style={{ textAlign: "center" }}>{y?.q1status}</td>
+                                                <td style={{ textAlign: "center" }}>{y?.q2status}</td>
+                                                <td style={{ textAlign: "center" }}>{y?.q3status}</td>
+
+                                                <td style={{ textAlign: "center" }}>{y?.q4status}</td>
+                                                <td style={{ textAlign: "center" }}>{y?.q5status}</td>
+                                                <td style={{ textAlign: "center" }}>{y?.q6status}</td>
+                                                <td style={{ textAlign: "center" }}>{y?.q7status}</td>
+                                            </tr>
+                                        </>)
+                                    }
+
+                                    {/* {
+                                        getValuesFunc(data.collect[x], getDetailsData)
+                                    } */}
+                                </>)
+                            }
+                            <tr>
+                                <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }} colSpan={2}>
+                                    <span>
+                                        Grand Total
+                                    </span>
+                                </td>
+                                <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>{getGrandTotal(data, `q1status`)}</td>
+                                <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>{getGrandTotal(data, `q2status`)}</td>
+                                <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>{getGrandTotal(data, `q3status`)}</td>
+
+                                <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>{getGrandTotal(data, `q4status`)}</td>
+                                <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>{getGrandTotal(data, `q5status`)}</td>
+                                <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>{getGrandTotal(data, `q6status`)}</td>
+                                <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>{getGrandTotal(data, `q7status`)}</td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                }
+            </div>
+
+        </Container>
+    </>)
+};
+
+export default Item1StatusReport;
