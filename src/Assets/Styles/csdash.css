@@ -187,7 +187,7 @@ body {
   font-family: var(--titles-serif-font);
 }
 
-.herbpage-service-title h1:befo {
+.herbpage-service-title h1{
   background-color: var(--white);
   border-radius: 0.25rem;
   content: "";
@@ -208,7 +208,7 @@ body {
   font-family: var(--titles-serif-font);
 }
 
-.inner-herbpage-service-title h1:bef {
+.inner-herbpage-service-title h1 {
   background-color: var(--white);
   border-radius: 0.25rem;
   content: "";
@@ -951,7 +951,7 @@ body {
   font-family: var(--titles-serif-font);
 }
 
-.inner-herbpage-service-nodual-header-title1 h1:befo {
+.inner-herbpage-service-nodual-header-title1 h1{
   background-color: var(--warning);
   border-radius: 0.25rem;
   content: "";
@@ -985,7 +985,7 @@ body {
   font-family: var(--titles-serif-font);
 }
 
-.inner-herbpage-service-title1 h1:befo {
+.inner-herbpage-service-title1 h1{
   background-color: var(--warning);
   border-radius: 0.25rem;
   content: "";
@@ -995,7 +995,7 @@ body {
   margin-bottom: 0.25rem;
 }
 
-.inner-herbpage-service-title-menu h1:befo {
+.inner-herbpage-service-title-menu h1{
   background-color: var(--warning);
   border-radius: 0.25rem;
   content: "";
@@ -1015,7 +1015,7 @@ body {
   font-family: var(--titles-serif-font);
 }
 
-.inner-herbpage-service-title-sub h1:befo {
+.inner-herbpage-service-title-sub h1{
   background-color: var(--success);
   border-radius: 0.25rem;
   content: "";
@@ -1196,7 +1196,6 @@ a {
 }
 
 .page-titlespacing {
-  padding-top: 50px;
   margin-bottom: 30px;
   padding-bottom: 20px;
 
@@ -1899,7 +1898,7 @@ a {
   font-family: var(--titles-serif-font);
 }
 
-.inner-herbpage-service-title3 h1:befo {
+.inner-herbpage-service-title3 h1{
   background-color: #e7a774;
   border-radius: 0.25rem;
   content: "";
@@ -2051,14 +2050,13 @@ iframe {
 }
 
 .secondPopup.modal {
-  z-index: 9999 !important;
+  z-index: 9999 var(--bs-backdrop-zindex) !important;
   --bs-backdrop-zindex: 1050;
   --bs-backdrop-bg: #000;
   --bs-backdrop-opacity: 0.5;
   position: fixed;
   top: 0;
   left: 0;
-  z-index: var(--bs-backdrop-zindex);
   width: 100vw;
   height: 100vh;
   background-color: #0000008f;
@@ -2079,7 +2077,6 @@ aside {
   height: 100vh;
   z-index: 99;
   /* background: #444b55 !important; */
-  height: 100%;
 }
 
 main {
