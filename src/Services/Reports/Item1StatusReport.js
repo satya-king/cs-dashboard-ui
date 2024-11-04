@@ -9,7 +9,7 @@ import { useReactToPrint } from 'react-to-print';
 import { PDF_ICON } from '../CommonServices/commonFunctions';
 
 const Item1StatusReport = () => {
-
+ 
     const [data, setData] = useState({});
     const [modalData, setModalData] = useState({});
     const [showModal, setShowModal] = useState(false);
