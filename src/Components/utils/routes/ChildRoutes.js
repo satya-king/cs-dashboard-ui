@@ -111,7 +111,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/ItemFiveReport"><Scheme5Report /></Route>
             <Route path="/ContextOfItemsReport"><ContextOfItemsReport /></Route>
             <Route path="/ItemSevenReport"><Item7Report /></Route>
-            <Route path="/ItemOneReport"><Item1Report /></Route>
+            {/* <Route path="/ItemOneReport"><Item1Report /></Route> */}
 
         </>
     )

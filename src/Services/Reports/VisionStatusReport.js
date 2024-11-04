@@ -1,12 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react'
-import masterService from '../CommonServices/masterService';
-import FormHeader from '../../Components/Header/FormHeader';
-import { Col, Container, Row, Button } from 'react-bootstrap';
-import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
-import REGTable from '../Tables/RegularTable';
-import { EXECEL_ICON, PDF_ICON } from '../CommonServices/commonFunctions';
+import React, { useEffect, useRef, useState } from 'react';
+import { Button, Col, Container, Row } from 'react-bootstrap';
 import { useReactToPrint } from 'react-to-print';
 import XLSX from "xlsx";
+import FormHeader from '../../Components/Header/FormHeader';
+import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
+import { EXECEL_ICON, PDF_ICON } from '../CommonServices/commonFunctions';
+import masterService from '../CommonServices/masterService';
+import REGTable from '../Tables/RegularTable';
+import samplePDF from '../../Assets/docs/ItemOne.pdf';
+
 
 const VisionStatusReport = () => {
 
@@ -18,6 +20,11 @@ const VisionStatusReport = () => {
         getdeptList()
     }, [])
 
+    const eSignPdf = samplePDF;
+
+    const openPdfInNewTab = () => {
+        window.open(eSignPdf, '_blank');
+    };
 
     const getdeptList = () => {
         masterService.getVisionDataList().then(res => {
@@ -223,9 +230,15 @@ const VisionStatusReport = () => {
 
                     <Row>
                         <Col xs={12} sm={12} md={5} lg={5} xl={5} xxl={5}>
+                            <Button
+                                variant="primary"
+                                onClick={openPdfInNewTab}
+                                style={{ marginTop: '20px' }}
+                            >
+                                Preparation of Vision Document - Swarna Andhra @ 2047
+                            </Button>
                         </Col>
-                        <Col xs={12} sm={12} md={5} lg={5} xl={5} xxl={5}>
-                        </Col>
+                        <Col xs={12} sm={12} md={5} lg={5} xl={5} xxl={5}> </Col>
                         <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2} className='d-flex justify-content-end align-items-center'>
                             {/* pdf button */}
                             <Button
