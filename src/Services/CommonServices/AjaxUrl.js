@@ -237,3 +237,4 @@ export const GET_ITEM_1_DETAILS = API_URL + "/getItem1ADetailsPdf"
 export const GET_ITEM_1_PDF = API_URL + "/getItem1APdf"
 
 export const GET_ITEM_7_SUMMARY_PDF = API_URL + "/getItem7SummaryPdf"
+export const GET_ITEM_7_DETAILS_PDF = API_URL + "/getItem7DetailsPdf"

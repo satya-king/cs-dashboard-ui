@@ -59,6 +59,17 @@ const Item7Report = () => {
             }
         });
     };
+    const getDetailsPdf = (key) => {
+        masterService.viewItemSevenDetailsPdf(key).then(res => {
+            if (res.data) {
+                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
+                let tab = window.open();
+                tab.location.href = url;
+            }
+        });
+    };
+
+    
     // Extend the imported columns with the 'View' column
     const columns = [
         {
@@ -94,6 +105,7 @@ const Item7Report = () => {
             </div>),
         },
         {
+            id: "Summary",
             Header: 'Summary',
             accessor: 'action2',
             Cell: ({ cell: { value } }) => (<div className='d-flex justify-content-center align-items-center'>
@@ -105,18 +117,19 @@ const Item7Report = () => {
                 </Button>
             </div>),
         },
-        // {
-        //     Header: 'Details',
-        //     accessor: 'action',
-        //     Cell: ({ cell: { value } }) => (<div className='d-flex justify-content-center align-items-center'>
-        //         <Button
-        //             variant="warning" size='sm'
-        //             onClick={() => { getPdf(value) }}
-        //         >
-        //             <PDF_ICON />
-        //         </Button>
-        //     </div>),
-        // },
+        {
+            id: "Details",
+            Header: 'Details',
+            accessor: 'action2',
+            Cell: ({ cell: { value } }) => (<div className='d-flex justify-content-center align-items-center'>
+                <Button
+                    variant="warning" size='sm'
+                    onClick={() => { getDetailsPdf(value) }}
+                >
+                    <PDF_ICON />
+                </Button>
+            </div>),
+        },
         // {
         //     Header: 'Both',
         //     accessor: 'action3',
