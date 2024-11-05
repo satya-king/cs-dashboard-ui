@@ -25,11 +25,13 @@ function NewVisionMst() {
     const [departments, setDepartments] = useState([]);
     const [visionMaxId, setVisionMaxId] = useState([]);
     const [visionDataALL, setVisionDataALL] = useState([]);
+    const [validationCheckDeptIdItemIds, setValidationCheckDeptIdItemIds] = useState([]);
 
     const [deptFilters, setDeptFilters] = useState('')
     const [filteredData, setFilteredData] = useState([]);
     const [dept, setDept] = useState('all');
     const [itemNameDropDown, setItemNameDropDown] = useState([]);
+    const [itemNameDropDownForNames, setItemNameDropDownForNames] = useState([]);
 
     const deptCode = localStorage.getItem("deptCode")
     const history = useHistory()
@@ -66,7 +68,7 @@ function NewVisionMst() {
         return visionData?.filter(x => x?.itemSlNo == itemSlNo)[0]?.itemDesc || 0
     }
     const getItemNameById = (itemId) => {
-        return itemNameDropDown?.filter(x => x?.itemId == itemId)[0]?.itemName || 0
+        return itemNameDropDownForNames?.filter(x => x?.itemId == itemId)[0]?.itemName || 0
     }
 
     const columns = [
@@ -178,10 +180,14 @@ function NewVisionMst() {
         },
 
     ]
-    const getItemNameDropDown = () => {
-        masterService.getItemNameDropDown().then((res) => {
+    const getItemNameDropDown = (deptId) => {
+        masterService.getItemNameDropDownWithDeptId(deptId).then((res) => {
             setItemNameDropDown(res?.data);
-
+        });
+    };
+    const getItemNameDropDownForNames = () => {
+        masterService.getItemNameDropDown().then((res) => {
+            setItemNameDropDownForNames(res?.data);
         });
     };
 
@@ -197,6 +203,12 @@ function NewVisionMst() {
             setVisionDataALL(res?.data);
             setFilteredData(res?.data)
             console.log('getvisiondataall', res?.data);
+        });
+    };
+    const getValidationCheckDeptIdItemIds = (deptId) => {
+        masterService.getValidationCheckDeptIdItemIds(deptId).then((res) => {
+            setValidationCheckDeptIdItemIds(res?.data);
+            console.log('Allii-----------trueorfalse', res?.data);
         });
     };
     const getVisionMaxIdId = () => {
@@ -286,7 +298,9 @@ function NewVisionMst() {
         masterService.saveVisionMaster1(formData).then((res) => {
             if (res?.data?.status === "success") {
                 showNotification("success", res?.data?.message);
-                getVisionDataMst(deptCode)
+                getVisionDataMst(dept)
+                getValidationCheckDeptIdItemIds(dept)
+                getItemNameDropDown(dept)
                 setshowModal(false);
             } else {
                 showNotification("warning", res?.data?.message);
@@ -299,7 +313,9 @@ function NewVisionMst() {
         masterService.updateVisionSchemeMaster1(values?.csTxnId, formData).then((res) => {
             if (res?.data?.status === "success") {
                 showNotification("success", res?.data?.message);
-                getVisionDataMst(values?.deptId);
+                getVisionDataMst(dept);
+                getValidationCheckDeptIdItemIds(dept)
+                getItemNameDropDown(dept)
                 setShowEditModal(false);
             } else {
                 showNotification("warning", res?.data?.message);
@@ -310,10 +326,10 @@ function NewVisionMst() {
 
     useEffect(() => {
         getVisionDataMst(deptCode)
-        getItemNameDropDown()
         getVisionMasterData();
         getDeptListMaster();
         getVisionMaxIdId();
+        getItemNameDropDownForNames()
     }, []);
     return (
         <>
@@ -342,6 +358,8 @@ function NewVisionMst() {
                                     sortData(e.target.value)
                                     setDept(e.target.value);
                                     getVisionDataMst(e.target.value)
+                                    getValidationCheckDeptIdItemIds(e.target.value)
+                                    getItemNameDropDown(e.target.value)
                                 }}
                                 disabled={departments.length == 1}
                             >
@@ -360,8 +378,16 @@ function NewVisionMst() {
                         {
                             <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} className='d-flex justify-content-end'>
                                 <button
-                                    disabled={dept == 'all' || dept == 0}
-                                    onClick={() => { onAddClick() }} className='btn btn-warning'>
+                                    disabled={dept == 'all' || dept == 0 }
+                                    onClick={() => {
+                                        if (validationCheckDeptIdItemIds == true) {
+                                            showNotification("error", "Data Already Existed")
+                                        }
+                                        else {
+                                            onAddClick()
+                                        }
+
+                                    }} className='btn btn-warning'>
                                     <BsFillPlusCircleFill className='me-2 fs-6' />Add Questions
                                 </button>
                             </Col>
