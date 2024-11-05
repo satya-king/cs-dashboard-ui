@@ -19,6 +19,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
     const [deptFilters, setDeptFilters] = useState('')
     const [filteredData, setFilteredData] = useState([]);
     const [dept, setDept] = useState('all');
+    const [statusList, setStatusList] = useState([])
     const deptCode = localStorage.getItem("deptCode")
     const getDeptListMaster = () => {
         if (deptCode == 0) {
@@ -33,7 +34,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
     }
     const getFilters = (data) => {
         let departmentFilters = [];
-        data.map(x => {
+        data?.map(x => {
             if (!departmentFilters.includes(x?.deptId))
                 departmentFilters.push(x?.deptId)
         })
@@ -152,9 +153,14 @@ const ItemSixBileteralIssuesMaster = (props) => {
     const [initialValues, setInitialValues] = useState({
         isEdit: false,
         deptId: '',
+        itemId: '',
+        subItemId: '',
+        subItemIdAdd: '',
         summary: '',
         issue: '',
         nextSteps: '',
+        remarks: '',
+        actionTaken: '',
     })
 
     const columns = [
@@ -171,6 +177,13 @@ const ItemSixBileteralIssuesMaster = (props) => {
             Footer: '',
             accessor: (originalRow, index) => originalRow?.deptId,
             Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{getDeptNameById(value)}</div>)
+        },
+        {
+            id: "Item Id",
+            Header: () => <div style={{ textAlign: "center" }}>Item Name</div>,
+            Footer: '',
+            accessor: (originalRow, index) => originalRow?.itemId,
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
         },
         {
             id: "Issue",
@@ -236,7 +249,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
     const getBileteralIssuesList = () => {
         masterService.getBileratalIssuesItemSixMst().then(res => {
             setBileteralIssuesList(res?.data)
-            console.log('getdata', res?.data);
+            console.log('getdata == > ', res?.data);
             getFilters(res?.data)
             if (deptCode == 0)
                 sortDataLoaded(dept, res?.data)
@@ -253,6 +266,11 @@ const ItemSixBileteralIssuesMaster = (props) => {
     const getDeptNameById = (id) => {
         return deptListForItemSixMst?.filter(x => x?.deptId == id)[0]?.descriptionLong || 0
     }
+
+    const getStatusList = (itemId) => {
+        setStatusList(1)
+    }
+
     useEffect(() => {
         getBileteralIssuesList();
         getDeptListForItemSixMst();
@@ -292,9 +310,15 @@ const ItemSixBileteralIssuesMaster = (props) => {
         setInitialValues({
             ...initialValues,
             deptId: '',
+            itemId: '',
+            subItemId: '',
+            subItemIdAdd: '',
             summary: '',
             issue: '',
             nextSteps: '',
+            remarks: '',
+            actionTaken: '',
+            status: '',
             isEdit: false,
 
         })
@@ -305,12 +329,19 @@ const ItemSixBileteralIssuesMaster = (props) => {
         setInitialValues({
             ...initialValues,
             deptId: originalRow?.deptId,
+            itemId: originalRow?.itemId,
+            status: originalRow?.status,
+            subItemId: originalRow?.subItemId,
+            subItemIdAdd: originalRow?.subItemIdAdd,
             summary: originalRow?.summary,
             issue: originalRow?.issue,
             nextSteps: originalRow?.nextSteps,
+            remarks: originalRow?.remarks,
+            actionTaken: originalRow?.actionTaken,
             isEdit: true,
 
         })
+        getStatusList(originalRow?.itemId)
         setshowModal(true)
     }
 
@@ -418,6 +449,8 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                             issue: Yup.string().nullable().required("Required"),
                                             summary: Yup.string().nullable().required('Required'),
                                             nextSteps: Yup.string().nullable().required("Required"),
+                                            remarks: Yup.string().nullable().required("Required"),
+                                            actionTaken: Yup.string().nullable().required("Required"),
                                         })}
 
                                     onSubmit={(values, { resetForm }) => {
@@ -450,6 +483,99 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                                     {touched.deptId && errors.deptId && <small className="text-danger form-text">{errors.deptId}</small>}
 
                                                 </Col>
+
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                    <label htmlFor="itemId"><b>Item:</b> <span className="text-danger">*</span></label>
+                                                    <Field name="itemId">
+                                                        {({ field, form }) => (
+                                                            <Form.Select
+                                                                {...field}
+                                                                onChange={(e) => {
+                                                                    const { name, value } = e.target
+                                                                    handleChange(e)
+                                                                    getStatusList(e.target.value)
+                                                                }}
+                                                            >
+                                                                <option value="">Select</option>
+                                                                <option value="6A"> 6A </option>
+                                                                <option value="6B"> 6B </option>
+
+                                                            </Form.Select>
+                                                        )}
+                                                    </Field>
+                                                    {touched.itemId && errors.itemId && <small className="text-danger form-text">{errors.itemId}</small>}
+
+                                                </Col>
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                    <label htmlFor='subItemId'><b>Sub Item Id:</b> <span className="text-danger">*</span></label>
+                                                    <Field
+                                                        type="text"
+                                                        name="subItemId"
+                                                        value={values?.subItemId}
+                                                        className="form-control"
+
+                                                        onChange={(e) => {
+                                                            if (isValidNumberWithZero(e.target.value)) {
+                                                                handleChange(e)
+                                                            }
+                                                        }}
+
+                                                    />
+                                                    {touched.subItemId && errors.subItemId && <small className="text-danger form-text">{errors.subItemId}</small>}
+
+                                                </Col>
+                                            </Row>
+                                            <Row className='m-3'>
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                    <label htmlFor="subItemIdAdd">
+                                                        <b>Sub Item Id Add:</b> <span className="text-danger">*</span>
+                                                    </label>
+                                                    <Field
+                                                        type="text"
+                                                        name="subItemIdAdd"
+                                                        value={values?.subItemIdAdd}
+                                                        className="form-control"
+                                                        // maxLength={10}
+                                                        onChange={(e) => {
+                                                            handleChange(e);
+                                                        }}
+                                                    />
+                                                    {touched.subItemIdAdd && errors.subItemIdAdd && (
+                                                        <small className="text-danger form-text">
+                                                            {errors.subItemIdAdd}
+                                                        </small>
+                                                    )}
+                                                </Col>
+
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                    <label htmlFor="status"><b>Status:</b> <span className="text-danger">*</span></label>
+                                                    <Field name="status">
+                                                        {({ field, form }) => (
+                                                            <Form.Select
+                                                                {...field}
+                                                                disabled={statusList.length == 0}
+                                                                onChange={(e) => {
+                                                                    const { name, value } = e.target
+                                                                    handleChange(e)
+                                                                }}
+                                                            >
+                                                                <option value="">--Select--</option>
+                                                                <option value="0">Not Started</option>
+                                                                <option value="1">Work in progress</option>
+                                                                <option value="9">Completed</option>
+                                                            </Form.Select>
+                                                        )}
+                                                    </Field>
+                                                    {touched.status && errors.status && <small className="text-danger form-text">{errors.status}</small>}
+
+                                                </Col>
+
+
+
+
+
+
+
                                             </Row>
                                             <Row className='m-3'>
                                                 <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
@@ -476,6 +602,26 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                                         className="form-control" maxLength={DETAILS_OF_WORK_LENGTH} />
                                                     {touched.nextSteps && errors.nextSteps && <small className="text-danger form-text">
                                                         {errors.nextSteps}</small>}
+                                                </Col>
+                                            </Row>
+
+
+                                            <Row className='m-3'>
+                                                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                                    <label><b>Remarks{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.remarks)} :</b><span className="text-danger">*</span></label>
+                                                    <Field as="textarea" name="remarks" value={values?.remarks}
+                                                        className="form-control" maxLength={DETAILS_OF_WORK_LENGTH} />
+                                                    {touched.remarks && errors.remarks && <small className="text-danger form-text">
+                                                        {errors.remarks}</small>}
+                                                </Col>
+                                            </Row>
+                                            <Row className='m-3'>
+                                                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                                    <label><b>Action Taken{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.actionTaken)} :</b><span className="text-danger">*</span></label>
+                                                    <Field as="textarea" name="actionTaken" value={values?.actionTaken}
+                                                        className="form-control" maxLength={DETAILS_OF_WORK_LENGTH} />
+                                                    {touched.actionTaken && errors.actionTaken && <small className="text-danger form-text">
+                                                        {errors.actionTaken}</small>}
                                                 </Col>
                                             </Row>
 
