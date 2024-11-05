@@ -1197,7 +1197,6 @@ a {
  
 .page-titlespacing {
   padding-top: 50px;
-  padding-top: 50px;
   margin-bottom: 30px;
   padding-bottom: 20px;
  
@@ -2053,14 +2052,12 @@ iframe {
  
 .secondPopup.modal {
   z-index: 9999 !important;
-  z-index: 9999 !important;
   --bs-backdrop-zindex: 1050;
   --bs-backdrop-bg: #000;
   --bs-backdrop-opacity: 0.5;
   position: fixed;
   top: 0;
   left: 0;
-  z-index: var(--bs-backdrop-zindex);
   z-index: var(--bs-backdrop-zindex);
   width: 100vw;
   height: 100vh;
@@ -2082,7 +2079,6 @@ aside {
   height: 100vh;
   z-index: 99;
   /* background: #444b55 !important; */
-  height: 100%;
   height: 100%;
 }
  
