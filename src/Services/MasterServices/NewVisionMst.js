@@ -24,6 +24,7 @@ function NewVisionMst() {
     const [updateHistoryModal, setUpdateHistoryModal] = useState(false);
 
     const [visionData, setVisionData] = useState([]);
+    const [itemSlNoDesc, setItemSlNoDesc] = useState([]);
     const [departments, setDepartments] = useState([]);
     const [visionMaxId, setVisionMaxId] = useState([]);
     const [visionDataALL, setVisionDataALL] = useState([]);
@@ -67,7 +68,7 @@ function NewVisionMst() {
 
 
     const getDeptNameById = (itemSlNo) => {
-        return visionData?.filter(x => x?.itemSlNo == itemSlNo)[0]?.itemDesc || 0
+        return itemSlNoDesc?.filter(x => x?.itemSlNo == itemSlNo)[0]?.itemDesc || 0
     }
     const getItemNameById = (itemId) => {
         return itemNameDropDownForNames?.filter(x => x?.itemId == itemId)[0]?.itemName || 0
@@ -286,15 +287,23 @@ function NewVisionMst() {
             setItemNameDropDown(res?.data);
         });
     };
+
     const getItemNameDropDownForNames = () => {
         masterService.getItemNameDropDown().then((res) => {
             setItemNameDropDownForNames(res?.data);
         });
     };
 
+    const getItemSlNoDesc = (deptId) => {
+        masterService.getItemOneMst(deptId).then((res) => {
+            setItemSlNoDesc(res?.data);
+        });
+    };
 
-    const getVisionMasterData = () => {
-        masterService.getItemOneMst().then((res) => {
+
+    const getVisionMasterData = (deptId) => {
+        // masterService.getItemOneMst().then((res) => {
+        masterService.getUniqueItemSlNoandItemIdDData(deptId).then((res) => {
             setVisionData(res?.data);
             console.log('getvisiondata', res?.data);
         });
@@ -360,7 +369,7 @@ function NewVisionMst() {
             ...initialValues,
             csTxnId: visionMaxId,
             itemId: "",
-            deptId: deptCode,
+            deptId: dept,
             annexRemarks: "",
             descStatus: "",
             itemSlNo: "",
@@ -396,22 +405,24 @@ function NewVisionMst() {
             row['deptId'] = dept
             totalField++;
         });
-        if (visionData?.filter(x => x.itemId == values.itemId).length == values?.rows?.length) {
-            masterService.saveVisionMaster1(formData).then((res) => {
-                if (res?.data?.status === "success") {
-                    showNotification("success", res?.data?.message);
-                    getVisionDataMst(dept)
-                    getValidationCheckDeptIdItemIds(dept)
-                    getItemNameDropDown(dept)
-                    setshowModal(false);
-                } else {
-                    showNotification("warning", res?.data?.message);
-                }
-            });
-        }
-        else {
-            showNotification('error', "Please Enter All Fields");
-        }
+        // if (visionData?.filter(x => x.itemId == values.itemId).length == values?.rows?.length) {
+        masterService.saveVisionMaster1(formData).then((res) => {
+            if (res?.data?.status === "success") {
+                showNotification("success", res?.data?.message);
+                getVisionDataMst(dept)
+                getValidationCheckDeptIdItemIds(dept)
+                getItemNameDropDown(dept)
+                getVisionMasterData(dept)
+                getItemSlNoDesc(dept)
+                setshowModal(false);
+            } else {
+                showNotification("warning", res?.data?.message);
+            }
+        });
+        // }
+        // else {
+        //     showNotification('error', "Please Enter All Fields");
+        // }
     };
     const onClickUpdateData = (values) => {
         let formData = { ...values };
@@ -422,6 +433,8 @@ function NewVisionMst() {
                 getVisionDataMst(dept);
                 getValidationCheckDeptIdItemIds(dept)
                 getItemNameDropDown(dept)
+                getVisionMasterData(dept)
+                getItemSlNoDesc(dept)
                 setShowEditModal(false);
             } else {
                 showNotification("warning", res?.data?.message);
@@ -439,6 +452,7 @@ function NewVisionMst() {
                 getVisionDataMst(row?.deptId);
                 getValidationCheckDeptIdItemIds(row?.deptId)
                 getItemNameDropDown(row?.deptId)
+                getVisionMasterData(row?.deptId)
             }
             else {
                 showNotification("error", res.data.message)
@@ -449,10 +463,11 @@ function NewVisionMst() {
 
     useEffect(() => {
         getVisionDataMst(deptCode)
-        getVisionMasterData();
+        // getVisionMasterData();
         getDeptListMaster();
         getVisionMaxIdId();
         getItemNameDropDownForNames()
+        getItemSlNoDesc(dept)
     }, []);
     return (
         <>
@@ -483,6 +498,8 @@ function NewVisionMst() {
                                     getVisionDataMst(e.target.value)
                                     getValidationCheckDeptIdItemIds(e.target.value)
                                     getItemNameDropDown(e.target.value)
+                                    getVisionMasterData(e.target.value)
+                                    getItemSlNoDesc(e.target.value)
                                 }}
                                 disabled={departments.length == 1}
                             >
@@ -836,8 +853,11 @@ function NewVisionMst() {
                                                             value={values.itemId}
                                                         >
                                                             <option value="">--Select--</option>
-                                                            <option value="1A">Vision document</option>
-                                                            <option value="1B">GSDP Sensitization</option>
+                                                            {/* <option value="1A">Vision document</option>
+                                                            <option value="1B">GSDP Sensitization</option> */}
+                                                            {itemNameDropDownForNames?.map((option, i) => (
+                                                                <option key={i} value={option?.itemId}> {option?.itemName}</option>
+                                                            ))}
                                                         </Form.Select>
                                                     )}
 
@@ -859,7 +879,7 @@ function NewVisionMst() {
 
                                                         >
                                                             <option value="">Select</option>
-                                                            {visionData?.filter(x => x.itemId == values.itemId).map((option, i) => (
+                                                            {itemSlNoDesc?.filter(x => x.itemId == values.itemId).map((option, i) => (
                                                                 <option key={i} value={option?.itemSlNo}>{option?.itemNo} - {option?.itemDesc}</option>
                                                             ))}
                                                         </Form.Select>

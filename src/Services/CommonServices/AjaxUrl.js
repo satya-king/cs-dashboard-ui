@@ -117,6 +117,7 @@ export const SAVE_EARLIER_MST = API_URL + '/saveActivity3Mst'
 export const SAVE_VISION_MST = API_URL + '/saveItemOneVisionMaster'
 export const SAVE_VISION_MST1 = API_URL + '/saveItemOneVisionMaster1'
 export const GET_VALIDATION_CHECK_DEPT_ID_ITEM_IDS = API_URL + '/getValidationCheckDeptIdItemIds'
+export const GET_UNIQUE_ITEM_SL_NO_AND_ITEM_ID_DATA = API_URL + '/getUniqueItemSlNoandItemIdDData'
 
 export const UPDATE_VISION_MST1 = API_URL + '/updateItemOneVisionMaster/'
 export const DELETE_ITEM_ONE_VISION_MST = API_URL + '/deleteItemOneVisionMaster/'
