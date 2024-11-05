@@ -114,6 +114,8 @@ export const SAVE_SCHEME_MST = API_URL + '/saveNewSchemeMst'
 export const SAVE_EARLIER_MST = API_URL + '/saveActivity3Mst'
 export const SAVE_VISION_MST = API_URL + '/saveItemOneVisionMaster'
 export const SAVE_VISION_MST1 = API_URL + '/saveItemOneVisionMaster1'
+export const GET_VALIDATION_CHECK_DEPT_ID_ITEM_IDS = API_URL + '/getValidationCheckDeptIdItemIds'
+
 export const UPDATE_VISION_MST1 = API_URL + '/updateItemOneVisionMaster/'
 export const SAVE_ANNEXURE_MST = API_URL + '/saveActivity4Mst'
 export const UPDATE_ANNEXURE_MST = API_URL + '/updateActivity4Mst/'
@@ -221,6 +223,7 @@ export const GET_ITEM_7_DETAILS = API_URL + "/getItem7DataForReport"
 
 // Item 1 Master
 export const GET_ITEM_NAME_DROP_DOWN = API_URL + '/getItemNameDropDown'
+export const GET_ITEM_NAME_DROP_DOWN_WITH_DEPT_ID = API_URL + '/getItemNamesbyDeptId'
 export const GET_ITEM_ONE_MST = API_URL + '/getItemOneVisionMaster'
 export const GET_MAX_NO_OF_ITEM = API_URL + '/getMaxNoOfItem'
 export const SAVE_ITEM_ONE_MST= API_URL + '/saveItemOneMst'
