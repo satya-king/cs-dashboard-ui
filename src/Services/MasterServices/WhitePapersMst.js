@@ -102,7 +102,7 @@ const WhitePapersMst = (props) => {
             },
         },
         {
-            Header: 'Weather Action is Completed',
+            Header: 'Whether Action is Completed',
             accessor: 'status',
             Cell: ({ cell: { value } }) => (< div className="">
                 <b>
@@ -602,7 +602,7 @@ const WhitePapersMst = (props) => {
                                                 )}
                                             </Col>
                                             <Col xs={12} sm={12} md={6} lg={6} xl={6} xxl={6}>
-                                                <label class="fw-bold" htmlFor='actionReviewstatus'>Weather Action is Completed :<span className="text-danger">*</span></label>
+                                                <label class="fw-bold" htmlFor='actionReviewstatus'>Whether Action is Completed :<span className="text-danger">*</span></label>
                                                 <Field name="status">
                                                     {({ field, form }) => (
                                                         <Form.Select

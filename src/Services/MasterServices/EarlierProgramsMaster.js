@@ -103,7 +103,7 @@ const EarlierProgramsMaster = (props) => {
         //     },
         // },
         {
-            Header: 'Weather Action is Completed',
+            Header: 'Whether Action is Completed',
             accessor: 'status',
             Cell: ({ cell: { value } }) => (< div className="">
                 <b>
@@ -172,7 +172,7 @@ const EarlierProgramsMaster = (props) => {
             Header: () => <div style={{ textAlign: "center" }}>Start Date</div>,
 
             Footer: "",
-            accessor: (originalRow, index) =>originalRow?.startDate,
+            accessor: (originalRow, index) => originalRow?.startDate,
             Cell: ({ cell: { value } }) => (
                 <div style={{ textAlign: "center" }}>{value}</div>
             ),
@@ -219,9 +219,9 @@ const EarlierProgramsMaster = (props) => {
             accessor: 'efileNo',
             Cell: ({ value }) => <div style={{ textAlign: 'center' }}>{value === "" ? "-" : value}</div>
         },
-      
+
         {
-            Header: 'Weather Review is Completed',
+            Header: 'Whether Review is Completed',
             accessor: 'status',
             Cell: ({ cell: { value } }) => (< div className="">
                 {value == 0 ? "Not Started" : value == 1 ? "Work in progress" : value == 9 ? "Completed" : value}
@@ -297,7 +297,7 @@ const EarlierProgramsMaster = (props) => {
         })
         setDeptFilters(departmentFilters)
     }
-    
+
     const sortData = (dept) => {
         if (dept == 'all') {
             setFilteredData(earlierData)
@@ -730,7 +730,7 @@ const EarlierProgramsMaster = (props) => {
                                             </Col> */}
 
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label class="fw-bold" htmlFor='actionReviewstatus'>Weather Action is Completed :<span className="text-danger">*</span></label>
+                                                <label class="fw-bold" htmlFor='actionReviewstatus'>Whether Action is Completed :<span className="text-danger">*</span></label>
                                                 <Field name="status">
                                                     {({ field, form }) => (
                                                         <Form.Select
@@ -813,7 +813,7 @@ const EarlierProgramsMaster = (props) => {
                                                     </small>
                                                 )}
                                             </Col>
-                                           
+
                                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                                 <label class="fw-bold" htmlFor="remarks">
                                                     Remarks:{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.remarks)}

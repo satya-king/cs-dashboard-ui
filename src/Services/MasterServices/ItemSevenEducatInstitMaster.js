@@ -136,7 +136,7 @@ const ItemSevenEducatInstitMaster = (props) => {
             },
         },
         {
-            Header: 'Weather Action is Completed',
+            Header: 'Whether Action is Completed',
             accessor: 'status',
             Cell: ({ cell: { value } }) => (< div className="">
                 <b>

@@ -106,7 +106,7 @@ function ItemFivePostsVisitsOfHcm() {
             },
         },
         {
-            Header: 'Weather Action is Completed',
+            Header: 'Whether Action is Completed',
             accessor: 'status',
             Cell: ({ cell: { value } }) => (< div className="">
                 <b>
@@ -685,7 +685,7 @@ function ItemFivePostsVisitsOfHcm() {
                                             </Col>
 
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label class="fw-bold" htmlFor='actionReviewstatus'>Weather Action is Completed :<span className="text-danger">*</span></label>
+                                                <label class="fw-bold" htmlFor='actionReviewstatus'>Whether Action is Completed :<span className="text-danger">*</span></label>
                                                 <Field name="status">
                                                     {({ field, form }) => (
                                                         <Form.Select

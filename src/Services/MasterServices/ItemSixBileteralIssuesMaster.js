@@ -161,7 +161,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
             },
         },
         {
-            Header: 'Weather Action is Completed',
+            Header: 'Whether Action is Completed',
             accessor: 'status',
             Cell: ({ cell: { value } }) => (< div className="">
                 <b>
@@ -221,7 +221,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
                 );
             },
         },
-        
+
         // {
         //     Header: 'e-File No',
         //     accessor: 'efileNo',

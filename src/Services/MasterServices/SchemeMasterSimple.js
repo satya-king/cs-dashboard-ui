@@ -151,7 +151,7 @@ const SchemeMasterSimple = (props) => {
             accessor: 'efileNo'
         },
         {
-            Header: 'Weather Action is Completed',
+            Header: 'Whether Action is Completed',
             accessor: 'status',
             Cell: ({ cell: { value } }) => (< div className="">
                 <b>
@@ -330,7 +330,7 @@ const SchemeMasterSimple = (props) => {
             },
         },
         {
-            Header: 'Weather Action is Completed',
+            Header: 'Whether Action is Completed',
             accessor: 'status',
             Cell: ({ cell: { value } }) => (< div className="">
                 <b>
