@@ -41,17 +41,27 @@ const Item1StatusReport = () => {
     });
 
     const getCmoTotal = (data, key) => {
-        return data.map(x => (x[key] == "YES" ? 1 : 0)).reduce((i, j) => parseFloat(i) + parseFloat(j))
+        return data.map(x => (x[key] == "Yes" ? 1 : 0)).reduce((i, j) => parseFloat(i) + parseFloat(j))
     }
 
     const getGrandTotal = (data, key) => {
         return data.names.map(y => {
-            return data.collect[y].map(x => (x[key] == "YES" ? 1 : 0)).reduce((i, j) => parseFloat(i) + parseFloat(j))
+            return data.collect[y].map(x => (x[key] == "Yes" ? 1 : 0)).reduce((i, j) => parseFloat(i) + parseFloat(j))
         }).reduce((i, j) => parseFloat(i) + parseFloat(j))
     }
 
-    const getPdf = () => {
-        masterService.viewItemOnePdf().then(res => {
+    const getSummaryPdf = () => {
+        masterService.viewItemOneSummaryPdf().then(res => {
+            if (res.data) {
+                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
+                let tab = window.open();
+                tab.location.href = url;
+            }
+        });
+    };
+
+    const getDetailsPdf = () => {
+        masterService.viewItemOneDetailsPdf().then(res => {
             if (res.data) {
                 const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
                 let tab = window.open();
@@ -78,7 +88,8 @@ const Item1StatusReport = () => {
                 </Col>
                 <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2}>
                     <div className='d-flex justify-content-end align-items-center'>
-                        <Button className='me-3' variant='outline-danger' onClick={() => { getPdf() }}> <PDF_ICON /> </Button>
+                        <Button className='me-3' variant='outline-danger' onClick={() => { getSummaryPdf() }}> Summary <PDF_ICON /> </Button>
+                        <Button className='me-3' variant='outline-danger' onClick={() => { getDetailsPdf() }}> Details <PDF_ICON /> </Button>
                     </div>
                 </Col>
             </Row>

@@ -227,4 +227,5 @@ export const SAVE_ITEM_ONE_MST= API_URL + '/saveItemOneMst'
 export const UPDATE_ITEM_ONE_MST = API_URL + '/updateItemOneMst/'
 
 export const GET_ITEM_1_SUMMARY = API_URL + "/getItem1Summary"
+export const GET_ITEM_1_DETAILS = API_URL + "/getItem1ADetailsPdf"
 export const GET_ITEM_1_PDF = API_URL + "/getItem1APdf"
