@@ -4,7 +4,7 @@ import { Button, Col, Container, Modal, Row } from "react-bootstrap";
 import * as Yup from 'yup';
 import { BiPlusCircle } from 'react-icons/bi';
 import masterService from '../CommonServices/masterService';
-import { EDIT_ICON, isValidNumberWithZero, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
+import { EDIT_ICON, isValidNumberWithZero, PDF_ICON, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
 import FormHeader from '../../Components/Header/FormHeader';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 import REGTable from '../Tables/RegularTable';
@@ -109,6 +109,82 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                 </div>
             ),
             button: true,
+        },
+        {
+            id: "Summary",
+            Header: () => <div style={{ textAlign: "center" }}>Summary</div>,
+            accessor: (originalRow) => (
+                <div style={{ textAlign: "center" }}>
+                    {[1, 2, 3, 4, 5, 6, 7].includes(originalRow?.itemId) ?
+                        <Button size='sm' data-tip="View" variant="danger"
+                            onClick={() => {
+                                if (originalRow?.itemId === 1) {
+                                    getSummary1Pdf();
+                                }
+                                else if (originalRow?.itemId === 2) {
+                                    getSummary2Pdf(originalRow?.itemName)
+                                }
+                                else if (originalRow?.itemId === 3) {
+                                    getSummaryPdf(3)
+                                }
+                                else if (originalRow?.itemId === 4) {
+                                    getSummaryPdf(4)
+                                }
+                                else if (originalRow?.itemId === 5) {
+                                    getSummaryPdf(5)
+                                }
+                                else if (originalRow?.itemId === 6) {
+                                    history.push("/ItemSixReport")
+                                }
+                                else if (originalRow?.itemId === 7) {
+                                    history.push("/ItemSevenReport")
+                                }
+                            }}
+                        >
+                            {[1, 2, 3, 4, 5, 6, 7].includes(originalRow?.itemId) && <PDF_ICON />}
+                        </Button>
+                        : '-'}
+                </div>
+            ),
+            button: true,
+        },
+        {
+            id: "details",
+            Header: () => <div style={{ textAlign: "center" }}>Details</div>,
+            accessor: (originalRow) => (
+                <div style={{ textAlign: "center" }}>
+                    {[1, 2, 3, 4, 5, 6, 7].includes(originalRow?.itemId) ?
+                        <Button size='sm' data-tip="View" variant="danger"
+                            onClick={() => {
+                                if (originalRow?.itemId === 1) {
+                                    getItem1Pdf();
+                                }
+                                else if (originalRow?.itemId === 2) {
+                                    getItem2Pdf("getItem"+originalRow?.itemName+"Pdf")
+                                }
+                                else if (originalRow?.itemId === 3) {
+                                    getItemPdf(3)
+                                }
+                                else if (originalRow?.itemId === 4) {
+                                    getItemPdf(4)
+                                }
+                                else if (originalRow?.itemId === 5) {
+                                    getItemPdf(5)
+                                }
+                                else if (originalRow?.itemId === 6) {
+                                    history.push("/ItemSixReport")
+                                }
+                                else if (originalRow?.itemId === 7) {
+                                    history.push("/ItemSevenReport")
+                                }
+                            }}
+                        >
+                            {[1, 2, 3, 4, 5, 6, 7].includes(originalRow?.itemId) && <PDF_ICON />}
+                        </Button>
+                        : '-'}
+                </div>
+            ),
+            button: true,
         }
     ];
 
@@ -132,7 +208,64 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
 
 
 
+    const getSummaryPdf = (key) => {
+        masterService.viewSchemeSummary4and5Pdf(key).then(res => {
+            if (res.data) {
+                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
+                let tab = window.open();
+                tab.location.href = url;
+            }
+        });
+    };
 
+    const getSummary2Pdf = (key) => {
+        masterService.viewSchemeSummaryPdf(key).then(res => {
+            if (res.data) {
+                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
+                let tab = window.open();
+                tab.location.href = url;
+            }
+        });
+    };
+
+    const getSummary1Pdf = () => {
+        masterService.viewItemOneSummaryPdf().then(res => {
+            if (res.data) {
+                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
+                let tab = window.open();
+                tab.location.href = url;
+            }
+        });
+    };
+
+    const getItemPdf = (key) => {
+        masterService.viewSchemeItem4and5Pdf(key).then(res => {
+            if (res.data) {
+                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
+                let tab = window.open();
+                tab.location.href = url;
+            }
+        });
+    };
+
+    const getItem2Pdf = (url) => {
+        masterService.downloandSchemePdf(url).then(res => {
+            if (res.data) {
+                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
+                let tab = window.open();
+                tab.location.href = url;
+            }
+        });
+    };
+    const getItem1Pdf = () => {
+        masterService.viewItemOneDetailsPdf().then(res => {
+            if (res.data) {
+                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
+                let tab = window.open();
+                tab.location.href = url;
+            }
+        });
+    };
 
     const localHistory = window.history;
 
