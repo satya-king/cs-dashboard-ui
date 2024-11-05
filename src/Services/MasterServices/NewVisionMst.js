@@ -36,16 +36,30 @@ function NewVisionMst() {
 
     const [initialValues, setInitialValues] = useState({
         itemId: "",
-        deptId: deptCode,
+        deptId: "",
         isEdit: false,
         csTxnId: '',
         itemNo: '',
+        rows: [{
+            itemSlNo: '',
+            descStatus: '',
+            annexRemarks: ''
+        }]
+    });
 
-    })
 
+    // const [rows, setRows] = useState([initialValues]);
 
-
-    const [rows, setRows] = useState([initialValues]);
+    const validationSchema = Yup.object().shape({
+        itemId: Yup.string().nullable().required("Required"),
+        rows: Yup.array().of(
+            Yup.object().shape({
+                // itemSlNo: Yup.string().nullable().required("Required"),
+                descStatus: Yup.string().nullable().required("Required"),
+                annexRemarks: Yup.string().nullable().required("Required"),
+            })
+        ).min(1, 'At least one row is required')
+    });
 
 
     const getDeptNameById = (itemSlNo) => {
@@ -66,16 +80,16 @@ function NewVisionMst() {
                 <div style={{ textAlign: "center" }}>{value}</div>
             ),
         },
-        // {
-        //     id: "ItemNo",
-        //     Header: () => <div style={{ textAlign: "center" }}>Item No</div>,
+        {
+            id: "ItemNo",
+            Header: () => <div style={{ textAlign: "center" }}>Item No</div>,
 
-        //     Footer: "",
-        //     accessor: (originalRow, index) => originalRow?.itemNo,
-        //     Cell: ({ cell: { value } }) => (
-        //         <div style={{ textAlign: "center" }}>{value}</div>
-        //     ),
-        // },
+            Footer: "",
+            accessor: (originalRow, index) => originalRow?.itemNo,
+            Cell: ({ cell: { value } }) => (
+                <div style={{ textAlign: "center" }}>{value}</div>
+            ),
+        },
         {
             Header: 'Department',
             accessor: 'deptId',
@@ -265,7 +279,8 @@ function NewVisionMst() {
         let totalField = 0;
         values.rows.forEach(row => {
             row['itemId'] = values?.itemId
-            row['deptId'] = localStorage.getItem('deptCode');
+            // row['deptId'] = localStorage.getItem('deptCode');
+            row['deptId'] = dept
             totalField++;
         });
         masterService.saveVisionMaster1(formData).then((res) => {
@@ -342,12 +357,15 @@ function NewVisionMst() {
                                 }
                             </select>
                         </Col>
-                        {deptCode != 0 &&
+                        {
                             <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} className='d-flex justify-content-end'>
-                                <button onClick={() => { onAddClick() }} className='btn btn-warning'>
+                                <button
+                                    disabled={dept == 'all' || dept == 0}
+                                    onClick={() => { onAddClick() }} className='btn btn-warning'>
                                     <BsFillPlusCircleFill className='me-2 fs-6' />Add Questions
                                 </button>
                             </Col>
+
                         }
                     </Row>
 
@@ -380,20 +398,11 @@ function NewVisionMst() {
                     </Modal.Header>
                     <Modal.Body>
                         <Container className='outer-page-content-container-big-large-withoutstyle'>
-                            <Formik
-                                initialValues={{ rows: rows }}
-                                enableReinitialize={true}
-                                validationSchema={Yup.object().shape({
-                                    itemId: Yup.string().nullable().required("Required"),
-                                    rows: Yup.array().of(
-                                        Yup.object().shape({
-                                            itemSlNo: Yup.string().nullable().required("Required"),
-                                            descStatus: Yup.string().nullable().required("Required"),
-                                            annexRemarks: Yup.string().nullable().required("Required"),
 
-                                        })
-                                    ).required('At least one objective is required')
-                                })}
+                            <Formik
+                                initialValues={initialValues}
+                                enableReinitialize={true}
+                                validationSchema={validationSchema}
                                 onSubmit={(values, { resetForm }) => {
                                     console.log("Form submitted with values:", values);
                                     onClickSaveData(values);
@@ -417,14 +426,16 @@ function NewVisionMst() {
                                                 <select
                                                     className="form-control"
                                                     name='filter2'
+                                                    value={dept}
                                                     onChange={e => {
-                                                        sortData(e.target.value)
-                                                        setDept(e.target.value);
-                                                        if (departments.length == 1) {
-                                                            getVisionMasterData()
-                                                        }
+                                                        // sortData(e.target.value)
+                                                        // setDept(e.target.value);
+                                                        // if (departments.length == 1) {
+                                                        //     getVisionMasterData()
+                                                        // }
+                                                        setFieldValue("deptId", dept)
                                                     }}
-                                                    disabled={departments.length == 1}
+                                                    disabled
                                                 >
                                                     {departments.length == 1 ? <>
                                                         <option value='all'>{departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}
@@ -483,81 +494,86 @@ function NewVisionMst() {
                                                                 name='rows'
                                                                 render={arrayHelpers => (
                                                                     <>
-                                                                        <>
-                                                                            {visionData?.filter(x => x.itemId == values.itemId).map((item, index) =>
+                                                                        {visionData?.filter(x => x.itemId == values.itemId).map((item, index) => (
+                                                                            <tr key={index}>
+                                                                                <td>{index + 1}</td>
 
-                                                                                <tr key={index}>
-                                                                                    <td>{index + 1}</td>
+                                                                                {/* <Field
+                                                                                    type="hidden"
+                                                                                    name={`rows.${index}.itemSlNo`}
+                                                                                    value={item?.itemSlNo}
+                                                                                />
+                                                                                <input type="text" className="form-control" value={item?.itemDesc || ""} readOnly /> */}
+
+                                                                                <td>
+                                                                                    {/* <Form.Select
+                                                                                        name={`rows.${index}.itemNo`}
+                                                                                        value={item?.itemNo}
+                                                                                        disabled // Disable user interaction
+                                                                                    >
+                                                                                        {visionData?.filter(x => x.itemId == values.itemId).map((item, i) => (
+                                                                                            <option key={i} value={item?.itemSlNo}>
+                                                                                                {item?.itemDesc}
+                                                                                            </option>
+                                                                                        ))}
+                                                                                    </Form.Select> */}
+
                                                                                     <Field
+                                                                                        type="text"
+                                                                                        className="form-control"
                                                                                         name={`rows.${index}.itemSlNo`}
+                                                                                        // onChange={(e) => {
+                                                                                        //     setFieldValue(`rows.${index}.itemSlNo`, e.target.value); // Update the form value with itemSlNo
+                                                                                        // }}
+                                                                                        onBlur={() => {
 
-                                                                                        className="form-control">
+                                                                                        }}
+                                                                                        value={values.rows[index]?.itemSlNo || item.itemDesc}
+
+                                                                                        disabled
+                                                                                    />
+                                                                                </td>
+
+                                                                                <td>
+                                                                                    <Field name={`rows.${index}.descStatus`}>
                                                                                         {({ field, form }) => (
-                                                                                            <Form.Select {...field}
-
-                                                                                                className='form-control'
+                                                                                            <Form.Select
+                                                                                                {...field}
                                                                                                 onChange={(e) => {
-                                                                                                    handleChange(e);
-                                                                                                    setFieldValue(`rows.${index}.itemSlNo`, e.target.value)
-                                                                                                    setFieldValue(`rows.${index}.itemNo`, item?.itemNo)
+                                                                                                    setFieldValue(`rows.${index}.descStatus`, e.target.value);
                                                                                                 }}
-                                                                                                value={values.rows[index]?.itemSlNo}
                                                                                             >
                                                                                                 <option value="">--Select--</option>
-                                                                                                {visionData?.filter(x => x.itemId == values.itemId)?.map((item, i) => (
-                                                                                                    <option key={i} value={item?.itemSlNo} label={item?.itemDesc} />
-                                                                                                ))}
-
+                                                                                                <option value="true">Yes</option>
+                                                                                                <option value="false">No</option>
                                                                                             </Form.Select>
                                                                                         )}
                                                                                     </Field>
-                                                                                    <td>
-                                                                                        <Field name={`rows.${index}.descStatus`}>
-                                                                                            {({ field, form }) => (
-                                                                                                <Form.Select
-                                                                                                    {...field}
-                                                                                                    onChange={(e) => {
-                                                                                                        setFieldValue(`rows.${index}.descStatus`, e.target.value);
-                                                                                                    }}
-                                                                                                >
-                                                                                                    <option value="">--Select--</option>
-                                                                                                    <option value="true">Yes</option>
-                                                                                                    <option value="false">No</option>
-                                                                                                </Form.Select>
-                                                                                            )}
-                                                                                        </Field>
-                                                                                        <small className="text-danger form-text">
-                                                                                            <ErrorMessage name={`rows.${index}.descStatus`} />
-                                                                                        </small>
-                                                                                    </td>
+                                                                                    <small className="text-danger form-text">
+                                                                                        <ErrorMessage name={`rows.${index}.descStatus`} />
+                                                                                    </small>
+                                                                                </td>
 
-
-                                                                                    {/* {values?.rows?.[index]?.descStatus === 'true' && ( */}
-                                                                                    <td>
-                                                                                        <Form.Control
-                                                                                            as="textarea"
-                                                                                            rows={3}
-                                                                                            name={`rows.${index}.annexRemarks`}
-                                                                                            className="form-control"
-                                                                                            onChange={(e) => {
-                                                                                                handleChange(e);
-                                                                                                setFieldValue(`rows.${index}.annexRemarks`, e.target.value);
-                                                                                            }}
-                                                                                        />
-                                                                                        <small className="text-danger form-text">
-                                                                                            <ErrorMessage name={`rows.${index}.annexRemarks`} />
-                                                                                        </small>
-                                                                                    </td>
-                                                                                    {/* )} */}
-
-                                                                                </tr>
-                                                                            )}
-                                                                        </>
-
-
+                                                                                <td>
+                                                                                    <Form.Control
+                                                                                        as="textarea"
+                                                                                        rows={3}
+                                                                                        name={`rows.${index}.annexRemarks`}
+                                                                                        onChange={(e) => {
+                                                                                            handleChange(e);
+                                                                                            setFieldValue(`rows.${index}.annexRemarks`, e.target.value);
+                                                                                        }}
+                                                                                    />
+                                                                                    <small className="text-danger form-text">
+                                                                                        <ErrorMessage name={`rows.${index}.annexRemarks`} />
+                                                                                    </small>
+                                                                                </td>
+                                                                            </tr>
+                                                                        ))}
                                                                     </>
                                                                 )}
                                                             />
+
                                                         </tbody>
                                                     </Table>
                                                 </Row>

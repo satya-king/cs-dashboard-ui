@@ -1,12 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Button, Col, Container, Row } from "react-bootstrap";
+import { useReactToPrint } from 'react-to-print';
 import FormHeader from '../../Components/Header/FormHeader';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
-import masterService from '../CommonServices/masterService';
-import { getItem_4_GrandTotalsColumns, getItem_4_ModalTable, getItem_4_TotalColumns, getItem_4_ValueColumns, numberToLetter } from './ItemReportsHelper';
-import SchemeThreeFourCoreReport from './SchemeThreeFourCoreReport';
-import { useReactToPrint } from 'react-to-print';
 import { PDF_ICON } from '../CommonServices/commonFunctions';
+import masterService from '../CommonServices/masterService';
+import { numberToLetter } from './ItemReportsHelper';
 
 const Item1StatusReport = () => {
  
