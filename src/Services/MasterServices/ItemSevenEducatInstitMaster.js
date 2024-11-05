@@ -364,6 +364,7 @@ const ItemSevenEducatInstitMaster = (props) => {
             isEdit: true,
 
         })
+        getStatusList(originalRow?.itemId)
         setshowModal(true)
     }
 
@@ -595,6 +596,7 @@ const ItemSevenEducatInstitMaster = (props) => {
                                                         {({ field, form }) => (
                                                             <Form.Select
                                                                 {...field}
+                                                                disabled={statusList.length == 0}
                                                                 onChange={(e) => {
                                                                     const { name, value } = e.target
                                                                     handleChange(e)
@@ -639,7 +641,11 @@ const ItemSevenEducatInstitMaster = (props) => {
 
                                                 <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='justify content- items-end'>
                                                     <Button type='submit'>{values?.isEdit ? "Update " : "Save "}</Button> &nbsp; &nbsp;
-                                                    <Button type='button' variant='warning' onClick={() => { setshowModal(false) }}>Cancel</Button>
+                                                    <Button type='button' variant='warning'
+                                                        onClick={() => {
+                                                            setshowModal(false);
+                                                            setStatusList([])
+                                                        }}>Cancel</Button>
                                                 </Col>
                                             </Row>
                                         </form>
