@@ -5,6 +5,7 @@ import { Button, Col, Container, Modal, Row } from 'react-bootstrap';
 import { PDF_ICON } from '../CommonServices/commonFunctions';
 import { useReactToPrint } from 'react-to-print';
 import { numberToLetter } from './ItemReportsHelper';
+import masterService from '../CommonServices/masterService';
 
 const SchemeThreeFourCoreReport = ({
     item,
@@ -43,6 +44,24 @@ const SchemeThreeFourCoreReport = ({
         </>)
     }
 
+    const getSummaryPdf = (key) => {
+        masterService.viewSchemeSummary4and5Pdf(key).then(res => {
+            if (res.data) {
+                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
+                let tab = window.open();
+                tab.location.href = url;
+            }
+        });
+    };
+    const getItemPdf = (key) => {
+        masterService.viewSchemeItem4and5Pdf(key).then(res => {
+            if (res.data) {
+                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
+                let tab = window.open();
+                tab.location.href = url;
+            }
+        });
+    };
 
     return (<>
         <FormHeader formHeading=""></FormHeader>
@@ -60,9 +79,31 @@ const SchemeThreeFourCoreReport = ({
             <Row className='mb-2'>
                 <Col xs={12} sm={12} md={10} lg={10} xl={10} xxl={10}>
                 </Col>
-                <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2}>
+                {/* <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2}>
                     <div className='d-flex justify-content-end align-items-center'>
                         <Button className='me-3' variant='outline-danger' onClick={() => { handlePrint() }}> <PDF_ICON /> </Button>
+                    </div>
+                </Col> */}
+                <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1}>
+                    <div className='d-flex justify-content-end align-items-center'>
+                        <Button
+                            variant="warning" size='sm'
+                            onClick={() => { getSummaryPdf(item) }}
+                        >
+                            <PDF_ICON /> &nbsp;
+                            Summary
+                        </Button>
+                    </div>
+                </Col>
+                <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1}>
+                    <div className='d-flex justify-content-end align-items-center'>
+                        <Button
+                            variant="warning" size='sm'
+                            onClick={() => { getItemPdf(item) }}
+                        >
+                            <PDF_ICON /> &nbsp;
+                            Detailed
+                        </Button>
                     </div>
                 </Col>
             </Row>

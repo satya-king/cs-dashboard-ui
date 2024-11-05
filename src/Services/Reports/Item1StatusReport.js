@@ -8,7 +8,7 @@ import masterService from '../CommonServices/masterService';
 import { numberToLetter } from './ItemReportsHelper';
 
 const Item1StatusReport = () => {
- 
+
     const [data, setData] = useState({});
     const [modalData, setModalData] = useState({});
     const [showModal, setShowModal] = useState(false);
@@ -40,17 +40,27 @@ const Item1StatusReport = () => {
     });
 
     const getCmoTotal = (data, key) => {
-        return data.map(x => (x[key] == "YES" ? 1 : 0)).reduce((i, j) => parseFloat(i) + parseFloat(j))
+        return data.map(x => (x[key] == "Yes" ? 1 : 0)).reduce((i, j) => parseFloat(i) + parseFloat(j))
     }
 
     const getGrandTotal = (data, key) => {
         return data.names.map(y => {
-            return data.collect[y].map(x => (x[key] == "YES" ? 1 : 0)).reduce((i, j) => parseFloat(i) + parseFloat(j))
+            return data.collect[y].map(x => (x[key] == "Yes" ? 1 : 0)).reduce((i, j) => parseFloat(i) + parseFloat(j))
         }).reduce((i, j) => parseFloat(i) + parseFloat(j))
     }
 
-    const getPdf = () => {
-        masterService.viewItemOnePdf().then(res => {
+    const getSummaryPdf = () => {
+        masterService.viewItemOneSummaryPdf().then(res => {
+            if (res.data) {
+                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
+                let tab = window.open();
+                tab.location.href = url;
+            }
+        });
+    };
+
+    const getItemPdf = () => {
+        masterService.viewItemOneDetailsPdf().then(res => {
             if (res.data) {
                 const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
                 let tab = window.open();
@@ -75,9 +85,26 @@ const Item1StatusReport = () => {
             <Row className='mb-2'>
                 <Col xs={12} sm={12} md={10} lg={10} xl={10} xxl={10}>
                 </Col>
-                <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2}>
+                <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1}>
                     <div className='d-flex justify-content-end align-items-center'>
-                        <Button className='me-3' variant='outline-danger' onClick={() => { getPdf() }}> <PDF_ICON /> </Button>
+                        <Button
+                            variant="warning" size='sm'
+                            onClick={() => { getSummaryPdf() }}
+                        >
+                            <PDF_ICON /> &nbsp;
+                            Summary
+                        </Button>
+                    </div>
+                </Col>
+                <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1}>
+                    <div className='d-flex justify-content-end align-items-center'>
+                        <Button
+                            variant="warning" size='sm'
+                            onClick={() => { getItemPdf() }}
+                        >
+                            <PDF_ICON /> &nbsp;
+                            Detailed
+                        </Button>
                     </div>
                 </Col>
             </Row>
@@ -169,7 +196,7 @@ const Item1StatusReport = () => {
                 }
             </div>
 
-        </Container>
+        </Container >
     </>)
 };
 
