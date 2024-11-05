@@ -83,6 +83,93 @@ const ItemSixBileteralIssuesMaster = (props) => {
             Cell: ({ cell: { value } }) => (< div className="text-center">{value}</div>),
         },
         {
+            Header: 'Issues',
+            accessor: 'issue',
+            width: 180,
+            Cell: ({ cell: { value } }) => {
+                const words = value ? value?.split(' ') : [];
+                const shortDescription = words?.slice(0, 2).join(' ');
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+
+                return (
+                    <OverlayTrigger
+                        placement="right"
+                        width='10rem'
+                        overlay={
+                            <Tooltip id={`tooltip-${value}`}>
+                                {value}
+                            </Tooltip>
+                        }
+                    >
+                        <div className="d-flex align-items-center">
+                            {displayDescription || '-'}
+                        </div>
+                    </OverlayTrigger>
+                );
+            },
+        },
+        {
+            Header: 'Summary',
+            accessor: 'summary',
+            width: 180,
+            Cell: ({ cell: { value } }) => {
+                const words = value ? value?.split(' ') : [];
+                const shortDescription = words?.slice(0, 2).join(' ');
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+
+                return (
+                    <OverlayTrigger
+                        placement="right"
+                        width='10rem'
+                        overlay={
+                            <Tooltip id={`tooltip-${value}`}>
+                                {value}
+                            </Tooltip>
+                        }
+                    >
+                        <div className="d-flex align-items-center">
+                            {displayDescription || '-'}
+                        </div>
+                    </OverlayTrigger>
+                );
+            },
+        },
+        {
+            Header: 'Next Steps',
+            accessor: 'nextSteps',
+            width: 180,
+            Cell: ({ cell: { value } }) => {
+                const words = value ? value?.split(' ') : [];
+                const shortDescription = words?.slice(0, 2).join(' ');
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+
+                return (
+                    <OverlayTrigger
+                        placement="right"
+                        width='10rem'
+                        overlay={
+                            <Tooltip id={`tooltip-${value}`}>
+                                {value}
+                            </Tooltip>
+                        }
+                    >
+                        <div className="d-flex align-items-center">
+                            {displayDescription || '-'}
+                        </div>
+                    </OverlayTrigger>
+                );
+            },
+        },
+        {
+            Header: 'Weather Action is Completed',
+            accessor: 'status',
+            Cell: ({ cell: { value } }) => (< div className="">
+                <b>
+                    {value == 0 ? "Not Started" : value == 1 ? "Work in progress" : value == 9 ? "Completed" : value}
+                </b>
+            </div>),
+        },
+        {
             Header: 'Status of the Action Taken',
             accessor: 'actionTaken',
             width: 180,
@@ -134,15 +221,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
                 );
             },
         },
-        {
-            Header: 'Weather Action is Completed',
-            accessor: 'status',
-            Cell: ({ cell: { value } }) => (< div className="">
-                <b>
-                    {value == 0 ? "Not Started" : value == 1 ? "Work in progress" : value == 9 ? "Completed" : value}
-                </b>
-            </div>),
-        },
+        
         // {
         //     Header: 'e-File No',
         //     accessor: 'efileNo',
@@ -546,36 +625,6 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                                         </small>
                                                     )}
                                                 </Col>
-
-                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                    <label htmlFor="status"><b>Status:</b> <span className="text-danger">*</span></label>
-                                                    <Field name="status">
-                                                        {({ field, form }) => (
-                                                            <Form.Select
-                                                                {...field}
-                                                                disabled={statusList.length == 0}
-                                                                onChange={(e) => {
-                                                                    const { name, value } = e.target
-                                                                    handleChange(e)
-                                                                }}
-                                                            >
-                                                                <option value="">--Select--</option>
-                                                                <option value="0">Not Started</option>
-                                                                <option value="1">Work in progress</option>
-                                                                <option value="9">Completed</option>
-                                                            </Form.Select>
-                                                        )}
-                                                    </Field>
-                                                    {touched.status && errors.status && <small className="text-danger form-text">{errors.status}</small>}
-
-                                                </Col>
-
-
-
-
-
-
-
                                             </Row>
                                             <Row className='m-3'>
                                                 <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
@@ -605,7 +654,30 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                                 </Col>
                                             </Row>
 
+                                            <Row className='m-3'>
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                    <label htmlFor="status"><b>Status:</b> <span className="text-danger">*</span></label>
+                                                    <Field name="status">
+                                                        {({ field, form }) => (
+                                                            <Form.Select
+                                                                {...field}
+                                                                disabled={statusList.length == 0}
+                                                                onChange={(e) => {
+                                                                    const { name, value } = e.target
+                                                                    handleChange(e)
+                                                                }}
+                                                            >
+                                                                <option value="">--Select--</option>
+                                                                <option value="0">Not Started</option>
+                                                                <option value="1">Work in progress</option>
+                                                                <option value="9">Completed</option>
+                                                            </Form.Select>
+                                                        )}
+                                                    </Field>
+                                                    {touched.status && errors.status && <small className="text-danger form-text">{errors.status}</small>}
 
+                                                </Col>
+                                            </Row>
                                             <Row className='m-3'>
                                                 <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                                     <label><b>Remarks{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.remarks)} :</b><span className="text-danger">*</span></label>
