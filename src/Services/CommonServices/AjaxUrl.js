@@ -119,6 +119,7 @@ export const SAVE_VISION_MST1 = API_URL + '/saveItemOneVisionMaster1'
 export const GET_VALIDATION_CHECK_DEPT_ID_ITEM_IDS = API_URL + '/getValidationCheckDeptIdItemIds'
 
 export const UPDATE_VISION_MST1 = API_URL + '/updateItemOneVisionMaster/'
+export const DELETE_ITEM_ONE_VISION_MST = API_URL + '/deleteItemOneVisionMaster/'
 export const SAVE_ANNEXURE_MST = API_URL + '/saveActivity4Mst'
 export const UPDATE_ANNEXURE_MST = API_URL + '/updateActivity4Mst/'
 export const UPDATE_SCHEME_MST = API_URL + '/updateNewSchemeMst/'

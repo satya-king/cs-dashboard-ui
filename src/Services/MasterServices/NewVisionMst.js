@@ -3,7 +3,7 @@ import FormHeader from '../../Components/Header/FormHeader'
 import { Button, Col, Container, Form, Modal, OverlayTrigger, Row, Tooltip, Table } from 'react-bootstrap'
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip'
 import REGTable from '../Tables/RegularTable'
-import { DETAILS_OF_WORK_LENGTH, EDIT_ICON, remaininCharacters, isValidRate, REMOVE_ICON, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions'
+import { DETAILS_OF_WORK_LENGTH, EDIT_ICON, remaininCharacters, isValidRate, REMOVE_ICON, showNotification, VIEW_ICON, DeleteConfirmationPopupWithIcon, DELETE_ICON, dateFormatStringWithoutTimeStamp } from '../CommonServices/commonFunctions'
 import ConfirmationModal from '../CommonServices/ConfirmationDialog'
 import { Field, Formik } from 'formik'
 import * as Yup from 'yup';
@@ -13,6 +13,7 @@ import { useHistory } from 'react-router-dom'
 import { FieldArray } from 'formik'
 import { ErrorMessage } from 'formik'
 import { Article } from 'glamorous'
+import { MdClose } from 'react-icons/md'
 
 function NewVisionMst() {
     const [showModal, setshowModal] = useState(false);
@@ -20,6 +21,7 @@ function NewVisionMst() {
     const [show, setShow] = useState(false);
     const [cancelIndex, setCancelIndex] = useState('')
     const [row, setRow] = useState('')
+    const [updateHistoryModal, setUpdateHistoryModal] = useState(false);
 
     const [visionData, setVisionData] = useState([]);
     const [departments, setDepartments] = useState([]);
@@ -70,7 +72,14 @@ function NewVisionMst() {
     const getItemNameById = (itemId) => {
         return itemNameDropDownForNames?.filter(x => x?.itemId == itemId)[0]?.itemName || 0
     }
-
+    const [updateHistoryData, setUpdateHistoryData] = useState([]);
+    const [modalHeading, setModalHeading] = useState('');
+    const getUpdatedHistoryDetails = (csTxnId, heading) => {
+        masterService.getUpdatedHistoryDetails(csTxnId, 1).then(res => {
+            setUpdateHistoryData(res?.data)
+            setModalHeading(heading)
+        })
+    }
     const columns = [
         {
             id: "S.No",
@@ -169,17 +178,109 @@ function NewVisionMst() {
                             onClickEditData(originalRow);
                         }}
                     />
-                    {/* <REMOVE_ICON size="20" className="text-danger" onClick={() => {
-                        setRow(originalRow)
-                        setCancelIndex(index)
-                        setShow(true)
-                    }} /> */}
+                    {/* <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON size="20" className="text-danger" /></>} confirm={() => {
+                        onClickDeleteData(originalRow?.csTxnId,originalRow)
+                    }} />  */}
                 </div>
             ),
             button: true,
         },
+        {
+            id: "View",
+            Header: () => <div style={{ textAlign: "center" }}>View</div>,
+
+            accessor: (originalRow, index) => (
+                <div style={{ textAlign: "center" }}>
+                    <VIEW_ICON
+                        size="20"
+                        className="text-primary"
+                        onClick={() => {
+                            getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
+                            setUpdateHistoryModal(true);
+                        }}
+                    />
+                </div>
+            ),
+            button: true,
+        }
 
     ]
+    const updateHistoryColumns = [
+        {
+            id: "S.No",
+            Header: () => <div style={{ textAlign: "center" }}>S.No</div>,
+
+            Footer: "",
+            accessor: (originalRow, index) => index + 1,
+            Cell: ({ cell: { value } }) => (
+                <div style={{ textAlign: "center" }}>{value}</div>
+            ),
+        },
+        {
+            Header: 'Updated On',
+            accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) || "-",
+            Cell: ({ cell: { value } }) => (< div className="text-center">{value}</div>),
+        },
+        {
+            id: "Item Name",
+            Header: () => <div style={{ textAlign: "center" }}>Item Name</div>,
+            Footer: "",
+            accessor: (originalRow, index) => originalRow?.itemId,
+            Cell: ({ cell: { value } }) => (
+                <div style={{ textAlign: "left" }}>{getItemNameById(value)}</div>
+            ),
+        },
+
+        {
+            id: "Question Description",
+            Header: () => <div style={{ textAlign: "center" }}>Question Description</div>,
+            Footer: "",
+            accessor: (originalRow, index) => originalRow?.itemSlNo,
+            Cell: ({ cell: { value } }) => (
+                <div style={{ textAlign: "left" }}>{getDeptNameById(value)}</div>
+            ),
+            width: '120px',
+        },
+        {
+            Header: ' Description Status',
+            accessor: 'descStatus',
+            Cell: ({ cell: { value } }) => (< div className="">
+                {value == true ? "Yes" : "No"}
+            </div>),
+        },
+        {
+            Header: 'Remarks',
+            accessor: 'annexRemarks',
+            width: 180,
+            Cell: ({ cell: { value } }) => {
+                const words = value ? value?.split(' ') : [];
+                const shortDescription = words?.slice(0, 2).join(' ');
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+
+                return (
+                    <OverlayTrigger
+                        placement="left"
+                        width='10rem'
+                        overlay={
+                            <Tooltip id={`tooltip-${value}`}>
+                                {value}
+                            </Tooltip>
+                        }
+                    >
+                        <div className="d-flex align-items-center">
+                            {displayDescription || '-'}
+                        </div>
+                    </OverlayTrigger>
+                );
+            },
+        },
+
+
+    ];
+
+
+
+
     const getItemNameDropDown = (deptId) => {
         masterService.getItemNameDropDownWithDeptId(deptId).then((res) => {
             setItemNameDropDown(res?.data);
@@ -324,6 +425,23 @@ function NewVisionMst() {
 
     };
 
+
+
+    const onClickDeleteData = (csTxId, row) => {
+        masterService.deleteItemOneVisionMaster(csTxId).then(res => {
+            if (res?.data?.status === 'success') {
+                showNotification("success", res.data.message)
+                getVisionDataMst(row?.deptId);
+                getValidationCheckDeptIdItemIds(row?.deptId)
+                getItemNameDropDown(row?.deptId)
+            }
+            else {
+                showNotification("error", res.data.message)
+            }
+        })
+    }
+
+
     useEffect(() => {
         getVisionDataMst(deptCode)
         getVisionMasterData();
@@ -378,7 +496,7 @@ function NewVisionMst() {
                         {
                             <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} className='d-flex justify-content-end'>
                                 <button
-                                    disabled={dept == 'all' || dept == 0 }
+                                    disabled={dept == 'all' || dept == 0}
                                     onClick={() => {
                                         if (validationCheckDeptIdItemIds == true) {
                                             showNotification("error", "Data Already Existed")
@@ -689,7 +807,7 @@ function NewVisionMst() {
                                                             onChange={(e) => {
                                                                 handleChange(e)
                                                             }}
-                                                            disabled={departments.length == 1}
+                                                            disabled
                                                         >
                                                             <option value="">Select</option>
                                                             {departments?.map((option, i) => (
@@ -816,6 +934,65 @@ function NewVisionMst() {
                         </Container>
                     </Modal.Body>
                 </Modal>
+
+
+                <Modal
+                    size="xl"
+                    aria-labelledby="contained-modal-title-vcenter"
+                    centered
+                    show={updateHistoryModal}
+                >
+
+                    <Modal.Header>
+                        <Col xs={12} sm={12} md={11} lg={11} xl={11} xxl={11}>
+                            <Modal.Title>
+                                Change History
+                            </Modal.Title>
+                        </Col>
+                        <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} className='text-end'>
+                            <Button
+                                type="button"
+                                variant="secondary"
+                                onClick={() => {
+                                    setUpdateHistoryModal(false);
+                                }}
+                            >
+                                <MdClose />
+                            </Button>
+                        </Col>
+                    </Modal.Header>
+                    <Modal.Body>
+                        <Container className='outer-page-content-container-big-large-withoutstyle'>
+                            {
+                                updateHistoryData?.length > 0 ?
+                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                        <REGTable
+                                            columns={updateHistoryColumns}
+                                            data={updateHistoryData}
+                                            pagination={true}
+                                            paginationPerPage="10"
+                                            persistTableHead={true}
+                                        />
+                                    </Col>
+                                    :
+                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                        <h5 style={{ textAlign: 'center' }}>There is No History Available For Vision Documents</h5>
+                                    </Col>}
+                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="my-3 text-end">
+                                <Button
+                                    type="button" size='sm'
+                                    variant="warning"
+                                    onClick={() => {
+                                        setUpdateHistoryModal(false);
+                                    }}
+                                >
+                                    Cancel
+                                </Button>
+                            </Col>
+                        </Container>
+                    </Modal.Body>
+                </Modal>
+
             </Container>
 
         </>
