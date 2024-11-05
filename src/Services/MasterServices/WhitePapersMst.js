@@ -144,8 +144,17 @@ const WhitePapersMst = (props) => {
             ),
         },
         {
-            id: "Name of the Annexure",
-            Header: () => <div style={{ textAlign: "center" }}>Name of the Annexure</div>,
+            Header: 'Department',
+            accessor: 'deptId',
+            Cell: ({ cell: { value } }) => (< div className="">
+                <b>
+                    {departments?.filter(x => x.deptId == value)[0]?.descriptionLong || "-"}
+                </b>
+            </div>),
+        },
+        {
+            id: "Name of the White Paper",
+            Header: () => <div style={{ textAlign: "center" }}>Name of the White Paper</div>,
             Footer: "",
             accessor: (originalRow, index) => originalRow?.annexureName,
             Cell: ({ cell: { value } }) => (

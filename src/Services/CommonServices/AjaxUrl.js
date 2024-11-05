@@ -238,3 +238,11 @@ export const GET_ITEM_1_PDF = API_URL + "/getItem1APdf"
 
 export const GET_ITEM_7_SUMMARY_PDF = API_URL + "/getItem7SummaryPdf"
 export const GET_ITEM_7_DETAILS_PDF = API_URL + "/getItem7DetailsPdf"
+///Item 7
+export const GET_ITEM_6_NAMES = API_URL + '/getItem6Names'
+export const GET_ITEM_6_SUMMARY = API_URL + "/getItem6Summary"
+export const GET_ITEM_6_DETAILS = API_URL + "/getItem6DetailsByStatus"
+export const GET_ITEM_6_DETAILS_BY_CMO = API_URL + "/getItem6DetailsByStatusAndCmo"
+export const GET_ITEM_6_DETAILS_BY_DEPT = API_URL + "/getItem6DetailsByStatusAndDept"
+export const GET_ITEM_6_SUMMARY_PDF = API_URL + "/getItem6SummaryPdf"
+export const GET_ITEM_6_DETAILS_PDF = API_URL + "/getItem6DetailsPdf"
