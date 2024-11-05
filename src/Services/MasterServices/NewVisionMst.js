@@ -396,17 +396,22 @@ function NewVisionMst() {
             row['deptId'] = dept
             totalField++;
         });
-        masterService.saveVisionMaster1(formData).then((res) => {
-            if (res?.data?.status === "success") {
-                showNotification("success", res?.data?.message);
-                getVisionDataMst(dept)
-                getValidationCheckDeptIdItemIds(dept)
-                getItemNameDropDown(dept)
-                setshowModal(false);
-            } else {
-                showNotification("warning", res?.data?.message);
-            }
-        });
+        if (visionData?.filter(x => x.itemId == values.itemId).length == values?.rows?.length) {
+            masterService.saveVisionMaster1(formData).then((res) => {
+                if (res?.data?.status === "success") {
+                    showNotification("success", res?.data?.message);
+                    getVisionDataMst(dept)
+                    getValidationCheckDeptIdItemIds(dept)
+                    getItemNameDropDown(dept)
+                    setshowModal(false);
+                } else {
+                    showNotification("warning", res?.data?.message);
+                }
+            });
+        }
+        else {
+            showNotification('error', "Please Enter All Fields");
+        }
     };
     const onClickUpdateData = (values) => {
         let formData = { ...values };
