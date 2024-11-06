@@ -1,7 +1,7 @@
 import { DatePicker } from 'antd';
 import { Field, Formik } from 'formik';
 import React, { useEffect, useState } from 'react';
-import { Button, Col, Container, Form, Modal, OverlayTrigger, Row,Tooltip } from "react-bootstrap";
+import { Button, Col, Container, Form, Modal, OverlayTrigger, Row, Tooltip } from "react-bootstrap";
 import { BsFillPlusCircleFill } from 'react-icons/bs';
 import { MdClose } from 'react-icons/md';
 import * as Yup from 'yup';
@@ -11,6 +11,7 @@ import ConfirmationModal from '../CommonServices/ConfirmationDialog';
 import { dateFormatStringWithoutTimeStamp, DETAILS_OF_WORK_LENGTH, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
 import masterService from '../CommonServices/masterService';
 import REGTable from '../Tables/RegularTable';
+import { FiFilter } from 'react-icons/fi';
 
 
 const EarlierProgramsMaster = (props) => {
@@ -23,7 +24,9 @@ const EarlierProgramsMaster = (props) => {
     const [departments, setDepartments] = useState([]);
     const [deptFilters, setDeptFilters] = useState('')
     const [filteredData, setFilteredData] = useState([]);
+    const [statusVar, setStatusVar] = useState('all');
     const [dept, setDept] = useState('all');
+    const [stateFilters, setstateFilters] = useState([]);
     const [updateHistoryModal, setUpdateHistoryModal] = useState(false);
     const [updateHistoryData, setUpdateHistoryData] = useState([]);
     const [modalHeading, setModalHeading] = useState('');
@@ -31,8 +34,9 @@ const EarlierProgramsMaster = (props) => {
         masterService.getUpdatedHistoryDetails(csTxnId, 3).then(res => {
             setUpdateHistoryData(res?.data)
             setModalHeading(heading)
-        })  }
-  
+        })
+    }
+
 
     const updateHistoryColumns = [
         {
@@ -52,8 +56,8 @@ const EarlierProgramsMaster = (props) => {
             Header: 'Updated On',
             accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) || "-",
             Cell: ({ cell: { value } }) => (
-            < div 
-                className="text-center">{value}</div>),
+                < div
+                    className="text-center">{value}</div>),
         },
         // {
         //     Header: 'Justification',
@@ -128,13 +132,13 @@ const EarlierProgramsMaster = (props) => {
             Header: 'Whether Action is Completed',
             accessor: 'status',
             Cell: ({ cell: { value } }) => (
-            < div className="">
-                <b>
-                    {value == 0 ? "Not Started" : value == 1 ?
-                     "Work in progress" : value == 9 ? "Completed" : 
-                     value}
-                </b> </div>),
-           
+                < div className="">
+                    <b>
+                        {value == 0 ? "Not Started" : value == 1 ?
+                            "Work in progress" : value == 9 ? "Completed" :
+                                value}
+                    </b> </div>),
+
         },
         // {
         //     Header: 'e-File No',
@@ -189,7 +193,7 @@ const EarlierProgramsMaster = (props) => {
             id: "Name of the Program",
             Header: () => <div style={
                 { textAlign: "center" }}>Name of the Program
-                </div>,
+            </div>,
             Footer: "",
             accessor: (originalRow, index) => originalRow?.programeName,
             Cell: ({ cell: { value } }) => (
@@ -207,14 +211,14 @@ const EarlierProgramsMaster = (props) => {
             accessor: (originalRow, index) => originalRow?.startDate,
             Cell: ({ cell: { value } }) => (
                 <div style={{ textAlign: "center" }
-            }>{value}</div>
+                }>{value}</div>
             ),
         },
 
         {
             id: "Operational Cost Per Year",
-            Header: () => <div 
-            style={{ textAlign: "center" }}>Operational Cost Per Year
+            Header: () => <div
+                style={{ textAlign: "center" }}>Operational Cost Per Year
             </div>,
 
             Footer: "",
@@ -341,42 +345,53 @@ const EarlierProgramsMaster = (props) => {
     ]
 
     const getDeptListMaster = () => {
-        if (deptCode == 0) 
-            {
+        if (deptCode == 0) {
             masterService.getDeptListMaster().then(res => {
                 setDepartments(res.data)
             }
-        )
-        } 
-        else
-         {
+            )
+        }
+        else {
             masterService.getDeptListMasterByCode(deptCode).then(res => {
                 setDepartments(res.data)
-            })}
-        
+            })
+        }
+
     }
 
     const getFilters = (data) => {
         let departmentFilters = [];
-        data.map(x => 
-            {
+        data.map(x => {
             if (!departmentFilters.includes(x?.deptId)
             )
                 departmentFilters.push(x?.deptId)
         }
-    )
+        )
         setDeptFilters(departmentFilters)
+
+        let statusFilters = [];
+        data.map(x => {
+            if (!statusFilters.includes(x?.status))
+                statusFilters.push(x?.status)
+        }
+        )
+        setstateFilters(statusFilters)
     }
 
-    const sortData = (dept) => {
-        if (dept == 'all') 
-            {
+    const sortData = (dept, stak) => {
+        if (dept == 'all' && stak == 'all') {
             setFilteredData(earlierData)
-        } else 
-        {
+        }
+        else if (dept == 'all') {
+            setFilteredData(earlierData?.filter(x => x.status == stak))
+        }
+        else if (stak == 'all') {
             setFilteredData(earlierData?.filter(x => x.deptId == dept))
+        } else {
+            setFilteredData(earlierData?.filter(x => x.deptId == dept).filter(x => x.status == stak))
         }
     }
+
 
     const sortDataLoaded = (dept, data) => {
         if (dept == 'all') {
@@ -532,21 +547,20 @@ const EarlierProgramsMaster = (props) => {
                 <Row className="m-2 mb-2">
                     <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6}
                     >
-                        <Col xs={12} sm={12} md={10} lg={10} 
-                        xl={10} xxl={10}>
-                            <label class="fw-bold" htmlFor="filter2"> Department: 
+                        <Col xs={12} sm={12} md={10} lg={10}
+                            xl={10} xxl={10}>
+                            <label class="fw-bold" htmlFor="filter2"> Department:
 
                             </label>
                             <select
                                 className="form-control"
                                 name='filter2'
-                                onChange={e =>
-                                     {
-                                    sortData(e.target.value)
-
+                                onChange={e => {
+                                    sortData(e.target.value,statusVar)
                                     setDept(e.target.value);
+                                    setStatusVar('all')
                                 }
-                            }
+                                }
                                 disabled={departments.length == 1
 
                                 }
@@ -561,9 +575,43 @@ const EarlierProgramsMaster = (props) => {
                                     </>)
                                 }
                             </select> </Col>
-                       
                     </Col>
-                    <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} className='d-flex justify-content-end'>
+                    <Col xs={12} sm={12} md={4} lg={3} xl={3} xxl={3} style={{ textAlign: 'left', marginTop: '1.5em' }} >
+
+                    </Col>
+             
+
+                    <Row>
+                    <Col xs={5} sm={5} md={5} lg={12} xl={12} xxl={12} className="mb-2 d-flex justify-content-end">
+                        <label className='mt-2'>
+                            <b> <FiFilter size={18} />&nbsp;&nbsp;Status: </b>
+                        </label>
+                        <div className='mx-2'>
+                        <select className={"form-control"}  value={statusVar}
+                                onChange={
+                                    (e) => {
+                                        sortData(dept, e.target.value)
+                                        setStatusVar(e.target.value)
+                                    }
+                                }>
+                                {/* <option value="">--Select--</option> */}
+                                <option value="all">All</option>
+                                <option value="0">Not Started</option>
+                                <option value="1">Work in progress</option>
+                                <option value="9">Completed</option>
+                            </select >
+                        </div>
+                    </Col>
+                </Row>
+
+
+
+                </Row>
+                <Row>
+                    <Col xs={12} sm={12} md={4} lg={9} xl={9} xxl={9}  >
+
+                    </Col>
+                    <Col xs={12} sm={12} md={12} lg={3} xl={3} xxl={3} className='d-flex justify-content-end'>
                         {
                             (deptCode == 0) && <>
                                 <button onClick={() => { onAddClick() }} className='btn btn-warning'>
@@ -576,6 +624,8 @@ const EarlierProgramsMaster = (props) => {
                         }
                     </Col>
                 </Row>
+
+
 
                 {/* table data */}
                 <Row className="mt-2">
@@ -647,12 +697,12 @@ const EarlierProgramsMaster = (props) => {
                                                     }}
                                                     disabled
                                                 />
-                                                {touched.csTxnId && errors.csTxnId 
-                                                && (
-                                                    <small className="text-danger form-text">
-                                                        {errors.csTxnId}
-                                                    </small>
-                                                )}
+                                                {touched.csTxnId && errors.csTxnId
+                                                    && (
+                                                        <small className="text-danger form-text">
+                                                            {errors.csTxnId}
+                                                        </small>
+                                                    )}
                                             </Col>
                                             {/* <Col xs={12} sm={12} 
                                             md={4} lg={4} xl={4} xxl={4}>
@@ -677,11 +727,11 @@ const EarlierProgramsMaster = (props) => {
                                                     }
                                                 </select>
                                             </Col> */}
-                                            <Col xs={12} sm={12} md={4} lg={4} 
-                                            xl={4} xxl={4}>
+                                            <Col xs={12} sm={12} md={4} lg={4}
+                                                xl={4} xxl={4}>
                                                 <label htmlFor="deptCodeCode">Department:
-                                                     <span className="text-danger">*</span>  </label>
-                                                   
+                                                    <span className="text-danger">*</span>  </label>
+
                                                 <Field name="deptId">
                                                     {({ field, form }) => (
                                                         <Form.Select
@@ -689,33 +739,34 @@ const EarlierProgramsMaster = (props) => {
                                                             onChange={(e) => {
 
                                                                 handleChange(e)
+                                                               
                                                             }
-                                                        }
+                                                            }
                                                             disabled={departments.length == 1}
                                                         >
                                                             <option value="">Select
 
                                                             </option>
                                                             {departments?.map((option, i) => (
-                                                                <option key={i} 
-                                                                value={option?.deptId}>{option?.deptId} - {option?.descriptionLong}
+                                                                <option key={i}
+                                                                    value={option?.deptId}>{option?.deptId} - {option?.descriptionLong}
                                                                 </option>
                                                             ))
                                                             }
                                                         </Form.Select>
                                                     )}
                                                 </Field>
-                                                {touched.deptId && errors.deptId && 
-                                                <small className="text-danger form-text">
-                                                    {errors.deptId}
-                                                </small>}
+                                                {touched.deptId && errors.deptId &&
+                                                    <small className="text-danger form-text">
+                                                        {errors.deptId}
+                                                    </small>}
 
                                             </Col>
-                                            <Col xs={12} sm={12} md={4} lg={4} 
-                                            xl={4}
-                                             xxl={4}>
-                                                <label class="fw-bold" 
-                                                htmlFor="startDate">
+                                            <Col xs={12} sm={12} md={4} lg={4}
+                                                xl={4}
+                                                xxl={4}>
+                                                <label class="fw-bold"
+                                                    htmlFor="startDate">
                                                     Start Date:
                                                 </label>
                                                 <Field
@@ -724,24 +775,24 @@ const EarlierProgramsMaster = (props) => {
 
                                                     value={values?.startDate}
                                                     className="form-control"
-                                                    
+
                                                     onChange={(e) => {
                                                         handleChange(e);
                                                     }}
                                                 />
-                                                {touched.startDate && 
-                                                errors.startDate && (
-                                                    <small className="text-danger form-text">
-                                                        {errors.startDate}
-                                                    </small>
-                                                )}
+                                                {touched.startDate &&
+                                                    errors.startDate && (
+                                                        <small className="text-danger form-text">
+                                                            {errors.startDate}
+                                                        </small>
+                                                    )}
                                             </Col>
 
-                                            <Col xs={12} sm={12} 
-                                            md={4} lg={4} xl={4} xxl={4}>
+                                            <Col xs={12} sm={12}
+                                                md={4} lg={4} xl={4} xxl={4}>
                                                 <label class="fw-bold" htmlFor="programeName">
-                                                    Program Name:<span 
-                                                    className="text-danger">*</span>
+                                                    Program Name:<span
+                                                        className="text-danger">*</span>
                                                 </label>
                                                 <Field
                                                     type="text"
@@ -963,13 +1014,13 @@ const EarlierProgramsMaster = (props) => {
                                                 )}
                                             </Col>
                                         </Row>
-                                        <Col xs={12} sm={12} md={3} 
-                                        lg={3} xl={3} xxl={3} className="m-3">
+                                        <Col xs={12} sm={12} md={3}
+                                            lg={3} xl={3} xxl={3} className="m-3">
                                             <Button type="submit">
-                                                {values?.isEdit ? "Update " : 
-                                                "Save "}
+                                                {values?.isEdit ? "Update " :
+                                                    "Save "}
                                             </Button>
-                                            &nbsp; &nbsp; 
+                                            &nbsp; &nbsp;
                                             &nbsp;
                                             <Button
                                                 type="button"
@@ -980,17 +1031,17 @@ const EarlierProgramsMaster = (props) => {
 
                                                     );
                                                 }
-                                            }
+                                                }
                                             >
                                                 Cancel
                                             </Button>
                                         </Col></form>
 
-                                    
+
                                 )}
                             </Formik>
                         </Container></Modal.Body>
-                    
+
                 </Modal>
 
                 <Modal
@@ -1001,14 +1052,14 @@ const EarlierProgramsMaster = (props) => {
                 >
 
                     <Modal.Header>
-                        <Col xs={12} sm={12} md={11} lg={11} 
-                        xl={11} xxl={11}>
+                        <Col xs={12} sm={12} md={11} lg={11}
+                            xl={11} xxl={11}>
                             <Modal.Title>
                                 Change History
                             </Modal.Title>
                         </Col>
                         <Col xs={12} sm={12} md={1} lg={1}
-                         xl={1} xxl={1} className='text-end'>
+                            xl={1} xxl={1} className='text-end'>
                             <Button
                                 type="button"
                                 variant="secondary"
@@ -1018,16 +1069,16 @@ const EarlierProgramsMaster = (props) => {
                                 }}
                             >
                                 <MdClose />  </Button>
-                          
+
                         </Col>
                     </Modal.Header>
                     <Modal.Body>
                         <Container
-                         className='outer-page-content-container-big-large-withoutstyle'>
+                            className='outer-page-content-container-big-large-withoutstyle'>
                             {
                                 updateHistoryData?.length > 0 ?
-                                    <Col xs={12} sm={12} md={12} 
-                                    lg={12} xl={12} xxl={12}>
+                                    <Col xs={12} sm={12} md={12}
+                                        lg={12} xl={12} xxl={12}>
                                         <REGTable
                                             columns={updateHistoryColumns}
                                             data={updateHistoryData}
@@ -1038,14 +1089,14 @@ const EarlierProgramsMaster = (props) => {
                                         />
                                     </Col>
                                     :
-                                    <Col xs={12} sm={12} md={12} 
-                                    lg={12} xl={12} xxl={12}>
+                                    <Col xs={12} sm={12} md={12}
+                                        lg={12} xl={12} xxl={12}>
                                         <h5 style={
                                             { textAlign: 'center' }}>There is No History Available For Priority Subjects</h5>
                                     </Col>}
-                            <Col xs={12} sm={12} 
-                            md={12} lg={12} xl={12} xxl={12} 
-                            className="my-3 text-end">
+                            <Col xs={12} sm={12}
+                                md={12} lg={12} xl={12} xxl={12}
+                                className="my-3 text-end">
                                 <Button
                                     type="button" size='sm'
                                     variant="warning"
@@ -1053,33 +1104,34 @@ const EarlierProgramsMaster = (props) => {
 
                                         setUpdateHistoryModal(false);
                                     }
-                                }
+                                    }
                                 >
                                     Cancel
                                 </Button>
                             </Col>
                         </Container></Modal.Body>
-                    
+
                 </Modal>
 
             </Container>
-            <ConfirmationModal show={show} 
-            message="Are you sure want to proceed?" cancel={() =>
-                 setShow(false)}
+            <ConfirmationModal show={show}
+                message="Are you sure want to proceed?" cancel={() =>
+                    setShow(false)}
                 confirm={() => {
 
-                    onClickDeleteData()  }}
-              
+                    onClickDeleteData()
+                }}
+
             />
 
             <Row style={
                 { marginBottom: '1em' }}>
 
-                </Row>
+            </Row>
 
-        </> )
+        </>)
 
-   
+
 }
 export default EarlierProgramsMaster;
 

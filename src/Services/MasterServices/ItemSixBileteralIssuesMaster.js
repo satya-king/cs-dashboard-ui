@@ -9,6 +9,7 @@ import REGTable from '../Tables/RegularTable';
 import * as Yup from 'yup';
 import { MdClose } from 'react-icons/md';
 import React, { useEffect, useState } from 'react';
+import { FiFilter } from 'react-icons/fi';
 
 const ItemSixBileteralIssuesMaster = (props) => {
     const [bileteralIssuesList, setBileteralIssuesList] = useState([]);
@@ -20,6 +21,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
     const [filteredData, setFilteredData] = useState([]);
     const [dept, setDept] = useState('all');
     const [statusList, setStatusList] = useState([])
+    const [status, setStatus] = useState('all');
     const deptCode = localStorage.getItem("deptCode")
     const getDeptListMaster = () => {
         if (deptCode == 0) {
@@ -41,13 +43,23 @@ const ItemSixBileteralIssuesMaster = (props) => {
         setDeptFilters(departmentFilters)
     }
 
-    const sortData = (dept) => {
-        if (dept == 'all') {
+    const sortData = (dept,statusData) => {
+      
+        if (dept == 'all' && statusData == 'all') {
             setFilteredData(bileteralIssuesList)
-        } else {
+        }
+        else if (dept == 'all') {
+            setFilteredData(bileteralIssuesList?.filter(x => x.status == statusData))
+        }
+        else if (statusData == 'all') {
             setFilteredData(bileteralIssuesList?.filter(x => x.deptId == dept))
+        } else {
+            setFilteredData(bileteralIssuesList?.filter(x => x.deptId == dept).filter(x => x.status == statusData))
         }
     }
+
+
+    
 
     const sortDataLoaded = (dept, data) => {
         if (dept == 'all') {
@@ -64,30 +76,31 @@ const ItemSixBileteralIssuesMaster = (props) => {
             setUpdateHistoryData(res?.data)
             setModalHeading(heading)
         }
-    )
+        )
     }
 
     const updateHistoryColumns = [
         {
             id: "S.No",
-            Header: () => <div 
-            style={{ textAlign: "center" }}>S.No</div>,
+            Header: () => <div
+                style={{ textAlign: "center" }}>S.No</div>,
 
             Footer: "",
             accessor: (originalRow, index) => index + 1,
             Cell: ({ cell: { value } }) => (
                 <div style={{
-                     textAlign: "center" }}>{value}</div>
+                    textAlign: "center"
+                }}>{value}</div>
             ),
         },
         {
             Header: 'Updated On',
             accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) || "-",
             Cell: ({ cell: { value } }) => (
-            < div className="text-center">{value}
-            </div>),
+                < div className="text-center">{value}
+                </div>),
         }, {
-       
+
             Header: 'Issues',
             accessor: 'issue',
             width: 180,
@@ -102,22 +115,23 @@ const ItemSixBileteralIssuesMaster = (props) => {
                         placement="right"
                         width='10rem'
                         overlay={
-                            <Tooltip 
-                            id={`tooltip-${value}`}
+                            <Tooltip
+                                id={`tooltip-${value}`}
                             >
                                 {value}
-                            </Tooltip>   }
-                     
+                            </Tooltip>}
+
                     >
-                        <div 
-                        className="d-flex align-items-center">
+                        <div
+                            className="d-flex align-items-center">
                             {displayDescription || '-'} </div>
-                       
+
                     </OverlayTrigger>
-                );  },
-          
-        },  {
-      
+                );
+            },
+
+        }, {
+
             Header: 'Summary',
             accessor: 'summary',
             width: 180,
@@ -127,28 +141,30 @@ const ItemSixBileteralIssuesMaster = (props) => {
                 const shortDescription = words?.slice(0, 2).join(' ');
 
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` :
-                 shortDescription;
+                    shortDescription;
 
                 return (
-                    <OverlayTrigger  placement="right"
-                       
+                    <OverlayTrigger placement="right"
+
                         width='10rem'
                         overlay={
-                           
+
                             <Tooltip id={`tooltip-${value}`}>
                                 {value} </Tooltip>
-                                
+
                         }
                     >
                         <div
-                         className="d-flex align-items-center"> 
+                            className="d-flex align-items-center">
                             {displayDescription || '-'}
-                           
+
                         </div>
                     </OverlayTrigger>
-                );   }, },
-         
-       
+                );
+            },
+        },
+
+
         {
             Header: 'Next Steps',
 
@@ -159,42 +175,42 @@ const ItemSixBileteralIssuesMaster = (props) => {
                 const words = value ? value?.split(' ') : [];
                 const shortDescription = words?.slice(0, 2).join(' ');
 
-                const displayDescription = words?.length > 3 ? `${shortDescription}...` : 
-                shortDescription;
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` :
+                    shortDescription;
 
                 return (
                     <OverlayTrigger
                         placement="right"
                         width='10rem'
                         overlay={
-                            <Tooltip 
-                            id={`tooltip-${value}`}> 
-                             {value}
-                              
+                            <Tooltip
+                                id={`tooltip-${value}`}>
+                                {value}
+
                             </Tooltip>
                         }
                     >
-                        <div 
-                        className="d-flex align-items-center">
-                            {displayDescription || 
-                            '-'}
+                        <div
+                            className="d-flex align-items-center">
+                            {displayDescription ||
+                                '-'}
                         </div>
-                    </OverlayTrigger>  );
-              
+                    </OverlayTrigger>);
+
             },
         },
         {
             Header: 'Whether Action is Completed',
             accessor: 'status',
             Cell: ({ cell: { value } }) => (
-            < div 
-            className="">
-                <b>
-                    {value == 0 ? "Not Started" :
-                     value == 1 ? 
-                    "Work in progress" : value == 9 ? "Completed" : value}
-                </b>
-            </div>
+                < div
+                    className="">
+                    <b>
+                        {value == 0 ? "Not Started" :
+                            value == 1 ?
+                                "Work in progress" : value == 9 ? "Completed" : value}
+                    </b>
+                </div>
             ),
         },
         {
@@ -213,19 +229,19 @@ const ItemSixBileteralIssuesMaster = (props) => {
 
                         width='10rem'
                         overlay={
-                            <Tooltip id={`tooltip-${value}`}> {value} 
+                            <Tooltip id={`tooltip-${value}`}> {value}
                             </Tooltip>
-                               
-                           
+
+
                         }
                     >
                         <div
-                         className="d-flex align-items-center">
+                            className="d-flex align-items-center">
                             {displayDescription || '-'}
-                            </div>
-                        
-                    </OverlayTrigger> );
-               
+                        </div>
+
+                    </OverlayTrigger>);
+
             },
         }, {
        
@@ -256,10 +272,10 @@ const ItemSixBileteralIssuesMaster = (props) => {
                             </Tooltip>
                         }
                     >
-                        <div 
-                        className="d-flex align-items-center">
-                            {displayDescription || 
-                            '-'}
+                        <div
+                            className="d-flex align-items-center">
+                            {displayDescription ||
+                                '-'}
                         </div></OverlayTrigger>
                     
                 ); }, }, ];
@@ -321,7 +337,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
             Footer: '',
             accessor: (originalRow, index) => originalRow?.issue,
             Cell: ({ cell: { value } }) => (
-            < div style={{ textAlign: "left" }}>{value}</div>)
+                < div style={{ textAlign: "left" }}>{value}</div>)
         },
         {
             id: "Summary",
@@ -341,6 +357,14 @@ const ItemSixBileteralIssuesMaster = (props) => {
 
             )
         },
+        {
+            Header: 'Status',
+            accessor: 'status',
+            Cell: ({ cell: { value } }) => (< div className="">
+                {value == 0 ? "Not Started" : value == 1 ? "Work in progress" :
+                    value == 9 ? "Completed" : value}
+            </div>),
+        },
 
         {
             id: 'Action',
@@ -348,13 +372,12 @@ const ItemSixBileteralIssuesMaster = (props) => {
             accessor: (originalRow, index) =>
                 <div style={{ textAlign: "center" }}>
 
-                    <EDIT_ICON size="20" className="text-primary" onClick={() => 
-                    {
+                    <EDIT_ICON size="20" className="text-primary" onClick={() => {
                         onEditClick(originalRow)
                         setCsTxnId(originalRow?.csTxnId)
-                       
+
                     }}
-                     />
+                    />
                     {/* <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON size="20" className="text-danger" /></>} confirm={() => {
                         onClickDeleteData(originalRow?.csTxnId)
                     }} /> */}
@@ -377,14 +400,14 @@ const ItemSixBileteralIssuesMaster = (props) => {
                             getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
                             setUpdateHistoryModal(true);
                         }
-                    }
+                        }
                     />
-                </div> ),
-           
-            button: true,
-        }  ]
+                </div>),
 
-  
+            button: true,
+        }]
+
+
     const getBileteralIssuesList = () => {
         masterService.getBileratalIssuesItemSixMst().then(res => {
             setBileteralIssuesList(res?.data)
@@ -499,12 +522,12 @@ const ItemSixBileteralIssuesMaster = (props) => {
     return (
         <>
             <div>
-                <FormHeader 
-                formHeading=""></FormHeader>
+                <FormHeader
+                    formHeading=""></FormHeader>
                 <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
                     <Row className='mb-4'>
-                        <Col xs={12} sm={12} md={12} 
-                        lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
+                        <Col xs={12} sm={12} md={12}
+                            lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
                             <div className="inner-herbpage-service-title-menu m-0">
                                 <h1 className=''>Follow-up action on Bilateral Issues with Telangana Master
 
@@ -513,29 +536,30 @@ const ItemSixBileteralIssuesMaster = (props) => {
                         </Col>
                     </Row>
                 </Container>
-                <Container 
-                className="outer-page-content-container-big-large">
+                <Container
+                    className="outer-page-content-container-big-large">
                     <StickyRowTopStrip />
                     <Row className="m-2 mb-2">
                         <Col xs={12} sm={12} md={4} lg={6}
-                         xl={6} xxl={6}>
+                            xl={6} xxl={6}>
                             <Col xs={12} sm={12} md={10} lg={10} xl={10}
-                             xxl={10}>
-                                <label class="fw-bold" htmlFor="filter2"> Department: 
-                                    
+                                xxl={10}>
+                                <label class="fw-bold" htmlFor="filter2"> Department:
+
                                 </label>
                                 <select
                                     className="form-control"
                                     name='filter2'
                                     onChange={e => {
-                                        sortData(e.target.value)
+                                        sortData(e.target.value, status)
                                         setDept(e.target.value);
+                                        setStatus('all')
                                     }}
                                     disabled={departments.length == 1}
                                 >
                                     {departments.length == 1 ? <><option value='all'>
                                         {departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option>
-                                        </> : <><option value='all'>ALL</option></>}
+                                    </> : <><option value='all'>ALL</option></>}
                                     {
                                         departments
                                             .filter(x => deptFilters.includes(x?.deptId))
@@ -547,71 +571,91 @@ const ItemSixBileteralIssuesMaster = (props) => {
                             </Col>
                         </Col>
                         <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6}
-                         style={{ textAlign: 'right' }} >
+                            style={{ textAlign: 'right' }} >
                             <Col xs={12} sm={12} md={4} lg={12} xl={12}
-                             xxl={12} style={{ textAlign: 'right' }} >
+                                xxl={12} style={{ textAlign: 'right' }} >
                                 {
                                     deptCode == 0 ? <>
                                         <Button size='sm' variant="primary" onClick={() => {
                                             onClickAdd()
-                                        }}> <BiPlusCircle />Add 
+                                        }}> <BiPlusCircle />Add
                                         </Button>&nbsp;
                                     </> : <>
                                     </>
                                 }
                             </Col>  </Col>
-                      
+
                     </Row>
-                    <Row 
-                    className="mt-2">
-                        <Col xs={12} sm={12} md={9} lg={9} xl={9} 
-                        xxl={9}></Col>
+                   
+
+                    <Row>
+                    <Col xs={5} sm={5} md={5} lg={12} xl={12} xxl={12} className="mb-2 d-flex justify-content-end">
+                        <label className='mt-2'>
+                            <b> <FiFilter size={18} />&nbsp;&nbsp;Status: </b>
+                        </label>
+                        <div className='mx-2'>
+                        <select className={"form-control"}  value={status}
+                                onChange={
+                                    (e) => {
+                                        sortData(dept, e.target.value)
+                                        setStatus(e.target.value)
+                                        
+                                    }
+                                }>
+                                <option value="all">All</option>
+                                <option value="0">Not Started</option>
+                                <option value="1">Work in progress</option>
+                                <option value="9">Completed</option>
+                            </select >
+                        </div>
+                    </Col>
+                </Row>
+
+
+                    <Row
+                        className="mt-2">
+                        <Col xs={12} sm={12} md={9} lg={9} xl={9}
+                            xxl={9}></Col>
                         <div >
-                            <Col xs={12} sm={12} md={12} lg={12} xl={12} 
-                            xxl={12}>
+                            <Col xs={12} sm={12} md={12} lg={12} xl={12}
+                                xxl={12}>
                                 {
                                     (filteredData.length == 0) ? <>
                                         <Row>
-                                            <Col xs={12} sm={12} md={12} lg={12} 
-                                            xl={12} xxl={12}>
+                                            <Col xs={12} sm={12} md={12} lg={12}
+                                                xl={12} xxl={12}>
                                                 <h1 className='text-danger p-5' style={{ textAlign: "center" }}>No Data Found
 
                                                 </h1>
                                             </Col>  </Row>
-                                      
+
                                     </> :
                                         <>
                                             <REGTable
                                                 columns={columns}
-                                                data={filteredData
+                                                data={filteredData}
 
-                                                }
-                                                
                                                 persistTableHead={true}
-                                                enableStickyHeader={true
+                                                enableStickyHeader={true}
+                                            /> </>
 
-                                                }  /> </>
-                                          
-                                       
-                                } </Col> </div>
-                           
-                       
+                                }
+                            </Col> </div>
+
                     </Row>
-                    <Modal size="xl"  aria-labelledby="contained-modal-title-vcenter"  centered
-                       
-                       
+                    <Modal size="xl" aria-labelledby="contained-modal-title-vcenter"
+
+                        centered
                         show={showModal}
-                        >
+                    >
                         <Modal.Header>
-                            <Modal.Title>
-                                {initialValues?.isEdit ? "Edit" : 
-                                "Add"}
-                                 </Modal.Title>
-                        </Modal.Header> <Modal.Body>
-                       
+                            <Modal.Title>{initialValues?.isEdit ? "Edit" : "Add"}
+                            </Modal.Title>
+                        </Modal.Header>
+                        <Modal.Body>
                             <Container>
-                                <Formik initialValues={initialValues}  enableReinitialize={true}
-                                   
+                                <Formik initialValues={initialValues} enableReinitialize={true}
+
                                     validationSchema={
                                         Yup.object().shape({
                                             deptId: Yup.number().nullable()
@@ -625,29 +669,23 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                             actionTaken: Yup.string().nullable()
                                             .required("Required"),
                                         }
-                                    )}
+                                        )}
 
                                     onSubmit={(values, { resetForm }) => {
 
                                         OnClickSave(values);
-                                    } } >
-                               
-                               
-                                    {({ errors, handleSubmit, touched, 
-                                    values, setFieldValue, handleChange,
-                                     setValues }) => (
-                                        <form noValidate
-                                         onSubmit={handleSubmit}
+                                    }
+                                    } >
+
+                                    {({ errors, handleSubmit, touched,
+                                        values, setFieldValue, handleChange, setValues }) => (
+                                        <form noValidate onSubmit={handleSubmit}
                                         >
-                                            <Row 
-                                            className='m-3'>
-                                                <Col xs={12} sm={12} 
-                                                md={4} lg={4} 
-                                                xl={4} xxl={4}>
-                                                    <label htmlFor="deptId">
-                                                        <b>Department:</b> 
-                                                    <span className="text-danger">*</span>
-                                                    </label>
+                                            <Row className='m-3'>
+                                                <Col xs={12} sm={12} md={4} lg={4}
+                                                    xl={4} xxl={4}>
+                                                    <label htmlFor="deptId"><b>Department:</b>
+                                                        <span className="text-danger">*</span></label>
                                                     <Field name="deptId">
                                                         {({ field, form }) => (
                                                             <Form.Select
@@ -655,10 +693,8 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                                                 onChange={(e) => {
                                                                     handleChange(e)
                                                                 }}  >
-                                                          
-                                                                <option value="">Select
 
-                                                                </option>
+                                                                <option value="">Select</option>
                                                                 {deptListForItemSixMst?.map((option, i) => (
                                                                     <option key={i} value={option?.deptId}>
                                                                         {option?.descriptionLong}
@@ -668,19 +704,15 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                                             </Form.Select>
                                                         )}
                                                     </Field>
-                                                    {touched.deptId && 
-                                                    errors.deptId && 
-                                                    <small 
-                                                    className="text-danger form-text">{errors.deptId}</small>}
+                                                    {touched.deptId && errors.deptId &&
+                                                        <small className="text-danger form-text">{errors.deptId}</small>}
 
                                                 </Col>
 
-                                                <Col xs={12} sm={12} 
-                                                md={4} lg={4} xl={4} 
-                                                xxl={4}>
-                                                    <label htmlFor="itemId"><b>Item:</b> 
-                                                    <span className="text-danger">
-                                                        *</span>
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4}
+                                                    xxl={4}>
+                                                    <label htmlFor="itemId"><b>Item:</b>
+                                                        <span className="text-danger">*</span>
                                                     </label>
                                                     <Field name="itemId">
                                                         {({ field, form }) => (
@@ -701,15 +733,15 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                                             </Form.Select>
                                                         )}
                                                     </Field>
-                                                    {touched.itemId && 
-                                                    errors.itemId && <small className="text-danger form-text">{errors.itemId}</small>}
+                                                    {touched.itemId &&
+                                                        errors.itemId && <small className="text-danger form-text">{errors.itemId}</small>}
 
                                                 </Col>
                                                 <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                    <label htmlFor='subItemId'><b>Sub Item Id:</b> 
-                                                    <span className="text-danger">*
+                                                    <label htmlFor='subItemId'><b>Sub Item Id:</b>
+                                                        <span className="text-danger">*
 
-                                                    </span>
+                                                        </span>
                                                     </label>
                                                     <Field
                                                         type="text"
@@ -718,25 +750,24 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                                         className="form-control"
 
                                                         onChange={(e) => {
-                                                            if (isValidNumberWithZero(e.target.value))
-                                                                 {
+                                                            if (isValidNumberWithZero(e.target.value)) {
                                                                 handleChange(e)
                                                             }
                                                         }
-                                                    }
+                                                        }
 
                                                     />
-                                                    {touched.subItemId && errors.subItemId && 
-                                                    <small className="text-danger form-text">
-                                                        {errors.subItemId}</small>}
+                                                    {touched.subItemId && errors.subItemId &&
+                                                        <small className="text-danger form-text">
+                                                            {errors.subItemId}</small>}
 
                                                 </Col>
                                             </Row>
                                             <Row className='m-3'>
-                                                <Col xs={12} sm={12} 
-                                                md={4} lg={4} xl={4} xxl={4}>
+                                                <Col xs={12} sm={12}
+                                                    md={4} lg={4} xl={4} xxl={4}>
                                                     <label htmlFor="subItemIdAdd">
-                                                        <b>Sub Item Id Add:</b> 
+                                                        <b>Sub Item Id Add:</b>
                                                         <span className="text-danger">*
 
                                                         </span>
@@ -746,65 +777,65 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                                         name="subItemIdAdd"
                                                         value={values?.subItemIdAdd}
                                                         className="form-control"
-                                                       
+
                                                         onChange={(e) => {
                                                             handleChange(e);
                                                         }
-                                                    }  />
-                                                  
+                                                        } />
+
                                                     {touched.subItemIdAdd && errors.subItemIdAdd && (
-                                                        <small className="text-danger form-text">  {errors.subItemIdAdd} </small>     
+                                                        <small className="text-danger form-text">  {errors.subItemIdAdd} </small>
                                                     )} </Col>
-                                               
+
                                             </Row>
-                                            <Row 
-                                            className='m-3'>
-                                                <Col xs={12} sm={12} md={12} lg={12} 
-                                                xl={12} xxl={12}>
+                                            <Row
+                                                className='m-3'>
+                                                <Col xs={12} sm={12} md={12} lg={12}
+                                                    xl={12} xxl={12}>
                                                     <label><b>Issue{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.issue)} :
-                                                        </b><span className="text-danger">*</span></label>
+                                                    </b><span className="text-danger">*</span></label>
                                                     <Field as="textarea" name="issue" value={values?.issue}
                                                         className="form-control" maxLength={DETAILS_OF_WORK_LENGTH} />
-                                                    {touched.issue && errors.issue && <small 
-                                                    className="text-danger form-text">
+                                                    {touched.issue && errors.issue && <small
+                                                        className="text-danger form-text">
                                                         {errors.issue}</small>
-                                                        }
+                                                    }
                                                 </Col>
                                             </Row>
-                                            <Row 
-                                            className='m-3'>
-                                                <Col xs={12} sm={12} md={12} lg={12} xl={12} 
-                                                xxl={12}>
+                                            <Row
+                                                className='m-3'>
+                                                <Col xs={12} sm={12} md={12} lg={12} xl={12}
+                                                    xxl={12}>
                                                     <label><b>Summary{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.summary)} :</b>
-                                                    <span className="text-danger">*</span>
+                                                        <span className="text-danger">*</span>
                                                     </label>
-                                                    <Field as="textarea" 
-                                                    name="summary" value={values?.summary}
-                                                        className="form-control" 
+                                                    <Field as="textarea"
+                                                        name="summary" value={values?.summary}
+                                                        className="form-control"
                                                         maxLength={DETAILS_OF_WORK_LENGTH} />
-                                                    {touched.summary && errors.summary && 
-                                                    <small className="text-danger form-text">
-                                                        {errors.summary}</small>}
+                                                    {touched.summary && errors.summary &&
+                                                        <small className="text-danger form-text">
+                                                            {errors.summary}</small>}
                                                 </Col>
                                             </Row>
                                             <Row className='m-3'>
                                                 <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                                     <label><b>Next Steps{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.nextSteps)} :</b>
-                                                    <span className="text-danger">*</span></label>
+                                                        <span className="text-danger">*</span></label>
                                                     <Field as="textarea" name="nextSteps" value={values?.nextSteps}
                                                         className="form-control" maxLength={DETAILS_OF_WORK_LENGTH} />
-                                                    {touched.nextSteps && errors.nextSteps && <small 
-                                                    className="text-danger form-text">
+                                                    {touched.nextSteps && errors.nextSteps && <small
+                                                        className="text-danger form-text">
                                                         {errors.nextSteps}</small>
-                                                        }
+                                                    }
                                                 </Col> </Row>
-                                           
+
 
                                             <Row className='m-3'>
-                                                <Col xs={12} sm={12} md={4} lg={4} 
-                                                xl={4} xxl={4}>
-                                                    <label htmlFor="status"><b>Status:</b> 
-                                                    <span className="text-danger">*</span>
+                                                <Col xs={12} sm={12} md={4} lg={4}
+                                                    xl={4} xxl={4}>
+                                                    <label htmlFor="status"><b>Status:</b>
+                                                        <span className="text-danger">*</span>
                                                     </label>
                                                     <Field name="status">
                                                         {({ field, form }) => (
@@ -815,7 +846,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                                                     const { name, value } = e.target
                                                                     handleChange(e)
                                                                 }
-                                                            }
+                                                                }
                                                             >
                                                                 <option value="">--Select--</option>
                                                                 <option value="0">Not Started</option>
@@ -824,57 +855,57 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                                             </Form.Select>
                                                         )}
                                                     </Field>
-                                                    {touched.status && errors.status && 
-                                                    <small className="text-danger form-text">{errors.status}</small>}
+                                                    {touched.status && errors.status &&
+                                                        <small className="text-danger form-text">{errors.status}</small>}
 
                                                 </Col>
                                             </Row>
                                             <Row className='m-3'>
                                                 <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                                    <label><b>Remarks{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.remarks)} :</b><span 
-                                                    className="text-danger">*</span></label>
+                                                    <label><b>Remarks{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.remarks)} :</b><span
+                                                        className="text-danger">*</span></label>
                                                     <Field as="textarea" name="remarks" value={values?.remarks}
-                                                        className="form-control" maxLength={DETAILS_OF_WORK_LENGTH} 
-                                                        />
+                                                        className="form-control" maxLength={DETAILS_OF_WORK_LENGTH}
+                                                    />
                                                     {touched.remarks && errors.remarks &&
-                                                     <small className="text-danger form-text">
-                                                        {errors.remarks}</small>}
+                                                        <small className="text-danger form-text">
+                                                            {errors.remarks}</small>}
                                                 </Col>
                                             </Row>
                                             <Row className='m-3'>
-                                                <Col xs={12} sm={12} 
-                                                md={12} lg={12} xl={12} xxl={12}>
+                                                <Col xs={12} sm={12}
+                                                    md={12} lg={12} xl={12} xxl={12}>
                                                     <label><b>Action Taken{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.actionTaken)} :</b><span className="text-danger">*</span></label>
-                                                    <Field as="textarea" name="actionTaken" 
-                                                    value={values?.actionTaken}
+                                                    <Field as="textarea" name="actionTaken"
+                                                        value={values?.actionTaken}
                                                         className="form-control" maxLength={DETAILS_OF_WORK_LENGTH} />
-                                                    {touched.actionTaken && errors.actionTaken && <small 
-                                                    className="text-danger form-text">
+                                                    {touched.actionTaken && errors.actionTaken && <small
+                                                        className="text-danger form-text">
                                                         {errors.actionTaken}</small>}
                                                 </Col>  </Row>
-                                          
+
 
 
                                             <Row>
-                                                <Col xs={12} sm={12} md={8} lg={8} xl={8} 
-                                                xxl={8}>
+                                                <Col xs={12} sm={12} md={8} lg={8} xl={8}
+                                                    xxl={8}>
                                                 </Col>
 
-                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} 
-                                                className='justify content- items-end'>
-                                                    <Button type='submit'>{values?.isEdit ? "Update " : "Save "}</Button> 
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}
+                                                    className='justify content- items-end'>
+                                                    <Button type='submit'>{values?.isEdit ? "Update " : "Save "}</Button>
                                                     &nbsp; &nbsp;
-                                                    <Button type='button' variant='warning' 
-                                                    onClick={() => { setshowModal(false) }}>Cancel</Button>
+                                                    <Button type='button' variant='warning'
+                                                        onClick={() => { setshowModal(false) }}>Cancel</Button>
                                                 </Col>
                                             </Row>
                                         </form>
                                     )
                                     } </Formik>  </Container>
-                               
 
 
-                          
+
+
                         </Modal.Body>
                     </Modal>
 
@@ -883,17 +914,17 @@ const ItemSixBileteralIssuesMaster = (props) => {
                         aria-labelledby="contained-modal-title-vcenter"
                         centered
                         show={updateHistoryModal} >
-                   
+
 
                         <Modal.Header>
-                            <Col xs={12} sm={12} md={11} 
-                            lg={11} xl={11} xxl={11}>
+                            <Col xs={12} sm={12} md={11}
+                                lg={11} xl={11} xxl={11}>
                                 <Modal.Title>
                                     Change History
                                 </Modal.Title>
                             </Col>
-                            <Col xs={12} sm={12} md={1} lg={1} xl={1} 
-                            xxl={1} className='text-end'>
+                            <Col xs={12} sm={12} md={1} lg={1} xl={1}
+                                xxl={1} className='text-end'>
                                 <Button
                                     type="button"
                                     variant="secondary"
@@ -904,16 +935,16 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                     <MdClose />
                                 </Button>
                             </Col>       </Modal.Header>
-                 
+
                         <Modal.Body>
-                            <Container 
-                            className='outer-page-content-container-big-large-withoutstyle'
+                            <Container
+                                className='outer-page-content-container-big-large-withoutstyle'
                             >
                                 {
                                     updateHistoryData?.length > 0 ?
-                                        <Col xs={12} 
-                                        sm={12} md={12} 
-                                        lg={12} xl={12} xxl={12}>
+                                        <Col xs={12}
+                                            sm={12} md={12}
+                                            lg={12} xl={12} xxl={12}>
                                             <REGTable
                                                 columns={updateHistoryColumns
 
@@ -926,17 +957,17 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                             />
                                         </Col>
                                         :
-                                        <Col xs={12} sm={12} md={12} 
-                                        lg={12} xl={12} 
-                                        xxl={12}>
+                                        <Col xs={12} sm={12} md={12}
+                                            lg={12} xl={12}
+                                            xxl={12}>
                                             <h5 style={{ textAlign: 'center' }}>
                                                 There is No History Available For Priority Subjects</h5>
                                         </Col>}
-                                <Col xs={12} sm={12} md={12} lg={12} 
-                                xl={12} 
-                                xxl={12} className="my-3 text-end">
+                                <Col xs={12} sm={12} md={12} lg={12}
+                                    xl={12}
+                                    xxl={12} className="my-3 text-end">
                                     <Button
-                                        type="button" 
+                                        type="button"
                                         size='sm'
                                         variant="warning"
                                         onClick={() => {
@@ -944,18 +975,18 @@ const ItemSixBileteralIssuesMaster = (props) => {
 
                                             );
                                         }
-                                    }
+                                        }
                                     >
                                         Cancel
                                     </Button> </Col> </Container>
-                               
-                           
+
+
                         </Modal.Body>
                     </Modal>
 
                 </Container>
             </div> </>
-       
+
     )
 }
 
