@@ -187,7 +187,7 @@ body {
   font-family: var(--titles-serif-font);
 }
  
-.herbpage-service-title h1:befo {
+.herbpage-service-title h1:before {
   background-color: var(--white);
   border-radius: 0.25rem;
   content: "";
@@ -951,7 +951,7 @@ body {
   font-family: var(--titles-serif-font);
 }
  
-.inner-herbpage-service-nodual-header-title1 h1:befo {
+.inner-herbpage-service-nodual-header-title1 h1:before {
   background-color: var(--warning);
   border-radius: 0.25rem;
   content: "";
@@ -985,7 +985,7 @@ body {
   font-family: var(--titles-serif-font);
 }
  
-.inner-herbpage-service-title1 h1:befo {
+.inner-herbpage-service-title1 h1:before {
   background-color: var(--warning);
   border-radius: 0.25rem;
   content: "";
@@ -995,7 +995,7 @@ body {
   margin-bottom: 0.25rem;
 }
  
-.inner-herbpage-service-title-menu h1:befo {
+.inner-herbpage-service-title-menu h1:before {
   background-color: var(--warning);
   border-radius: 0.25rem;
   content: "";
@@ -1015,7 +1015,7 @@ body {
   font-family: var(--titles-serif-font);
 }
  
-.inner-herbpage-service-title-sub h1:befo {
+.inner-herbpage-service-title-sub h1:before {
   background-color: var(--success);
   border-radius: 0.25rem;
   content: "";
@@ -1899,7 +1899,7 @@ a {
   font-family: var(--titles-serif-font);
 }
  
-.inner-herbpage-service-title3 h1:befo {
+.inner-herbpage-service-title3 h1:before {
   background-color: #e7a774;
   border-radius: 0.25rem;
   content: "";
@@ -2079,7 +2079,7 @@ aside {
   height: 100vh;
   z-index: 99;
   /* background: #444b55 !important; */
-  height: 100%;
+  /* height: 100%; */
 }
  
 main {
