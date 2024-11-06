@@ -97,7 +97,6 @@ const SchemeMasterSimple = (props) => {
 
         {
             Header: 'Priority Subject',
-
             accessor: 'priorityItemDesc',
             width: 150,
             Cell: ({ cell: { value } }) => {
@@ -127,14 +126,12 @@ const SchemeMasterSimple = (props) => {
             accessor: 'gistProposal',
             width: 150,
             Cell: ({ cell: { value } }) => {
-                const words = value ? value?.split(' ') :
-                 [];
+                const words = value ? value?.split(' ') : [];
                 const shortDescription = words?.slice(0, 2).join(' ');
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
 
                 return (
                     <OverlayTrigger
-
                         placement="right"
                         width='10rem'
                         overlay={
@@ -259,9 +256,10 @@ const SchemeMasterSimple = (props) => {
 
             accessor: (originalRow, index) => (
                 <div style={{ 
-                    textAlign:
-                     "center" }}>
-                    <EDIT_ICON  size="20"
+                    textAlign: "center" }}>
+                    <EDIT_ICON
+                        size="20"
+
                         className="text-success"
                         onClick={() => {
                             onClickEditData(originalRow);
@@ -285,8 +283,7 @@ const SchemeMasterSimple = (props) => {
                     <VIEW_ICON
                         size="20"
                         className="text-primary"
-                        onClick={() => 
-                            {
+                        onClick={() => {
                             getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
                             setUpdateHistoryModal(true);
                         }}
@@ -976,17 +973,13 @@ const SchemeMasterSimple = (props) => {
                                                                 setFieldValue("status", e.target.value)
                                                             }}
                                                         >
-                                                            <option value="">--Select--
-
-                                                            </option>
+                                                            <option value="">--Select--</option>
                                                             <option value="0">Not Started</option>
                                                             <option value="1">Work in progress</option>
                                                             <option value="9">Completed</option>
 
-                                                            </option> </Form.Select>  )}
-
-                                                       
-                                                  
+                                                        </Form.Select>
+                                                    )}
                                                 </Field>
                                                 {touched.status && errors.status && <small className="text-danger form-text">{errors.status}</small>}
                                             </Col>
@@ -1000,56 +993,44 @@ const SchemeMasterSimple = (props) => {
                                                     name="efileNo"
                                                     value={values?.efileNo}
                                                     className="form-control"
-                                                   
+                                                    // maxLength={10}
                                                     onChange={(e) => {
                                                         handleChange(e);
-                                                    }
-                                                }
+                                                    }}
                                                 />
-                                                {touched.efileNo &&
-                                                 errors.efileNo && (
-                                                    <small
-                                                     className="text-danger form-text">
+                                                {touched.efileNo && errors.efileNo && (
+                                                    <small className="text-danger form-text">
                                                         {errors.efileNo}
                                                     </small>
                                                 )}
                                             </Col>
 
-                                            <Col xs={12} sm={12} md={12} lg={12} 
-                                            xl={12} xxl={12} className='mb-2'>
-                                                <label class="fw-bold" 
-                                                htmlFor="actionTaken">
+                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='mb-2'>
+                                                <label class="fw-bold" htmlFor="actionTaken">
                                                     Status of the Action Taken {remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.actionTaken)} :
                                                 </label>
-                                                <Form.Control 
-                                                as="textarea" rows={3}
+                                                <Form.Control as="textarea" rows={3}
                                                     name="actionTaken"
                                                     value={values?.actionTaken}
                                                     className="form-control"
                                                     // maxLength={10}
                                                     onChange={(e) => {
                                                         handleChange(e);
-                                                    }} />
-                                               
-                                                {touched.actionTaken &&
-                                                 errors.actionTaken && (
+                                                    }}
+                                                />
+                                                {touched.actionTaken && errors.actionTaken && (
                                                     <small className="text-danger form-text">
-                                                        {errors.actionTaken
-                                                        }
+                                                        {errors.actionTaken}
                                                     </small>
                                                 )}
                                             </Col>
 
 
-                                            <Col xs={12} sm={12} md={12} 
-                                            lg={12} xl={12} xxl={12} 
-                                            className='mb-2'>
-                                                <label class="fw-bold" 
-                                                htmlFor="remarks">
-                                                    Remarks {remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.remarks)}  :   </label>
-                                             
-                                                <Form.Control as="textarea" 
-                                                rows={3}
+                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='mb-2'>
+                                                <label class="fw-bold" htmlFor="remarks">
+                                                    Remarks {remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.remarks)}  :
+                                                </label>
+                                                <Form.Control as="textarea" rows={3}
                                                     name="remarks"
                                                     value={values?.remarks}
                                                     className="form-control"
@@ -1089,8 +1070,8 @@ const SchemeMasterSimple = (props) => {
                 </Modal>
 
 
-                <Modal  size="xl"
-                   
+                <Modal
+                    size="xl"
                     aria-labelledby="contained-modal-title-vcenter"
                     centered
                     show={updateHistoryModal}
@@ -1099,8 +1080,7 @@ const SchemeMasterSimple = (props) => {
                     <Modal.Header>
                         <Col xs={12} sm={12} md={11} lg={11} xl={11} xxl={11}>
                             <Modal.Title>
-                                {modalHeading
-                                }
+                                {modalHeading}
                             </Modal.Title>
                         </Col>
                         <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} className='text-end'>
