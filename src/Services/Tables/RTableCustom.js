@@ -13,47 +13,53 @@ function RTableCustom({ columns, data, skipReset, hiddenColumns, isFooter, fileN
     const {
         getTableProps,
         getTableBodyProps,
+
         headerGroups,
         footerGroups,
         prepareRow,
         setGlobalFilter,
-        page, // Instead of using 'rows', we'll use page,
-        // which has only the rows for the active page
+
+        page, 
+        
         exportData,
-        // The rest of these things are super handy, too ;)
+      
         canPreviousPage,
         canNextPage,
         pageOptions,
         pageCount,
+
         gotoPage,
         nextPage,
         previousPage,
         setPageSize,
-        state: { pageIndex, pageSize, globalFilter },
-    } = useTable({
+        state: { pageIndex, 
+            pageSize, globalFilter },
+    } = useTable(
+        {
         columns,
         data,
         getExportFileBlob,
-        //autoResetPage: !skipReset,
-        // autoResetSelectedRows: !skipReset,
-        //autoResetGlobalFilter: ,
         autoResetPage: false,
         autoResetSelectedRows: false,
         autoResetGlobalFilter: !skipReset,
-        initialState: { hiddenColumns: (hiddenColumns || []) }
+        initialState: { hiddenColumns: (hiddenColumns || []) 
+
+        }
     },
         useGlobalFilter,
-        useSortBy,// hook for sorting
+        useSortBy,
         usePagination,
         useExportData,
-        useRowSelect);
+        useRowSelect
+    );
 
 
 
     function getExportFileBlob({ columns, data, fileType }) {
 
 
-        if (fileType === "xlsx") {
+        if (fileType === "xlsx")
+             {
             // XLSX example
 
             const header = columns.filter((c) => c.Header != 'Action').map((c) => c.exportValue);

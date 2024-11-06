@@ -20,63 +20,67 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
     const [schemMaxId, setSchemMaxId] = useState();
     const history = useHistory();
 
-    const [initialValues, setInitialValues] = useState({
+    const [initialValues, setInitialValues] = useState(
+        {
         itemId: "",
         itemName: "",
         itemSlNo: schemMaxId,
+
         itemDescription: "",
         isEdit: false,
-    });
+    }
+);
 
     const columns = [
 
         {
             id: "Item Sl.No",
-            Header: () => <div style={{ textAlign: "center" }}>Sl.No</div>,
+            Header: () => <div style={{ textAlign: "center" }}>
+                Sl.No</div>,
             Footer: "",
             accessor: (originalRow, index) => originalRow?.itemSlNo,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "center" }}>{value}</div>
+                <div style={{ textAlign: "center" }}>
+                    {value}</div>
             ),
         },
         {
             id: "Item Id",
-            Header: () => <div style={{ textAlign: "center" }}>Item Id</div>,
+            Header: () => <div style={{ textAlign: "center" }}>Item Id
+            </div>,
 
             Footer: "",
             accessor: (originalRow, index) => originalRow?.itemId,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "center" }}>{value}</div>
+                <div style={{ textAlign: "center" 
+
+                }}>{value}</div>
             ),
         },
 
-        // {
-        //     id: "Item Name",
-        //     Header: () => <div style={{ textAlign: "left" }}>Item Name</div>,
-
-        //     Footer: "",
-        //     accessor: (originalRow, index) => originalRow?.itemName,
-        //     Cell: ({ cell: { value } }) => (
-        //         <div style={{ textAlign: "left" }}>{value}</div>
-        //     ),
-        // },
+   
         {
             id: "Item",
-            Header: () => <div style={{ textAlign: "left" }}>Item ( Name + Description )</div>,
+            Header: () => <div style={{ textAlign: "left" }}>Item ( Name + Description )
+            </div>,
 
             Footer: "",
             accessor: (originalRow, index) => originalRow?.itemName + ' - ' + originalRow?.itemDescription,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "left" }}>{value}</div>
+                <div style={{ textAlign: "left" }}>{value}
+                </div>
             ),
         },
 
 
         {
             id: "Action",
-            Header: () => <div style={{ textAlign: "center" }}>Action</div>,
+            Header: () => <div style={
+                { textAlign: "center" }}>Action
+                </div>,
             accessor: (originalRow) => (
-                <div style={{ textAlign: "center" }}>
+                <div style={{ textAlign: "center" }
+                }>
                     {[1, 2, 3, 4, 5, 6, 7].includes(originalRow?.itemId) ?
                         <Button size='sm' data-tip="View" variant="primary"
                             onClick={() => {
@@ -248,28 +252,34 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
         });
     };
     const getSummary6Pdf = (key) => {
-        masterService.viewItem6SummaryPdf(key).then(res => {
-            if (res.data) {
-                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
+        masterService.viewItem6SummaryPdf(key).then(res => 
+            {
+            if (res.data) 
+                {
+                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" })
+            );
                 let tab = window.open();
                 tab.location.href = url;
-            }
-        });
+            } });
+       
     };
 
     const getItemPdf = (key) => {
         masterService.viewSchemeItem4and5Pdf(key).then(res => {
-            if (res.data) {
-                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
+            if (res.data) 
+                {
+                const url = window.URL.createObjectURL(new Blob([res.data], 
+                    { type: "application/pdf" }));
                 let tab = window.open();
                 tab.location.href = url;
             }
-        });
-    };
+        });  };
+  
 
     const getItem2Pdf = (url) => {
         masterService.downloandSchemePdf(url).then(res => {
-            if (res.data) {
+            if (res.data)
+                {
                 const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
                 let tab = window.open();
                 tab.location.href = url;
@@ -325,32 +335,38 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                     </Row>
                 </Container>
 
-                <Container fluid className='outer-page-content-container-big-large'>
+                <Container fluid 
+                className='outer-page-content-container-big-large'>
                     <StickyRowTopStrip />
                     <Row className="mb-2">
-                        <Col xs={12} sm={12} md={12} lg={9} xl={9} xxl={9}>
+                        <Col xs={12} sm={12} 
+                        md={12} lg={9} xl={9} xxl={9}>
                         </Col>
-                        <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} style={{ textAlign: 'right' }} >
+                        <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} 
+                        style={{ textAlign: 'right' }} >
                         </Col>
                     </Row>
 
 
 
-                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="mt-2 daitable">
+                    <Col xs={12} sm={12} md={12} lg={12} xl={12}
+                     xxl={12} className="mt-2 daitable"
+                     >
                         <REGTable
                             columns={columns}
+
                             data={schemeMasterData}
                             pagination={true}
                             paginationPerPage="10"
                             persistTableHead={true}
                         />
                     </Col>
-                    {/* </Row> */}
-                </Container>
+                   
+                </Container> </div>
 
 
 
-            </div>
+           
         </>
 
     )
