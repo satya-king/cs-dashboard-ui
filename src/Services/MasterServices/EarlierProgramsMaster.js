@@ -557,8 +557,8 @@ const EarlierProgramsMaster = (props) => {
                                 name='filter2'
                                 onChange={e => {
                                     sortData(e.target.value,statusVar)
-
                                     setDept(e.target.value);
+                                    setStatusVar('all')
                                 }
                                 }
                                 disabled={departments.length == 1
@@ -584,7 +584,7 @@ const EarlierProgramsMaster = (props) => {
                             <b> <FiFilter size={18} />&nbsp;&nbsp;Status: </b>
                         </label>
                         <div className='mx-2'>
-                            <select className={"form-control"}
+                            <select className={"form-control"}  value={statusVar}
                                 onChange={
                                     (e) => {
                                         sortData(dept, e.target.value)
@@ -734,6 +734,7 @@ const EarlierProgramsMaster = (props) => {
                                                             onChange={(e) => {
 
                                                                 handleChange(e)
+                                                               
                                                             }
                                                             }
                                                             disabled={departments.length == 1}

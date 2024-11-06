@@ -499,6 +499,7 @@ const WhitePapersMst = (props) => {
                                     sortData(e.target.value,status)
 
                                     setDept(e.target.value);
+                                    setStatus('all')
                                 }
                                 }
                                 disabled={departments.length == 1}
@@ -537,7 +538,7 @@ const WhitePapersMst = (props) => {
                             <b> <FiFilter size={18} />&nbsp;&nbsp;Status: </b>
                         </label>
                         <div className='mx-2'>
-                            <select className={"form-control"}
+                            <select className={"form-control"}  value={status}
                                 onChange={
                                     (e) => {
                                         sortData(dept, e.target.value)

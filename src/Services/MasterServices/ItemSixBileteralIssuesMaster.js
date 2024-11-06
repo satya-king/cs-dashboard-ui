@@ -544,6 +544,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                     onChange={e => {
                                         sortData(e.target.value, status)
                                         setDept(e.target.value);
+                                        setStatus('all')
                                     }}
                                     disabled={departments.length == 1}
                                 >
@@ -582,11 +583,12 @@ const ItemSixBileteralIssuesMaster = (props) => {
                             <b> <FiFilter size={18} />&nbsp;&nbsp;Status: </b>
                         </label>
                         <div className='mx-2'>
-                            <select className={"form-control"}
+                            <select className={"form-control"}  value={status}
                                 onChange={
                                     (e) => {
                                         sortData(dept, e.target.value)
                                         setStatus(e.target.value)
+                                        
                                     }
                                 }>
                                 <option value="all">All</option>
