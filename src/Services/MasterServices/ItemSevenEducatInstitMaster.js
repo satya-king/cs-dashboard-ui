@@ -512,38 +512,48 @@ const ItemSevenEducatInstitMaster = (props) => {
                                                 <h1 className='text-danger p-5' style={{ textAlign: "center" }}>No Data Found</h1>
                                             </Col>
                                         </Row>
-                                    </> :
-                                        <>
+                                    </> :<>
+                                        
                                             <REGTable
-                                                columns={columns}
+
+                                                columns={columns
+
+                                                }
                                                 data={filteredData}
-                                                persistTableHead={true}
+                                                persistTableHead={true
+
+                                                }
                                                 enableStickyHeader={true}
-                                            />
-                                        </>
+                                            /> </>
+                                       
                                 }
-                            </Col>
-                        </div>
+                            </Col> </div>
+                       
                     </Row>
                     <Modal size="xl"
                         aria-labelledby="contained-modal-title-vcenter"
                         centered
+
                         show={showModal}>
                         <Modal.Header>
-                            <Modal.Title>{initialValues?.isEdit ? "Edit" : "Add"} </Modal.Title>
+                            <Modal.Title>{initialValues?.isEdit ?
+                             "Edit" : "Add"} </Modal.Title>
                         </Modal.Header>
                         <Modal.Body>
                             <Container>
-                                <Formik initialValues={initialValues}
-                                    enableReinitialize={true}
+                                <Formik initialValues={initialValues}  enableReinitialize={true}
+                                   
                                     validationSchema={
                                         Yup.object().shape({
                                             deptId: Yup.number().nullable().required("Required"),
+
                                             itemId: Yup.string().nullable().required("Required"),
                                             subItemId: Yup.string().nullable().required('Required'),
                                             subItemAdd: Yup.string().nullable().required('Required'),
+
                                             subItemName: Yup.string().nullable().required("Required"),
                                             apReOrgIssue: Yup.string().nullable().required("Required"),
+
                                             currentStatus: Yup.string().nullable().required("Required"),
                                             statusId: Yup.string().nullable().required("Required"),
                                         })}
@@ -553,12 +563,19 @@ const ItemSevenEducatInstitMaster = (props) => {
                                         OnClickSave(values);
                                     }}
                                 >
-                                    {({ errors, handleSubmit, touched, values, setFieldValue, handleChange, setValues }) => (
-                                        <form noValidate onSubmit={handleSubmit}
+                                    {({ errors, 
+                                    handleSubmit, touched, values,
+                                     setFieldValue, handleChange, setValues }
+                                    ) => (
+                                        <form noValidate 
+                                        onSubmit={handleSubmit}
                                         >
                                             <Row className='m-3'>
-                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                    <label htmlFor="deptId"><b>Department:</b> <span className="text-danger">*</span></label>
+                                                <Col xs={12} sm={12} 
+                                                md={4} lg={4} xl={4} xxl={4}>
+                                                    <label htmlFor="deptId"><b>Department:</b> 
+                                                    <span className="text-danger">*</span>
+                                                    </label>
                                                     <Field name="deptId">
                                                         {({ field, form }) => (
                                                             <Form.Select
@@ -570,16 +587,22 @@ const ItemSevenEducatInstitMaster = (props) => {
                                                             >
                                                                 <option value="">Select</option>
                                                                 {deptListForItemSixMst?.map((option, i) => (
-                                                                    <option key={i} value={option?.deptId}>{option?.descriptionLong}</option>
+                                                                    <option key={i} value={option?.deptId}>
+                                                                        {option?.descriptionLong}</option>
                                                                 ))}
                                                             </Form.Select>
                                                         )}
                                                     </Field>
-                                                    {touched.deptId && errors.deptId && <small className="text-danger form-text">{errors.deptId}</small>}
+                                                    {touched.deptId && errors.deptId && 
+                                                    <small className="text-danger form-text">
+                                                        {errors.deptId}</small>}
 
                                                 </Col>
-                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                    <label htmlFor="itemId"><b>Item:</b> <span className="text-danger">*</span></label>
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4}
+                                                 xxl={4}>
+                                                    <label htmlFor="itemId"><b>Item:</b> 
+                                                    <span className="text-danger">*</span>
+                                                    </label>
                                                     <Field name="itemId">
                                                         {({ field, form }) => (
                                                             <Form.Select
@@ -735,58 +758,77 @@ const ItemSevenEducatInstitMaster = (props) => {
                     >
 
                         <Modal.Header>
-                            <Col xs={12} sm={12} md={11} lg={11} xl={11} xxl={11}>
-                                <Modal.Title>
+                            <Col xs={12} 
+                            sm={12} md={11} lg={11} xl={11} 
+                            xxl={11}
+                            >
+                                <Modal.Title
+                                >
                                     Change History
                                 </Modal.Title>
                             </Col>
-                            <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} className='text-end'>
+                            <Col xs={12} sm={12} md={1}
+                             lg={1} xl={1} xxl={1} className='text-end'
+                             >
                                 <Button
                                     type="button"
                                     variant="secondary"
-                                    onClick={() => {
+                                    onClick={() => 
+                                        {
                                         setUpdateHistoryModal(false);
-                                    }}
+                                    }
+                                }
                                 >
-                                    <MdClose />
-                                </Button>
+                                    <MdClose /></Button>
+                                
                             </Col>
                         </Modal.Header>
                         <Modal.Body>
-                            <Container className='outer-page-content-container-big-large-withoutstyle'>
+                            <Container 
+                            className='outer-page-content-container-big-large-withoutstyle'
+                            >
                                 {
                                     updateHistoryData?.length > 0 ?
-                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} 
+                                        xxl={12}>
                                             <REGTable
-                                                columns={updateHistoryColumns}
+                                                columns={updateHistoryColumns
+
+                                                }
                                                 data={updateHistoryData}
                                                 pagination={true}
                                                 paginationPerPage="10"
-                                                persistTableHead={true}
+                                                persistTableHead={true
+
+                                                }
                                             />
                                         </Col>
                                         :
-                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                            <h5 style={{ textAlign: 'center' }}>There is No History Available For Priority Subjects</h5>
+                                        <Col xs={12} sm={12} md={12} lg={12} 
+                                        xl={12} xxl={12}>
+                                            <h5 style={{ textAlign: 'center' }
+                                        }>There is No History Available For Priority Subjects</h5>
                                         </Col>}
-                                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="my-3 text-end">
+                                <Col xs={12} sm={12} md={12} lg={12} xl={12} 
+                                xxl={12} className="my-3 text-end">
                                     <Button
                                         type="button" size='sm'
                                         variant="warning"
-                                        onClick={() => {
+                                        onClick={() => 
+                                            {
                                             setUpdateHistoryModal(false);
                                         }}
                                     >
                                         Cancel
                                     </Button>
-                                </Col>
-                            </Container>
-                        </Modal.Body>
-                    </Modal>
+                                </Col> </Container>
+                           
+                        </Modal.Body> </Modal>
+                   
 
                 </Container>
-            </div>
-        </>
+            </div> </>
+       
     )
 }
 

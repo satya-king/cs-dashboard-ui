@@ -50,10 +50,12 @@ function ItemFivePostsVisitsOfHcm() {
             Footer: "",
             accessor: (originalRow, index) => index + 1,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "center" }}>
+                <div style={{ textAlign: "center" 
+
+                }}>
                     {value}</div>
-            ),
-        },
+            ), },
+       
         {
             Header: 'Updated On',
             accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) || "-",
@@ -62,18 +64,23 @@ function ItemFivePostsVisitsOfHcm() {
         }, {
 
             Header: 'Status of the Action Taken',
+
             accessor: 'actionTaken',
             width: 180,
             Cell: ({ cell: { value } }) => {
-                const words = value ? value?.split(' ') : [];
+                const words = value ? value?.split(' ') :
+                 [];
 
                 const shortDescription = words?.slice(0, 2).join(' ');
 
-                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` :
+                 shortDescription;
 
                 return (
                     <OverlayTrigger
                         placement="right"
+
                         width='10rem'
                         overlay={
                             <Tooltip
@@ -527,9 +534,11 @@ function ItemFivePostsVisitsOfHcm() {
                             {departments.length == 1 ? <><option value='all'>{departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option></> : <><option value='all'>ALL</option></>}
                             {
                                 departments.filter(x => deptFilters.includes(x?.deptId)).map(x => <>
-                                    <option value={x?.deptId}>{x?.descriptionLong}</option>
-                                </>)
-                            }
+                                    <option value={x?.deptId}>{x?.descriptionLong}
+
+                                    </option>
+                                </>) }
+                           
                         </select>
                     </Col>
                     {/* <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
@@ -724,18 +733,23 @@ function ItemFivePostsVisitsOfHcm() {
                                                         <Form.Select
                                                             {...field}
                                                             onChange={(e) => {
-                                                                setFieldValue("status", e.target.value)
+                                                                setFieldValue("status",
+                                                                     e.target.value)
                                                             }}
                                                         >
                                                             <option value="">--Select--</option>
-                                                            <option value="0">Not Started</option>
+                                                            <option value="0">Not Started
+                                                                
+                                                            </option>
                                                             <option value="1">Work in progress
 
                                                             </option>
-                                                            <option value="9">Completed</option>
+                                                            <option value="9">Completed
 
-                                                        </Form.Select>
-                                                    )}
+                                                            </option>
+
+                                                        </Form.Select> )}
+                                                   
                                                 </Field>
                                                 {touched.actionReviewstatus && errors.actionReviewstatus &&
                                                     <small className="text-danger form-text">{errors.actionReviewstatus}</small>}
@@ -776,7 +790,9 @@ function ItemFivePostsVisitsOfHcm() {
                                                 <Form.Control as="textarea"
                                                     rows={3}
                                                     name="statusNotes"
-                                                    value={values?.statusNotes}
+                                                    value={values?.statusNotes
+
+                                                    }
                                                     className="form-control"
                                                      maxLength={MORE_DETAILS_OF_WORK_LENGTH}
                                                     onChange={(e) => {
@@ -796,7 +812,8 @@ function ItemFivePostsVisitsOfHcm() {
                                                     class="fw-bold" htmlFor="actionableItem">
                                                     Actionable Item:{remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.actionableItem)}
                                                 </label>
-                                                <Form.Control as="textarea" rows={3}
+                                                <Form.Control as="textarea" 
+                                                rows={3}
                                                     name="actionableItem"
                                                     value={values?.actionableItem}
                                                     className="form-control"
@@ -806,7 +823,8 @@ function ItemFivePostsVisitsOfHcm() {
                                                     }
                                                     }
                                                 />
-                                                {touched.actionableItem && errors.actionableItem && (
+                                                {touched.actionableItem
+                                                 && errors.actionableItem && (
                                                     <small className="text-danger form-text">
                                                         {errors.actionableItem}
                                                     </small>
