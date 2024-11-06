@@ -586,13 +586,15 @@ const ItemSixBileteralIssuesMaster = (props) => {
                             </Col>  </Col>
 
                     </Row>
-                    <Row className="d-flex justify-content-end align-items-center">
-                    <Col xs={12} sm={12} md={12} lg={2} xl={2} xxl={2} >
+                   
+
+                    <Row>
+                    <Col xs={5} sm={5} md={5} lg={12} xl={12} xxl={12} className="mb-2 d-flex justify-content-end">
                         <label className='mt-2'>
                             <b> <FiFilter size={18} />&nbsp;&nbsp;Status: </b>
                         </label>
                         <div className='mx-2'>
-                            <select className={"form-control"}  value={status}
+                        <select className={"form-control"}  value={status}
                                 onChange={
                                     (e) => {
                                         sortData(dept, e.target.value)
@@ -607,7 +609,8 @@ const ItemSixBileteralIssuesMaster = (props) => {
                             </select >
                         </div>
                     </Col>
-                    </Row>
+                </Row>
+
 
                     <Row
                         className="mt-2">

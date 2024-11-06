@@ -579,12 +579,15 @@ const EarlierProgramsMaster = (props) => {
                     <Col xs={12} sm={12} md={4} lg={3} xl={3} xxl={3} style={{ textAlign: 'left', marginTop: '1.5em' }} >
 
                     </Col>
-                    <Col xs={12} sm={12} md={12} lg={3} xl={3} xxl={3} className="d-flex justify-content-end align-items-center">
+             
+
+                    <Row>
+                    <Col xs={5} sm={5} md={5} lg={12} xl={12} xxl={12} className="mb-2 d-flex justify-content-end">
                         <label className='mt-2'>
                             <b> <FiFilter size={18} />&nbsp;&nbsp;Status: </b>
                         </label>
                         <div className='mx-2'>
-                            <select className={"form-control"}  value={statusVar}
+                        <select className={"form-control"}  value={statusVar}
                                 onChange={
                                     (e) => {
                                         sortData(dept, e.target.value)
@@ -599,6 +602,8 @@ const EarlierProgramsMaster = (props) => {
                             </select >
                         </div>
                     </Col>
+                </Row>
+
 
 
                 </Row>

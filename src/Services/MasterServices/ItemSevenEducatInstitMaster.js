@@ -489,7 +489,7 @@ const ItemSevenEducatInstitMaster = (props) => {
 
                         
 
-                        <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} style={{ textAlign: 'right' }} >
+                      
                             <Col xs={12} sm={12} md={4} lg={12} xl={12} xxl={12} style={{ textAlign: 'right' }} >
                                 {
                                     deptCode == 0 ? <>
@@ -499,7 +499,7 @@ const ItemSevenEducatInstitMaster = (props) => {
                                     </> : <></>
                                 }
                             </Col>
-                        </Col>
+                        
                     </Row>
                     <Row className="mt-2">
                         <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9}></Col>
