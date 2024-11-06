@@ -31,24 +31,27 @@ const EarlierProgramsMaster = (props) => {
         masterService.getUpdatedHistoryDetails(csTxnId, 3).then(res => {
             setUpdateHistoryData(res?.data)
             setModalHeading(heading)
-        })
-    }
+        })  }
+  
 
     const updateHistoryColumns = [
         {
             id: "S.No",
-            Header: () => <div style={{ textAlign: "center" }}>S.No</div>,
+            Header: () => <div style={
+                { textAlign: "center" }}>S.No</div>,
 
             Footer: "",
             accessor: (originalRow, index) => index + 1,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "center" }}>{value}</div>
+                <div style={{ textAlign: "center" }}>
+                    {value}</div>
             ),
         },
         {
             Header: 'Updated On',
             accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) || "-",
-            Cell: ({ cell: { value } }) => (< div className="text-center">{value}</div>),
+            Cell: ({ cell: { value } }) => (< div 
+                className="text-center">{value}</div>),
         },
         // {
         //     Header: 'Justification',
@@ -56,7 +59,9 @@ const EarlierProgramsMaster = (props) => {
         //     width: 180,
         //     Cell: ({ cell: { value } }) => {
         //         const words = value ? value?.split(' ') : [];
+
         //         const shortDescription = words?.slice(0, 2).join(' ');
+
         //         const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
 
         //         return (
@@ -64,12 +69,14 @@ const EarlierProgramsMaster = (props) => {
         //                 placement="right"
         //                 width='10rem'
         //                 overlay={
-        //                     <Tooltip id={`tooltip-${value}`}>
+        //                     <Tooltip 
+        //id={`tooltip-${value}`}>
         //                         {value}
         //                     </Tooltip>
         //                 }
         //             >
-        //                 <div className="d-flex align-items-center">
+        //                 <div 
+        //className="d-flex align-items-center">
         //                     {displayDescription || '-'}
         //                 </div>
         //             </OverlayTrigger>
@@ -83,6 +90,7 @@ const EarlierProgramsMaster = (props) => {
         //     Cell: ({ cell: { value } }) => {
         //         const words = value ? value?.split(' ') : [];
         //         const shortDescription = words?.slice(0, 2).join(' ');
+
         //         const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
 
         //         return (
@@ -95,8 +103,10 @@ const EarlierProgramsMaster = (props) => {
         //                     </Tooltip>
         //                 }
         //             >
-        //                 <div className="d-flex align-items-center">
-        //                     {displayDescription || '-'}
+        //                 <div 
+        //className="d-flex align-items-center">
+        //                     {displayDescription ||
+        // '-'}
         //                 </div>
         //             </OverlayTrigger>
         //         );
@@ -105,11 +115,14 @@ const EarlierProgramsMaster = (props) => {
         {
             Header: 'Whether Action is Completed',
             accessor: 'status',
-            Cell: ({ cell: { value } }) => (< div className="">
+            Cell: ({ cell: { value } }) => (
+            < div className="">
                 <b>
-                    {value == 0 ? "Not Started" : value == 1 ? "Work in progress" : value == 9 ? "Completed" : value}
-                </b>
-            </div>),
+                    {value == 0 ? "Not Started" : value == 1 ?
+                     "Work in progress" : value == 9 ? "Completed" : 
+                     value}
+                </b> </div>),
+           
         },
         // {
         //     Header: 'e-File No',
@@ -147,7 +160,8 @@ const EarlierProgramsMaster = (props) => {
             Footer: "",
             accessor: (originalRow, index) => index + 1,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "center" }}>{value}</div>
+                <div style={{ textAlign: "center" }}>
+                    {value}</div>
             ),
         },
         {
@@ -161,32 +175,41 @@ const EarlierProgramsMaster = (props) => {
         },
         {
             id: "Name of the Program",
-            Header: () => <div style={{ textAlign: "center" }}>Name of the Program</div>,
+            Header: () => <div style={
+                { textAlign: "center" }}>Name of the Program
+                </div>,
             Footer: "",
             accessor: (originalRow, index) => originalRow?.programeName,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "left" }}>{value}</div>
+                <div style={{ textAlign: "left" }
+                }>
+                    {value}</div>
             ),
         },
         {
             id: "Start Date",
-            Header: () => <div style={{ textAlign: "center" }}>Start Date</div>,
+            Header: () => <div style={{ textAlign: "center" }}>
+                Start Date</div>,
 
             Footer: "",
             accessor: (originalRow, index) => originalRow?.startDate,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "center" }}>{value}</div>
+                <div style={{ textAlign: "center" }
+            }>{value}</div>
             ),
         },
 
         {
             id: "Operational Cost Per Year",
-            Header: () => <div style={{ textAlign: "center" }}>Operational Cost Per Year</div>,
+            Header: () => <div 
+            style={{ textAlign: "center" }}>Operational Cost Per Year
+            </div>,
 
             Footer: "",
             accessor: (originalRow, index) => originalRow?.operationalCost,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "right" }}>{(value)} </div>
+                <div style={{ textAlign: "right" }}>
+                    {(value)} </div>
             ),
         },
         {
@@ -306,30 +329,39 @@ const EarlierProgramsMaster = (props) => {
     ]
 
     const getDeptListMaster = () => {
-        if (deptCode == 0) {
+        if (deptCode == 0) 
+            {
             masterService.getDeptListMaster().then(res => {
                 setDepartments(res.data)
-            })
-        } else {
+            }
+        )
+        } 
+        else
+         {
             masterService.getDeptListMasterByCode(deptCode).then(res => {
                 setDepartments(res.data)
-            })
-        }
+            })}
+        
     }
 
     const getFilters = (data) => {
         let departmentFilters = [];
-        data.map(x => {
-            if (!departmentFilters.includes(x?.deptId))
+        data.map(x => 
+            {
+            if (!departmentFilters.includes(x?.deptId)
+            )
                 departmentFilters.push(x?.deptId)
-        })
+        }
+    )
         setDeptFilters(departmentFilters)
     }
 
     const sortData = (dept) => {
-        if (dept == 'all') {
+        if (dept == 'all') 
+            {
             setFilteredData(earlierData)
-        } else {
+        } else 
+        {
             setFilteredData(earlierData?.filter(x => x.deptId == dept))
         }
     }
@@ -591,33 +623,41 @@ const EarlierProgramsMaster = (props) => {
                                                     }}
                                                     disabled
                                                 />
-                                                {touched.csTxnId && errors.csTxnId && (
+                                                {touched.csTxnId && errors.csTxnId 
+                                                && (
                                                     <small className="text-danger form-text">
                                                         {errors.csTxnId}
                                                     </small>
                                                 )}
                                             </Col>
-                                            {/* <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label class="fw-bold" htmlFor="filter2">
+                                            {/* <Col xs={12} sm={12} 
+                                            md={4} lg={4} xl={4} xxl={4}>
+                                                <label class="fw-bold" 
+                                                htmlFor="filter2">
                                                     Department:
                                                 </label>
                                                 <select
                                                     className="form-control"
                                                     name='filter2'
                                                     onChange={e => {
-                                                        setFieldValue("filter2", e.target.value)
+                                                        setFieldValue("filter2", 
+                                                        e.target.value)
                                                     }}
 
                                                 >
                                                     {
                                                         departments.filter(x => deptFilters.includes(x?.deptId)).map(x => <>
-                                                            <option value={x?.deptId}>{x?.descriptionLong}</option>
+                                                            <option value={x?.deptId}>{x?.descriptionLong}
+                                                            </option>
                                                         </>)
                                                     }
                                                 </select>
                                             </Col> */}
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label htmlFor="deptCodeCode">Department: <span className="text-danger">*</span></label>
+                                            <Col xs={12} sm={12} md={4} lg={4} 
+                                            xl={4} xxl={4}>
+                                                <label htmlFor="deptCodeCode">Department:
+                                                     <span className="text-danger">*</span>  </label>
+                                                   
                                                 <Field name="deptId">
                                                     {({ field, form }) => (
                                                         <Form.Select
@@ -625,43 +665,59 @@ const EarlierProgramsMaster = (props) => {
                                                             onChange={(e) => {
 
                                                                 handleChange(e)
-                                                            }}
+                                                            }
+                                                        }
                                                             disabled={departments.length == 1}
                                                         >
-                                                            <option value="">Select</option>
+                                                            <option value="">Select
+
+                                                            </option>
                                                             {departments?.map((option, i) => (
-                                                                <option key={i} value={option?.deptId}>{option?.deptId} - {option?.descriptionLong}</option>
-                                                            ))}
+                                                                <option key={i} 
+                                                                value={option?.deptId}>{option?.deptId} - {option?.descriptionLong}
+                                                                </option>
+                                                            ))
+                                                            }
                                                         </Form.Select>
                                                     )}
                                                 </Field>
-                                                {touched.deptId && errors.deptId && <small className="text-danger form-text">{errors.deptId}</small>}
+                                                {touched.deptId && errors.deptId && 
+                                                <small className="text-danger form-text">
+                                                    {errors.deptId}
+                                                </small>}
 
                                             </Col>
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label class="fw-bold" htmlFor="startDate">
+                                            <Col xs={12} sm={12} md={4} lg={4} 
+                                            xl={4}
+                                             xxl={4}>
+                                                <label class="fw-bold" 
+                                                htmlFor="startDate">
                                                     Start Date:
                                                 </label>
                                                 <Field
                                                     type="text"
                                                     name="startDate"
+
                                                     value={values?.startDate}
                                                     className="form-control"
-                                                    // maxLength={10}
+                                                    
                                                     onChange={(e) => {
                                                         handleChange(e);
                                                     }}
                                                 />
-                                                {touched.startDate && errors.startDate && (
+                                                {touched.startDate && 
+                                                errors.startDate && (
                                                     <small className="text-danger form-text">
                                                         {errors.startDate}
                                                     </small>
                                                 )}
                                             </Col>
 
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                            <Col xs={12} sm={12} 
+                                            md={4} lg={4} xl={4} xxl={4}>
                                                 <label class="fw-bold" htmlFor="programeName">
-                                                    Program Name:<span className="text-danger">*</span>
+                                                    Program Name:<span 
+                                                    className="text-danger">*</span>
                                                 </label>
                                                 <Field
                                                     type="text"
@@ -883,27 +939,34 @@ const EarlierProgramsMaster = (props) => {
                                                 )}
                                             </Col>
                                         </Row>
-                                        <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className="m-3">
+                                        <Col xs={12} sm={12} md={3} 
+                                        lg={3} xl={3} xxl={3} className="m-3">
                                             <Button type="submit">
-                                                {values?.isEdit ? "Update " : "Save "}
+                                                {values?.isEdit ? "Update " : 
+                                                "Save "}
                                             </Button>
-                                            &nbsp; &nbsp; &nbsp;
+                                            &nbsp; &nbsp; 
+                                            &nbsp;
                                             <Button
                                                 type="button"
                                                 variant="warning"
+
                                                 onClick={() => {
-                                                    setshowModal(false);
-                                                }}
+                                                    setshowModal(false
+
+                                                    );
+                                                }
+                                            }
                                             >
                                                 Cancel
                                             </Button>
-                                        </Col>
+                                        </Col></form>
 
-                                    </form>
+                                    
                                 )}
                             </Formik>
-                        </Container>
-                    </Modal.Body>
+                        </Container></Modal.Body>
+                    
                 </Modal>
 
                 <Modal
@@ -914,67 +977,85 @@ const EarlierProgramsMaster = (props) => {
                 >
 
                     <Modal.Header>
-                        <Col xs={12} sm={12} md={11} lg={11} xl={11} xxl={11}>
+                        <Col xs={12} sm={12} md={11} lg={11} 
+                        xl={11} xxl={11}>
                             <Modal.Title>
                                 Change History
                             </Modal.Title>
                         </Col>
-                        <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} className='text-end'>
+                        <Col xs={12} sm={12} md={1} lg={1}
+                         xl={1} xxl={1} className='text-end'>
                             <Button
                                 type="button"
                                 variant="secondary"
                                 onClick={() => {
+
                                     setUpdateHistoryModal(false);
                                 }}
                             >
-                                <MdClose />
-                            </Button>
+                                <MdClose />  </Button>
+                          
                         </Col>
                     </Modal.Header>
                     <Modal.Body>
-                        <Container className='outer-page-content-container-big-large-withoutstyle'>
+                        <Container
+                         className='outer-page-content-container-big-large-withoutstyle'>
                             {
                                 updateHistoryData?.length > 0 ?
-                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                    <Col xs={12} sm={12} md={12} 
+                                    lg={12} xl={12} xxl={12}>
                                         <REGTable
                                             columns={updateHistoryColumns}
                                             data={updateHistoryData}
+
                                             pagination={true}
                                             paginationPerPage="10"
                                             persistTableHead={true}
                                         />
                                     </Col>
                                     :
-                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                        <h5 style={{ textAlign: 'center' }}>There is No History Available For Priority Subjects</h5>
+                                    <Col xs={12} sm={12} md={12} 
+                                    lg={12} xl={12} xxl={12}>
+                                        <h5 style={
+                                            { textAlign: 'center' }}>There is No History Available For Priority Subjects</h5>
                                     </Col>}
-                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="my-3 text-end">
+                            <Col xs={12} sm={12} 
+                            md={12} lg={12} xl={12} xxl={12} 
+                            className="my-3 text-end">
                                 <Button
                                     type="button" size='sm'
                                     variant="warning"
                                     onClick={() => {
+
                                         setUpdateHistoryModal(false);
-                                    }}
+                                    }
+                                }
                                 >
                                     Cancel
                                 </Button>
                             </Col>
-                        </Container>
-                    </Modal.Body>
+                        </Container></Modal.Body>
+                    
                 </Modal>
 
             </Container>
-            <ConfirmationModal show={show} message="Are you sure want to proceed?" cancel={() => setShow(false)}
+            <ConfirmationModal show={show} 
+            message="Are you sure want to proceed?" cancel={() =>
+                 setShow(false)}
                 confirm={() => {
-                    onClickDeleteData()
-                }}
+
+                    onClickDeleteData()  }}
+              
             />
 
-            <Row style={{ marginBottom: '1em' }}></Row>
+            <Row style={
+                { marginBottom: '1em' }}>
 
-        </>
+                </Row>
 
-    )
+        </> )
+
+   
 }
 export default EarlierProgramsMaster;
 
