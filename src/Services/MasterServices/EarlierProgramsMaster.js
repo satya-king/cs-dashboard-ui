@@ -8,7 +8,7 @@ import * as Yup from 'yup';
 import FormHeader from '../../Components/Header/FormHeader';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 import ConfirmationModal from '../CommonServices/ConfirmationDialog';
-import { dateFormatStringWithoutTimeStamp, DETAILS_OF_WORK_LENGTH, EDIT_ICON, remaininCharacters, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
+import { dateFormatStringWithoutTimeStamp, DETAILS_OF_WORK_LENGTH, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
 import masterService from '../CommonServices/masterService';
 import REGTable from '../Tables/RegularTable';
 
@@ -846,7 +846,7 @@ const EarlierProgramsMaster = (props) => {
                                             </Col>
                                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                                 <label class="fw-bold" htmlFor="briefDetOfProg">
-                                                    Brief Details of Programme:{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.briefDetOfProg)}
+                                                    Brief Details of Programme:{remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.briefDetOfProg)}
                                                 </label>
                                                 <Form.Control as="textarea" rows={3}
                                                     name="briefDetOfProg"
