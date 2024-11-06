@@ -43,14 +43,16 @@ const EarlierProgramsMaster = (props) => {
             Footer: "",
             accessor: (originalRow, index) => index + 1,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "center" }}>
+                <div style={
+                    { textAlign: "center" }}>
                     {value}</div>
             ),
         },
         {
             Header: 'Updated On',
             accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) || "-",
-            Cell: ({ cell: { value } }) => (< div 
+            Cell: ({ cell: { value } }) => (
+            < div 
                 className="text-center">{value}</div>),
         },
         // {
@@ -58,11 +60,47 @@ const EarlierProgramsMaster = (props) => {
         //     accessor: 'actionTaken',
         //     width: 180,
         //     Cell: ({ cell: { value } }) => {
+
         //         const words = value ? value?.split(' ') : [];
 
         //         const shortDescription = words?.slice(0, 2).join(' ');
 
-        //         const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+        //         const displayDescription = words?.length > 3 ? `${shortDescription}...` : 
+        //shortDescription;
+
+        //         return (
+        //             <OverlayTrigger
+        //                 placement="right"
+
+        //                 width='10rem'
+        //                 overlay={
+        //                     <Tooltip 
+        //id={`tooltip-${value}`}>
+        //                         {value}
+        //                     </Tooltip>
+        //                 }
+        //             >
+        //                 <div 
+        //className="d-flex align-items-center">
+
+        //                     {displayDescription || '-'}
+        //                 </div>
+        //             </OverlayTrigger> ); },
+        //        
+        //    
+        // },
+        // {
+        //     Header: 'Remarks',
+        //     accessor: 'remarks',
+
+        //     width: 180,
+        //     Cell: ({ cell: { value } }) => {
+        //         const words = value ? value?.split(' ') : [];
+
+        //         const shortDescription = words?.slice(0, 2).join(' ');
+
+        //         const displayDescription = words?.length > 3 ?
+        // `${shortDescription}...` : shortDescription;
 
         //         return (
         //             <OverlayTrigger
@@ -77,40 +115,14 @@ const EarlierProgramsMaster = (props) => {
         //             >
         //                 <div 
         //className="d-flex align-items-center">
-        //                     {displayDescription || '-'}
-        //                 </div>
-        //             </OverlayTrigger>
-        //         );
-        //     },
-        // },
-        // {
-        //     Header: 'Remarks',
-        //     accessor: 'remarks',
-        //     width: 180,
-        //     Cell: ({ cell: { value } }) => {
-        //         const words = value ? value?.split(' ') : [];
-        //         const shortDescription = words?.slice(0, 2).join(' ');
-
-        //         const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
-
-        //         return (
-        //             <OverlayTrigger
-        //                 placement="right"
-        //                 width='10rem'
-        //                 overlay={
-        //                     <Tooltip id={`tooltip-${value}`}>
-        //                         {value}
-        //                     </Tooltip>
-        //                 }
-        //             >
-        //                 <div 
-        //className="d-flex align-items-center">
-        //                     {displayDescription ||
+        //                     {displayDescription
+        // ||
         // '-'}
         //                 </div>
         //             </OverlayTrigger>
         //         );
-        //     },
+        //     }
+        //,
         // },
         {
             Header: 'Whether Action is Completed',
@@ -518,26 +530,38 @@ const EarlierProgramsMaster = (props) => {
                 <StickyRowTopStrip />
                 {/* for select boxes */}
                 <Row className="m-2 mb-2">
-                    <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6}>
-                        <Col xs={12} sm={12} md={10} lg={10} xl={10} xxl={10}>
-                            <label class="fw-bold" htmlFor="filter2"> Department: </label>
+                    <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6}
+                    >
+                        <Col xs={12} sm={12} md={10} lg={10} 
+                        xl={10} xxl={10}>
+                            <label class="fw-bold" htmlFor="filter2"> Department: 
+
+                            </label>
                             <select
                                 className="form-control"
                                 name='filter2'
-                                onChange={e => {
+                                onChange={e =>
+                                     {
                                     sortData(e.target.value)
+
                                     setDept(e.target.value);
-                                }}
-                                disabled={departments.length == 1}
+                                }
+                            }
+                                disabled={departments.length == 1
+
+                                }
                             >
-                                {departments.length == 1 ? <><option value='all'>{departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option></> : <><option value='all'>ALL</option></>}
+                                {departments.length == 1 ? <><option value='all'>
+                                    {departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option></> : <><option value='all'>ALL</option></>}
                                 {
                                     departments.filter(x => deptFilters.includes(x?.deptId)).map(x => <>
-                                        <option value={x?.deptId}>{x?.descriptionLong}</option>
+                                        <option value={x?.deptId}>{x?.descriptionLong}
+
+                                        </option>
                                     </>)
                                 }
-                            </select>
-                        </Col>
+                            </select> </Col>
+                       
                     </Col>
                     <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} className='d-flex justify-content-end'>
                         {
