@@ -14,11 +14,11 @@ const TwoLevelReport = () => {
     const getGrandTotal = (data) => {
         let tempData = data.filter(x => x.isCmo)
         let tempGTotal = {}
-        tableKeys.map((_, id) => {
+        tableKeys.forEach((_, id) => {
             tempGTotal[`col${id + 1}`] = 0
         })
         tempData.map(x => {
-            tableKeys.map((_, id) => {
+            tableKeys.forEach((_, id) => {
                 tempGTotal[`col${id + 1}`] += x[`col${id + 1}`]
             })
         })

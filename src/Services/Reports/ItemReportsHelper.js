@@ -9,30 +9,40 @@ export const getItem_4_ValueColumns = (elements, getDetailsData) => {
         {
             elements.map((y, index) => <>
                 <tr>
-                    <td style={{ textAlign: "center" }}>{index + 1}</td>
+                    <td style={{ textAlign: "center" }}>
+                        {index + 1}</td>
                     <td><span
                     >{y?.deptName}</span></td>
-                    <td style={{ textAlign: "center" }}><span className='hover-color text-center'
+                    <td style={{ textAlign: "center" }}><span 
+                    className='hover-color text-center'
 
                         onClick={() => {
-                            getDetailsData({
+                            getDetailsData(
+                                {
                                 cmo: null,
                                 status: [0, 1, 2, 9],
                                 deptId: y?.deptId
-                            })
-                        }}>{y?.completed +
+                            }
+                        )
+                        }}>
+                            {y?.completed +
                             y?.workInProgress +
-                            y?.notStarted}</span></td>
-                    <td style={{ textAlign: "center" }}><span className='hover-color text-center'
+                            y?.notStarted}</span>
+                            </td>
+                    <td style={{ textAlign: "center" }}>
+                        <span className='hover-color text-center'
 
                         onClick={() => {
-                            getDetailsData({
+                            getDetailsData(
+                                {
                                 cmo: null,
                                 status: [9],
                                 deptId: y?.deptId
                             })
-                        }}>{y?.completed}</span></td>
-                    <td style={{ textAlign: "center" }}><span className='hover-color text-center'
+                        }}
+                        >{y?.completed}</span></td>
+                    <td style={{ textAlign: "center" }}>
+                        <span className='hover-color text-center'
 
                         onClick={() => {
                             getDetailsData({
@@ -41,25 +51,29 @@ export const getItem_4_ValueColumns = (elements, getDetailsData) => {
                                 deptId: y?.deptId
                             })
                         }}>{y?.workInProgress}</span></td>
-                    <td style={{ textAlign: "center" }}><span className='hover-color text-center'
+                    <td style={{ textAlign: "center" }}><span 
+                    className='hover-color text-center'
 
                         onClick={() => {
-                            getDetailsData({
+                            getDetailsData(
+                                {
                                 cmo: null,
                                 status: [0],
                                 deptId: y?.deptId
                             })
-                        }}>{y?.notStarted}</span></td>
+                        }}>{y?.notStarted}
+                        </span></td>
                 </tr>
-            </>)
+            </>)  }
 
-        }
+      
     </>
 }
 
 export const getItem_4_TotalColumns = (elements, cmoId, getDetailsData) => {
     return <>
-        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
+        <td style={{ backgroundColor: "rgb(185, 185, 189)", 
+        fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
             getDetailsData({
                 cmo: cmoId,
                 status: [0, 1, 2, 9],
@@ -69,22 +83,31 @@ export const getItem_4_TotalColumns = (elements, cmoId, getDetailsData) => {
             y?.completed +
             y?.workInProgress +
             y?.notStarted))
-            .reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
-        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
+            .reduce((i, j) => parseFloat(i) + parseFloat(j))
+            }</span></td>
+        <td style={{ backgroundColor: "rgb(185, 185, 189)", 
+        fontWeight: "bold", textAlign: "center" }}><span 
+        className='hover-color text-center' 
+        onClick={() => {
             getDetailsData({
                 cmo: cmoId,
                 status: [9],
                 deptId: null
             })
-        }}>{elements.map((y, index) => (y?.completed)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
-        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
-            getDetailsData({
+        }}>{elements.map((y, index) => (y?.completed)).reduce((i, j) => parseFloat(i) + parseFloat(j))}
+        </span></td>
+        <td style={{ backgroundColor: "rgb(185, 185, 189)", 
+        fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => 
+            {
+            getDetailsData(
+                {
                 cmo: cmoId,
                 status: [1],
                 deptId: null
             })
         }}>{elements.map((y, index) => (y?.workInProgress)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
-        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
+        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold",
+         textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
             getDetailsData({
                 cmo: cmoId,
                 status: [0],
@@ -97,10 +120,12 @@ export const getItem_4_TotalColumns = (elements, cmoId, getDetailsData) => {
 export const getItem_4_GrandTotalsColumns = (data, getDetailsData) => {
     const elements = data?.names.map(x => data.collect[x]).reduce((i, j) => i.concat(j), [])
     return <>
-        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
+        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", 
+        textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
             getDetailsData({
                 cmo: null,
                 status: [0, 1, 2, 9],
+
                 deptId: null
             })
         }}>{elements.map((y, index) => (
@@ -108,14 +133,20 @@ export const getItem_4_GrandTotalsColumns = (data, getDetailsData) => {
             y?.workInProgress +
             y?.notStarted))
             .reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
-        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
-            getDetailsData({
+        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold",
+         textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
+            getDetailsData(
+                {
                 cmo: null,
                 status: [9],
+
                 deptId: null
             })
-        }}>{elements.map((y, index) => (y?.completed)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
-        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
+        }}
+        >{elements.map((y, index) => (y?.completed)).reduce((i, j) => parseFloat(i) + parseFloat(j))
+        }</span></td>
+        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span 
+        className='hover-color text-center' onClick={() => {
             getDetailsData({
                 cmo: null,
                 status: [1],
@@ -174,13 +205,16 @@ export const getItem_3_ValueColumns = (elements, getDetailsData) => {
         {
             elements.map((y, index) => <>
                 <tr>
-                    <td style={{ textAlign: "center" }}>{index + 1}</td>
+                    <td style={{ textAlign: "center" }
+                }>{index + 1}</td>
                     <td><span
                     >{y?.deptName}</span></td>
-                    <td style={{ textAlign: "center" }}><span className='hover-color text-center'
+                    <td style={{ textAlign: "center" }
+                    }><span className='hover-color text-center'
 
                         onClick={() => {
-                            getDetailsData({
+                            getDetailsData(
+                                {
                                 cmo: null,
                                 status: [0, 1, 2, 9],
                                 deptId: y?.deptId
@@ -188,7 +222,8 @@ export const getItem_3_ValueColumns = (elements, getDetailsData) => {
                         }}>{y?.completed +
                             y?.workInProgress +
                             y?.notStarted}</span></td>
-                    <td style={{ textAlign: "center" }}><span className='hover-color text-center'
+                    <td style={{ textAlign: "center" }}><span 
+                    className='hover-color text-center'
 
                         onClick={() => {
                             getDetailsData({
@@ -197,15 +232,44 @@ export const getItem_3_ValueColumns = (elements, getDetailsData) => {
                                 deptId: y?.deptId
                             })
                         }}>{y?.completed}</span></td>
-                    <td style={{ textAlign: "center" }}><span className='hover-color text-center'
+                    <td style={{ textAlign: "center" }}><span 
+                    className='hover-color text-center'
 
                         onClick={() => {
                             getDetailsData({
                                 cmo: null,
+
                                 status: [1],
                                 deptId: y?.deptId
                             })
-                        }}>{y?.workInProgress}</span></td>
+                        }}
+                        >{y?.workInProgress}</span>
+                        </td>
+                    <td 
+                    style={{ textAlign: "center" }}><span 
+                    className='hover-color text-center'
+
+                        onClick={() => {
+                            getDetailsData({
+                                cmo: null,
+                                status: [0],
+
+                                deptId: y?.deptId
+                            })
+                        }}>{y?.notStarted}</span>
+                        </td>
+                    <td style={{ textAlign: "center" }}><span
+                     className='hover-color text-center'
+
+                        onClick={() => {
+                            getDetailsData(
+                                {
+                                cmo: null,
+                                status: [0],
+                                deptId: y?.deptId
+                            })
+                        }}>{y?.schemeContinuedWithSameName}</span>
+                        </td>
                     <td style={{ textAlign: "center" }}><span className='hover-color text-center'
 
                         onClick={() => {
@@ -214,25 +278,8 @@ export const getItem_3_ValueColumns = (elements, getDetailsData) => {
                                 status: [0],
                                 deptId: y?.deptId
                             })
-                        }}>{y?.notStarted}</span></td>
-                    <td style={{ textAlign: "center" }}><span className='hover-color text-center'
-
-                        onClick={() => {
-                            getDetailsData({
-                                cmo: null,
-                                status: [0],
-                                deptId: y?.deptId
-                            })
-                        }}>{y?.schemeContinuedWithSameName}</span></td>
-                    <td style={{ textAlign: "center" }}><span className='hover-color text-center'
-
-                        onClick={() => {
-                            getDetailsData({
-                                cmo: null,
-                                status: [0],
-                                deptId: y?.deptId
-                            })
-                        }}>{y?.continuedWithChangeOfName}</span></td>
+                        }}>{y?.continuedWithChangeOfName}
+                        </span></td>
                     <td style={{ textAlign: "center" }}><span className='hover-color text-center'
 
                         onClick={() => {
@@ -356,30 +403,40 @@ export const getItem_5_ValueColumns = (elements, getDetailsData) => {
         {
             elements.map((y, index) => <>
                 <tr>
-                    <td style={{ textAlign: "center" }}>{index + 1}</td>
+                    <td style={{ 
+                        textAlign: "center" }}>
+                            {index + 1}</td>
                     <td><span
-                    >{y?.deptName}</span></td>
-                    <td style={{ textAlign: "center" }}><span className='hover-color text-center'
+                    >{y?.deptName}</span>
+                    </td>
+                    <td style={{ textAlign: "center" }}><span 
+                    className='hover-color text-center'
 
                         onClick={() => {
-                            getDetailsData({
+                            getDetailsData(
+                                {
                                 cmo: null,
                                 status: [1, 2, 3],
                                 deptId: y?.deptId
                             })
                         }}>{y?.activeIssues +
                             y?.issuesOnHold +
-                            y?.closedIssues}</span></td>
-                    <td style={{ textAlign: "center" }}><span className='hover-color text-center'
+                            y?.closedIssues}</span>
+                            </td>
+                    <td style={{ textAlign: "center" }}><span 
+                    className='hover-color text-center'
 
                         onClick={() => {
-                            getDetailsData({
+                            getDetailsData(
+                                {
                                 cmo: null,
                                 status: [1],
                                 deptId: y?.deptId
                             })
-                        }}>{y?.activeIssues}</span></td>
-                    <td style={{ textAlign: "center" }}><span className='hover-color text-center'
+                        }}>{y?.activeIssues}</span>
+                        </td>
+                    <td style={{ textAlign: "center" }}>
+                        <span className='hover-color text-center'
 
                         onClick={() => {
                             getDetailsData({
@@ -388,7 +445,9 @@ export const getItem_5_ValueColumns = (elements, getDetailsData) => {
                                 deptId: y?.deptId
                             })
                         }}>{y?.issuesOnHold}</span></td>
-                    <td style={{ textAlign: "center" }}><span className='hover-color text-center'
+                    <td 
+                    style={{ textAlign: "center" }}><span 
+                    className='hover-color text-center'
 
                         onClick={() => {
                             getDetailsData({
@@ -444,38 +503,53 @@ export const getItem_5_TotalColumns = (elements, cmoId, getDetailsData) => {
 export const getItem_5_GrandTotalsColumns = (data, getDetailsData) => {
     const elements = data?.names.map(x => data.collect[x]).reduce((i, j) => i.concat(j), [])
     return <>
-        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
+        <td style={{ backgroundColor: "rgb(185, 185, 189)", 
+        fontWeight: "bold", textAlign: "center" }}><span 
+        className='hover-color text-center' onClick={() => {
             getDetailsData({
                 cmo: null,
                 status: [1, 2, 3],
+
                 deptId: null
             })
         }}>{elements.map((y, index) => (
             y?.activeIssues +
+
             y?.issuesOnHold +
             y?.closedIssues))
-            .reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
-        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
-            getDetailsData({
+            .reduce((i, j) => parseFloat(i) + parseFloat(j))
+            }
+            </span></td>
+        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", 
+        textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
+            getDetailsData(
+                {
                 cmo: null,
                 status: [1],
                 deptId: null
             })
-        }}>{elements.map((y, index) => (y?.activeIssues)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
-        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
-            getDetailsData({
+        }}>{elements.map((y, index) => (y?.activeIssues)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span>
+        </td>
+        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span 
+        className='hover-color text-center'
+         onClick={() => {
+            getDetailsData(
+                {
                 cmo: null,
                 status: [2],
                 deptId: null
             })
         }}>{elements.map((y, index) => (y?.issuesOnHold)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
-        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
+        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
+            <span className='hover-color text-center' 
+            onClick={() => {
             getDetailsData({
                 cmo: null,
                 status: [3],
                 deptId: null
             })
-        }}>{elements.map((y, index) => (y?.closedIssues)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
+        }}>{elements.map((y, index) => (y?.closedIssues)).reduce((i, j) => parseFloat(i) + parseFloat(j))
+        }</span></td>
     </>
 }
 

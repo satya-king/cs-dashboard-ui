@@ -17,10 +17,10 @@ function REGTable({ children, sectionId, columns, data, skipReset, hiddenColumns
         footerGroups,
         prepareRow,
         setGlobalFilter,
-        page, // Instead of using 'rows', we'll use page,
-        // which has only the rows for the active page
+        page, 
+       
         exportData,
-        // The rest of these things are super handy, too ;)
+      
         canPreviousPage,
         canNextPage,
         pageOptions,
@@ -29,59 +29,70 @@ function REGTable({ children, sectionId, columns, data, skipReset, hiddenColumns
         nextPage,
         previousPage,
         setPageSize,
-        state: { pageIndex, pageSize, globalFilter },
-    } = useTable({
+        state: { pageIndex, pageSize, 
+            globalFilter },
+    } = useTable(
+        {
         columns,
         data,
         getExportFileBlob,
-        //autoResetPage: !skipReset,
-        // autoResetSelectedRows: !skipReset,
-        //autoResetGlobalFilter: ,
+      
         autoResetPage: false,
         autoResetSelectedRows: false,
         autoResetGlobalFilter: !skipReset,
-        initialState: { hiddenColumns: (hiddenColumns || []) }
+        initialState: { hiddenColumns: 
+            (hiddenColumns || []) }
     },
         useGlobalFilter,
-        useSortBy,// hook for sorting
+        useSortBy,
         usePagination,
         useExportData,
-        useRowSelect);
+        useRowSelect
+    );
 
 
 
-    function getExportFileBlob({ columns, data, fileType }) {
+    function getExportFileBlob({ columns, data, fileType }
+
+    ) {
 
 
-        if (fileType === "xlsx") {
-            // XLSX example
+        if (fileType === "xlsx")
+            {  // XLSX example
 
-            const header = columns.filter((c) => c.Header != 'Action').map((c) => c.exportValue);
+            const header = columns.filter((c) => c.Header != 'Action').map(
+                (c) => c.exportValue);
             const compatibleData = data.map((row) => {
                 const obj = {};
                 header.forEach((col, index) => {
                     obj[col] = row[index];
-                });
+                }
+            );
                 return obj;
-            });
+            }
+        );
 
             let wb = XLSX.utils.book_new();
-            let ws1 = XLSX.utils.json_to_sheet(compatibleData, { header });
-            XLSX.utils.book_append_sheet(wb, ws1, sheetName);
+            let ws1 = XLSX.utils.json_to_sheet(compatibleData, 
+                { header });
+            XLSX.utils.book_append_sheet(wb, ws1,
+                 sheetName);
             XLSX.writeFile(wb, `${fileName || 'Data'}.xlsx`);
         }
-        return false;
-    }
+        return false;  }
+  
 
     const array = ['S.No']
     useEffect(() => {
         setPageSize(500);
-    }, [])
+    },
+     [])
     const mappedChildren = Children.map(children, child =>
-        <div className="Row">
+        <div
+         className="Row">
             {child}
-        </div>
-    );
+        </div> );
+   
     return (
         <>
 
@@ -115,30 +126,42 @@ function REGTable({ children, sectionId, columns, data, skipReset, hiddenColumns
 
 
             <Row className="my-2">
-                <Col xs={12} sm={12} md={6} lg={4} xl={4} xxl={4}>
+                <Col xs={12} sm={12} md={6}
+                 lg={4} xl={4} xxl={4}
+                 >
                     <input
                         type="text"
+
                         className="w-100 customSerachbar form-control"
                         placeholder="Search your record by keyword....."
+
                         value={globalFilter || ""}
                         onChange={e => setGlobalFilter(e.target.value)}
-                    // style={{ backgroundColor: 'white', borderColor: 'lightblue', border: '1px solid lightblue' }}
+                   
                     />
                 </Col>
-                <Col xs={12} sm={12} md={6} lg={8} xl={8} xxl={8} className="d-flex justify-content-end">
-                    <button className="btn btn-outline-success mr-1" onClick={() => { exportData("xlsx", true); }} >
-                        <RiFileExcel2Fill size={20} />
+                <Col xs={12} sm={12} md={6} lg={8} xl={8} 
+                xxl={8} className="d-flex justify-content-end">
+                    <button className="btn btn-outline-success mr-1" 
+                    onClick={() => { exportData("xlsx", true); }} 
+                    >
+                        <RiFileExcel2Fill 
+                        size={20} />
                         &nbsp;{'Export'}
-                    </button>{' '}
-                </Col>
+                    </button>{' '} </Col>
+               
             </Row>
 
-            <Row className="mb-3">
-                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+            <Row 
+            className="mb-3">
+                <Col xs={12} sm={12} 
+                md={12} lg={12} xl={12} xxl={12}
+                >
              
                     {/* <div style={{ maxHeight: "75vh", overflow: "auto", width: "100%", position: "relative", transform: "translate(0px, 0px)" }}>
                      */}
-                      <div className="daitable" >
+                      <div 
+                      className="daitable" >
                         {/* <div className="tableFixHead"> */}
                         {/* <table
                             className={"table table-striped table-bordered table-hover"} */}
@@ -167,27 +190,32 @@ function REGTable({ children, sectionId, columns, data, skipReset, hiddenColumns
                                                                 <span>
                                                                     <DOUBLE_DOWN_ICON />
                                                                 </span>
-                                                            )}
-                                                        </span>
-                                                    )}
-                                                </div>
+                                                            )
+                                                            }  </span>
+                                                      
+                                                    )} </div>
+                                               
                                             </th>
-                                        ))}
-                                    </tr>
-                                ))}
+                                        ))
+                                        }
+                                    </tr>  ))}
+                              
                             </thead>
-                            <tbody {...getTableBodyProps()} >
+                            <tbody
+                             {...getTableBodyProps()} >
                                 {page.map((row, i) => {
                                     prepareRow(row);
                                     return (
-                                        <tr {...row.getRowProps()}>
+                                        <tr {...row.getRowProps()}
+                                        >
                                             {row.cells.map((cell) => {
                                                 return (
-                                                    <td {...cell.getCellProps()} >{cell.render("Cell")}
+                                                    <td {...cell.getCellProps()} >
+                                                        {cell.render("Cell")}
                                                     </td>
                                                 );
-                                            })}
-                                        </tr>
+                                            })} </tr>
+                                       
                                     );
                                 })}
                             </tbody>
@@ -196,16 +224,18 @@ function REGTable({ children, sectionId, columns, data, skipReset, hiddenColumns
                                     {footerGroups?.map(group => (
                                         <tr {...group?.getFooterGroupProps()}>
                                             {group?.headers?.map(column => (
-                                                <td {...column?.getFooterProps()}>{column?.render('Footer')}</td>
-                                            ))}
+                                                <td {...column?.getFooterProps()}>
+                                                    {column?.render('Footer')}</td> ))}
+                                           
                                         </tr>
                                     ))}
-                                </tfoot>}
+                                </tfoot>
+                                }
 
-                        </table>
-                    </div>
-                </Col>
-            </Row>
+                        </table>  </div>
+                  
+                </Col> </Row>
+           
 
         </>
     );

@@ -116,8 +116,8 @@ const ItemSixBileteralIssuesMaster = (props) => {
                     </OverlayTrigger>
                 );  },
           
-        },
-        {
+        },  {
+      
             Header: 'Summary',
             accessor: 'summary',
             width: 180,
@@ -126,48 +126,58 @@ const ItemSixBileteralIssuesMaster = (props) => {
 
                 const shortDescription = words?.slice(0, 2).join(' ');
 
-                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` :
+                 shortDescription;
 
                 return (
-                    <OverlayTrigger
-                        placement="right"
+                    <OverlayTrigger  placement="right"
+                       
                         width='10rem'
                         overlay={
                            
-                            <Tooltip id={`tooltip-${value}`}>{value} </Tooltip>
+                            <Tooltip id={`tooltip-${value}`}>
+                                {value} </Tooltip>
                                 
                         }
                     >
-                        <div className="d-flex align-items-center"> {displayDescription || '-'}
+                        <div
+                         className="d-flex align-items-center"> 
+                            {displayDescription || '-'}
                            
                         </div>
                     </OverlayTrigger>
-                );
-            }, },
+                );   }, },
+         
        
         {
             Header: 'Next Steps',
+
             accessor: 'nextSteps',
             width: 180,
             Cell: ({ cell: { value } }) => {
 
                 const words = value ? value?.split(' ') : [];
                 const shortDescription = words?.slice(0, 2).join(' ');
-                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` : 
+                shortDescription;
 
                 return (
                     <OverlayTrigger
                         placement="right"
                         width='10rem'
                         overlay={
-                            <Tooltip id={`tooltip-${value}`}>  {value}
+                            <Tooltip 
+                            id={`tooltip-${value}`}> 
+                             {value}
                               
                             </Tooltip>
                         }
                     >
                         <div 
                         className="d-flex align-items-center">
-                            {displayDescription || '-'}
+                            {displayDescription || 
+                            '-'}
                         </div>
                     </OverlayTrigger>  );
               
@@ -177,9 +187,11 @@ const ItemSixBileteralIssuesMaster = (props) => {
             Header: 'Whether Action is Completed',
             accessor: 'status',
             Cell: ({ cell: { value } }) => (
-            < div className="">
+            < div 
+            className="">
                 <b>
-                    {value == 0 ? "Not Started" : value == 1 ? 
+                    {value == 0 ? "Not Started" :
+                     value == 1 ? 
                     "Work in progress" : value == 9 ? "Completed" : value}
                 </b>
             </div>
@@ -198,16 +210,19 @@ const ItemSixBileteralIssuesMaster = (props) => {
                 return (
                     <OverlayTrigger
                         placement="right"
+
                         width='10rem'
                         overlay={
-                            <Tooltip id={`tooltip-${value}`}> {value} </Tooltip>
+                            <Tooltip id={`tooltip-${value}`}> {value} 
+                            </Tooltip>
                                
                            
                         }
                     >
                         <div
                          className="d-flex align-items-center">
-                            {displayDescription || '-'}</div>
+                            {displayDescription || '-'}
+                            </div>
                         
                     </OverlayTrigger> );
                
@@ -220,27 +235,31 @@ const ItemSixBileteralIssuesMaster = (props) => {
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
                 const shortDescription = words?.slice(0, 2).join(' ');
+
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` : 
                 shortDescription;
 
                 return (
                     <OverlayTrigger
                         placement="right"
+
                         width='10rem'
                         overlay={
-                            <Tooltip id={`tooltip-${value}`}>
+                            <Tooltip id={`tooltip-${value}`}
+                            >
                                 {value}
                             </Tooltip>
                         }
                     >
-                        <div className="d-flex align-items-center">
+                        <div 
+                        className="d-flex align-items-center">
                             {displayDescription || 
                             '-'}
                         </div></OverlayTrigger>
                     
                 );
-            },
-        },
+            }, },
+       
 
        
     ];
@@ -856,31 +875,42 @@ const ItemSixBileteralIssuesMaster = (props) => {
                  
                         <Modal.Body>
                             <Container 
-                            className='outer-page-content-container-big-large-withoutstyle'>
+                            className='outer-page-content-container-big-large-withoutstyle'
+                            >
                                 {
                                     updateHistoryData?.length > 0 ?
-                                        <Col xs={12} sm={12} md={12} 
+                                        <Col xs={12} 
+                                        sm={12} md={12} 
                                         lg={12} xl={12} xxl={12}>
                                             <REGTable
-                                                columns={updateHistoryColumns}
+                                                columns={updateHistoryColumns
+
+                                                }
                                                 data={updateHistoryData}
                                                 pagination={true}
+
                                                 paginationPerPage="10"
                                                 persistTableHead={true}
                                             />
                                         </Col>
                                         :
-                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} 
+                                        <Col xs={12} sm={12} md={12} 
+                                        lg={12} xl={12} 
                                         xxl={12}>
-                                            <h5 style={{ textAlign: 'center' }}>There is No History Available For Priority Subjects</h5>
+                                            <h5 style={{ textAlign: 'center' }}>
+                                                There is No History Available For Priority Subjects</h5>
                                         </Col>}
-                                <Col xs={12} sm={12} md={12} lg={12} xl={12} 
+                                <Col xs={12} sm={12} md={12} lg={12} 
+                                xl={12} 
                                 xxl={12} className="my-3 text-end">
                                     <Button
-                                        type="button" size='sm'
+                                        type="button" 
+                                        size='sm'
                                         variant="warning"
                                         onClick={() => {
-                                            setUpdateHistoryModal(false);
+                                            setUpdateHistoryModal(false
+                                                
+                                            );
                                         }
                                     }
                                     >
