@@ -40,13 +40,19 @@ const Item1StatusReport = () => {
     });
 
     const getCmoTotal = (data, key) => {
-        return data.map(x => (x[key] == "Yes" ? 1 : 0)).reduce((i, j) => parseFloat(i) + parseFloat(j))
+        let temp = {
+            yes: data.map(x => (x[key] == "Yes" ? 1 : 0)).reduce((i, j) => parseFloat(i) + parseFloat(j)),
+            no: data.map(x => (x[key] == "No" ? 1 : 0)).reduce((i, j) => parseFloat(i) + parseFloat(j)),
+        }
+        return `${temp.yes + temp.no}/${temp.yes}/${temp.no}`
     }
 
     const getGrandTotal = (data, key) => {
-        return data.names.map(y => {
-            return data.collect[y].map(x => (x[key] == "Yes" ? 1 : 0)).reduce((i, j) => parseFloat(i) + parseFloat(j))
-        }).reduce((i, j) => parseFloat(i) + parseFloat(j))
+        let temp = {
+            yes: data.names.map(y => data.collect[y].map(x => (x[key] == "Yes" ? 1 : 0)).reduce((i, j) => parseFloat(i) + parseFloat(j))).reduce((i, j) => parseFloat(i) + parseFloat(j)),
+            no: data.names.map(y => data.collect[y].map(x => (x[key] == "No" ? 1 : 0)).reduce((i, j) => parseFloat(i) + parseFloat(j))).reduce((i, j) => parseFloat(i) + parseFloat(j)),
+        }
+        return `${temp.yes + temp.no}/${temp.yes}/${temp.no}`
     }
 
     const getSummaryPdf = () => {

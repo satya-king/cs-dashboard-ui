@@ -43,6 +43,7 @@ import NewVisionMst from '../../../Services/MasterServices/NewVisionMst'
 import VisionStatusReport from '../../../Services/Reports/VisionStatusReport'
 import Item1StatusReport from '../../../Services/Reports/Item1StatusReport'
 import Item6Report from '../../../Services/Reports/Item6Report'
+import TwoLevelReport from '../../../Services/Reports/CommonReport/TwoLevelReport'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -111,6 +112,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/ItemOneReport"><Item1Report /></Route>
             <Route path="/ItemOneStatusReport"><Item1StatusReport /></Route>
             <Route path="/ItemSixReport"><Item6Report /></Route>
+            <Route path="/TwoLevelReport"><TwoLevelReport /></Route>
 
         </>
     )
