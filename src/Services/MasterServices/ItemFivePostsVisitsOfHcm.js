@@ -41,35 +41,44 @@ function ItemFivePostsVisitsOfHcm() {
         {
             id: "S.No",
             Header: () => <div 
-            style={{ textAlign: "center" }}>S.No</div>,
+            style={{ textAlign: "center" }}
+            >S.No</div>,
 
             Footer: "",
             accessor: (originalRow, index) => index + 1,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "center" }}>
+                <div style={{ textAlign: "center" 
+
+                }}>
                     {value}</div>
-            ),
-        },
+            ), },
+       
         {
             Header: 'Updated On',
             accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) || "-",
             Cell: ({ cell: { value } }) => (
-            < div className="text-center">{value}</div>),
+            < div className="text-center">{value}
+            </div>),
         },  {
       
             Header: 'Status of the Action Taken',
+
             accessor: 'actionTaken',
             width: 180,
             Cell: ({ cell: { value } }) => {
-                const words = value ? value?.split(' ') : [];
+                const words = value ? value?.split(' ') :
+                 [];
 
                 const shortDescription = words?.slice(0, 2).join(' ');
 
-                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` :
+                 shortDescription;
 
                 return (
                     <OverlayTrigger
                         placement="right"
+
                         width='10rem'
                         overlay={
                             <Tooltip 
@@ -497,41 +506,47 @@ function ItemFivePostsVisitsOfHcm() {
                             }
                         </select>
                     </Col> */}
-                    <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
-                        <label class="fw-bold" htmlFor="filter2"> Department: </label>
+                    <Col xs={12} sm={12} md={3} lg={3} 
+                    xl={3} xxl={3}>
+                        <label class="fw-bold" htmlFor="filter2"> Department:
+                             </label>
                         <select
                             className="form-control"
                             name='filter2'
                             onChange={e => {
                                 sortData(e.target.value)
-                                setDept(e.target.value);
-                            }}
-                            disabled={departments.length == 1}
+                                setDept(e.target.value); }}
+                           
+                            disabled={departments.length == 1
+
+                            }
                         >
-                            {/* {departments.length == 1 ? <></> : <><option value='all'>ALL</option></>}
-                            {
-                                departments
-                                    // .filter(x => deptFilters.includes(x?.deptId))
-                                    .map(x => <>
-                                        <option value={x?.deptId}>{x?.descriptionLong}</option>
-                                    </>)
-                            } */}
-                            {departments.length == 1 ? <><option value='all'>{departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option></> : <><option value='all'>ALL</option></>}
+                         
+                            {departments.length == 1 ? <><option value='all'>
+                                {departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option></> :
+                                 <><option value='all'>ALL</option></>}
                             {
                                 departments.filter(x => deptFilters.includes(x?.deptId)).map(x => <>
-                                    <option value={x?.deptId}>{x?.descriptionLong}</option>
-                                </>)
-                            }
+                                    <option value={x?.deptId}>{x?.descriptionLong}
+
+                                    </option>
+                                </>) }
+                           
                         </select>
                     </Col>
-                    <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} style={{ textAlign: 'left', marginTop: '1.5em' }} >
+                    <Col xs={12} sm={12} md={4} 
+                    lg={6} xl={6} xxl={6} style={{ textAlign: 'left', 
+                    marginTop: '1.5em' }} >
 
                     </Col>
                     {
                         deptCode == 0 &&
-                        <Col xs={12} sm={12} md={4} lg={3} xl={3} xxl={3} className='mt-4 d-flex justify-content-end'>
-                            <button onClick={() => { onAddClick() }} className='btn btn-warning'>
-                                <BsFillPlusCircleFill className='me-2 fs-6' />Add
+                        <Col xs={12} sm={12} md={4} lg={3} xl={3} 
+                        xxl={3} className='mt-4 d-flex justify-content-end'>
+                            <button onClick={() => { onAddClick() }} 
+                            className='btn btn-warning'>
+                                <BsFillPlusCircleFill 
+                                className='me-2 fs-6' />Add
                             </button>
                         </Col>
                     }
@@ -688,71 +703,96 @@ function ItemFivePostsVisitsOfHcm() {
                                                 }
                                             </Col>
 
-                                            <Col xs={12} sm={12} md={4} lg={4} 
+                                            <Col xs={12} sm={12} 
+                                            md={4} lg={4} 
                                             xl={4} xxl={4}>
-                                                <label class="fw-bold" htmlFor='actionReviewstatus'>Whether Action is Completed :
-                                                    <span className="text-danger">*</span></label>
+                                                <label class="fw-bold" 
+                                                htmlFor='actionReviewstatus'>Whether Action is Completed :
+                                                    <span className="text-danger">*
+                                                        </span></label>
                                                 <Field name="status">
                                                     {({ field, form }) => (
                                                         <Form.Select
                                                             {...field}
                                                             onChange={(e) => {
-                                                                setFieldValue("status", e.target.value)
+                                                                setFieldValue("status",
+                                                                     e.target.value)
                                                             }}
                                                         >
                                                             <option value="">--Select--</option>
-                                                            <option value="0">Not Started</option>
+                                                            <option value="0">Not Started
+                                                                
+                                                            </option>
                                                             <option value="1">Work in progress
 
                                                             </option>
-                                                            <option value="9">Completed</option>
+                                                            <option value="9">Completed
 
-                                                        </Form.Select>
-                                                    )}
+                                                            </option>
+
+                                                        </Form.Select> )}
+                                                   
                                                 </Field>
-                                                {touched.actionReviewstatus && errors.actionReviewstatus && 
-                                                <small className="text-danger form-text">{errors.actionReviewstatus}</small>}
+                                                {touched.actionReviewstatus 
+                                                && errors.actionReviewstatus && 
+                                                <small className="text-danger form-text">
+                                                    {errors.actionReviewstatus}</small>
+                                                    }
                                             </Col>
-                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} 
+                                            <Col xs={12} sm={12} md={12} 
+                                            lg={12} xl={12} 
                                             xxl={12}>
                                                 <label class="fw-bold" 
                                                 htmlFor="statusNotes">
-                                                    Status Notes:{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.statusNotes)}
+                                                    Status Notes:{remaininCharacters(DETAILS_OF_WORK_LENGTH, 
+                                                        values?.statusNotes)}
                                                 </label>
-                                                <Form.Control as="textarea" 
+                                                <Form.Control 
+                                                as="textarea" 
                                                 rows={3}
                                                     name="statusNotes"
-                                                    value={values?.statusNotes}
+                                                    value={values?.statusNotes
+
+                                                    }
                                                     className="form-control"
                                                     // maxLength={10}
-                                                    onChange={(e) => {
+                                                    onChange={(e) => 
+                                                        {
                                                         handleChange(e);
                                                     }}
                                                 />
                                                 {touched.statusNotes 
-                                                && errors.statusNotes && (
-                                                    <small className="text-danger form-text">
+                                                && errors.statusNotes && 
+                                                (
+                                                    <small 
+                                                    className="text-danger form-text">
                                                         {errors.statusNotes}
                                                     </small>
                                                 )}
                                             </Col>
-                                            <Col xs={12} sm={12} md={12} lg={12}
+                                            <Col xs={12} 
+                                            sm={12} md={12} lg={12}
                                              xl={12} xxl={12}>
                                                 <label 
-                                                class="fw-bold" htmlFor="actionableItem">
-                                                    Actionable Item:{remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.actionableItem)}
+                                                class="fw-bold" 
+                                                htmlFor="actionableItem">
+                                                    Actionable Item:{remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, 
+                                                        values?.actionableItem)}
                                                 </label>
-                                                <Form.Control as="textarea" rows={3}
+                                                <Form.Control as="textarea" 
+                                                rows={3}
                                                     name="actionableItem"
                                                     value={values?.actionableItem}
                                                     className="form-control"
                                                  
-                                                    onChange={(e) => {
+                                                    onChange={(e) =>
+                                                         {
                                                         handleChange(e);
                                                     }
                                                 }
                                                 />
-                                                {touched.actionableItem && errors.actionableItem && (
+                                                {touched.actionableItem
+                                                 && errors.actionableItem && (
                                                     <small className="text-danger form-text">
                                                         {errors.actionableItem}
                                                     </small>

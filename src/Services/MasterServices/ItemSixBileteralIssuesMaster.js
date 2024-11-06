@@ -583,93 +583,115 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                         <>
                                             <REGTable
                                                 columns={columns}
-                                                data={filteredData}
+                                                data={filteredData
+
+                                                }
                                                 
                                                 persistTableHead={true}
-                                                enableStickyHeader={true}
-                                            /> </>
+                                                enableStickyHeader={true
+
+                                                }  /> </>
+                                          
                                        
-                                }
-                            </Col> </div>
+                                } </Col> </div>
+                           
                        
                     </Row>
-                    <Modal size="xl"  aria-labelledby="contained-modal-title-vcenter"
+                    <Modal size="xl"  aria-labelledby="contained-modal-title-vcenter"  centered
                        
-                        centered
+                       
                         show={showModal}
                         >
                         <Modal.Header>
-                            <Modal.Title>{initialValues?.isEdit ? "Edit" : "Add"}
+                            <Modal.Title>
+                                {initialValues?.isEdit ? "Edit" : 
+                                "Add"}
                                  </Modal.Title>
-                        </Modal.Header>
-                        <Modal.Body>
+                        </Modal.Header> <Modal.Body>
+                       
                             <Container>
                                 <Formik initialValues={initialValues}  enableReinitialize={true}
                                    
                                     validationSchema={
                                         Yup.object().shape({
-                                            deptId: Yup.number().nullable().required("Required"),
-                                            issue: Yup.string().nullable().required("Required"),
+                                            deptId: Yup.number().nullable()
+                                            .required("Required"),
+                                            issue: Yup.string().nullable()
+                                            .required("Required"),
                                             summary: Yup.string().nullable().required('Required'),
-                                            nextSteps: Yup.string().nullable().required("Required"),
+                                            nextSteps: Yup.string().nullable()
+                                            .required("Required"),
                                             remarks: Yup.string().nullable().required("Required"),
-                                            actionTaken: Yup.string().nullable().required("Required"),
+                                            actionTaken: Yup.string().nullable()
+                                            .required("Required"),
                                         }
                                     )}
 
                                     onSubmit={(values, { resetForm }) => {
 
                                         OnClickSave(values);
-                                    }
-                                } >
+                                    } } >
+                               
                                
                                     {({ errors, handleSubmit, touched, 
-                                    values, setFieldValue, handleChange, setValues }) => (
-                                        <form noValidate onSubmit={handleSubmit}
+                                    values, setFieldValue, handleChange,
+                                     setValues }) => (
+                                        <form noValidate
+                                         onSubmit={handleSubmit}
                                         >
-                                            <Row className='m-3'>
-                                                <Col xs={12} sm={12} md={4} lg={4} 
+                                            <Row 
+                                            className='m-3'>
+                                                <Col xs={12} sm={12} 
+                                                md={4} lg={4} 
                                                 xl={4} xxl={4}>
-                                                    <label htmlFor="deptId"><b>Department:</b> 
-                                                    <span className="text-danger">*</span></label>
+                                                    <label htmlFor="deptId">
+                                                        <b>Department:</b> 
+                                                    <span className="text-danger">*</span>
+                                                    </label>
                                                     <Field name="deptId">
                                                         {({ field, form }) => (
                                                             <Form.Select
                                                                 {...field}
                                                                 onChange={(e) => {
-                                                                    const { name, value } = e.target
                                                                     handleChange(e)
                                                                 }}  >
                                                           
-                                                                <option value="">Select</option>
+                                                                <option value="">Select
+
+                                                                </option>
                                                                 {deptListForItemSixMst?.map((option, i) => (
                                                                     <option key={i} value={option?.deptId}>
-                                                                        {option?.descriptionLong}</option>
+                                                                        {option?.descriptionLong}
+                                                                        </option>
                                                                 ))
                                                                 }
                                                             </Form.Select>
                                                         )}
                                                     </Field>
-                                                    {touched.deptId && errors.deptId && 
-                                                    <small className="text-danger form-text">{errors.deptId}</small>}
+                                                    {touched.deptId && 
+                                                    errors.deptId && 
+                                                    <small 
+                                                    className="text-danger form-text">{errors.deptId}</small>}
 
                                                 </Col>
 
-                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} 
+                                                <Col xs={12} sm={12} 
+                                                md={4} lg={4} xl={4} 
                                                 xxl={4}>
                                                     <label htmlFor="itemId"><b>Item:</b> 
-                                                    <span className="text-danger">*</span>
+                                                    <span className="text-danger">
+                                                        *</span>
                                                     </label>
                                                     <Field name="itemId">
                                                         {({ field, form }) => (
                                                             <Form.Select
                                                                 {...field}
                                                                 onChange={(e) => {
-                                                                    const { name, value } = e.target
+                                                                  
                                                                     handleChange(e)
                                                                     getStatusList(e.target.value)
-                                                                }}
-                                                            >
+                                                                }} >
+                                                           
                                                                 <option value="">Select
 
                                                                 </option>

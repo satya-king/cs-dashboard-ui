@@ -97,21 +97,25 @@ const SchemeMasterSimple = (props) => {
 
       
             Header: 'Priority Subject',
+
             accessor: 'priorityItemDesc',
             width: 150,
             Cell: ({ cell: { value } }) => {
+
                 const words = value ? value?.split(' ') : 
                 [];
                 const shortDescription = words?.slice(0, 2).join(' ');
+
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` : 
                 shortDescription;
 
                 return (
-                    <OverlayTrigger   placement="right"
+                    <OverlayTrigger   placement="right"    width='10rem'
                       
-                        width='10rem'
+                     
                         overlay={
-                            <Tooltip id={`tooltip-${value}`}
+                            <Tooltip 
+                            id={`tooltip-${value}`}
                             >
                                 {value}
                             </Tooltip>
@@ -121,37 +125,38 @@ const SchemeMasterSimple = (props) => {
                         className="d-flex align-items-center">
                             {displayDescription ||
                              '-'}
-                        </div>
-                    </OverlayTrigger>
-                );
-            },  },
-      
-        {
+                        </div> </OverlayTrigger>     );  },  }, 
+                         {
             Header: 'Gist of the Proposal',
+
             accessor: 'gistProposal',
 
             width: 150,
             Cell: ({ cell: { value } }) => {
-                const words = value ? value?.split(' ') : [];
+                const words = value ? value?.split(' ') :
+                 [];
                 const shortDescription = words?.slice(0, 2).join(' ');
                 const displayDescription = words?.length > 3 ?
-                 `${shortDescription}...` : shortDescription;
+                 `${shortDescription}...` : 
+                 shortDescription;
 
                 return (
                     <OverlayTrigger
+
                         placement="right"
                         width='10rem'
 
                         overlay={
                             <Tooltip 
-                            id={`tooltip-${value}`}>
-                                {value}
-                            </Tooltip>
+                            id={`tooltip-${value}`}>  {value}  </Tooltip>
+                              
+                          
                         }
                     >
                         <div 
                         className="d-flex align-items-center">
-                            {displayDescription || '-'}
+                            {displayDescription || 
+                            '-'}
                         </div>
                     </OverlayTrigger>
                 );    },
@@ -270,38 +275,38 @@ const SchemeMasterSimple = (props) => {
 
             accessor: (originalRow, index) => (
                 <div style={{ 
-                    textAlign: "center" }}>
-                    <EDIT_ICON
-                        size="20"
-
+                    textAlign:
+                     "center" }}>
+                    <EDIT_ICON  size="20"
                         className="text-success"
 
                         onClick={() => {
-                            onClickEditData(originalRow);
+                            onClickEditData(originalRow
+
+                            );
                         }
                     }
                     />
-                    {/* <REMOVE_ICON size="20" className="text-danger" onClick={() => {
-                        setRow(originalRow)
-                        setCancelIndex(index)
-                        setShow(true)
-                    }} /> */}
+                  
                 </div>
             ),
-            button: true, },
+            button: true, }, {
        
-        {
+       
             id: "View",
             Header: () => <div style={
-                { textAlign: "center" }}>View</div>,
+                { textAlign: "center" }}>View
+                </div>,
 
             accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }
+                <div style={{ textAlign: 
+                    "center" }
                 }>
                     <VIEW_ICON
                         size="20"
                         className="text-primary"
-                        onClick={() => {
+                        onClick={() => 
+                            {
                             getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
                             setUpdateHistoryModal(true);
                         }
@@ -989,37 +994,49 @@ const SchemeMasterSimple = (props) => {
                                             </Col>
 
 
-                                            <Col xs={12} sm={12} md={4} lg={4}
+                                            <Col xs={12} sm={12} 
+                                            md={4} lg={4}
                                              xl={4} xxl={4} className='mb-2'>
                                                 <label class="fw-bold" htmlFor='status'>
-                                                    whether Action is Completed :<span className="text-danger">*</span></label>
-                                                <Field name="status">
+                                                    whether Action is Completed :
+                                                    <span className="text-danger">*</span>
+                                                    </label>
+                                                <Field name="status"
+                                                >
                                                     {({ field, form }) => (
                                                         <Form.Select
                                                             {...field}
                                                             onChange={(e) => 
                                                                 {
                                                                 setFieldValue("status", 
-                                                                    e.target.value)
-                                                            }}
+                                                                    e.target.value
+                                                                ) }}
+                                                           
                                                         >
-                                                            <option value="">--Select--</option>
+                                                            <option value="">--Select--
+
+                                                            </option>
                                                             <option value="0">Not Started</option>
                                                             <option value="1">Work in progress
 
                                                             </option>
-                                                            <option value="9">Completed</option>
+                                                            <option value="9">Completed
 
-                                                        </Form.Select>
-                                                    )}
+                                                            </option> </Form.Select>  )}
+
+                                                       
+                                                  
                                                 </Field>
                                                 {touched.status && errors.status && 
-                                                <small className="text-danger form-text">{errors.status}</small>}
+                                                <small className="text-danger form-text">
+                                                    {errors.status}</small>}
                                             </Col>
 
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} 
+                                            <Col xs={12} sm={12} md={4} lg={4} 
+                                            xl={4} 
                                             xxl={4} className='mb-2'>
-                                                <label class="fw-bold" htmlFor="efileNo">
+                                                <label class="fw-bold" 
+                                                htmlFor="efileNo">
                                                     e-File No:
                                                 </label>
                                                 <Field
@@ -1027,44 +1044,56 @@ const SchemeMasterSimple = (props) => {
                                                     name="efileNo"
                                                     value={values?.efileNo}
                                                     className="form-control"
-                                                    // maxLength={10}
+                                                   
                                                     onChange={(e) => {
                                                         handleChange(e);
-                                                    }}
+                                                    }
+                                                }
                                                 />
-                                                {touched.efileNo && errors.efileNo && (
-                                                    <small className="text-danger form-text">
+                                                {touched.efileNo &&
+                                                 errors.efileNo && (
+                                                    <small
+                                                     className="text-danger form-text">
                                                         {errors.efileNo}
                                                     </small>
                                                 )}
                                             </Col>
 
-                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='mb-2'>
-                                                <label class="fw-bold" htmlFor="actionTaken">
+                                            <Col xs={12} sm={12} md={12} lg={12} 
+                                            xl={12} xxl={12} className='mb-2'>
+                                                <label class="fw-bold" 
+                                                htmlFor="actionTaken">
                                                     Status of the Action Taken {remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.actionTaken)} :
                                                 </label>
-                                                <Form.Control as="textarea" rows={3}
+                                                <Form.Control 
+                                                as="textarea" rows={3}
                                                     name="actionTaken"
                                                     value={values?.actionTaken}
                                                     className="form-control"
                                                     // maxLength={10}
                                                     onChange={(e) => {
                                                         handleChange(e);
-                                                    }}
-                                                />
-                                                {touched.actionTaken && errors.actionTaken && (
+                                                    }} />
+                                               
+                                                {touched.actionTaken &&
+                                                 errors.actionTaken && (
                                                     <small className="text-danger form-text">
-                                                        {errors.actionTaken}
+                                                        {errors.actionTaken
+                                                        }
                                                     </small>
                                                 )}
                                             </Col>
 
 
-                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='mb-2'>
-                                                <label class="fw-bold" htmlFor="remarks">
-                                                    Remarks {remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.remarks)}  :
-                                                </label>
-                                                <Form.Control as="textarea" rows={3}
+                                            <Col xs={12} sm={12} md={12} 
+                                            lg={12} xl={12} xxl={12} 
+                                            className='mb-2'>
+                                                <label class="fw-bold" 
+                                                htmlFor="remarks">
+                                                    Remarks {remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.remarks)}  :   </label>
+                                             
+                                                <Form.Control as="textarea" 
+                                                rows={3}
                                                     name="remarks"
                                                     value={values?.remarks}
                                                     className="form-control"
@@ -1107,38 +1136,45 @@ const SchemeMasterSimple = (props) => {
                 </Modal>
 
 
-                <Modal
-                    size="xl"
+                <Modal  size="xl"
+                   
                     aria-labelledby="contained-modal-title-vcenter"
                     centered
 
-                    show={updateHistoryModal}
-                >
+                    show={updateHistoryModal} >
+               
 
-                    <Modal.Header>
+                    <Modal.Header
+                    >
                         <Col xs={12} sm={12} 
                         md={11} lg={11} xl={11} xxl={11}>
                             <Modal.Title>
-                                {modalHeading}
+                                {modalHeading
+                                }
                             </Modal.Title>
                         </Col>
-                        <Col xs={12} sm={12} md={1} lg={1} xl={1} 
-                        xxl={1} className='text-end'>
+                        <Col xs={12} sm={12} md={1} 
+                        lg={1} xl={1} 
+                        xxl={1} 
+                        className='text-end'>
                             <Button
                                 type="button"
                                 variant="secondary"
                                 onClick={() => 
                                     {
-                                    setUpdateHistoryModal(false);
+                                    setUpdateHistoryModal(false
+
+                                    );
                                 }} >
                            
                                 <MdClose /> </Button>
                            
-                        </Col>
-                    </Modal.Header>
+                        </Col> </Modal.Header>
+                   
                     <Modal.Body>
                         <Container 
-                        className='outer-page-content-container-big-large-withoutstyle'>
+                        className='outer-page-content-container-big-large-withoutstyle'
+                        >
                             {
                                 updateHistoryData?.length > 0 ?
                                     <Col xs={12} sm={12} md={12}
@@ -1147,8 +1183,12 @@ const SchemeMasterSimple = (props) => {
                                             columns={updateHistoryColumns
 
                                             }
-                                            data={updateHistoryData}
-                                            pagination={true}
+                                            data={updateHistoryData
+
+                                            }
+                                            pagination={true
+
+                                            }
                                             paginationPerPage="10"
                                             persistTableHead={true
 
@@ -1158,10 +1198,12 @@ const SchemeMasterSimple = (props) => {
                                     :
                                     <Col xs={12} sm={12} md={12} 
                                     lg={12} xl={12} xxl={12}>
-                                        <h5 style={{ textAlign: 'center' }}>
+                                        <h5 style={{ textAlign: 'center' }
+                                    }>
                                             There is No History Available For Priority Subjects</h5>
                                     </Col>}
-                            <Col xs={12} sm={12} md={12} lg={12} xl={12} 
+                            <Col xs={12} sm={12} md={12} lg={12} 
+                            xl={12} 
                             xxl={12} className="my-3 text-end">
                                 <Button
                                     type="button" size='sm'
@@ -1175,19 +1217,21 @@ const SchemeMasterSimple = (props) => {
                                 </Button>
                             </Col> </Container>
                        
-                    </Modal.Body>
-                </Modal>
+                    </Modal.Body> </Modal>
+               
 
             </Container>
             <ConfirmationModal show={show} 
             message="Are you sure want to proceed?" cancel={() => 
                 setShow(false)}
-                confirm={() => {
+                confirm={() => 
+                    {
                     onClickDeleteData()
                 }}
             />
 
-            <Row style={
+            <Row 
+            style={
                 { marginBottom: '1em' }
                 }>
 
