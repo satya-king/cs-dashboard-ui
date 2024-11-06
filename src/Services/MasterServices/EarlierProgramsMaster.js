@@ -1,7 +1,7 @@
 import { DatePicker } from 'antd';
 import { Field, Formik } from 'formik';
 import React, { useEffect, useState } from 'react';
-import { Button, Col, Container, Form, Modal, Row } from "react-bootstrap";
+import { Button, Col, Container, Form, Modal, OverlayTrigger, Row,Tooltip } from "react-bootstrap";
 import { BsFillPlusCircleFill } from 'react-icons/bs';
 import { MdClose } from 'react-icons/md';
 import * as Yup from 'yup';
@@ -136,6 +136,7 @@ const EarlierProgramsMaster = (props) => {
         targetPop: '',
         programeName: '',
         deptId: "",
+        briefDetOfProg: "",
         isEdit: false,
     });
     const columns = [
@@ -187,6 +188,33 @@ const EarlierProgramsMaster = (props) => {
             Cell: ({ cell: { value } }) => (
                 <div style={{ textAlign: "right" }}>{(value)} </div>
             ),
+        },
+        {
+            Header: 'Brief Details of Programme',
+            accessor: 'briefDetOfProg',
+            width: 180,
+            Footer: "",
+            Cell: ({ cell: { value } }) => {
+                const words = value ? value?.split(' ') : [];
+                const shortDescription = words?.slice(0, 5).join(' ');
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+
+                return (
+                    <OverlayTrigger
+                        placement="right"
+                        width='10rem'
+                        overlay={
+                            <Tooltip id={`tooltip-${value}`}>
+                                {value}
+                            </Tooltip>
+                        }
+                    >
+                        <div className="d-flex align-items-center">
+                            {displayDescription || '-'}
+                        </div>
+                    </OverlayTrigger>
+                );
+            },
         },
         // {
         //     id: "Justification",
@@ -384,6 +412,7 @@ const EarlierProgramsMaster = (props) => {
             // targetPop: '',
             programeName: '',
             deptId: "",
+            briefDetOfProg: "",
             isEdit: false,
 
         });
@@ -421,6 +450,7 @@ const EarlierProgramsMaster = (props) => {
             // targetPop: originalRow?.targetPop,
             programeName: originalRow?.programeName,
             deptId: originalRow?.deptId,
+            briefDetOfProg: originalRow?.briefDetOfProg,
             isEdit: true,
         });
         setshowModal(true);
@@ -528,6 +558,7 @@ const EarlierProgramsMaster = (props) => {
                                     // deptRemarks: Yup.string().required(`Description is mandatory`),
                                     // conseq: Yup.string().required(`Consequence is mandatory`),
                                     status: Yup.mixed().required(`Status is mandatory`),
+                                    briefDetOfProg: Yup.string().required(`Required`),
                                     // schemeNamedReviewStatus: Yup.mixed().required(`Status is mandatory`),
                                 })}
                                 onSubmit={(values, { resetForm }) => {
@@ -813,7 +844,25 @@ const EarlierProgramsMaster = (props) => {
                                                     </small>
                                                 )}
                                             </Col>
-
+                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                                <label class="fw-bold" htmlFor="briefDetOfProg">
+                                                    Brief Details of Programme:{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.briefDetOfProg)}
+                                                </label>
+                                                <Form.Control as="textarea" rows={3}
+                                                    name="briefDetOfProg"
+                                                    value={values?.briefDetOfProg}
+                                                    className="form-control"
+                                                    // maxLength={10}
+                                                    onChange={(e) => {
+                                                        handleChange(e);
+                                                    }}
+                                                />
+                                                {touched.briefDetOfProg && errors.briefDetOfProg && (
+                                                    <small className="text-danger form-text">
+                                                        {errors.briefDetOfProg}
+                                                    </small>
+                                                )}
+                                            </Col>
                                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                                 <label class="fw-bold" htmlFor="remarks">
                                                     Remarks:{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.remarks)}
