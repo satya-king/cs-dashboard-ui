@@ -489,7 +489,7 @@ const WhitePapersMst = (props) => {
                                 className="form-control"
                                 name='filter2'
                                 onChange={e => {
-                                    sortData(e.target.value)
+                                    // sortData(e.target.value)
 
                                     setDept(e.target.value);
                                 }
