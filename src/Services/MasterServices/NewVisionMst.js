@@ -84,12 +84,14 @@ function NewVisionMst() {
     const columns = [
         {
             id: "S.No",
-            Header: () => <div style={{ textAlign: "center" }}>S.No</div>,
+            Header: () => <div style={
+                { textAlign: "center" }}>S.No</div>,
 
             Footer: "",
             accessor: (originalRow, index) => index + 1,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "center" }}>{value}</div>
+                <div style={{ textAlign: "center" }}>
+                    {value}</div>
             ),
         },
         {
@@ -99,26 +101,33 @@ function NewVisionMst() {
             Footer: "",
             accessor: (originalRow, index) => originalRow?.itemNo,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "center" }}>{value}</div>
+                <div style={{ textAlign: "center" 
+                    
+                }}>
+                    {value}</div>
             ),
         },
         {
             Header: 'Department',
             accessor: 'deptId',
-            Cell: ({ cell: { value } }) => (< div className="">
+            Cell: ({ cell: { value } }) => (< div 
+            className="">
                 <b>
-                    {departments?.filter(x => x.deptId == value)[0]?.descriptionLong || "-"}
+                    {departments?.filter(x => x.deptId == value)[0]?.descriptionLong ||
+                     "-"}
                 </b>
             </div>),
             width: '50px',
         },
         {
             id: "Item Name",
-            Header: () => <div style={{ textAlign: "center" }}>Item Name</div>,
+            Header: () => <div style={
+                { textAlign: "center" }}>Item Name</div>,
             Footer: "",
             accessor: (originalRow, index) => originalRow?.itemId,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "left" }}>{getItemNameById(value)}</div>
+                <div style={{ textAlign: "left" }}>
+                    {getItemNameById(value)}</div>
             ),
         },
 
@@ -128,7 +137,8 @@ function NewVisionMst() {
             Footer: "",
             accessor: (originalRow, index) => originalRow?.itemSlNo,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "left" }}>{getDeptNameById(value)}</div>
+                <div style={{ textAlign: "left" }}>{getDeptNameById(value)}
+                </div>
             ),
             width: '120px',
         },
@@ -136,7 +146,8 @@ function NewVisionMst() {
             Header: ' Description Status',
             accessor: 'descStatus',
             Cell: ({ cell: { value } }) => (< div className="">
-                {value == true ? "Yes" : "No"}
+                {value == true ? "Yes" :
+                 "No"}
             </div>),
         },
         {
@@ -146,61 +157,71 @@ function NewVisionMst() {
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
                 const shortDescription = words?.slice(0, 2).join(' ');
-                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+                const displayDescription = words?.length > 3 ? 
+                `${shortDescription}...` :
+                 shortDescription;
 
                 return (
                     <OverlayTrigger
                         placement="left"
                         width='10rem'
                         overlay={
-                            <Tooltip id={`tooltip-${value}`}>
+                            <Tooltip
+                             id={`tooltip-${value}`}>
                                 {value}
                             </Tooltip>
                         }
                     >
                         <div className="d-flex align-items-center">
-                            {displayDescription || '-'}
+                            {displayDescription ||
+                             '-'}
                         </div>
                     </OverlayTrigger>
-                );
-            },
+                );},
+            
         },
 
         {
             id: "Action",
-            Header: () => <div style={{ textAlign: "center" }}>Action</div>,
+            Header: () => <div style={
+                { textAlign: "center" }}>Action</div>,
 
             accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }}>
+                <div style={{ textAlign: "center" }
+                }>
                     <EDIT_ICON
                         size="20"
                         className="text-primary"
                         onClick={() => {
                             onClickEditData(originalRow);
-                        }}
+                        }
+                    }
                     />
                     {/* <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON size="20" className="text-danger" /></>} confirm={() => {
                         onClickDeleteData(originalRow?.csTxnId,originalRow)
                     }} />  */}
                 </div>
-            ),
-            button: true,
+            ), button: true,
+           
         },
         {
             id: "View",
-            Header: () => <div style={{ textAlign: "center" }}>View</div>,
+            Header: () => <div style={{ textAlign: "center" }
+        }>View</div>,
 
             accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }}>
+                <div style={{ textAlign: "center" }
+                }>
                     <VIEW_ICON
                         size="20"
+
                         className="text-primary"
                         onClick={() => {
                             getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
-                            setUpdateHistoryModal(true);
-                        }}
-                    />
-                </div>
+                            setUpdateHistoryModal(true); }}
+                       
+                    /> </div>
+               
             ),
             button: true,
         }
@@ -209,26 +230,32 @@ function NewVisionMst() {
     const updateHistoryColumns = [
         {
             id: "S.No",
-            Header: () => <div style={{ textAlign: "center" }}>S.No</div>,
+            Header: () => <div 
+            style={{ textAlign: "center" }}>S.No</div>,
 
             Footer: "",
             accessor: (originalRow, index) => index + 1,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "center" }}>{value}</div>
+                <div style={{ textAlign: "center" }}>
+                    {value}</div>
             ),
         },
         {
             Header: 'Updated On',
             accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) || "-",
-            Cell: ({ cell: { value } }) => (< div className="text-center">{value}</div>),
+            Cell: ({ cell: { value } }) => (< div 
+                className="text-center">{value}</div>),
         },
         {
             id: "Item Name",
-            Header: () => <div style={{ textAlign: "center" }}>Item Name</div>,
+            Header: () => <div style={{ textAlign: "center" }}>Item Name
+            </div>,
             Footer: "",
             accessor: (originalRow, index) => originalRow?.itemId,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "left" }}>{getItemNameById(value)}</div>
+                <div style={{ textAlign: "left" }}>{
+                    getItemNameById(value)}
+                    </div>
             ),
         },
 
@@ -238,7 +265,8 @@ function NewVisionMst() {
             Footer: "",
             accessor: (originalRow, index) => originalRow?.itemSlNo,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "left" }}>{getDeptNameById(value)}</div>
+                <div style={{ textAlign: "left" }}>{getDeptNameById(value)
+                }</div>
             ),
             width: '120px',
         },
@@ -246,33 +274,37 @@ function NewVisionMst() {
             Header: ' Description Status',
             accessor: 'descStatus',
             Cell: ({ cell: { value } }) => (< div className="">
-                {value == true ? "Yes" : "No"}
+                {value == true ? 
+                "Yes" : "No"}
             </div>),
-        },
-        {
+        }, {
+       
             Header: 'Remarks',
             accessor: 'annexRemarks',
             width: 180,
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
                 const shortDescription = words?.slice(0, 2).join(' ');
+
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
 
                 return (
                     <OverlayTrigger
-                        placement="left"
-                        width='10rem'
+                        placement="left"   width='10rem'
+                      
                         overlay={
-                            <Tooltip id={`tooltip-${value}`}>
+                            <Tooltip id={`tooltip-${value}`}
+                            >
                                 {value}
                             </Tooltip>
                         }
                     >
-                        <div className="d-flex align-items-center">
+                        <div 
+                        className="d-flex align-items-center">
                             {displayDescription || '-'}
                         </div>
-                    </OverlayTrigger>
-                );
+                    </OverlayTrigger>  );
+              
             },
         },
 
@@ -323,49 +355,62 @@ function NewVisionMst() {
     };
     const getVisionMaxIdId = () => {
         masterService.getVisionMaxIdMst().then((res) => {
+
             setVisionMaxId(res?.data);
-        });
-    };
+        }
+    ); };
+   
     const getDeptListMaster = () => {
-        if (deptCode == 0) {
+        if (deptCode == 0)
+             {
             masterService.getDeptListMaster().then(res => {
                 setDepartments(res.data)
             })
-        } else {
+        } else
+         {
             masterService.getDeptListMasterByCode(deptCode).then(res => {
                 setDepartments(res.data)
-            })
+            }
+        )
 
         }
     }
     const getFilters = (data) => {
         let departmentFilters = [];
-        data.map(x => {
+        data.map(x =>
+             {
             if (!departmentFilters.includes(x?.deptId))
+
                 departmentFilters.push(x?.deptId)
         })
         setDeptFilters(departmentFilters)
     }
 
     const sortData = (dept) => {
-        if (dept == 'all') {
+        if (dept == 'all')
+             {
             setFilteredData(visionDataALL)
-        } else {
+        } 
+        else 
+        {
             setFilteredData(visionDataALL?.filter(x => x.deptId == dept))
         }
     }
 
     const sortDataLoaded = (dept, data) => {
-        if (dept == 'all') {
+        if (dept == 'all')
+             {
             setFilteredData(data)
-        } else {
+        } else 
+        {
             setFilteredData(data?.filter(x => x.deptId == dept))
         }
     }
 
 
     const onAddClick = (originalRow) => {
-        setInitialValues({
+        setInitialValues(
+            {
             ...initialValues,
             csTxnId: visionMaxId,
             itemId: "",
@@ -375,7 +420,8 @@ function NewVisionMst() {
             itemSlNo: "",
             isEdit: false,
 
-        });
+        }
+    );
         setshowModal(true);
     };
     const onClickEditData = (originalRow) => {
@@ -757,27 +803,31 @@ function NewVisionMst() {
 
 
                                         </div>
-                                        <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className="m-3">
+                                        <Col xs={12} sm={12} md={3} lg={3} 
+                                        xl={3} xxl={3} className="m-3">
                                             <Button type="submit">
-                                                {values?.isEdit ? "Update " : "Save "}
-                                            </Button>
-                                            &nbsp; &nbsp; &nbsp;
+                                                {values?.isEdit ? "Update " : "Save "} </Button>
+                                           
+                                            &nbsp; &nbsp; 
+                                            &nbsp;
                                             <Button
                                                 type="button"
+
                                                 variant="warning"
                                                 onClick={() => {
                                                     setshowModal(false);
-                                                }}
+                                                }
+                                            }
                                             >
                                                 Cancel
-                                            </Button>
-                                        </Col>
+                                            </Button> </Col>
+                                       
 
                                     </form>
-                                )}
-                            </Formik>
-                        </Container>
-                    </Modal.Body>
+                                )} </Formik>
+                           
+                        </Container></Modal.Body>
+                    
                 </Modal>
 
 
@@ -786,18 +836,19 @@ function NewVisionMst() {
                     size="xl"
                     aria-labelledby="contained-modal-title-vcenter"
                     centered
-                    show={showEditModal}
-                >
+                    show={showEditModal} >
+               
                     <Modal.Header>
                         <Modal.Title>
-                            Enter the Status
-                        </Modal.Title>
+                            Enter the Status </Modal.Title>
+                       
                     </Modal.Header>
                     <Modal.Body>
-                        <Container className='outer-page-content-container-big-large-withoutstyle'>
+                        <Container 
+                        className='outer-page-content-container-big-large-withoutstyle'>
                             <Formik
-                                initialValues={initialValues}
-                                enableReinitialize={true}
+                                initialValues={initialValues} enableReinitialize={true}
+                                
                                 validationSchema={Yup.object().shape({
                                     itemId: Yup.string().nullable().required("Required"),
                                     itemSlNo: Yup.string().nullable().required("Required"),
@@ -821,14 +872,16 @@ function NewVisionMst() {
                                         <Row className="mb-3">
 
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label htmlFor="deptCodeCode">Department: <span className="text-danger">*</span></label>
+                                                <label htmlFor="deptCodeCode">Department:
+                                                     <span className="text-danger">*</span></label>
                                                 <Field name="deptId">
                                                     {({ field, form }) => (
                                                         <Form.Select
                                                             {...field}
                                                             onChange={(e) => {
                                                                 handleChange(e)
-                                                            }}
+                                                            }
+                                                        }
                                                             disabled
                                                         >
                                                             <option value="">Select</option>
@@ -838,40 +891,51 @@ function NewVisionMst() {
                                                         </Form.Select>
                                                     )}
                                                 </Field>
-                                                {touched.deptId && errors.deptId && <small className="text-danger form-text">{errors.deptId}</small>}
+                                                {touched.deptId && errors.deptId && 
+                                                <small className="text-danger form-text">{errors.deptId}</small>}
 
                                             </Col>
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label htmlFor="itemId">Type Of Item: <span className="text-danger">*</span></label>
+                                            <Col xs={12} sm={12} md={4} lg={4} 
+                                            xl={4} xxl={4}>
+                                                <label htmlFor="itemId">Type Of Item: <span 
+                                                className="text-danger">*</span></label>
                                                 <Field name="itemId">
                                                     {({ field, form }) => (
                                                         <Form.Select
                                                             {...field}
                                                             onChange={(e) => {
-                                                                setFieldValue("itemId", e.target.value)
+                                                                setFieldValue("itemId", 
+                                                                    e.target.value)
                                                             }}
                                                             value={values.itemId}
                                                         >
-                                                            <option value="">--Select--</option>
+                                                            <option value="">--Select--
+
+                                                            </option>
                                                             {/* <option value="1A">Vision document</option>
                                                             <option value="1B">GSDP Sensitization</option> */}
                                                             {itemNameDropDownForNames?.map((option, i) => (
-                                                                <option key={i} value={option?.itemId}> {option?.itemName}</option>
+                                                                <option key={i} value={option?.itemId}> 
+                                                                {option?.itemName}</option>
                                                             ))}
                                                         </Form.Select>
                                                     )}
 
                                                 </Field>
-                                                {touched.itemId && errors.itemId && <small className="text-danger form-text">{errors.itemId}</small>}
+                                                {touched.itemId && errors.itemId && <small
+                                                 className="text-danger form-text">{errors.itemId}</small>}
 
                                             </Col>
 
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label htmlFor="itemSlNo">Item Description: <span className="text-danger">*</span></label>
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} 
+                                            xxl={4}>
+                                                <label htmlFor="itemSlNo">Item Description: <span className="text-danger">*
+                                                    </span></label>
                                                 <Field name="itemSlNo">
                                                     {({ field, form }) => (
                                                         <Form.Select
                                                             {...field}
+
                                                             onChange={(e) => {
 
                                                                 handleChange(e)
@@ -880,19 +944,23 @@ function NewVisionMst() {
                                                         >
                                                             <option value="">Select</option>
                                                             {itemSlNoDesc?.filter(x => x.itemId == values.itemId).map((option, i) => (
-                                                                <option key={i} value={option?.itemSlNo}>{option?.itemNo} - {option?.itemDesc}</option>
+                                                                <option key={i} value={option?.itemSlNo}>{option?.itemNo} - {option?.itemDesc}
+                                                                </option>
                                                             ))}
                                                         </Form.Select>
                                                     )}
                                                 </Field>
-                                                {touched.itemSlNo && errors.itemSlNo && <small className="text-danger form-text">{errors.itemSlNo}</small>}
+                                                {touched.itemSlNo && errors.itemSlNo && 
+                                                <small className="text-danger form-text">{errors.itemSlNo}</small>}
 
                                             </Col>
                                         </Row>
 
                                         <Row>
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label class="fw-bold" htmlFor='descStatus'>Description Status :<span className="text-danger">*</span></label>
+                                            <Col xs={12} sm={12} md={4} lg={4} 
+                                            xl={4} xxl={4}>
+                                                <label class="fw-bold" htmlFor='descStatus'>
+                                                    Description Status :<span className="text-danger">*</span></label>
                                                 <Field name="descStatus">
                                                     {({ field, form }) => (
                                                         <Form.Select
@@ -901,7 +969,9 @@ function NewVisionMst() {
                                                                 setFieldValue("descStatus", e.target.value)
                                                             }}
                                                         >
-                                                            <option value="">--Select--</option>
+                                                            <option value="">--Select--
+
+                                                            </option>
                                                             <option value="true">Yes</option>
                                                             <option value="false">No</option>
 
@@ -909,7 +979,9 @@ function NewVisionMst() {
                                                         </Form.Select>
                                                     )}
                                                 </Field>
-                                                {touched.descStatus && errors.descStatus && <small className="text-danger form-text">{errors.descStatus}</small>}
+                                                {touched.descStatus && 
+                                                errors.descStatus && <small className="text-danger form-text">{errors.descStatus}
+                                                </small>}
                                             </Col>
 
                                             {/* {
@@ -937,27 +1009,30 @@ function NewVisionMst() {
                                             {/* } */}
 
                                         </Row>
-                                        <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className="m-3">
+                                        <Col xs={12} sm={12} md={3} lg={3} 
+                                        xl={3} xxl={3} className="m-3">
                                             <Button type="submit">
-                                                {values?.isEdit ? "Update " : "Save "}
-                                            </Button>
-                                            &nbsp; &nbsp; &nbsp;
+                                                {values?.isEdit ? "Update " : "Save "
+                                                }
+                                            </Button> &nbsp; &nbsp; &nbsp;
+                                           
                                             <Button
                                                 type="button"
                                                 variant="warning"
                                                 onClick={() => {
                                                     setShowEditModal(false);
-                                                }}
+                                                }
+                                            }
                                             >
                                                 Cancel
-                                            </Button>
-                                        </Col>
+                                            </Button>  </Col>
+                                      
 
                                     </form>
                                 )}
-                            </Formik>
-                        </Container>
-                    </Modal.Body>
+                            </Formik>  </Container> </Modal.Body>
+                      
+                   
                 </Modal>
 
 
@@ -965,32 +1040,40 @@ function NewVisionMst() {
                     size="xl"
                     aria-labelledby="contained-modal-title-vcenter"
                     centered
+
                     show={updateHistoryModal}
                 >
 
                     <Modal.Header>
-                        <Col xs={12} sm={12} md={11} lg={11} xl={11} xxl={11}>
+                        <Col xs={12} sm={12} 
+                        md={11} lg={11} xl={11} xxl={11}>
                             <Modal.Title>
                                 Change History
                             </Modal.Title>
                         </Col>
-                        <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} className='text-end'>
+                        <Col xs={12} sm={12} md={1} lg={1} 
+                        xl={1} xxl={1} 
+                        className='text-end'>
                             <Button
                                 type="button"
                                 variant="secondary"
+
                                 onClick={() => {
                                     setUpdateHistoryModal(false);
-                                }}
-                            >
+                                }}  >
+                          
                                 <MdClose />
-                            </Button>
-                        </Col>
+                            </Button> </Col>
+                       
                     </Modal.Header>
                     <Modal.Body>
-                        <Container className='outer-page-content-container-big-large-withoutstyle'>
+                        <Container
+                         className='outer-page-content-container-big-large-withoutstyle'>
                             {
                                 updateHistoryData?.length > 0 ?
-                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                    <Col xs={12} sm={12} 
+                                    md={12} lg={12} xl={12} xxl={12}
+                                    >
                                         <REGTable
                                             columns={updateHistoryColumns}
                                             data={updateHistoryData}
@@ -1000,8 +1083,11 @@ function NewVisionMst() {
                                         />
                                     </Col>
                                     :
-                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                        <h5 style={{ textAlign: 'center' }}>There is No History Available For Vision Documents</h5>
+                                    <Col xs={12} sm={12} md={12} lg={12} 
+                                    xl={12} xxl={12}
+                                    >
+                                        <h5 style={{ textAlign: 'center' }
+                                    }>There is No History Available For Vision Documents</h5>
                                     </Col>}
                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="my-3 text-end">
                                 <Button
