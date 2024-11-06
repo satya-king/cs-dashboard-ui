@@ -10,6 +10,7 @@ import { Field, Formik } from 'formik';
 import * as Yup from 'yup';
 import ConfirmationModal from '../CommonServices/ConfirmationDialog';
 import { MdClose } from 'react-icons/md';
+import { FiFilter } from 'react-icons/fi';
 
 function ItemFivePostsVisitsOfHcm() {
     const [filters, setFilters] = useState([]);
@@ -17,7 +18,9 @@ function ItemFivePostsVisitsOfHcm() {
 
     const [departments, setDepartments] = useState([]);
     const [dept, setDept] = useState('all');
+    const [statusVar, setStatusVar] = useState('all');
     const [deptFilters, setDeptFilters] = useState([]);
+    const [stateFilters, setstateFilters] = useState([]);
     const [filteredData, setFilteredData] = useState([]);
 
     const [itemFiveData, setItemFiveData] = useState([]);
@@ -34,14 +37,15 @@ function ItemFivePostsVisitsOfHcm() {
         masterService.getUpdatedHistoryDetails(csTxnId, 5).then(res => {
             setUpdateHistoryData(res?.data)
             setModalHeading(heading)
-        }) }
-   
+        })
+    }
+
 
     const updateHistoryColumns = [
         {
             id: "S.No",
-            Header: () => <div 
-            style={{ textAlign: "center" }}>S.No</div>,
+            Header: () => <div
+                style={{ textAlign: "center" }}>S.No</div>,
 
             Footer: "",
             accessor: (originalRow, index) => index + 1,
@@ -54,9 +58,9 @@ function ItemFivePostsVisitsOfHcm() {
             Header: 'Updated On',
             accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) || "-",
             Cell: ({ cell: { value } }) => (
-            < div className="text-center">{value}</div>),
-        },  {
-      
+                < div className="text-center">{value}</div>),
+        }, {
+
             Header: 'Status of the Action Taken',
             accessor: 'actionTaken',
             width: 180,
@@ -72,19 +76,20 @@ function ItemFivePostsVisitsOfHcm() {
                         placement="right"
                         width='10rem'
                         overlay={
-                            <Tooltip 
-                            id={`tooltip-${value}`}>
-                                {value} </Tooltip> }
-                           
-                       
+                            <Tooltip
+                                id={`tooltip-${value}`}>
+                                {value} </Tooltip>}
+
+
                     >
-                        <div 
-                        className="d-flex align-items-center">
+                        <div
+                            className="d-flex align-items-center">
                             {displayDescription || '-'}
                         </div>
                     </OverlayTrigger>
-                );  },
-          
+                );
+            },
+
         },
         {
             Header: 'Remarks',
@@ -103,30 +108,32 @@ function ItemFivePostsVisitsOfHcm() {
                         overlay={
                             <Tooltip id={`tooltip-${value}`}
                             > {value}
-                               
+
                             </Tooltip>
                         }
                     >
-                        <div 
-                        className="d-flex align-items-center">
+                        <div
+                            className="d-flex align-items-center">
                             {displayDescription || '-'}
                         </div>  </OverlayTrigger>
-                  
+
                 );
-            },  },
-      
+            },
+        },
+
         {
             Header: 'Whether Action is Completed',
             accessor: 'status',
             Cell: ({ cell: { value } }) => (
-            < div className="">
-                <b>
-                    {value == 0 ? "Not Started" : 
-                    value == 1 ? "Work in progress" : value == 9 ? "Completed" : value}
-                </b>
-            </div>),  },
-      
-      
+                < div className="">
+                    <b>
+                        {value == 0 ? "Not Started" :
+                            value == 1 ? "Work in progress" : value == 9 ? "Completed" : value}
+                    </b>
+                </div>),
+        },
+
+
     ];
 
     const deptCode = localStorage.getItem("deptCode")
@@ -146,7 +153,7 @@ function ItemFivePostsVisitsOfHcm() {
             accessor: 'itemId'
         },
 
-      
+
         {
             id: "Actionable Item",
             Header: () => <div style={{ textAlign: "center" }}>Actionable Item</div>,
@@ -170,18 +177,19 @@ function ItemFivePostsVisitsOfHcm() {
 
         {
             id: "GOI Dept",
-            Header: () => <div style={{ 
-                textAlign: "center" }}>GOI Dept</div>,
+            Header: () => <div style={{
+                textAlign: "center"
+            }}>GOI Dept</div>,
 
             Footer: "",
             accessor: (originalRow, index) => (originalRow?.goiDept),
             Cell: ({ cell: { value } }) => (
                 <div style={{ textAlign: "left" }}>
                     {value}
-                    </div> ),
-           
+                </div>),
+
         },
-  
+
         {
             Header: 'Status Note',
             accessor: 'statusNote',
@@ -198,20 +206,21 @@ function ItemFivePostsVisitsOfHcm() {
 
                         width='10rem'
                         overlay={
-                            <Tooltip 
-                            id={`tooltip-${value}`
-                            }>
+                            <Tooltip
+                                id={`tooltip-${value}`
+                                }>
                                 {value} </Tooltip>
-                           
+
                         }
                     >
                         <div
-                         className="d-flex align-items-center">
+                            className="d-flex align-items-center">
                             {displayDescription || '-'}  </div>
-                      
+
                     </OverlayTrigger>
-                ); },
-           
+                );
+            },
+
 
         },
         {
@@ -222,8 +231,8 @@ function ItemFivePostsVisitsOfHcm() {
                 const words = value ? value?.split(' ') : [];
                 const shortDescription = words?.slice(0, 2).join(' ');
 
-                const displayDescription = words?.length > 3 ? `${shortDescription}...` : 
-                shortDescription;
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` :
+                    shortDescription;
 
                 return (
                     <OverlayTrigger
@@ -233,26 +242,27 @@ function ItemFivePostsVisitsOfHcm() {
                         overlay={
                             <Tooltip id={`tooltip-${value}`}>
                                 {value}
-                            </Tooltip> }
-                       
+                            </Tooltip>}
+
                     >
                         <div className="d-flex align-items-center">
                             {displayDescription ||
-                             '-'}
+                                '-'}
                         </div>
                     </OverlayTrigger>
-                ); },
-           
+                );
+            },
+
 
         },
         {
             Header: 'Status',
             accessor: 'status',
             Cell: ({ cell: { value } }) => (
-            < div className="">
-                {value == 0 ? "Not Started" : value == 1 ?
-                 "Work in progress" : value == 9 ? "Completed" : value}
-            </div>),
+                < div className="">
+                    {value == 0 ? "Not Started" : value == 1 ?
+                        "Work in progress" : value == 9 ? "Completed" : value}
+                </div>),
         },
 
         {
@@ -269,9 +279,9 @@ function ItemFivePostsVisitsOfHcm() {
                         onClick={() => {
                             onClickEditData(originalRow);
                         }
-                    }
+                        }
                     />
-                  
+
                 </div>
             ),
             button: true,
@@ -289,10 +299,10 @@ function ItemFivePostsVisitsOfHcm() {
                         className="text-primary"
                         onClick={() => {
                             getUpdatedHistoryDetails(originalRow?.csTxnId,
-                                 originalRow?.actionableItem)
+                                originalRow?.actionableItem)
                             setUpdateHistoryModal(true);
-                        }}   />
-                 
+                        }} />
+
                 </div>
             ),
             button: true,
@@ -300,16 +310,16 @@ function ItemFivePostsVisitsOfHcm() {
     ];
     const [initialValues, setInitialValues] = useState(
         {
-        csTxnId: itemFiveMaxId,
-        deptId: '',
-        dateLtrRef: '',
-        status: '',
-        statusNotes: '',
-        actionableItem: '',
-        Remarks: '',
-        isEdit: false,
+            csTxnId: itemFiveMaxId,
+            deptId: '',
+            dateLtrRef: '',
+            status: '',
+            statusNotes: '',
+            actionableItem: '',
+            Remarks: '',
+            isEdit: false,
 
-    })
+        })
 
     const getSchemeItems = () => {
         masterService.getPdfSchemeItems().then(res => {
@@ -318,15 +328,12 @@ function ItemFivePostsVisitsOfHcm() {
         })
     }
     const getDeptListMaster = () => {
-        if (deptCode == 0)
-             {
-            masterService.getDeptListMaster().then(res => 
-                {
+        if (deptCode == 0) {
+            masterService.getDeptListMaster().then(res => {
                 setDepartments(res.data)
             }
-        )
-        } else
-         {
+            )
+        } else {
             masterService.getDeptListMasterByCode(deptCode).then(res => {
                 setDepartments(res.data)
             })
@@ -335,7 +342,8 @@ function ItemFivePostsVisitsOfHcm() {
             //     setFilteredData(res?.data)
             //     getFilters(res?.data)
             // });
-        }    }
+        }
+    }
 
     const getFilters = (data) => {
         let departmentFilters = [];
@@ -343,30 +351,45 @@ function ItemFivePostsVisitsOfHcm() {
             if (!departmentFilters.includes(x?.deptId))
                 departmentFilters.push(x?.deptId)
         }
-    )
-      
-        setDeptFilters(departmentFilters) }
-   
+        )
 
-    const sortData = (dept) => {
-        if (dept == 'all') 
-            {
+        setDeptFilters(departmentFilters)
+        let statusFilters = [];
+        data.map(x => {
+            if (!statusFilters.includes(x?.status))
+                statusFilters.push(x?.status)
+        }
+        )
+        setstateFilters(statusFilters)
+    }
+
+
+
+
+
+    const sortData = (dept, stak) => {
+        if (dept == 'all' && stak == 'all') {
             setFilteredData(itemFiveData)
-        } else 
-        {
+        }
+        else if (dept == 'all') {
+            setFilteredData(itemFiveData?.filter(x => x.status == stak))
+        }
+        else if (stak == 'all') {
             setFilteredData(itemFiveData?.filter(x => x.deptId == dept))
-        } }
+        } else {
+            setFilteredData(itemFiveData?.filter(x => x.deptId == dept).filter(x => x.status == stak))
+        }
+    }
 
-   
+
     const sortDataLoaded = (dept, data) => {
-        if (dept == 'all') 
-            {
+        if (dept == 'all') {
             setFilteredData(data)
-        } else 
-        {
+        } else {
             setFilteredData(data?.filter(x => x.deptId == dept))
-        } }
-   
+        }
+    }
+
 
 
     const getItemFiveData = () => {
@@ -378,14 +401,16 @@ function ItemFivePostsVisitsOfHcm() {
                 sortDataLoaded(dept, res?.data)
             else
                 sortDataLoaded(deptCode, res?.data)
-        });};
-    
+        });
+    };
+
     const getItemFiveMaxIdId = () => {
         masterService.getItemFiveMaxIdMst().then((res) => {
             setItemFiveMaxId(res?.data);
         }
-    ); };
-   
+        );
+    };
+
     const onAddClick = (originalRow) => {
         getItemFiveMaxIdId()
         setInitialValues({
@@ -478,32 +503,14 @@ function ItemFivePostsVisitsOfHcm() {
             <Container className="outer-page-content-container-big-large ">
                 <StickyRowTopStrip />
                 <Row className="mb-3">
-                    {/* <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
-                    
-                        <label class="fw-bold" htmlFor="filter"> Item: </label>
-                        <select
-                            className="form-control"
-                            name='filter'
-                            onChange={e => {
-                                // sortData(e.target.value, dept)
-                                setTask(e.target.value);
-                            }}
-                        >
-                            <option value='all'>ALL</option>
-                            {
-                                filters.map(x => <>
-                                    <option value={x?.itemName}>{x?.itemName + ' - ' + x?.itemDescription}</option>
-                                </>)
-                            }
-                        </select>
-                    </Col> */}
-                    <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
+
+                    <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} >
                         <label class="fw-bold" htmlFor="filter2"> Department: </label>
                         <select
                             className="form-control"
                             name='filter2'
                             onChange={e => {
-                                sortData(e.target.value)
+                                sortData(e.target.value, statusVar)
                                 setDept(e.target.value);
                             }}
                             disabled={departments.length == 1}
@@ -524,9 +531,53 @@ function ItemFivePostsVisitsOfHcm() {
                             }
                         </select>
                     </Col>
+                    {/* <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
+                        <label class="fw-bold" htmlFor="filter2"> Status: </label>
+                        <select
+                            className="form-control"
+                            name='filter3'
+                            onChange={e => {
+                                sortData(dept, e.target.value)
+                                setStatusVar(e.target.value)
+                                console.log('change data', e.target.value);
+
+                            }}
+
+                        >
+                            <option value='all'>ALL</option>
+                            {
+                                itemFiveData.filter(x => stateFilters.includes(x?.status)).map(x => <>
+                                    <option value={x?.status}>{ x?.status == 0 ? "Not Started" : x?.status == 1 ?
+                                        "Work in progress" : x?.status == 9 ? "Completed" :"-"}</option>
+
+                                </>)
+                            }
+                        </select>
+                    </Col> */}
                     <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} style={{ textAlign: 'left', marginTop: '1.5em' }} >
 
                     </Col>
+                    <Col xs={12} sm={12} md={12} lg={3} xl={3} xxl={3} className="d-flex justify-content-end align-items-center">
+                        <label className='mt-2'>
+                            <b> <FiFilter size={18} />&nbsp;&nbsp;Status: </b>
+                        </label>
+                        <div className='mx-2'>
+                            <select className={"form-control"}
+                                onChange={
+                                    (e) => {
+                                        sortData(dept, e.target.value)
+                                        setStatusVar(e.target.value)
+                                    }
+                                }>
+                                <option value="">--Select--</option>
+                                <option value="all">All</option>
+                                <option value="0">Not Started</option>
+                                <option value="1">Work in progress</option>
+                                <option value="9">Completed</option>
+                            </select >
+                        </div>
+                    </Col>
+
                     {
                         deptCode == 0 &&
                         <Col xs={12} sm={12} md={4} lg={3} xl={3} xxl={3} className='mt-4 d-flex justify-content-end'>
@@ -539,29 +590,29 @@ function ItemFivePostsVisitsOfHcm() {
                 </Row>
 
                 <Row className="mt-2 ">
-                    <Col xs={12} sm={12} md={12} lg={12} xl={12} 
-                    xxl={12} className='daitable'>
+                    <Col xs={12} sm={12} md={12} lg={12} xl={12}
+                        xxl={12} className='daitable'>
                         {
                             (filteredData.length == 0) ? <>
                                 <Row>
-                                    <Col xs={12} sm={12} 
-                                    md={12} lg={12} xl={12} xxl={12}>
+                                    <Col xs={12} sm={12}
+                                        md={12} lg={12} xl={12} xxl={12}>
                                         <h1 className='text-danger p-5' style={{ textAlign: "center" }
-                                    }>No Data Found</h1>
+                                        }>No Data Found</h1>
                                     </Col>
                                 </Row>
-                            </> :<>
-                                
-                                    <REGTable
-                                        columns={columns}
-                                        data={filteredData}
-                                    />
-                                </>
+                            </> : <>
+
+                                <REGTable
+                                    columns={columns}
+                                    data={filteredData}
+                                />
+                            </>
                         }
                     </Col> </Row>
-               
-                <Modal  size="xl"
-                   
+
+                <Modal size="xl"
+
                     aria-labelledby="contained-modal-title-vcenter"
                     centered
                     show={showModal}
@@ -569,9 +620,9 @@ function ItemFivePostsVisitsOfHcm() {
                     <Modal.Header>
                         <Modal.Title>
                             {initialValues?.isEdit === true ?
-                             "Edit Program " : "Add Program "}
+                                "Edit Program " : "Add Program "}
                         </Modal.Title> </Modal.Header>
-                   
+
                     <Modal.Body>
                         <Container className='outer-page-content-container-big-large-withoutstyle'>
                             <Formik
@@ -579,66 +630,66 @@ function ItemFivePostsVisitsOfHcm() {
                                 enableReinitialize={true}
                                 validationSchema={Yup.object().shape(
                                     {
-                                    //csTxnId: Yup.mixed().required(`ID is mandatory`),
-                                    //programeName: Yup.string().required(`Programe Name is mandatory`),
-                                    //deptId: Yup.mixed().required(`Department is mandatory`),
-                                    //subItemId: Yup.mixed().required(`Sub-Item is mandatory`),
-                                    // deptRemarks: Yup.string().required(`Description is mandatory`),
-                                    // conseq: Yup.string().required(`Consequence is mandatory`),
-                                    //status: Yup.mixed().required(`Status is mandatory`),
-                                    // schemeNamedReviewStatus: Yup.mixed().required(`Status is mandatory`),
-                                })
-                            }
+                                        //csTxnId: Yup.mixed().required(`ID is mandatory`),
+                                        //programeName: Yup.string().required(`Programe Name is mandatory`),
+                                        //deptId: Yup.mixed().required(`Department is mandatory`),
+                                        //subItemId: Yup.mixed().required(`Sub-Item is mandatory`),
+                                        // deptRemarks: Yup.string().required(`Description is mandatory`),
+                                        // conseq: Yup.string().required(`Consequence is mandatory`),
+                                        //status: Yup.mixed().required(`Status is mandatory`),
+                                        // schemeNamedReviewStatus: Yup.mixed().required(`Status is mandatory`),
+                                    })
+                                }
                                 onSubmit={(values, { resetForm }) => {
                                     onClickSaveData(values)
                                 }
-                            }
+                                }
                             >
                                 {(
                                     {
-                                    errors,
-                                    handleSubmit,
-                                    values,
-                                    setFieldValue,
-                                    touched,
-                                   
-                                    handleChange,
-                                    setValues,
-                                }) => (
+                                        errors,
+                                        handleSubmit,
+                                        values,
+                                        setFieldValue,
+                                        touched,
+
+                                        handleChange,
+                                        setValues,
+                                    }) => (
                                     <form noValidate onSubmit={handleSubmit}>
                                         <Row className="m-3">
                                             <Col xs={12} sm={12} md={4}
-                                             lg={4} xl={4} xxl={4}>
-                                                <label class="fw-bold" 
-                                                htmlFor="csTxnId">
-                                                    CSTXnID:<span 
-                                                    className="text-danger">*</span>
+                                                lg={4} xl={4} xxl={4}>
+                                                <label class="fw-bold"
+                                                    htmlFor="csTxnId">
+                                                    CSTXnID:<span
+                                                        className="text-danger">*</span>
                                                 </label>
                                                 <Field
                                                     type="text"
                                                     name="csTxnId"
                                                     value={values?.csTxnId}
                                                     className="form-control"
-                                                    
+
                                                     onChange={(e) => {
                                                         setFieldValue("csTxnId",
-                                                             e.target.value)
+                                                            e.target.value)
                                                     }
-                                                }
+                                                    }
                                                     disabled
                                                 />
                                                 {touched.csTxnId && errors.csTxnId && (
-                                                    <small 
-                                                    className="text-danger form-text">
+                                                    <small
+                                                        className="text-danger form-text">
                                                         {errors.csTxnId}
                                                     </small>
                                                 )}
                                             </Col>
                                             <Col xs={12} sm={12}
-                                             md={4} lg={4} xl={4} xxl={4}>
+                                                md={4} lg={4} xl={4} xxl={4}>
                                                 <label htmlFor="deptCodeCode">Department:
-                                                     <span className="text-danger">*</span>
-                                                     </label>
+                                                    <span className="text-danger">*</span>
+                                                </label>
                                                 <Field name="deptId">
                                                     {({ field, form }) => (
                                                         <Form.Select
@@ -647,25 +698,25 @@ function ItemFivePostsVisitsOfHcm() {
 
                                                                 handleChange(e)
                                                             }
-                                                        }
+                                                            }
                                                         >
                                                             <option value="">Select</option>
                                                             {departments?.map((option, i) => (
                                                                 <option key={i} value={option?.deptId}>
                                                                     {option?.deptId} - {option?.descriptionLong}
-                                                                    </option>
+                                                                </option>
                                                             ))}
                                                         </Form.Select>
                                                     )}
                                                 </Field>
-                                                {touched.deptId && errors.deptId && 
-                                                <small className="text-danger form-text">{errors.deptId}</small>}
+                                                {touched.deptId && errors.deptId &&
+                                                    <small className="text-danger form-text">{errors.deptId}</small>}
 
                                             </Col>
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4}
-                                             xxl={4}>
-                                                <label class="fw-bold" 
-                                                htmlFor="dateLtrRef">
+                                                xxl={4}>
+                                                <label class="fw-bold"
+                                                    htmlFor="dateLtrRef">
                                                     Date Letter Reference:{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.remarks)
                                                     }
                                                 </label>
@@ -678,8 +729,8 @@ function ItemFivePostsVisitsOfHcm() {
                                                     // maxLength={10}
                                                     onChange={(e) => {
                                                         handleChange(e);
-                                                    }}/>
-                                                
+                                                    }} />
+
                                                 {touched.dateLtrRef && errors.dateLtrRef && (
                                                     <small className="text-danger form-text">
                                                         {errors.dateLtrRef}
@@ -688,8 +739,8 @@ function ItemFivePostsVisitsOfHcm() {
                                                 }
                                             </Col>
 
-                                            <Col xs={12} sm={12} md={4} lg={4} 
-                                            xl={4} xxl={4}>
+                                            <Col xs={12} sm={12} md={4} lg={4}
+                                                xl={4} xxl={4}>
                                                 <label class="fw-bold" htmlFor='actionReviewstatus'>Whether Action is Completed :
                                                     <span className="text-danger">*</span></label>
                                                 <Field name="status">
@@ -710,17 +761,17 @@ function ItemFivePostsVisitsOfHcm() {
                                                         </Form.Select>
                                                     )}
                                                 </Field>
-                                                {touched.actionReviewstatus && errors.actionReviewstatus && 
-                                                <small className="text-danger form-text">{errors.actionReviewstatus}</small>}
+                                                {touched.actionReviewstatus && errors.actionReviewstatus &&
+                                                    <small className="text-danger form-text">{errors.actionReviewstatus}</small>}
                                             </Col>
-                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} 
-                                            xxl={12}>
-                                                <label class="fw-bold" 
-                                                htmlFor="statusNotes">
+                                            <Col xs={12} sm={12} md={12} lg={12} xl={12}
+                                                xxl={12}>
+                                                <label class="fw-bold"
+                                                    htmlFor="statusNotes">
                                                     Status Notes:{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.statusNotes)}
                                                 </label>
-                                                <Form.Control as="textarea" 
-                                                rows={3}
+                                                <Form.Control as="textarea"
+                                                    rows={3}
                                                     name="statusNotes"
                                                     value={values?.statusNotes}
                                                     className="form-control"
@@ -729,28 +780,28 @@ function ItemFivePostsVisitsOfHcm() {
                                                         handleChange(e);
                                                     }}
                                                 />
-                                                {touched.statusNotes 
-                                                && errors.statusNotes && (
-                                                    <small className="text-danger form-text">
-                                                        {errors.statusNotes}
-                                                    </small>
-                                                )}
+                                                {touched.statusNotes
+                                                    && errors.statusNotes && (
+                                                        <small className="text-danger form-text">
+                                                            {errors.statusNotes}
+                                                        </small>
+                                                    )}
                                             </Col>
                                             <Col xs={12} sm={12} md={12} lg={12}
-                                             xl={12} xxl={12}>
-                                                <label 
-                                                class="fw-bold" htmlFor="actionableItem">
+                                                xl={12} xxl={12}>
+                                                <label
+                                                    class="fw-bold" htmlFor="actionableItem">
                                                     Actionable Item:{remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.actionableItem)}
                                                 </label>
                                                 <Form.Control as="textarea" rows={3}
                                                     name="actionableItem"
                                                     value={values?.actionableItem}
                                                     className="form-control"
-                                                 
+
                                                     onChange={(e) => {
                                                         handleChange(e);
                                                     }
-                                                }
+                                                    }
                                                 />
                                                 {touched.actionableItem && errors.actionableItem && (
                                                     <small className="text-danger form-text">
@@ -759,14 +810,14 @@ function ItemFivePostsVisitsOfHcm() {
                                                 )
                                                 }
                                             </Col>
-                                            <Col xs={12} sm={12} md={12} 
-                                            lg={12} xl={12} xxl={12}>
+                                            <Col xs={12} sm={12} md={12}
+                                                lg={12} xl={12} xxl={12}>
                                                 <label class="fw-bold" htmlFor="remarks">
-                                                    Remarks:{remaininCharacters(DETAILS_OF_WORK_LENGTH, 
+                                                    Remarks:{remaininCharacters(DETAILS_OF_WORK_LENGTH,
                                                         values?.remarks)}
                                                 </label>
-                                                <Form.Control as="textarea" 
-                                                rows={3}
+                                                <Form.Control as="textarea"
+                                                    rows={3}
                                                     name="remarks"
                                                     value={values?.remarks}
                                                     className="form-control"
@@ -775,46 +826,46 @@ function ItemFivePostsVisitsOfHcm() {
                                                         handleChange(e);
                                                     }}
                                                 />
-                                                {touched.remarks && errors.remarks && 
-                                                (
-                                                    <small className="text-danger form-text">
-                                                        {errors.remarks}
-                                                    </small>
-                                                )}
+                                                {touched.remarks && errors.remarks &&
+                                                    (
+                                                        <small className="text-danger form-text">
+                                                            {errors.remarks}
+                                                        </small>
+                                                    )}
                                             </Col>
                                         </Row>
-                                        <Col xs={12} sm={12} md={3} 
-                                        lg={3} xl={3} xxl={3} className="m-3">
+                                        <Col xs={12} sm={12} md={3}
+                                            lg={3} xl={3} xxl={3} className="m-3">
                                             <Button type="submit">
                                                 {values?.isEdit ? "Update "
-                                                 : "Save "}
+                                                    : "Save "}
                                             </Button>
                                             &nbsp; &nbsp;
-                                             &nbsp;
+                                            &nbsp;
                                             <Button
                                                 type="button"
                                                 variant="warning"
                                                 onClick={() => {
                                                     setshowModal(false);
                                                 }} >
-                                           
+
                                                 Cancel
                                             </Button>
                                         </Col>
 
                                     </form>
                                 )}</Formik>
-                            
+
                         </Container>
                     </Modal.Body>
                 </Modal>
                 <ConfirmationModal show={show}
-                 message="Are you sure want to proceed?" 
-                 cancel={() => setShow(false)}
+                    message="Are you sure want to proceed?"
+                    cancel={() => setShow(false)}
                     confirm={() => {
                         onClickDeleteData()
                     }} />
-               
+
 
                 <Modal
                     size="xl"
@@ -824,34 +875,34 @@ function ItemFivePostsVisitsOfHcm() {
                 >
 
                     <Modal.Header>
-                        <Col xs={12} sm={12} md={11} 
-                        lg={11} xl={11} xxl={11}
+                        <Col xs={12} sm={12} md={11}
+                            lg={11} xl={11} xxl={11}
                         >
                             <Modal.Title>
                                 Change History
                             </Modal.Title>
                         </Col>
-                        <Col xs={12} sm={12} md={1} lg={1} xl={1} 
-                        xxl={1} className='text-end'>
+                        <Col xs={12} sm={12} md={1} lg={1} xl={1}
+                            xxl={1} className='text-end'>
                             <Button
                                 type="button"
                                 variant="secondary"
                                 onClick={() => {
                                     setUpdateHistoryModal(false);
                                 }
-                            }
+                                }
                             >
                                 <MdClose />
                             </Button>
                         </Col> </Modal.Header>
-                   
+
                     <Modal.Body>
-                        <Container 
-                        className='outer-page-content-container-big-large-withoutstyle'>
+                        <Container
+                            className='outer-page-content-container-big-large-withoutstyle'>
                             {
                                 updateHistoryData?.length > 0 ?
-                                    <Col xs={12} sm={12} md={12} 
-                                    lg={12} xl={12} xxl={12}>
+                                    <Col xs={12} sm={12} md={12}
+                                        lg={12} xl={12} xxl={12}>
                                         <REGTable
                                             columns={updateHistoryColumns}
                                             data={updateHistoryData}
@@ -862,31 +913,31 @@ function ItemFivePostsVisitsOfHcm() {
                                         />
                                     </Col>
                                     :
-                                    <Col xs={12} sm={12} md={12} lg={12} 
-                                    xl={12} xxl={12}>
+                                    <Col xs={12} sm={12} md={12} lg={12}
+                                        xl={12} xxl={12}>
                                         <h5 style={{ textAlign: 'center' }
-                                    }>There is No History Available For Priority Subjects</h5>
+                                        }>There is No History Available For Priority Subjects</h5>
                                     </Col>}
-                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} 
-                            className="my-3 text-end">
+                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}
+                                className="my-3 text-end">
                                 <Button
-                                    type="button" size='sm'  variant="warning"
-                                   
+                                    type="button" size='sm' variant="warning"
+
                                     onClick={() => {
                                         setUpdateHistoryModal(false);
                                     }}  >
-                              
+
                                     Cancel
                                 </Button>
                             </Col>
                         </Container></Modal.Body>
-                    
+
                 </Modal>
 
 
             </Container> </>
 
-       
+
     )
 }
 
