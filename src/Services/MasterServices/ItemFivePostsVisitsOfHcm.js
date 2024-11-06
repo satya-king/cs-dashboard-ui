@@ -321,9 +321,9 @@ function ItemFivePostsVisitsOfHcm() {
             deptId: '',
             dateLtrRef: '',
             status: '',
-            statusNotes: '',
+            statusNote: '',
             actionableItem: '',
-            Remarks: '',
+            remarks: '',
             isEdit: false,
 
         })
@@ -426,9 +426,9 @@ function ItemFivePostsVisitsOfHcm() {
             deptId: '',
             dateLtrRef: '',
             status: '',
-            statusNotes: '',
+            statusNote: '',
             actionableItem: '',
-            Remarks: '',
+            remarks: '',
             isEdit: false,
         });
         setshowModal(true);
@@ -440,9 +440,9 @@ function ItemFivePostsVisitsOfHcm() {
             deptId: originalRow?.deptId,
             dateLtrRef: originalRow?.dateLtrRef,
             status: originalRow?.status,
-            statusNotes: originalRow?.statusNote,
+            statusNote: originalRow?.statusNote,
             actionableItem: originalRow?.actionableItem,
-            Remarks: originalRow?.remarks,
+            remarks: originalRow?.remarks,
             isEdit: true,
         });
         setshowModal(true);
@@ -784,13 +784,13 @@ function ItemFivePostsVisitsOfHcm() {
                                             <Col xs={12} sm={12} md={12} lg={12} xl={12}
                                                 xxl={12}>
                                                 <label class="fw-bold"
-                                                    htmlFor="statusNotes">
-                                                    Status Notes:{remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.statusNotes)}
+                                                    htmlFor="statusNote">
+                                                    Status Notes:{remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.statusNote)}
                                                 </label>
                                                 <Form.Control as="textarea"
                                                     rows={3}
-                                                    name="statusNotes"
-                                                    value={values?.statusNotes
+                                                    name="statusNote"
+                                                    value={values?.statusNote
 
                                                     }
                                                     className="form-control"
@@ -799,10 +799,10 @@ function ItemFivePostsVisitsOfHcm() {
                                                         handleChange(e);
                                                     }}
                                                 />
-                                                {touched.statusNotes
-                                                    && errors.statusNotes && (
+                                                {touched.statusNote
+                                                    && errors.statusNote && (
                                                         <small className="text-danger form-text">
-                                                            {errors.statusNotes}
+                                                            {errors.statusNote}
                                                         </small>
                                                     )}
                                             </Col>
