@@ -51,14 +51,16 @@ const VisionStatusReport = () => {
         //         collectVar.push(tempName)
         //     }
         // })
-        namesVar.map(y => {
-            let tempCollect = {
-                '1A': data.filter(x => (x?.deptName == y && x?.itemId == '1A')),
-                '1B': data.filter(x => (x?.deptName == y && x?.itemId == '1B')),
-            }
-            collectVar[y] = (tempCollect)
-        })
-        // console.log('xyz', collectVar);
+    
+
+        namesVar.forEach(y => {
+            const tempCollect = {
+                '1A': data.filter(x => x && x.deptName === y && x.itemId === '1A'),
+                '1B': data.filter(x => x && x.deptName === y && x.itemId === '1B'),
+            };
+            collectVar[y] = tempCollect;
+        });
+       
 
         console.log('xyz', {
             names: namesVar,
@@ -86,7 +88,7 @@ const VisionStatusReport = () => {
         //let collectVar = {}
         let finalVar = []
         //for item Id & name grouping
-        namesVar.map(y => {
+        namesVar.forEach(y => {
             finalVar.push({
                 itemId: (y),
                 itemName: (y)
