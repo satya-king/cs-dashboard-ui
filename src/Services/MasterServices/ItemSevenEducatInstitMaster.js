@@ -5,7 +5,7 @@ import { BiPlusCircle } from 'react-icons/bi';
 import * as Yup from 'yup';
 import masterService from '../CommonServices/masterService';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
-import { DELETE_ICON, DETAILS_OF_WORK_LENGTH, DeleteConfirmationPopupWithIcon, EDIT_ICON, OnlyNumbers, VIEW_ICON, dateFormatStringWithoutTimeStamp, isValidNameWithSpecialCharacters, isValidNumberWithZero, remaininCharacters, showNotification } from '../CommonServices/commonFunctions';
+import { DELETE_ICON, DETAILS_OF_WORK_LENGTH, DeleteConfirmationPopupWithIcon, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, OnlyNumbers, VIEW_ICON, dateFormatStringWithoutTimeStamp, isValidNameWithSpecialCharacters, isValidNumberWithZero, remaininCharacters, showNotification } from '../CommonServices/commonFunctions';
 import FormHeader from '../../Components/Header/FormHeader';
 import REGTable from '../Tables/RegularTable';
 import { MdClose } from 'react-icons/md';
@@ -649,7 +649,7 @@ const ItemSevenEducatInstitMaster = (props) => {
                                                         name="subItemName"
                                                         value={values?.subItemName}
                                                         className="form-control"
-                                                        // maxLength={10}
+                                                        maxLength={100}
                                                         onChange={(e) => {
                                                             handleChange(e);
                                                         }}
@@ -694,9 +694,9 @@ const ItemSevenEducatInstitMaster = (props) => {
                                             </Row>
                                             <Row className='m-3'>
                                                 <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                                    <label><b>Current Status{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.currentStatus)} :</b><span className="text-danger">*</span></label>
+                                                    <label><b>Current Status{remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.currentStatus)} :</b><span className="text-danger">*</span></label>
                                                     <Field as="textarea" name="currentStatus" value={values?.currentStatus}
-                                                        className="form-control" maxLength={DETAILS_OF_WORK_LENGTH} />
+                                                        className="form-control" maxLength={MORE_DETAILS_OF_WORK_LENGTH} />
                                                     {touched.currentStatus && errors.currentStatus && <small className="text-danger form-text">
                                                         {errors.currentStatus}</small>}
                                                 </Col>

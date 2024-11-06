@@ -1,5 +1,5 @@
 import { Field, Formik } from 'formik';
-import { DELETE_ICON, DETAILS_OF_WORK_LENGTH, DeleteConfirmationPopupWithIcon, EDIT_ICON, OnlyNumbers, VIEW_ICON, dateFormatStringWithoutTimeStamp, isValidNameWithSpecialCharacters, isValidNumberWithZero, remaininCharacters, showNotification } from '../CommonServices/commonFunctions';
+import { DELETE_ICON, DETAILS_OF_WORK_LENGTH, DeleteConfirmationPopupWithIcon, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, OnlyNumbers, VIEW_ICON, dateFormatStringWithoutTimeStamp, isValidNameWithSpecialCharacters, isValidNumberWithZero, remaininCharacters, showNotification } from '../CommonServices/commonFunctions';
 import FormHeader from '../../Components/Header/FormHeader';
 import { Button, Col, Container, Form, Modal, OverlayTrigger, Row, Tooltip } from 'react-bootstrap';
 import { BiPlusCircle } from 'react-icons/bi';
@@ -43,8 +43,8 @@ const ItemSixBileteralIssuesMaster = (props) => {
         setDeptFilters(departmentFilters)
     }
 
-    const sortData = (dept,statusData) => {
-      
+    const sortData = (dept, statusData) => {
+
         if (dept == 'all' && statusData == 'all') {
             setFilteredData(bileteralIssuesList)
         }
@@ -59,7 +59,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
     }
 
 
-    
+
 
     const sortDataLoaded = (dept, data) => {
         if (dept == 'all') {
@@ -244,28 +244,28 @@ const ItemSixBileteralIssuesMaster = (props) => {
 
             },
         }, {
-       
+
             Header: 'Remarks',
 
             accessor: 'remarks',
             width: 180,
             Cell: ({ cell: { value } }) => {
                 const words = value ?
-                 value?.split(' ') : [];
+                    value?.split(' ') : [];
                 const shortDescription = words?.slice(0, 2).join(' ');
 
                 const displayDescription = words?.length > 3 ?
-                 `${shortDescription}...` : 
-                shortDescription;
+                    `${shortDescription}...` :
+                    shortDescription;
 
                 return (
-                    <OverlayTrigger   placement="right"
-                      
+                    <OverlayTrigger placement="right"
+
 
                         width='10rem'
                         overlay={
-                            <Tooltip 
-                            id={`tooltip-${value}`}
+                            <Tooltip
+                                id={`tooltip-${value}`}
                             >
                                 {value
                                 }
@@ -277,42 +277,44 @@ const ItemSixBileteralIssuesMaster = (props) => {
                             {displayDescription ||
                                 '-'}
                         </div></OverlayTrigger>
-                    
-                ); }, }, ];
-           
-       
 
-       
-   
+                );
+            },
+        },];
+
+
+
+
+
 
     const [initialValues, setInitialValues] = useState(
         {
-        isEdit: false,
-        deptId: '',
+            isEdit: false,
+            deptId: '',
 
-        itemId: '',
-        subItemId: '',
+            itemId: '',
+            subItemId: '',
 
-        subItemIdAdd: '',
+            subItemIdAdd: '',
 
-        summary: '',
-        issue: '',
-        nextSteps: '',
-        remarks: '',
-        actionTaken: '',
-    })
+            summary: '',
+            issue: '',
+            nextSteps: '',
+            remarks: '',
+            actionTaken: '',
+        })
 
 
     const columns = [
         {
             id: "S.No",
-            Header: () => <div 
-            style={{ textAlign: "center" }}>S.No</div>,
+            Header: () => <div
+                style={{ textAlign: "center" }}>S.No</div>,
             Footer: '',
             accessor: (originalRow, index) => index + 1,
             Cell: ({ cell: { value } }) => (
-            < div style={
-                { textAlign: "center" }}>{value}</div>
+                < div style={
+                    { textAlign: "center" }}>{value}</div>
             )
         },
         {
@@ -586,30 +588,30 @@ const ItemSixBileteralIssuesMaster = (props) => {
                             </Col>  </Col>
 
                     </Row>
-                   
+
 
                     <Row>
-                    <Col xs={5} sm={5} md={5} lg={12} xl={12} xxl={12} className="mb-2 d-flex justify-content-end">
-                        <label className='mt-2'>
-                            <b> <FiFilter size={18} />&nbsp;&nbsp;Status: </b>
-                        </label>
-                        <div className='mx-2'>
-                        <select className={"form-control"}  value={status}
-                                onChange={
-                                    (e) => {
-                                        sortData(dept, e.target.value)
-                                        setStatus(e.target.value)
-                                        
-                                    }
-                                }>
-                                <option value="all">All</option>
-                                <option value="0">Not Started</option>
-                                <option value="1">Work in progress</option>
-                                <option value="9">Completed</option>
-                            </select >
-                        </div>
-                    </Col>
-                </Row>
+                        <Col xs={5} sm={5} md={5} lg={12} xl={12} xxl={12} className="mb-2 d-flex justify-content-end">
+                            <label className='mt-2'>
+                                <b> <FiFilter size={18} />&nbsp;&nbsp;Status: </b>
+                            </label>
+                            <div className='mx-2'>
+                                <select className={"form-control"} value={status}
+                                    onChange={
+                                        (e) => {
+                                            sortData(dept, e.target.value)
+                                            setStatus(e.target.value)
+
+                                        }
+                                    }>
+                                    <option value="all">All</option>
+                                    <option value="0">Not Started</option>
+                                    <option value="1">Work in progress</option>
+                                    <option value="9">Completed</option>
+                                </select >
+                            </div>
+                        </Col>
+                    </Row>
 
 
                     <Row
@@ -654,250 +656,174 @@ const ItemSixBileteralIssuesMaster = (props) => {
                         </Modal.Header>
                         <Modal.Body>
                             <Container>
-                                <Formik initialValues={initialValues} enableReinitialize={true}
-
-                                    validationSchema={
-                                        Yup.object().shape({
-                                            deptId: Yup.number().nullable().required("Required"),
-                                            issue: Yup.string().nullable().required("Required"),
-                                            summary: Yup.string().nullable().required('Required'),
-                                            nextSteps: Yup.string().nullable().required("Required"),
-                                            remarks: Yup.string().nullable().required("Required"),
-                                            actionTaken: Yup.string().nullable().required("Required"),
-                                        }
-                                        )}
-
+                                <Formik
+                                    initialValues={initialValues}
+                                    enableReinitialize={true}
+                                    validationSchema={Yup.object().shape({
+                                        deptId: Yup.number().nullable().required("Required"),
+                                        issue: Yup.string().nullable().required("Required"),
+                                        summary: Yup.string().nullable().required('Required'),
+                                        nextSteps: Yup.string().nullable().required("Required"),
+                                        remarks: Yup.string().nullable().required("Required"),
+                                        actionTaken: Yup.string().nullable().required("Required"),
+                                    })}
                                     onSubmit={(values, { resetForm }) => {
-
                                         OnClickSave(values);
-                                    }
-                                    } >
+                                    }}
+                                >
+                                    {({ errors, handleSubmit, touched, values, setFieldValue, handleChange, setValues }) => (
+                                        <form noValidate onSubmit={handleSubmit}>
+                                            <div>
+                                                <Row className='m-3'>
+                                                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                        <label htmlFor="deptId"><b>Department:</b><span className="text-danger">*</span></label>
+                                                        <Field name="deptId">
+                                                            {({ field, form }) => (
+                                                                <Form.Select
+                                                                    {...field}
+                                                                    onChange={(e) => {
+                                                                        handleChange(e);
+                                                                    }}
+                                                                >
+                                                                    <option value="">Select</option>
+                                                                    {deptListForItemSixMst?.map((option, i) => (
+                                                                        <option key={i} value={option?.deptId}>
+                                                                            {option?.descriptionLong}
+                                                                        </option>
+                                                                    ))}
+                                                                </Form.Select>
+                                                            )}
+                                                        </Field>
+                                                        {touched.deptId && errors.deptId && <small className="text-danger form-text">{errors.deptId}</small>}
+                                                    </Col>
 
-                                    {({ errors, handleSubmit, touched,
-                                        values, setFieldValue, handleChange, setValues }) => (
-                                        <form noValidate onSubmit={handleSubmit}
-                                        >
-                                            <Row className='m-3'>
-                                                <Col xs={12} sm={12} md={4} lg={4}
-                                                    xl={4} xxl={4}>
-                                                    <label htmlFor="deptId"><b>Department:</b>
-                                                        <span className="text-danger">*</span></label>
-                                                    <Field name="deptId">
-                                                        {({ field, form }) => (
-                                                            <Form.Select
-                                                                {...field}
-                                                                onChange={(e) => {
-                                                                    const { name, value } = e.target
-                                                                    handleChange(e)
-                                                                }}  >
+                                                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                        <label htmlFor="itemId"><b>Item:</b><span className="text-danger">*</span></label>
+                                                        <Field name="itemId">
+                                                            {({ field, form }) => (
+                                                                <Form.Select
+                                                                    {...field}
+                                                                    onChange={(e) => {
+                                                                        handleChange(e);
+                                                                        getStatusList(e.target.value); // Assuming this function is defined elsewhere
+                                                                    }}
+                                                                >
+                                                                    <option value="">Select</option>
+                                                                    <option value="6A">6A</option>
+                                                                    <option value="6B">6B</option>
+                                                                </Form.Select>
+                                                            )}
+                                                        </Field>
+                                                        {touched.itemId && errors.itemId && <small className="text-danger form-text">{errors.itemId}</small>}
+                                                    </Col>
 
-                                                                <option value="">Select</option>
-                                                                {deptListForItemSixMst?.map((option, i) => (
-                                                                    <option key={i} value={option?.deptId}>
-                                                                        {option?.descriptionLong}</option>
-                                                                ))
+                                                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                        <label htmlFor="subItemId"><b>Sub Item Id:</b><span className="text-danger">*</span></label>
+                                                        <Field
+                                                            type="text"
+                                                            name="subItemId"
+                                                            value={values?.subItemId}
+                                                            className="form-control"
+                                                            onChange={(e) => {
+                                                                if (isValidNumberWithZero(e.target.value)) { // Assuming isValidNumberWithZero is defined
+                                                                    handleChange(e);
                                                                 }
-                                                            </Form.Select>
-                                                        )}
-                                                    </Field>
-                                                    {touched.deptId && errors.deptId &&
-                                                        <small className="text-danger form-text">{errors.deptId}</small>}
+                                                            }}
+                                                        />
+                                                        {touched.subItemId && errors.subItemId && <small className="text-danger form-text">{errors.subItemId}</small>}
+                                                    </Col>
+                                                </Row>
 
-                                                </Col>
+                                                <Row className='m-3'>
+                                                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                        <label htmlFor="subItemIdAdd"><b>Sub Item Id Add:</b><span className="text-danger">*</span></label>
+                                                        <Field
+                                                            type="text"
+                                                            name="subItemIdAdd"
+                                                            value={values?.subItemIdAdd}
+                                                            className="form-control"
+                                                            maxLength={10}
+                                                            onChange={(e) => handleChange(e)}
+                                                        />
+                                                        {touched.subItemIdAdd && errors.subItemIdAdd && <small className="text-danger form-text">{errors.subItemIdAdd}</small>}
+                                                    </Col>
+                                                </Row>
 
-                                                <Col xs={12} sm={12} md={4} lg={4} xl={4}
-                                                    xxl={4}>
-                                                    <label htmlFor="itemId"><b>Item:</b>
-                                                        <span className="text-danger">*</span>
-                                                    </label>
-                                                    <Field name="itemId">
-                                                        {({ field, form }) => (
-                                                            <Form.Select
-                                                                {...field}
-                                                                onChange={(e) => {
-                                                                    const { name, value } = e.target
-                                                                    handleChange(e)
-                                                                    getStatusList(e.target.value)
-                                                                }}
-                                                            >
-                                                                <option value="">Select
+                                                <Row className='m-3'>
+                                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                                        <label><b>Issue {remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.issue)} :</b><span className="text-danger">*</span></label>
+                                                        <Field as="textarea" name="issue" value={values?.issue} className="form-control" maxLength={DETAILS_OF_WORK_LENGTH} />
+                                                        {touched.issue && errors.issue && <small className="text-danger form-text">{errors.issue}</small>}
+                                                    </Col>
+                                                </Row>
 
-                                                                </option>
-                                                                <option value="6A"> 6A </option>
-                                                                <option value="6B"> 6B </option>
+                                                <Row className='m-3'>
+                                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                                        <label><b>Summary {remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.summary)} :</b><span className="text-danger">*</span></label>
+                                                        <Field as="textarea" name="summary" value={values?.summary} className="form-control" maxLength={DETAILS_OF_WORK_LENGTH} />
+                                                        {touched.summary && errors.summary && <small className="text-danger form-text">{errors.summary}</small>}
+                                                    </Col>
+                                                </Row>
 
-                                                            </Form.Select>
-                                                        )}
-                                                    </Field>
-                                                    {touched.itemId &&
-                                                        errors.itemId && <small className="text-danger form-text">{errors.itemId}</small>}
+                                                <Row className='m-3'>
+                                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                                        <label><b>Next Steps {remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.nextSteps)} :</b><span className="text-danger">*</span></label>
+                                                        <Field as="textarea" name="nextSteps" value={values?.nextSteps} className="form-control" maxLength={DETAILS_OF_WORK_LENGTH} />
+                                                        {touched.nextSteps && errors.nextSteps && <small className="text-danger form-text">{errors.nextSteps}</small>}
+                                                    </Col>
+                                                </Row>
 
-                                                </Col>
-                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                    <label htmlFor='subItemId'><b>Sub Item Id:</b>
-                                                        <span className="text-danger">*
+                                                <Row className='m-3'>
+                                                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                        <label htmlFor="status"><b>Status:</b><span className="text-danger">*</span></label>
+                                                        <Field name="status">
+                                                            {({ field, form }) => (
+                                                                <Form.Select
+                                                                    {...field}
+                                                                    disabled={statusList.length === 0} // Assuming statusList is defined
+                                                                    onChange={(e) => handleChange(e)}
+                                                                >
+                                                                    <option value="">--Select--</option>
+                                                                    <option value="0">Not Started</option>
+                                                                    <option value="1">Work in progress</option>
+                                                                    <option value="9">Completed</option>
+                                                                </Form.Select>
+                                                            )}
+                                                        </Field>
+                                                        {touched.status && errors.status && <small className="text-danger form-text">{errors.status}</small>}
+                                                    </Col>
+                                                </Row>
 
-                                                        </span>
-                                                    </label>
-                                                    <Field
-                                                        type="text"
-                                                        name="subItemId"
-                                                        value={values?.subItemId}
-                                                        className="form-control"
+                                                <Row className='m-3'>
+                                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                                        <label><b>Remarks {remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.remarks)} :</b><span className="text-danger">*</span></label>
+                                                        <Field as="textarea" name="remarks" value={values?.remarks} className="form-control" maxLength={MORE_DETAILS_OF_WORK_LENGTH} />
+                                                        {touched.remarks && errors.remarks && <small className="text-danger form-text">{errors.remarks}</small>}
+                                                    </Col>
+                                                </Row>
 
-                                                        onChange={(e) => {
-                                                            if (isValidNumberWithZero(e.target.value)) {
-                                                                handleChange(e)
-                                                            }
-                                                        }
-                                                        }
+                                                <Row className='m-3'>
+                                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                                        <label><b>Action Taken {remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.actionTaken)} :</b><span className="text-danger">*</span></label>
+                                                        <Field as="textarea" name="actionTaken" value={values?.actionTaken} className="form-control" maxLength={MORE_DETAILS_OF_WORK_LENGTH} />
+                                                        {touched.actionTaken && errors.actionTaken && <small className="text-danger form-text">{errors.actionTaken}</small>}
+                                                    </Col>
+                                                </Row>
 
-                                                    />
-                                                    {touched.subItemId && errors.subItemId &&
-                                                        <small className="text-danger form-text">
-                                                            {errors.subItemId}</small>}
-
-                                                </Col>
-                                            </Row>
-                                            <Row className='m-3'>
-                                                <Col xs={12} sm={12}
-                                                    md={4} lg={4} xl={4} xxl={4}>
-                                                    <label htmlFor="subItemIdAdd">
-                                                        <b>Sub Item Id Add:</b>
-                                                        <span className="text-danger">*
-
-                                                        </span>
-                                                    </label>
-                                                    <Field
-                                                        type="text"
-                                                        name="subItemIdAdd"
-                                                        value={values?.subItemIdAdd}
-                                                        className="form-control"
-
-                                                        onChange={(e) => {
-                                                            handleChange(e);
-                                                        }
-                                                        } />
-
-                                                    {touched.subItemIdAdd && errors.subItemIdAdd && (
-                                                        <small className="text-danger form-text">  {errors.subItemIdAdd} </small>
-                                                    )} </Col>
-
-                                            </Row>
-                                            <Row
-                                                className='m-3'>
-                                                <Col xs={12} sm={12} md={12} lg={12}
-                                                    xl={12} xxl={12}>
-                                                    <label><b>Issue{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.issue)} :
-                                                    </b><span className="text-danger">*</span></label>
-                                                    <Field as="textarea" name="issue" value={values?.issue}
-                                                        className="form-control" maxLength={DETAILS_OF_WORK_LENGTH} />
-                                                    {touched.issue && errors.issue && <small
-                                                        className="text-danger form-text">
-                                                        {errors.issue}</small>
-                                                    }
-                                                </Col>
-                                            </Row>
-                                            <Row
-                                                className='m-3'>
-                                                <Col xs={12} sm={12} md={12} lg={12} xl={12}
-                                                    xxl={12}>
-                                                    <label><b>Summary{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.summary)} :</b>
-                                                        <span className="text-danger">*</span>
-                                                    </label>
-                                                    <Field as="textarea"
-                                                        name="summary" value={values?.summary}
-                                                        className="form-control"
-                                                        maxLength={DETAILS_OF_WORK_LENGTH} />
-                                                    {touched.summary && errors.summary &&
-                                                        <small className="text-danger form-text">
-                                                            {errors.summary}</small>}
-                                                </Col>
-                                            </Row>
-                                            <Row className='m-3'>
-                                                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                                    <label><b>Next Steps{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.nextSteps)} :</b>
-                                                        <span className="text-danger">*</span></label>
-                                                    <Field as="textarea" name="nextSteps" value={values?.nextSteps}
-                                                        className="form-control" maxLength={DETAILS_OF_WORK_LENGTH} />
-                                                    {touched.nextSteps && errors.nextSteps && <small
-                                                        className="text-danger form-text">
-                                                        {errors.nextSteps}</small>
-                                                    }
-                                                </Col> </Row>
-
-
-                                            <Row className='m-3'>
-                                                <Col xs={12} sm={12} md={4} lg={4}
-                                                    xl={4} xxl={4}>
-                                                    <label htmlFor="status"><b>Status:</b>
-                                                        <span className="text-danger">*</span>
-                                                    </label>
-                                                    <Field name="status">
-                                                        {({ field, form }) => (
-                                                            <Form.Select
-                                                                {...field}
-                                                                disabled={statusList.length == 0}
-                                                                onChange={(e) => {
-                                                                    const { name, value } = e.target
-                                                                    handleChange(e)
-                                                                }
-                                                                }
-                                                            >
-                                                                <option value="">--Select--</option>
-                                                                <option value="0">Not Started</option>
-                                                                <option value="1">Work in progress</option>
-                                                                <option value="9">Completed</option>
-                                                            </Form.Select>
-                                                        )}
-                                                    </Field>
-                                                    {touched.status && errors.status &&
-                                                        <small className="text-danger form-text">{errors.status}</small>}
-
-                                                </Col>
-                                            </Row>
-                                            <Row className='m-3'>
-                                                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                                    <label><b>Remarks{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.remarks)} :</b><span
-                                                        className="text-danger">*</span></label>
-                                                    <Field as="textarea" name="remarks" value={values?.remarks}
-                                                        className="form-control" maxLength={DETAILS_OF_WORK_LENGTH}
-                                                    />
-                                                    {touched.remarks && errors.remarks &&
-                                                        <small className="text-danger form-text">
-                                                            {errors.remarks}</small>}
-                                                </Col>
-                                            </Row>
-                                            <Row className='m-3'>
-                                                <Col xs={12} sm={12}
-                                                    md={12} lg={12} xl={12} xxl={12}>
-                                                    <label><b>Action Taken{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.actionTaken)} :</b><span className="text-danger">*</span></label>
-                                                    <Field as="textarea" name="actionTaken"
-                                                        value={values?.actionTaken}
-                                                        className="form-control" maxLength={DETAILS_OF_WORK_LENGTH} />
-                                                    {touched.actionTaken && errors.actionTaken && <small
-                                                        className="text-danger form-text">
-                                                        {errors.actionTaken}</small>}
-                                                </Col>  </Row>
-
-
-
-                                            <Row>
-                                                <Col xs={12} sm={12} md={8} lg={8} xl={8}
-                                                    xxl={8}>
-                                                </Col>
-
-                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}
-                                                    className='justify content- items-end'>
-                                                    <Button type='submit'>{values?.isEdit ? "Update " : "Save "}</Button>
-                                                    &nbsp; &nbsp;
-                                                    <Button type='button' variant='warning'
-                                                        onClick={() => { setshowModal(false) }}>Cancel</Button>
-                                                </Col>
-                                            </Row>
+                                                <Row className='m-3'>
+                                                    <Col xs={12} sm={12} md={8} lg={8} xl={8} xxl={8} />
+                                                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className="d-flex justify-content-end">
+                                                        <Button type="submit">{values?.isEdit ? "Update" : "Save"}</Button>
+                                                        &nbsp;&nbsp;
+                                                        <Button type="button" variant="warning" onClick={() => setshowModal(false)}>Cancel</Button>
+                                                    </Col>
+                                                </Row>
+                                            </div>
                                         </form>
-                                    )
-                                    } </Formik>  </Container>
+                                    )}
+                                </Formik>
+
+                            </Container>
 
 
 

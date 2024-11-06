@@ -556,7 +556,7 @@ const EarlierProgramsMaster = (props) => {
                                 className="form-control"
                                 name='filter2'
                                 onChange={e => {
-                                    sortData(e.target.value,statusVar)
+                                    sortData(e.target.value, statusVar)
                                     setDept(e.target.value);
                                     setStatusVar('all')
                                 }
@@ -579,30 +579,30 @@ const EarlierProgramsMaster = (props) => {
                     <Col xs={12} sm={12} md={4} lg={3} xl={3} xxl={3} style={{ textAlign: 'left', marginTop: '1.5em' }} >
 
                     </Col>
-             
+
 
                     <Row>
-                    <Col xs={5} sm={5} md={5} lg={12} xl={12} xxl={12} className="mb-2 d-flex justify-content-end">
-                        <label className='mt-2'>
-                            <b> <FiFilter size={18} />&nbsp;&nbsp;Status: </b>
-                        </label>
-                        <div className='mx-2'>
-                        <select className={"form-control"}  value={statusVar}
-                                onChange={
-                                    (e) => {
-                                        sortData(dept, e.target.value)
-                                        setStatusVar(e.target.value)
-                                    }
-                                }>
-                                {/* <option value="">--Select--</option> */}
-                                <option value="all">All</option>
-                                <option value="0">Not Started</option>
-                                <option value="1">Work in progress</option>
-                                <option value="9">Completed</option>
-                            </select >
-                        </div>
-                    </Col>
-                </Row>
+                        <Col xs={5} sm={5} md={5} lg={12} xl={12} xxl={12} className="mb-2 d-flex justify-content-end">
+                            <label className='mt-2'>
+                                <b> <FiFilter size={18} />&nbsp;&nbsp;Status: </b>
+                            </label>
+                            <div className='mx-2'>
+                                <select className={"form-control"} value={statusVar}
+                                    onChange={
+                                        (e) => {
+                                            sortData(dept, e.target.value)
+                                            setStatusVar(e.target.value)
+                                        }
+                                    }>
+                                    {/* <option value="">--Select--</option> */}
+                                    <option value="all">All</option>
+                                    <option value="0">Not Started</option>
+                                    <option value="1">Work in progress</option>
+                                    <option value="9">Completed</option>
+                                </select >
+                            </div>
+                        </Col>
+                    </Row>
 
 
 
@@ -739,7 +739,7 @@ const EarlierProgramsMaster = (props) => {
                                                             onChange={(e) => {
 
                                                                 handleChange(e)
-                                                               
+
                                                             }
                                                             }
                                                             disabled={departments.length == 1}
@@ -775,7 +775,7 @@ const EarlierProgramsMaster = (props) => {
 
                                                     value={values?.startDate}
                                                     className="form-control"
-
+                                                    maxLength={500}
                                                     onChange={(e) => {
                                                         handleChange(e);
                                                     }}
@@ -788,18 +788,15 @@ const EarlierProgramsMaster = (props) => {
                                                     )}
                                             </Col>
 
-                                            <Col xs={12} sm={12}
-                                                md={4} lg={4} xl={4} xxl={4}>
-                                                <label class="fw-bold" htmlFor="programeName">
-                                                    Program Name:<span
-                                                        className="text-danger">*</span>
+                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                                <label class="fw-bold" htmlFor="operationalCost">
+                                                Program Name:{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.programeName)}
                                                 </label>
-                                                <Field
-                                                    type="text"
+                                                <Form.Control as="textarea" rows={3}
                                                     name="programeName"
                                                     value={values?.programeName}
                                                     className="form-control"
-                                                    // maxLength={10}
+                                                     maxLength={DETAILS_OF_WORK_LENGTH}
                                                     onChange={(e) => {
                                                         handleChange(e);
                                                     }}
@@ -830,16 +827,15 @@ const EarlierProgramsMaster = (props) => {
                                                     </small>
                                                 )}
                                             </Col> */}
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                                 <label class="fw-bold" htmlFor="operationalCost">
-                                                    Operational Cost:
+                                                Operational Cost:{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.operationalCost)}
                                                 </label>
-                                                <Field
-                                                    type="text"
+                                                <Form.Control as="textarea" rows={3}
                                                     name="operationalCost"
                                                     value={values?.operationalCost}
                                                     className="form-control"
-                                                    // maxLength={10}
+                                                     maxLength={DETAILS_OF_WORK_LENGTH}
                                                     onChange={(e) => {
                                                         setFieldValue("operationalCost", e.target.value);
                                                     }}
