@@ -67,40 +67,52 @@ const Item1StatusReport = () => {
 
     const getItemPdf = () => {
         masterService.viewItemOneDetailsPdf().then(res => {
-            if (res.data) {
-                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
+            if (res.data) 
+                {
+                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }
+
+                ));
                 let tab = window.open();
                 tab.location.href = url;
             }
-        });
-    };
+        }); };
+   
 
     return (<>
-        <FormHeader formHeading=""></FormHeader>
+        <FormHeader 
+        formHeading=""></FormHeader>
         <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
             <Row className='mb-4'>
-                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
+                <Col xs={12} sm={12} md={12} 
+                lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
                     <div className="inner-herbpage-service-title-menu m-0">
-                        <h1 className=''>{title}</h1>
+                        <h1 className=''>{title
+                            }</h1>
                     </div>
                 </Col>
             </Row>
         </Container>
-        <Container className="outer-page-content-container-big-large">
+        <Container
+         className="outer-page-content-container-big-large">
             <StickyRowTopStrip />
             <Row className='mb-2'>
-                <Col xs={12} sm={12} md={10} lg={10} xl={10} xxl={10}>
+                <Col xs={12} 
+                sm={12} md={10} lg={10} xl={10} xxl={10}>
                 </Col>
-                <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1}>
-                    <div className='d-flex justify-content-end align-items-center'>
+                <Col xs={12} sm={12} md={1} lg={1} xl={1}
+                 xxl={1}>
+                    <div 
+                    className='d-flex justify-content-end align-items-center'>
                         <Button
                             variant="warning" size='sm'
-                            onClick={() => { getSummaryPdf() }}
+                            onClick={() => { getSummaryPdf() 
+
+                            }}
                         >
                             <PDF_ICON /> &nbsp;
                             Summary
-                        </Button>
-                    </div>
+                        </Button> </div>
+                   
                 </Col>
                 <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1}>
                     <div className='d-flex justify-content-end align-items-center'>

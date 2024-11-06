@@ -62,22 +62,28 @@ function RTableCustom({ columns, data, skipReset, hiddenColumns, isFooter, fileN
              {
             // XLSX example
 
-            const header = columns.filter((c) => c.Header != 'Action').map((c) => c.exportValue);
+            const header = columns.filter(
+                (c) => c.Header != 'Action').map((c) => c.exportValue);
             const compatibleData = data.map((row) => {
+
                 const obj = {};
                 header.forEach((col, index) => {
+
                     obj[col] = row[index];
                 });
-                return obj;
-            });
+                return obj; });
+           
 
             let wb = XLSX.utils.book_new();
-            let ws1 = XLSX.utils.json_to_sheet(compatibleData, { header });
-            XLSX.utils.book_append_sheet(wb, ws1, sheetName);
-            XLSX.writeFile(wb, `${fileName || 'Data'}.xlsx`);
+            let ws1 = XLSX.utils.json_to_sheet(compatibleData, 
+                { header });
+            XLSX.utils.book_append_sheet(wb, ws1,
+                 sheetName);
+            XLSX.writeFile(wb, 
+                `${fileName || 'Data'}.xlsx`);
         }
-        return false;
-    }
+        return false; }
+   
 
 
 
