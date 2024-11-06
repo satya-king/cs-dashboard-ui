@@ -405,7 +405,7 @@ function NewVisionMst() {
             row['deptId'] = dept
             totalField++;
         });
-        // if (visionData?.filter(x => x.itemId == values.itemId).length == values?.rows?.length) {
+        if (visionData?.filter(x => x.itemId == values.itemId).length == values?.rows?.length) {
         masterService.saveVisionMaster1(formData).then((res) => {
             if (res?.data?.status === "success") {
                 showNotification("success", res?.data?.message);
@@ -419,10 +419,10 @@ function NewVisionMst() {
                 showNotification("warning", res?.data?.message);
             }
         });
-        // }
-        // else {
-        //     showNotification('error', "Please Enter All Fields");
-        // }
+        }
+        else {
+            showNotification('error', "Please Enter All Fields");
+        }
     };
     const onClickUpdateData = (values) => {
         let formData = { ...values };
