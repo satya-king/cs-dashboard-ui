@@ -173,19 +173,21 @@ const SchemeMasterSimple = (props) => {
                 </b>
             </div>
             ),
-        },
-        {
+        }, {
+       
             Header: 'Status of the Action Taken',
 
             accessor: 'actionTaken',
             width: 180,
             Cell: ({ cell: { value } }) => {
-                const words = value ? value?.split(' ') : [];
+                const words = value ? value?.split(' ') : 
+                [];
 
                 const shortDescription = words?.slice(0, 2).join(' ');
 
                 const displayDescription = words?.length > 3 ?
-                 `${shortDescription}...` : shortDescription;
+                 `${shortDescription}...` : 
+                 shortDescription;
 
                 return (
                     <OverlayTrigger
@@ -194,42 +196,45 @@ const SchemeMasterSimple = (props) => {
                         width='10rem'
                         overlay={
                             <Tooltip
-                             id={`tooltip-${value}`}>
+                             id={`tooltip-${value}`
+                             }>
                                  {value}
                                
-                            </Tooltip>
-                        }
-                    >
+                            </Tooltip> }      >
+                       
+              
                         <div 
                         className="d-flex align-items-center">
                             {displayDescription
                              || '-'
                              }
                         </div>
-                    </OverlayTrigger>  );  },
-               
+                    </OverlayTrigger>  );  },          },             
           
-        },
+
+
         {
             Header: 'Department',
+
             accessor: 'deptId',
             Cell: ({ cell: { value } }) => (
             < div className="">
                 <b>
                     {departments?.filter(x => x.deptId == value)[0]?.descriptionLong || 
                     "-"
-                    }
-                </b>
-            </div> ),
+                    }  </b>
+              
+            </div> ),      },
            
-        },
+  
         {
             Header: 'Remarks',
 
             accessor: 'remarks',
             width: 180,
             Cell: ({ cell: { value } }) => {
-                const words = value ? value?.split(' ') : [];
+                const words = value ? value?.split(' ') : 
+                [];
                 const shortDescription = words?.slice(0, 2).join(' ');
 
                 const displayDescription = words?.length > 3 ? 
@@ -319,13 +324,14 @@ const SchemeMasterSimple = (props) => {
                 <div style={{ textAlign: "center" }}>
                     {value}</div>
             ),
-        },
-        {
+        }, {
+       
             Header: 'Updated On',
             accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) ||
              "-",
             Cell: ({ cell: { value } }) => (
-            < div className="text-center">{value}</div>),
+            < div className="text-center">
+                {value}</div>),
         }, {
        
             Header: 'Status of the Action Taken',
@@ -334,20 +340,23 @@ const SchemeMasterSimple = (props) => {
 
             width: 180,
             Cell: ({ cell: { value } }) => {
-                const words = value ? value?.split(' ') : [];
+                const words = value ? value?.split(' ') : 
+                [];
                 const shortDescription = words?.slice(0, 2).join(' ');
 
-                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` :
+                 shortDescription;
 
                 return (
-                    <OverlayTrigger
+                    <OverlayTrigger  width='10rem'
                         placement="right"
 
-                        width='10rem'
+                       
                         overlay={
                             
                             <Tooltip 
-                            id={`tooltip-${value}`}>
+                            id={`tooltip-${value}`}
+                            >
                                 {value}
                             </Tooltip>
                         }
@@ -356,24 +365,27 @@ const SchemeMasterSimple = (props) => {
                         className="d-flex align-items-center">
                             {displayDescription || 
                             '-'}
-                        </div> </OverlayTrigger>
+                        </div> </OverlayTrigger>                ); },
                    
-                ); },
+
            
         },  {
       
             Header: 'Remarks',
+
             accessor: 'remarks',
             width: 180,
             Cell: ({ cell: { value } }) => {
-                const words = value ? value?.split(' ') : [];
+                const words = value ? value?.split(' ') :
+                 [];
                 const shortDescription = words?.slice(0, 2).join(' ');
 
-                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` :
+                 shortDescription;
 
                 return (
-                    <OverlayTrigger
-                        placement="right"    width='10rem'
+                    <OverlayTrigger  placement="right"    width='10rem'
+                       
                      
                         overlay={
                             <Tooltip 
@@ -388,16 +400,17 @@ const SchemeMasterSimple = (props) => {
                             '-'}
                         </div>
                     </OverlayTrigger>
-                ); },
+                ); },   },
            
-        },
+     
         {
             Header: 'Whether Action is Completed',
             accessor: 'status',
             Cell: ({ cell: { value } }) => (
             < div className="">
                 <b>
-                    {value == 0 ? "Not Started" : value == 1 ? "Work in progress" :
+                    {value == 0 ? "Not Started" : 
+                    value == 1 ? "Work in progress" :
                      value == 9 ? "Completed" : value}
                 </b>
             </div>),
