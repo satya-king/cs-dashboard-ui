@@ -34,146 +34,169 @@ const WhitePapersMst = (props) => {
         masterService.getUpdatedHistoryDetails(csTxnId, 4).then(res => {
             setUpdateHistoryData(res?.data)
             setModalHeading(heading)
-        })
+        }
+    )
     }
 
     const updateHistoryColumns = [
         {
             id: "S.No",
-            Header: () => <div style={{ textAlign: "center" }}>S.No</div>,
+            Header: () => <div 
+            style={{ textAlign: "center" }}>S.No</div>,
 
             Footer: "",
             accessor: (originalRow, index) => index + 1,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "center" }}>{value}</div>
+                <div style={{ textAlign: "center" }}>
+                    {value}</div>
             ),
         },
         {
             Header: 'Updated On',
             accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) || "-",
-            Cell: ({ cell: { value } }) => (< div className="text-center">{value}</div>),
-        },
-        {
+            Cell: ({ cell: { value } }) => (< div className="text-center">
+                {value}</div>),
+        }, {
+       
             Header: 'Status of the Action Taken',
             accessor: 'actionTaken',
             width: 180,
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
                 const shortDescription = words?.slice(0, 2).join(' ');
+
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
 
                 return (
-                    <OverlayTrigger
-                        placement="right"
+                    <OverlayTrigger  placement="right"
+                       
                         width='10rem'
                         overlay={
-                            <Tooltip id={`tooltip-${value}`}>
+                            <Tooltip id={`tooltip-${value}`}
+                            >
                                 {value}
                             </Tooltip>
-                        }
-                    >
-                        <div className="d-flex align-items-center">
+                        }  >
+                  
+                        <div 
+                        className="d-flex align-items-center">
                             {displayDescription || '-'}
-                        </div>
-                    </OverlayTrigger>
+                        </div> </OverlayTrigger>
+                   
                 );
-            },
-        },
-        {
+            }, }, {
+       
+       
             Header: 'Status',
             accessor: 'remarks',
             width: 180,
             Cell: ({ cell: { value } }) => {
+
                 const words = value ? value?.split(' ') : [];
                 const shortDescription = words?.slice(0, 2).join(' ');
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
 
                 return (
-                    <OverlayTrigger
+                    <OverlayTrigger  width='10rem'
                         placement="right"
-                        width='10rem'
+                       
                         overlay={
-                            <Tooltip id={`tooltip-${value}`}>
+                            <Tooltip 
+                            id={`tooltip-${value}`}>
                                 {value}
                             </Tooltip>
-                        }
-                    >
-                        <div className="d-flex align-items-center">
-                            {displayDescription || '-'}
+                        }  >
+                  
+                        <div 
+                        className="d-flex align-items-center">
+                            {displayDescription ||
+                             '-'}
                         </div>
-                    </OverlayTrigger>
-                );
+                    </OverlayTrigger>);
+                
             },
         },
         {
             Header: 'Whether Action is Completed',
             accessor: 'status',
-            Cell: ({ cell: { value } }) => (< div className="">
+            Cell: ({ cell: { value } }) => (
+            < div className="">
                 <b>
-                    {value == 0 ? "Not Started" : value == 1 ? "Work in progress" : value == 9 ? "Completed" : value}
+                    {value == 0 ? "Not Started" : 
+                    value == 1 ? "Work in progress" : value == 9 ? 
+                    "Completed" : value}
                 </b>
             </div>),
         },
-        // {
-        //     Header: 'e-File No',
-        //     accessor: 'efileNo',
-        //     Cell: ({ value }) => <div style={{ textAlign: 'center' }}>{value === "" ? "-" : value}</div>
-        // },
+      
     ];
 
 
-    const [initialValues, setInitialValues] = useState({
+    const [initialValues, setInitialValues] = useState(
+        {
         csTxnId: annexureMaxId,
         deptId: "",
         annexure: '',
         actionableItem: '',
+
         refWpPgno: '',
         gistActionTaken: '',
         status: '',
         actionTaken: '',
+
         remarks: '',
         isEdit: false,
-    });
+    }
+);
 
     const columns = [
         {
             id: "S.No",
-            Header: () => <div style={{ textAlign: "center" }}>S.No</div>,
+            Header: () => <div style={
+                { textAlign: "center" }}>S.No</div>,
 
             Footer: "",
             accessor: (originalRow, index) => index + 1,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "center" }}>{value}</div>
+                <div style={{ textAlign: "center" }}>
+                    {value}</div>
             ),
         },
         {
             Header: 'Department',
             accessor: 'deptId',
-            Cell: ({ cell: { value } }) => (< div className="">
+            Cell: ({ cell: { value } }) => (< div 
+            className="">
                 <b>
-                    {departments?.filter(x => x.deptId == value)[0]?.descriptionLong || "-"}
+                    {departments?.filter(x => x.deptId == value)[0]?.descriptionLong ||
+                     "-"}
                 </b>
-            </div>),
-        },
+            </div>), },
+       
         {
             id: "Name of the White Paper",
-            Header: () => <div style={{ textAlign: "center" }}>Name of the White Paper</div>,
+            Header: () => <div 
+            style={{ textAlign: "center" }}>Name of the White Paper</div>,
             Footer: "",
             accessor: (originalRow, index) => originalRow?.annexureName,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "left" }}>{value}</div>
+                <div style={{ textAlign: "left" }}>{value}
+                </div>
             ),
         },
         {
             id: "Actionable Item",
-            Header: () => <div style={{ textAlign: "center" }}>Actionable Item</div>,
+            Header: () => <div style={{ textAlign: "center" }
+        }>Actionable Item</div>,
             accessor: row => row?.actionableItem,
             Cell: ({ row, value }) => {
                 let temp = ''
                 temp = value
                 return <div style={{ textAlign: 'left', minWidth: "190px" }}>
-                    {/* {JSON.stringify(value?.reduce((i, j) => i?.lenderName + ', ' + j?.lenderName))} */}
-                    {value?.split(',').map(item => (<div>{item},</div>))}
+                   
+                    {value?.split(',').map(item => (<div>
+                        {item},</div>)
+                    )}
                 </div>
             }
         },
@@ -185,14 +208,17 @@ const WhitePapersMst = (props) => {
         },
         {
             id: "Gist Action Taken",
-            Header: () => <div style={{ textAlign: "center" }}>Gist Action Taken</div>,
+            Header: () => <div style={{ textAlign: "center" }}>
+                Gist Action Taken</div>,
             accessor: row => row?.gistActionTaken,
             Cell: ({ row, value }) => {
                 let temp = ''
                 temp = value
-                return <div style={{ textAlign: 'left', minWidth: "190px" }}>
-                    {/* {JSON.stringify(value?.reduce((i, j) => i?.lenderName + ', ' + j?.lenderName))} */}
-                    {value?.split(',').map(item => (<div>{item},</div>))}
+                return <div style={{ textAlign: 'left',
+                 minWidth: "190px" }}>
+                  
+                    {value?.split(',').map(item => (<div>{item},</div>)
+                )}
                 </div>
             }
         },
@@ -201,64 +227,70 @@ const WhitePapersMst = (props) => {
             Header: 'Status',
             accessor: 'status',
             Cell: ({ cell: { value } }) => (< div className="">
-                {value == 0 ? "Not Started" : value == 1 ? "Work in progress" : value == 9 ? "Completed" : value}
+                {value == 0 ? "Not Started" : value == 1 ? "Work in progress" : 
+                value == 9 ? "Completed" : value}
             </div>),
         },
         {
             id: "Action Taken",
-            Header: () => <div style={{ textAlign: "center" }}>Action Taken</div>,
+            Header: () => <div style={{ textAlign: "center" }}>Action Taken
+            </div>,
             accessor: row => row?.actionTaken,
             Cell: ({ row, value }) => {
                 let temp = ''
                 temp = value
-                return <div style={{ textAlign: 'left', minWidth: "190px" }}>
-                    {/* {JSON.stringify(value?.reduce((i, j) => i?.lenderName + ', ' + j?.lenderName))} */}
-                    {value?.split(',').map(item => (<div>{item},</div>))}
+                return <div style={{
+                     textAlign: 'left', minWidth: "190px" }}>
+                 
+                    {value?.split(',').map(item => (
+                        <div>{item},</div>))}
                 </div>
             }
-        },
+        }, {
 
-        {
+       
             id: "Action",
-            Header: () => <div style={{ textAlign: "center" }}>Action</div>,
+            Header: () => <div style={{ textAlign: "center" }
+        }>Action</div>,
 
             accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }}>
+                <div style={{ 
+                    textAlign: "center" }}>
                     <EDIT_ICON
                         size="20"
                         className="text-primary"
                         onClick={() => {
-                            onClickEditData(originalRow);
-                        }}
+                            onClickEditData(originalRow); }}
+                       
                     />
-                    {/* <REMOVE_ICON size="20" className="text-danger" onClick={() => {
-                        setRow(originalRow)
-                        setCancelIndex(index)
-                        setShow(true)
-                    }} /> */}
-                </div>
-            ),
+                  
+                </div>  ),
+          
             button: true,
         },
         {
             id: "View",
-            Header: () => <div style={{ textAlign: "center" }}>View</div>,
+            Header: () => <div style={{ textAlign: "center" }}>
+                View</div>,
 
             accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }}>
-                    <VIEW_ICON
-                        size="20"
+                <div style={{ textAlign: "center" }
+                }>
+                    <VIEW_ICON   size="20"
+                      
                         className="text-primary"
                         onClick={() => {
                             getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
+
                             setUpdateHistoryModal(true);
-                        }}
-                    />
-                </div>
+                        }
+                    }
+                    /> </div>
+               
             ),
-            button: true,
-        },
-    ]
+            button: true, },]
+       
+    
 
     const getAnexList = () => {
         masterService.getAnnexureListMst().then(res => {
@@ -425,55 +457,69 @@ const WhitePapersMst = (props) => {
 
     return (
         <>
-            <FormHeader formHeading=""></FormHeader>
-            <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
-                <Row className='mb-4'>
-                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
+            <FormHeader 
+            formHeading=""></FormHeader>
+            <Container fluid 
+            className='outer-page-content-container-big-large-withoutstyle'>
+                <Row
+                 className='mb-4'>
+                    <Col xs={12} sm={12} md={12} 
+                    lg={12} xl={12} xxl={12} 
+                    className="page-titlespacing mb-0 ">
                         <div className="inner-herbpage-service-title-menu m-0">
-                            <h1 className=''>White Papers</h1>
-                        </div>
-                    </Col>
+                            <h1 className=''>White Papers
+
+                            </h1>
+                        </div> </Col>
+                   
                 </Row>
             </Container>
-            <Container className="outer-page-content-container-big-large ">
+            <Container 
+            className="outer-page-content-container-big-large ">
                 <StickyRowTopStrip />
                 {/* for select boxes */}
                 <Row className="m-2  mb-2">
-                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                    <Col xs={12} sm={12} md={4} 
+                    lg={6} xl={6} xxl={6}>
+                        <Col xs={12} sm={12} md={10} lg={10} xl={10} xxl={10}>
+                            <label class="fw-bold" htmlFor="filter2">
+                                 Department: 
+                                 </label>
+                            <select
+                                className="form-control"
+                                name='filter2'
+                                onChange={e => {
+                                    sortData(e.target.value)
 
-
-                        <label class="fw-bold" htmlFor="filter2"> Department: </label>
-                        <select
-                            className="form-control"
-                            name='filter2'
-                            onChange={e => {
-                                // sortData(task, e.target.value)
-                                setDept(e.target.value);
-                                getAnnexMstData() 
-                            }}
-                            disabled={departments.length == 1}
-                        >
-                            {departments.length == 1 ?
-                                <></> :
-                                <><option value='all'>ALL</option></>}
-                            {
-                                departments.filter(x => deptFilters.includes(x?.deptId)).map(x => <>
-                                    <option value={x?.deptId}>{x?.descriptionLong}</option>
-                                </>)
+                                    setDept(e.target.value);
+                                }
                             }
-                        </select>
+                                disabled={departments.length == 1}
+                            >
+                                {departments.length == 1 ? <>
+                                <option value='all'>{departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option>
+                                </> : <><option value='all'>ALL</option>
+                                </>}
+                                {
+                                    departments.filter(x => deptFilters.includes(x?.deptId)).map(x => <>
+                                        <option value={x?.deptId}>{x?.descriptionLong}
 
+                                        </option>
+                                    </>)
+                                }
+                            </select>  </Col>
+                      
                     </Col>
-                    {/* <Col xs={12} sm={12} md={4} lg={3} xl={3} xxl={3} style={{ textAlign: 'left', marginTop: '1.5em' }} >
-                        <Button variant="success" onClick={() => { getAnnexMstData() }}>Get</Button>
-                    </Col> */}
-
-                    <Col xs={12} sm={12} md={4} lg={5} xl={5} xxl={5} style={{ textAlign: 'right' }} >
+                    <Col xs={12} sm={12} md={4} 
+                    lg={6} xl={6} xxl={6} style={{ textAlign: 'right' }} 
+                    >
                         {
                             (deptCode == 0) && <>
-                                <Button size='sm' variant="primary" onClick={() => {
+                                <Button size='sm' variant="primary" 
+                                onClick={() => {
                                     onAddClick()
-                                }}> <BiPlusCircle />Add Annexure</Button>&nbsp;
+                                }}> <BiPlusCircle />
+                                Add Annexure</Button>&nbsp;
                             </>
                         }
                     </Col>
@@ -503,12 +549,15 @@ const WhitePapersMst = (props) => {
 
                 {/* table data */}
                 <Row className="mt-2">
-                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                    <Col xs={12} sm={12} md={12} 
+                    lg={12} xl={12} xxl={12}>
                         {
                             (filteredData.length == 0) ? <>
                                 <Row>
-                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                        <h1 className='text-danger p-5' style={{ textAlign: "center" }}>No Data Found</h1>
+                                    <Col xs={12} sm={12} md={12} lg={12} 
+                                    xl={12} xxl={12}>
+                                        <h1 className='text-danger p-5'
+                                         style={{ textAlign: "center" }}>No Data Found</h1>
                                     </Col>
                                 </Row>
                             </> :
@@ -516,27 +565,30 @@ const WhitePapersMst = (props) => {
                                     <REGTable
                                         columns={columns}
                                         data={filteredData}
-                                    />
-                                </>
+                                    /> </>
+                               
                         }
                     </Col>
                 </Row>
-                {/* Model for onclcik add */}
+               
                 <Modal
                     size="xl"
                     aria-labelledby="contained-modal-title-vcenter"
                     centered
+
                     show={showModal}
                 >
                     <Modal.Header>
                         <Modal.Title>
-                            {initialValues?.isEdit === true ? "Edit Program " : "Add Program "}
+                            {initialValues?.isEdit === true ?
+                             "Edit Program " : "Add Program "}
                         </Modal.Title>
                     </Modal.Header>
                     <Modal.Body>
-                        <Container className='outer-page-content-container-big-large-withoutstyle'>
-                            <Formik
-                                initialValues={initialValues}
+                        <Container 
+                        className='outer-page-content-container-big-large-withoutstyle'>
+                            <Formik      initialValues={initialValues}
+                           
                                 enableReinitialize={true}
                                 validationSchema={Yup.object().shape({
                                     //csTxnId: Yup.mixed().required(`ID is mandatory`),
@@ -550,32 +602,38 @@ const WhitePapersMst = (props) => {
                                 })}
                                 onSubmit={(values, { resetForm }) => {
                                     onClickSaveData(values)
-                                }}
+                                }
+                            }
                             >
                                 {({
                                     errors,
-                                    handleSubmit,
-                                    touched,
                                     values,
                                     setFieldValue,
+                                    handleSubmit,
+                                    touched,
+                                 
                                     handleChange,
                                     setValues,
                                 }) => (
                                     <form noValidate onSubmit={handleSubmit}>
                                         <Row className="m-3">
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                            <Col xs={12} sm={12} md={4} 
+                                            lg={4} xl={4} xxl={4}>
                                                 <label class="fw-bold" htmlFor="csTxnId">
-                                                    Annexure ID:<span className="text-danger">*</span>
+                                                    Annexure ID:<span
+                                                     className="text-danger">*</span>
                                                 </label>
                                                 <Field
                                                     type="text"
                                                     name="csTxnId"
                                                     value={values?.csTxnId}
+
                                                     className="form-control"
                                                     // maxLength={10}
                                                     onChange={(e) => {
                                                         setFieldValue("csTxnId", e.target.value)
-                                                    }}
+                                                    }
+                                                }
                                                     disabled
                                                 />
                                                 {touched.csTxnId && errors.csTxnId && (
@@ -584,8 +642,11 @@ const WhitePapersMst = (props) => {
                                                     </small>
                                                 )}
                                             </Col>
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label htmlFor="deptCodeCode">Department: <span className="text-danger">*</span></label>
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} 
+                                            xxl={4}>
+                                                <label htmlFor="deptCodeCode">Department: <span 
+                                                className="text-danger">*</span>
+                                                </label>
                                                 <Field name="deptId">
                                                     {({ field, form }) => (
                                                         <Form.Select
@@ -597,16 +658,22 @@ const WhitePapersMst = (props) => {
                                                         >
                                                             <option value="">Select</option>
                                                             {departments?.map((option, i) => (
-                                                                <option key={i} value={option?.deptId}>{option?.deptId} - {option?.descriptionLong}</option>
+                                                                <option key={i} value={option?.deptId}>{option?.deptId} - {option?.descriptionLong}
+                                                                </option>
                                                             ))}
                                                         </Form.Select>
                                                     )}
                                                 </Field>
-                                                {touched.deptId && errors.deptId && <small className="text-danger form-text">{errors.deptId}</small>}
+                                                {touched.deptId && errors.deptId && <small 
+                                                className="text-danger form-text">{errors.deptId
+                                                }</small>}
 
                                             </Col>
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label htmlFor="annexure">Annexure Name: <span className="text-danger">*</span></label>
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} 
+                                            xxl={4}>
+                                                <label htmlFor="annexure">Annexure Name: <span
+                                                 className="text-danger">*</span>
+                                                 </label>
                                                 <Field name="annexure">
                                                     {({ field, form }) => (
                                                         <Form.Select
@@ -614,12 +681,14 @@ const WhitePapersMst = (props) => {
                                                             onChange={(e) => {
 
                                                                 handleChange(e)
-                                                            }}
+                                                            }
+                                                        }
                                                         >
                                                             <option value="">--Select--</option>
                                                             {annexureList?.map((option, i) => (
                                                                 <option key={i} value={option?.annexid}>{option?.annexid} - {option?.annexname}</option>
-                                                            ))}
+                                                            )
+                                                            )}
                                                         </Form.Select>
                                                     )}
                                                 </Field>
@@ -647,8 +716,11 @@ const WhitePapersMst = (props) => {
                                                     </small>
                                                 )}
                                             </Col>
-                                            <Col xs={12} sm={12} md={6} lg={6} xl={6} xxl={6}>
-                                                <label class="fw-bold" htmlFor='actionReviewstatus'>Whether Action is Completed :<span className="text-danger">*</span></label>
+                                            <Col xs={12} sm={12} md={6} lg={6} xl={6} 
+                                            xxl={6}>
+                                                <label class="fw-bold" htmlFor='actionReviewstatus'>Whether Action is Completed :
+                                                    <span className="text-danger">*</span>
+                                                    </label>
                                                 <Field name="status">
                                                     {({ field, form }) => (
                                                         <Form.Select
@@ -659,35 +731,45 @@ const WhitePapersMst = (props) => {
                                                         >
                                                             <option value="">--Select--</option>
                                                             <option value="0">Not Started</option>
-                                                            <option value="1">Work in progress</option>
+                                                            <option value="1">Work in progress
+
+                                                            </option>
                                                             <option value="9">Completed</option>
 
                                                         </Form.Select>
                                                     )}
                                                 </Field>
-                                                {touched.actionReviewstatus && errors.actionReviewstatus && <small className="text-danger form-text">{errors.actionReviewstatus}</small>}
+                                                {touched.actionReviewstatus && errors.actionReviewstatus 
+                                                && <small className="text-danger form-text">{errors.actionReviewstatus}</small>}
                                             </Col>
 
-                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                                <label class="fw-bold" htmlFor="actionableItem">
-                                                    Actionable Item:{remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.actionableItem)}
+                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}
+                                            >
+                                                <label class="fw-bold"
+                                                 htmlFor="actionableItem">
+                                                    Actionable Item:{remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, 
+                                                        values?.actionableItem)}
                                                 </label>
-                                                <Form.Control as="textarea" rows={3}
+                                                <Form.Control
+                                                 as="textarea" rows={3}
                                                     name="actionableItem"
                                                     value={values?.actionableItem}
+
                                                     className="form-control"
                                                     // maxLength={10}
                                                     onChange={(e) => {
                                                         handleChange(e);
-                                                    }}
-                                                />
-                                                {touched.actionableItem && errors.actionableItem && (
+                                                    }} />
+                                               
+                                                {touched.actionableItem && 
+                                                errors.actionableItem && (
                                                     <small className="text-danger form-text">
-                                                        {errors.actionableItem}
-                                                    </small>
+                                                        {errors.actionableItem}  </small>
+                                                  
                                                 )}
                                             </Col>
-                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                            <Col xs={12} sm={12} md={12} lg={12} 
+                                            xl={12} xxl={12}>
                                                 <label class="fw-bold" htmlFor="actionTaken">
                                                     Action Taken:{remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.actionTaken)}
                                                 </label>
@@ -725,117 +807,141 @@ const WhitePapersMst = (props) => {
                                                     </small>
                                                 )}
                                             </Col>
-                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                            <Col xs={12} sm={12} md={12} lg={12} 
+                                            xl={12} xxl={12}>
                                                 <label class="fw-bold" htmlFor="remarks">
-                                                    Remarks:{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.remarks)}
+                                                    Remarks:{remaininCharacters(DETAILS_OF_WORK_LENGTH,
+                                                         values?.remarks)}
                                                 </label>
                                                 <Form.Control as="textarea" rows={3}
                                                     name="remarks"
                                                     value={values?.remarks}
+
                                                     className="form-control"
                                                     // maxLength={10}
-                                                    onChange={(e) => {
+                                                    onChange={(e) => 
+                                                        {
                                                         handleChange(e);
-                                                    }}
-                                                />
+                                                    }} />
+                                               
                                                 {touched.remarks && errors.remarks && (
-                                                    <small className="text-danger form-text">
-                                                        {errors.remarks}
+                                                    <small className="text-danger form-text"> {errors.remarks}
+                                                       
                                                     </small>
                                                 )}
                                             </Col>
                                         </Row>
-                                        <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className="m-3">
+                                        <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} 
+                                        className="m-3">
                                             <Button type="submit">
-                                                {values?.isEdit ? "Update " : "Save "}
-                                            </Button>
-                                            &nbsp; &nbsp; &nbsp;
+                                                {values?.isEdit ? "Update " : 
+                                                "Save "}
+                                            </Button>   &nbsp; &nbsp; &nbsp;
+                                         
                                             <Button
                                                 type="button"
                                                 variant="warning"
+
                                                 onClick={() => {
                                                     setshowModal(false);
+                                                
                                                 }}
                                             >
                                                 Cancel
-                                            </Button>
-                                        </Col>
+                                            </Button>  </Col>
+                                      
 
                                     </form>
                                 )}
                             </Formik>
-                        </Container>
-                    </Modal.Body>
+                        </Container>                    </Modal.Body>
+
                 </Modal>
 
                 <Modal
                     size="xl"
+
                     aria-labelledby="contained-modal-title-vcenter"
                     centered
                     show={updateHistoryModal}
                 >
 
                     <Modal.Header>
-                        <Col xs={12} sm={12} md={11} lg={11} xl={11} xxl={11}>
+                        <Col xs={12} sm={12} 
+                        md={11} lg={11} xl={11} xxl={11}>
                             <Modal.Title>
                                 Change History
-                            </Modal.Title>
-                        </Col>
-                        <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} className='text-end'>
+                            </Modal.Title>  </Col>
+                      
+                        <Col xs={12} sm={12} md={1} 
+                        lg={1} xl={1} xxl={1} className='text-end'>
                             <Button
                                 type="button"
                                 variant="secondary"
                                 onClick={() => {
                                     setUpdateHistoryModal(false);
                                 }}
-                            >
-                                <MdClose />
+                            >  <MdClose />
+                              
                             </Button>
                         </Col>
                     </Modal.Header>
                     <Modal.Body>
-                        <Container className='outer-page-content-container-big-large-withoutstyle'>
+                        <Container 
+                        className='outer-page-content-container-big-large-withoutstyle'>
                             {
                                 updateHistoryData?.length > 0 ?
-                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} 
+                                    xxl={12}>
                                         <REGTable
                                             columns={updateHistoryColumns}
                                             data={updateHistoryData}
+
                                             pagination={true}
                                             paginationPerPage="10"
                                             persistTableHead={true}
                                         />
                                     </Col>
                                     :
-                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                        <h5 style={{ textAlign: 'center' }}>There is No History Available For Priority Subjects</h5>
+                                    <Col xs={12} sm={12} md={12} lg={12} 
+                                    xl={12} xxl={12}>
+                                        <h5 style={{ textAlign: 'center' }}>There is No History Available For Priority Subjects
+
+                                        </h5>
                                     </Col>}
-                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="my-3 text-end">
+                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} 
+                            className="my-3 text-end">
                                 <Button
-                                    type="button" size='sm'
-                                    variant="warning"
+                                    type="button" size='sm'   variant="warning"
+                                  
                                     onClick={() => {
                                         setUpdateHistoryModal(false);
-                                    }}
+                                    }
+                                }
                                 >
                                     Cancel
                                 </Button>
                             </Col>
-                        </Container>
-                    </Modal.Body>
+                        </Container></Modal.Body>
+                    
                 </Modal>
 
             </Container>
-            <ConfirmationModal show={show} message="Are you sure want to proceed?" cancel={() => setShow(false)}
+            <ConfirmationModal show={show} 
+            message="Are you sure want to proceed?" 
+            cancel={() => setShow(false)}
                 confirm={() => {
                     // onClickDeleteData()
-                }}
-            />
+                }}/>
+            
 
-            <Row style={{ marginBottom: '1em' }}></Row>
+            <Row 
+            style={{ marginBottom: '1em' }}>
 
-        </>
+            </Row> </> )
 
-    )
+       
+
+   
 }
 export default WhitePapersMst;
