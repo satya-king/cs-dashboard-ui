@@ -247,3 +247,7 @@ export const GET_ITEM_6_DETAILS_BY_CMO = API_URL + "/getItem6DetailsByStatusAndC
 export const GET_ITEM_6_DETAILS_BY_DEPT = API_URL + "/getItem6DetailsByStatusAndDept"
 export const GET_ITEM_6_SUMMARY_PDF = API_URL + "/getItem6SummaryPdf"
 export const GET_ITEM_6_DETAILS_PDF = API_URL + "/getItem6DetailsPdf"
+
+///all report calls
+export const GET_ITEM_DETAILS = API_URL + "/getItemDetails"
+export const GET_ITEM_NAME_BY_ITEM_ID = API_URL + "/getItemNameBySchemeName"

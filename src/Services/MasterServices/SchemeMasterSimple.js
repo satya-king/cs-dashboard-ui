@@ -577,7 +577,7 @@ const SchemeMasterSimple = (props) => {
                         >
                             {departments.length == 1 ? <></> : <><option value='all'>ALL</option></>}
                             {
-                                departments.filter(x => deptFilters.includes(x?.deptId)).map(x => <>
+                                departments.map(x => <>
                                     <option value={x?.deptId}>{x?.descriptionLong}</option>
                                 </>)
                             }

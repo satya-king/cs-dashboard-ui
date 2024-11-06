@@ -1,16 +1,27 @@
 import React, { useEffect, useState } from 'react';
 import FormHeader from '../../../Components/Header/FormHeader';
-import { Col, Container, Row } from 'react-bootstrap';
+import { Button, Col, Container, Modal, Row } from 'react-bootstrap';
 import StickyRowTopStrip from '../../../Components/utils/StickyRowTopStrip';
 import masterService from '../../CommonServices/masterService';
+import { MdClose } from 'react-icons/md';
 
-const TwoLevelReport = () => {
-    const title = "TwoLevelReport"
+const cmoStyle = { backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }
+const cmoStyleLeft = { backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "left" }
+const centerStyle = { textAlign: "center" }
+const TwoLevelReport = ({ code }) => {
+    const itemCode = code || "2A";
     const [data, setData] = useState({});
+    const [title, setTitle] = useState("TwoLevelReport");
+    const [details, setDetails] = useState({});
     const [newData, setNewData] = useState([]);
-    const cmoStyle = { backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }
-    const cmoStyleLeft = { backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "left" }
-    const centerStyle = { textAlign: "center" }
+    const [showModal, setShowModal] = useState(false);
+
+    const getItemNameBySchemeName = (code) => {
+        masterService.getItemNameBySchemeName(code).then(res => {
+            setTitle(res.data)
+        })
+    }
+
     const getGrandTotal = (data) => {
         let tempData = data.filter(x => x.isCmo)
         let tempGTotal = {}
@@ -20,20 +31,36 @@ const TwoLevelReport = () => {
         tempData.map(x => {
             tableKeys.map((_, id) => {
                 tempGTotal[`col${id + 1}`] += x[`col${id + 1}`]
+                tempGTotal[`col${id + 1}Status`] = x[`col${id + 1}Status`]
             })
         })
+        tempGTotal[`item`] = data[0].item;
         console.log("xyz", tempData)
         console.log("xyz", tempGTotal)
         return <>
             {
                 tableKeys.map((_, id) => <>
-                    <td style={cmoStyle}> {tempGTotal[`col${id + 1}`]} </td>
+                    <td style={cmoStyle}>
+                        <span
+                            className='hover-color text-center'
+                            onClick={() => {
+                                getItemDetails({
+                                    item: tempGTotal?.item,
+                                    cmo: null,
+                                    dept: null,
+                                    status: tempGTotal[`col${id + 1}Status`]
+                                })
+                            }}
+                        >
+                            {tempGTotal[`col${id + 1}`]}
+                        </span>
+                    </td>
                 </>)
             }
         </>
     }
 
-    ////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     const getPSDataForReport = (targetCode) => {
         if (targetCode != null)
             masterService.getPSDataForReport(targetCode).then(res => {
@@ -45,13 +72,10 @@ const TwoLevelReport = () => {
         let res = [];
         data.names.map((x, id) => {
             let tempRes = []
-            let tempTotal = {
-                col1: 0,
-                col2: 0,
-                col3: 0,
-                col4: 0,
-                col5: 0,
-            }
+            let tempTotal = {}
+            tableKeys.map((_, id) => {
+                tempTotal[`col${id + 1}`] = 0
+            })
             data.collect[x].map((y, index) => {
 
                 tempTotal.col1 += y["completed"] + y["processedFoundFinancial"] + y["workInProgress"] + y["notStarted"]
@@ -59,6 +83,12 @@ const TwoLevelReport = () => {
                 tempTotal.col3 += y["processedFoundFinancial"]
                 tempTotal.col4 += y["workInProgress"]
                 tempTotal.col5 += y["notStarted"]
+
+                tempTotal.col1Status = [0, 1, 2, 9]
+                tempTotal.col2Status = [9]
+                tempTotal.col3Status = [2]
+                tempTotal.col4Status = [1]
+                tempTotal.col5Status = [0]
 
                 tempRes.push({
                     slNo: (index + 1),
@@ -68,13 +98,24 @@ const TwoLevelReport = () => {
                     col3: y["processedFoundFinancial"],
                     col4: y["workInProgress"],
                     col5: y["notStarted"],
+                    col1Status: [0, 1, 2, 9],
+                    col2Status: [9],
+                    col3Status: [2],
+                    col4Status: [1],
+                    col5Status: [0],
+                    item: itemCode,
+                    cmo: null,
+                    dept: y.deptId,
                 })
             })
             res.push({
                 slNo: (id + 1),
                 name: x,
                 ...tempTotal,
-                isCmo: true
+                isCmo: true,
+                item: itemCode,
+                cmo: data.collect[x][0].cmo,
+                dept: null,
             })
             res.push(...tempRes)
         })
@@ -97,11 +138,35 @@ const TwoLevelReport = () => {
         "workInProgress",
         "notStarted"
     ];
-    useEffect(() => {
-        getPSDataForReport("2A")
-    }, [])
-    ////////////////////////////////////////////////////////////////////////////////////////////////
 
+    const modalHeaders = [
+        "S.No ",
+        "Priority Subject ",
+        "Gist of the proposal ",
+        "e-File No",
+        "Status of the Action Taken ",
+        "Whether Action Completed"
+    ];
+    const modalKeys = [
+        "slNo",
+        "priorityItemDesc",
+        "gistProposal",
+        "efileNo",
+        "actionTaken",
+        "status",
+    ];
+    useEffect(() => {
+        getPSDataForReport(itemCode)
+        getItemNameBySchemeName(code);
+    }, [code])
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    const getItemDetails = (formData) => {
+        masterService.getItemDetails(formData).then(res => {
+            setDetails(res.data)
+            setShowModal(true);
+        })
+    }
     return (<>
         <FormHeader formHeading=""></FormHeader>
         <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
@@ -136,7 +201,21 @@ const TwoLevelReport = () => {
                                                 <td style={cmoStyleLeft}> {x.name} </td>
                                                 {
                                                     tableKeys.map((_, id) => <>
-                                                        <td style={cmoStyle}> {x[`col${id + 1}`]} </td>
+                                                        <td style={cmoStyle}>
+                                                            <span
+                                                                className='hover-color text-center'
+                                                                onClick={() => {
+                                                                    getItemDetails({
+                                                                        item: x?.item,
+                                                                        cmo: x?.cmo,
+                                                                        dept: x?.dept,
+                                                                        status: x[`col${id + 1}Status`]
+                                                                    })
+                                                                }}
+                                                            >
+                                                                {x[`col${id + 1}`]}
+                                                            </span>
+                                                        </td>
                                                     </>)
                                                 }
                                             </tr>
@@ -146,7 +225,23 @@ const TwoLevelReport = () => {
                                                 <td> {x.name} </td>
                                                 {
                                                     tableKeys.map((_, id) => <>
-                                                        <td style={centerStyle}> {x[`col${id + 1}`]} </td>
+                                                        <td style={centerStyle}>
+                                                            <span
+                                                                className='hover-color text-center'
+                                                                onClick={() => {
+                                                                    console.log("xyz", x);
+
+                                                                    getItemDetails({
+                                                                        item: x?.item,
+                                                                        cmo: x?.cmo,
+                                                                        dept: x?.dept,
+                                                                        status: x[`col${id + 1}Status`]
+                                                                    })
+                                                                }}
+                                                            >
+                                                                {x[`col${id + 1}`]}
+                                                            </span>
+                                                        </td>
                                                     </>)
                                                 }
                                             </tr>
@@ -155,7 +250,11 @@ const TwoLevelReport = () => {
                                 </>)
                             }
                             <tr>
-                                <td style={cmoStyle} colSpan={2}>Grand Total</td>
+                                <td style={cmoStyle} colSpan={2}>
+                                    <span>
+                                        Grand Total
+                                    </span>
+                                </td>
                                 {
                                     getGrandTotal(newData)
                                 }
@@ -164,9 +263,95 @@ const TwoLevelReport = () => {
                     </table>
                 }
             </div>
+
+            <CollectModal
+                show={showModal}
+                setShow={setShowModal}
+                tableHeaders={modalHeaders}
+                tableKeys={modalKeys}
+                data={details}
+            />
         </Container>
 
     </>)
 
 }
 export default TwoLevelReport;
+
+const CollectModal = ({ show, setShow, tableHeaders, tableKeys, data }) => {
+    return (<>
+        <Modal size="xl"
+
+            aria-labelledby="contained-modal-title-vcenter"
+            centered
+            show={show}
+        >
+            <Modal.Header>
+                <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9}>
+                    <Modal.Title>
+                        Hello
+                    </Modal.Title>
+                </Col>
+                <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
+                    <Button variant="secondary" style={{ float: 'right' }} onClick={() => { setShow(false) }}><MdClose /></Button>
+                </Col>
+
+            </Modal.Header>
+
+            <Modal.Body>
+                <Container className='outer-page-content-container-big-large-withoutstyle'>
+                    {
+                        (data.names && data.collect) && <>
+                            {
+                                data.names.length == 0 ? <>
+                                    <Row>
+                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                            <h1 className='text-danger p-5' style={{ textAlign: "center" }}>No Data Found</h1>
+                                        </Col>
+                                    </Row>
+                                </> : <>
+                                    <div className='daitable'>
+                                        <table className="table table-bordered table-hover" size="xxl">
+                                            <thead>
+                                                {
+                                                    tableHeaders.map(x => <>
+                                                        <th className='p-3'>{x}</th>
+                                                    </>)
+                                                }
+                                            </thead>
+                                            <tbody>
+                                                {
+                                                    data?.names.map((x, index) => <>
+                                                        <tr>
+                                                            <td colSpan={6} style={cmoStyleLeft}>
+                                                                <span >
+                                                                    {x}
+                                                                </span>
+                                                            </td>
+                                                        </tr>
+                                                        {
+                                                            data.collect[x].map((y, index) => <>
+                                                                <tr>
+                                                                    {
+                                                                        tableKeys.map(z => <>
+                                                                            <td> {y[z] || ""} </td>
+                                                                        </>)
+                                                                    }
+                                                                </tr>
+                                                            </>)
+                                                        }
+                                                    </>)
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </>
+                            }
+                        </>
+                    }
+                </Container>
+            </Modal.Body>
+        </Modal>
+
+    </>)
+}
