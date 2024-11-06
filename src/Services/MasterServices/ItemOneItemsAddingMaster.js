@@ -180,40 +180,48 @@ const ItemOneItemAddingMaster = (props) => {
                     <StickyRowTopStrip />
                     <Row className="m-2 mb-2">
 
-                        <Col xs={12} sm={12} md={4} lg={12} xl={12} xxl={12} style={{ textAlign: 'right' }} >
-                            <Button size='sm' variant="primary" onClick={() => {
+                        <Col xs={12} sm={12} md={4} lg={12} 
+                        xl={12} xxl={12} style={{ textAlign: 'right' }} >
+                            <Button size='sm' variant="primary" 
+                            onClick={() => {
                                 onClickAdd()
-                            }}> <BiPlusCircle />Add </Button>&nbsp;
+                            }}> <BiPlusCircle />Add 
+                            </Button>&nbsp;
                         </Col>
                     </Row>
                     <Row className="mt-2">
-                        <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9}></Col>
+                        <Col xs={12} sm={12} md={9} 
+                        lg={9} xl={9} xxl={9}></Col>
                         <div >
-                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                            <Col xs={12} sm={12} md={12} lg={12} xl={12}
+                             xxl={12}>
                                 <REGTable
                                     columns={columns}
                                     data={itemsList}
+
                                     persistTableHead={true}
                                     enableStickyHeader={true}
                                 />
                             </Col>
                         </div>
                     </Row>
-                    <Modal size="xl"
-                        aria-labelledby="contained-modal-title-vcenter"
+                    <Modal size="xl"  aria-labelledby="contained-modal-title-vcenter"
+                       
                         centered
                         show={showModal}>
                         <Modal.Header>
-                            <Modal.Title>{initialValues?.isEdit ? "Edit" : "Add"} </Modal.Title>
+                            <Modal.Title>{initialValues?.isEdit ?
+                             "Edit" : "Add"} </Modal.Title>
                         </Modal.Header>
                         <Modal.Body>
                             <Container>
-                                <Formik initialValues={initialValues}
-                                    enableReinitialize={true}
+                                <Formik initialValues={initialValues}  enableReinitialize={true}
+                                   
                                     validationSchema={
                                         Yup.object().shape({
                                             itemNo: Yup.number().nullable().required("Required"),
                                             itemId: Yup.string().nullable().required('Required'),
+
                                             itemName: Yup.string().nullable().required('Required'),
                                             itemDesc: Yup.string().nullable().required("Required"),
 
@@ -221,19 +229,26 @@ const ItemOneItemAddingMaster = (props) => {
 
                                     onSubmit={(values, { resetForm }) => {
 
-                                        OnClickSave(values);
+                                        OnClickSave(values
+
+                                        );
                                     }}
                                 >
-                                    {({ errors, handleSubmit, touched, values, setFieldValue, handleChange, setValues }) => (
+                                    {({ errors, handleSubmit, 
+                                    touched, values, setFieldValue, handleChange, setValues }) => (
                                         <form noValidate onSubmit={handleSubmit}
                                         >
                                             <Row className='m-3'>
-                                                <Col xs={12} sm={12} md={6} lg={6} xl={6} xxl={6}>
-                                                    <p style={{ color: 'red' }}><b>Note :</b>Click Add icon To add New item Id and Item Name</p>
+                                                <Col xs={12} sm={12} md={6} lg={6} 
+                                                xl={6} xxl={6}>
+                                                    <p style={{ color: 'red' }}><b>Note :
+                                                        </b>Click Add icon To add New item Id and Item Name
+                                                        </p>
                                                 </Col>
                                             </Row>
                                             <Row className='m-3'>
-                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                <Col xs={12} sm={12} md={4} lg={4} 
+                                                xl={4} xxl={4}>
                                                     <label htmlFor="itemId">
                                                         <b> Item Id :</b><span className="text-danger">*</span>
                                                     </label>

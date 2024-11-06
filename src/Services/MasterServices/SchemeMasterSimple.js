@@ -171,24 +171,31 @@ const SchemeMasterSimple = (props) => {
                     value == 1 ? "Work in progress" : 
                     value == 9 ? "Completed" : value}
                 </b>
-            </div>),
+            </div>
+            ),
         },
         {
             Header: 'Status of the Action Taken',
+
             accessor: 'actionTaken',
             width: 180,
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
+
                 const shortDescription = words?.slice(0, 2).join(' ');
 
-                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+                const displayDescription = words?.length > 3 ?
+                 `${shortDescription}...` : shortDescription;
 
                 return (
                     <OverlayTrigger
                         placement="right"
+
                         width='10rem'
                         overlay={
-                            <Tooltip id={`tooltip-${value}`}> {value}
+                            <Tooltip
+                             id={`tooltip-${value}`}>
+                                 {value}
                                
                             </Tooltip>
                         }
@@ -196,11 +203,12 @@ const SchemeMasterSimple = (props) => {
                         <div 
                         className="d-flex align-items-center">
                             {displayDescription
-                             || '-'}
+                             || '-'
+                             }
                         </div>
-                    </OverlayTrigger>  );
+                    </OverlayTrigger>  );  },
                
-            },
+          
         },
         {
             Header: 'Department',
@@ -208,50 +216,59 @@ const SchemeMasterSimple = (props) => {
             Cell: ({ cell: { value } }) => (
             < div className="">
                 <b>
-                    {departments?.filter(x => x.deptId == value)[0]?.descriptionLong || "-"
+                    {departments?.filter(x => x.deptId == value)[0]?.descriptionLong || 
+                    "-"
                     }
                 </b>
-            </div>
-            ),
+            </div> ),
+           
         },
         {
             Header: 'Remarks',
+
             accessor: 'remarks',
             width: 180,
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
                 const shortDescription = words?.slice(0, 2).join(' ');
 
-                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+                const displayDescription = words?.length > 3 ? 
+                `${shortDescription}...` : shortDescription;
 
                 return (
                     <OverlayTrigger
+
                         placement="right"
                         width='10rem'
                         overlay={
-                            <Tooltip id={`tooltip-${value}`}>
-                                {value}
-                            </Tooltip>
-                        }
+                            <Tooltip 
+                            id={`tooltip-${value}`}>
+                                {value}</Tooltip>  }
+                            
+                      
                     >
                         <div 
                         className="d-flex align-items-center">
-                            {displayDescription || '-'}
+                            {displayDescription 
+                            || '-'}
                         </div>
-                    </OverlayTrigger>  );
+                    </OverlayTrigger>  );  },
               
-            },
+          
         },
         {
             id: "Action",
             Header: () => <div 
-            style={{ textAlign: "center" }}>Action
-            </div>,
+            style={{ textAlign: "center" }
+            }>Action     </div>,
+       
 
             accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }}>
+                <div style={{ 
+                    textAlign: "center" }}>
                     <EDIT_ICON
                         size="20"
+
                         className="text-success"
 
                         onClick={() => {
@@ -307,16 +324,19 @@ const SchemeMasterSimple = (props) => {
             Header: 'Updated On',
             accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) ||
              "-",
-            Cell: ({ cell: { value } }) => (< div className="text-center">{value}</div>),
-        },
-        {
+            Cell: ({ cell: { value } }) => (
+            < div className="text-center">{value}</div>),
+        }, {
+       
             Header: 'Status of the Action Taken',
+
             accessor: 'actionTaken',
 
             width: 180,
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
                 const shortDescription = words?.slice(0, 2).join(' ');
+
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
 
                 return (
@@ -325,6 +345,7 @@ const SchemeMasterSimple = (props) => {
 
                         width='10rem'
                         overlay={
+                            
                             <Tooltip 
                             id={`tooltip-${value}`}>
                                 {value}
@@ -333,13 +354,14 @@ const SchemeMasterSimple = (props) => {
                     >
                         <div 
                         className="d-flex align-items-center">
-                            {displayDescription || '-'}
+                            {displayDescription || 
+                            '-'}
                         </div> </OverlayTrigger>
                    
                 ); },
            
-        },
-        {
+        },  {
+      
             Header: 'Remarks',
             accessor: 'remarks',
             width: 180,
