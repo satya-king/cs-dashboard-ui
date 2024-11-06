@@ -348,6 +348,14 @@ const ItemSixBileteralIssuesMaster = (props) => {
 
             )
         },
+        {
+            Header: 'Status',
+            accessor: 'status',
+            Cell: ({ cell: { value } }) => (< div className="">
+                {value == 0 ? "Not Started" : value == 1 ? "Work in progress" :
+                    value == 9 ? "Completed" : value}
+            </div>),
+        },
 
         {
             id: 'Action',
@@ -581,7 +589,6 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                         setStatus(e.target.value)
                                     }
                                 }>
-                                <option value="">--Select--</option>
                                 <option value="all">All</option>
                                 <option value="0">Not Started</option>
                                 <option value="1">Work in progress</option>

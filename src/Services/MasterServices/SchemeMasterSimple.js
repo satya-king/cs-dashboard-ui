@@ -33,6 +33,7 @@ const SchemeMasterSimple = (props) => {
     const [dept, setDept] = useState('all');
     const [task, setTask] = useState('all');
     const [status, setStatus] = useState('all');
+    const [statusData, setStatusData] = useState('');
     const [modalHeading, setModalHeading] = useState('');
     const deptCode = localStorage.getItem("deptCode")
 
@@ -92,136 +93,15 @@ const SchemeMasterSimple = (props) => {
         {
             Header: 'Sub-Item Additional',
             accessor: 'subItemIdAdd'
+        },
 
-        },  {
-
-      
+        {
             Header: 'Priority Subject',
             accessor: 'priorityItemDesc',
             width: 150,
             Cell: ({ cell: { value } }) => {
-                const words = value ? value?.split(' ') : 
-                [];
-                const shortDescription = words?.slice(0, 2).join(' ');
-                const displayDescription = words?.length > 3 ? `${shortDescription}...` : 
-                shortDescription;
-
-                return (
-                    <OverlayTrigger   placement="right"
-                      
-                        width='10rem'
-                        overlay={
-                            <Tooltip id={`tooltip-${value}`}
-                            >
-                                {value}
-                            </Tooltip>
-                        }
-                    >
-                        <div 
-                        className="d-flex align-items-center">
-                            {displayDescription ||
-                             '-'}
-                        </div>
-                    </OverlayTrigger>
-                );
-            },  },
-      
-        {
-            Header: 'Gist of the Proposal',
-            accessor: 'gistProposal',
-
-            width: 150,
-            Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
                 const shortDescription = words?.slice(0, 2).join(' ');
-                const displayDescription = words?.length > 3 ?
-                 `${shortDescription}...` : shortDescription;
-
-                return (
-                    <OverlayTrigger
-                        placement="right"
-                        width='10rem'
-
-                        overlay={
-                            <Tooltip 
-                            id={`tooltip-${value}`}>
-                                {value}
-                            </Tooltip>
-                        }
-                    >
-                        <div 
-                        className="d-flex align-items-center">
-                            {displayDescription || '-'}
-                        </div>
-                    </OverlayTrigger>
-                );    },
-        
-        },
-        {
-            Header: 'e-File No',
-
-            accessor: 'efileNo'
-        },
-        {
-            Header: 'Whether Action is Completed',
-            accessor: 'status',
-            Cell: ({ cell: { value } }) => (< div className="">
-                <b>
-                    {value == 0 ? "Not Started" : 
-                    value == 1 ? "Work in progress" : 
-                    value == 9 ? "Completed" : value}
-                </b>
-            </div>),
-        },
-        {
-            Header: 'Status of the Action Taken',
-            accessor: 'actionTaken',
-            width: 180,
-            Cell: ({ cell: { value } }) => {
-                const words = value ? value?.split(' ') : [];
-                const shortDescription = words?.slice(0, 2).join(' ');
-
-                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
-
-                return (
-                    <OverlayTrigger
-                        placement="right"
-                        width='10rem'
-                        overlay={
-                            <Tooltip id={`tooltip-${value}`}> {value}
-                               
-                            </Tooltip>
-                        }
-                    >
-                        <div 
-                        className="d-flex align-items-center">
-                            {displayDescription
-                             || '-'}
-                        </div>
-                    </OverlayTrigger>  );
-               
-            },
-        },
-        {
-            Header: 'Department',
-            accessor: 'deptId',
-            Cell: ({ cell: { value } }) => (
-            < div className="">
-                <b>
-                    {departments?.filter(x => x.deptId == value)[0]?.descriptionLong || "-"
-                    }
-                </b>
-            </div>
-            ),
-        },
-        {
-            Header: 'Remarks',
-            accessor: 'remarks',
-            width: 180,
-            Cell: ({ cell: { value } }) => {
-                const words = value ? value?.split(' ') : [];
-                const shortDescription = words?.slice(0, 2).join(' ');
-
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
 
                 return (
@@ -234,85 +114,55 @@ const SchemeMasterSimple = (props) => {
                             </Tooltip>
                         }
                     >
-                        <div 
-                        className="d-flex align-items-center">
+                        <div className="d-flex align-items-center">
                             {displayDescription || '-'}
                         </div>
-                    </OverlayTrigger>  );
-              
+                    </OverlayTrigger>
+                );
             },
         },
         {
-            id: "Action",
-            Header: () => <div 
-            style={{ textAlign: "center" }}>Action
-            </div>,
+            Header: 'Gist of the Proposal',
+            accessor: 'gistProposal',
+            width: 150,
+            Cell: ({ cell: { value } }) => {
+                const words = value ? value?.split(' ') : [];
+                const shortDescription = words?.slice(0, 2).join(' ');
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
 
-            accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }}>
-                    <EDIT_ICON
-                        size="20"
-                        className="text-success"
-
-                        onClick={() => {
-                            onClickEditData(originalRow);
+                return (
+                    <OverlayTrigger
+                        placement="right"
+                        width='10rem'
+                        overlay={
+                            <Tooltip id={`tooltip-${value}`}>
+                                {value}
+                            </Tooltip>
                         }
-                    }
-                    />
-                    {/* <REMOVE_ICON size="20" className="text-danger" onClick={() => {
-                        setRow(originalRow)
-                        setCancelIndex(index)
-                        setShow(true)
-                    }} /> */}
-                </div>
-            ),
-            button: true, },
-       
-        {
-            id: "View",
-            Header: () => <div style={
-                { textAlign: "center" }}>View</div>,
-
-            accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }
-                }>
-                    <VIEW_ICON
-                        size="20"
-                        className="text-primary"
-                        onClick={() => {
-                            getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
-                            setUpdateHistoryModal(true);
-                        }
-                    }
-                    />
-                </div> ),
-           
-            button: true,
-        },
-    ];
-    const updateHistoryColumns = [
-        {
-            id: "S.No",
-            Header: () => <div style={
-                { textAlign: "center" }}>S.No</div>,
-
-            Footer: "",
-            accessor: (originalRow, index) => index + 1,
-            Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "center" }}>
-                    {value}</div>
-            ),
+                    >
+                        <div className="d-flex align-items-center">
+                            {displayDescription || '-'}
+                        </div>
+                    </OverlayTrigger>
+                );
+            },
         },
         {
-            Header: 'Updated On',
-            accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) ||
-             "-",
-            Cell: ({ cell: { value } }) => (< div className="text-center">{value}</div>),
+            Header: 'e-File No',
+            accessor: 'efileNo'
+        },
+        {
+            Header: 'Whether Action is Completed',
+            accessor: 'status',
+            Cell: ({ cell: { value } }) => (< div className="">
+                <b>
+                    {value == 0 ? "Not Started" : value == 1 ? "Work in progress" : value == 9 ? "Completed" : value}
+                </b>
+            </div>),
         },
         {
             Header: 'Status of the Action Taken',
             accessor: 'actionTaken',
-
             width: 180,
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
@@ -322,22 +172,28 @@ const SchemeMasterSimple = (props) => {
                 return (
                     <OverlayTrigger
                         placement="right"
-
                         width='10rem'
                         overlay={
-                            <Tooltip 
-                            id={`tooltip-${value}`}>
+                            <Tooltip id={`tooltip-${value}`}>
                                 {value}
                             </Tooltip>
                         }
                     >
-                        <div 
-                        className="d-flex align-items-center">
+                        <div className="d-flex align-items-center">
                             {displayDescription || '-'}
-                        </div> </OverlayTrigger>
-                   
-                ); },
-           
+                        </div>
+                    </OverlayTrigger>
+                );
+            },
+        },
+        {
+            Header: 'Department',
+            accessor: 'deptId',
+            Cell: ({ cell: { value } }) => (< div className="">
+                <b>
+                    {departments?.filter(x => x.deptId == value)[0]?.descriptionLong || "-"}
+                </b>
+            </div>),
         },
         {
             Header: 'Remarks',
@@ -346,45 +202,147 @@ const SchemeMasterSimple = (props) => {
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
                 const shortDescription = words?.slice(0, 2).join(' ');
-
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
 
                 return (
                     <OverlayTrigger
-                        placement="right"    width='10rem'
-                     
+                        placement="right"
+                        width='10rem'
                         overlay={
-                            <Tooltip 
-                            id={`tooltip-${value}`}>
+                            <Tooltip id={`tooltip-${value}`}>
                                 {value}
                             </Tooltip>
                         }
                     >
-                        <div 
-                        className="d-flex align-items-center">
-                            {displayDescription || 
-                            '-'}
+                        <div className="d-flex align-items-center">
+                            {displayDescription || '-'}
                         </div>
                     </OverlayTrigger>
-                ); },
-           
+                );
+            },
+        },
+        {
+            id: "Action",
+            Header: () => <div style={{ textAlign: "center" }}>Action</div>,
+
+            accessor: (originalRow, index) => (
+                <div style={{ textAlign: "center" }}>
+                    <EDIT_ICON
+                        size="20"
+                        className="text-success"
+                        onClick={() => {
+                            onClickEditData(originalRow);
+                        }}
+                    />
+                    {/* <REMOVE_ICON size="20" className="text-danger" onClick={() => {
+                        setRow(originalRow)
+                        setCancelIndex(index)
+                        setShow(true)
+                    }} /> */}
+                </div>
+            ),
+            button: true,
+        },
+        {
+            id: "View",
+            Header: () => <div style={{ textAlign: "center" }}>View</div>,
+
+            accessor: (originalRow, index) => (
+                <div style={{ textAlign: "center" }}>
+                    <VIEW_ICON
+                        size="20"
+                        className="text-primary"
+                        onClick={() => {
+                            getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
+                            setUpdateHistoryModal(true);
+                        }}
+                    />
+                </div>
+            ),
+            button: true,
+        },
+    ];
+    const updateHistoryColumns = [
+        {
+            id: "S.No",
+            Header: () => <div style={{ textAlign: "center" }}>S.No</div>,
+
+            Footer: "",
+            accessor: (originalRow, index) => index + 1,
+            Cell: ({ cell: { value } }) => (
+                <div style={{ textAlign: "center" }}>{value}</div>
+            ),
+        },
+        {
+            Header: 'Updated On',
+            accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) || "-",
+            Cell: ({ cell: { value } }) => (< div className="text-center">{value}</div>),
+        },
+        {
+            Header: 'Status of the Action Taken',
+            accessor: 'actionTaken',
+            width: 180,
+            Cell: ({ cell: { value } }) => {
+                const words = value ? value?.split(' ') : [];
+                const shortDescription = words?.slice(0, 2).join(' ');
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+
+                return (
+                    <OverlayTrigger
+                        placement="right"
+                        width='10rem'
+                        overlay={
+                            <Tooltip id={`tooltip-${value}`}>
+                                {value}
+                            </Tooltip>
+                        }
+                    >
+                        <div className="d-flex align-items-center">
+                            {displayDescription || '-'}
+                        </div>
+                    </OverlayTrigger>
+                );
+            },
+        },
+        {
+            Header: 'Remarks',
+            accessor: 'remarks',
+            width: 180,
+            Cell: ({ cell: { value } }) => {
+                const words = value ? value?.split(' ') : [];
+                const shortDescription = words?.slice(0, 2).join(' ');
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+
+                return (
+                    <OverlayTrigger
+                        placement="right"
+                        width='10rem'
+                        overlay={
+                            <Tooltip id={`tooltip-${value}`}>
+                                {value}
+                            </Tooltip>
+                        }
+                    >
+                        <div className="d-flex align-items-center">
+                            {displayDescription || '-'}
+                        </div>
+                    </OverlayTrigger>
+                );
+            },
         },
         {
             Header: 'Whether Action is Completed',
             accessor: 'status',
-            Cell: ({ cell: { value } }) => (
-            < div className="">
+            Cell: ({ cell: { value } }) => (< div className="">
                 <b>
-                    {value == 0 ? "Not Started" : value == 1 ? "Work in progress" :
-                     value == 9 ? "Completed" : value}
+                    {value == 0 ? "Not Started" : value == 1 ? "Work in progress" : value == 9 ? "Completed" : value}
                 </b>
             </div>),
         },
         {
             Header: 'e-File No',
             accessor: 'efileNo',
-            Cell: ({ value }) => <div style={{ textAlign: 'center' }}>
-                {value === "" ? "-" : value}</div>
+            Cell: ({ value }) => <div style={{ textAlign: 'center' }}>{value === "" ? "-" : value}</div>
         },
     ];
 
@@ -620,7 +578,7 @@ const SchemeMasterSimple = (props) => {
                         >
                             {departments.length == 1 ? <></> : <><option value='all'>ALL</option></>}
                             {
-                                departments.filter(x => deptFilters.includes(x?.deptId)).map(x => <>
+                                departments.map(x => <>
                                     <option value={x?.deptId}>{x?.descriptionLong}</option>
                                 </>)
                             }
@@ -642,7 +600,7 @@ const SchemeMasterSimple = (props) => {
                 </Row>
 
                 <Row>
-                    <Col xs={5} sm={5} md={5} lg={5} xl={5} xxl={5} className="mb-2 d-flex ">
+                    <Col xs={5} sm={5} md={5} lg={12} xl={12} xxl={12} className="mb-2 d-flex justify-content-end">
                         <label className='mt-2'>
                             <b> <FiFilter size={18} />&nbsp;&nbsp;Status: </b>
                         </label>
@@ -654,7 +612,6 @@ const SchemeMasterSimple = (props) => {
                                         statusFilter(e.target.value)
                                     }
                                 }>
-                                <option value="">--Select--</option>
                                 <option value="all">All</option>
                                 <option value="0">Not Started</option>
                                 <option value="1">Work in progress</option>
@@ -664,9 +621,11 @@ const SchemeMasterSimple = (props) => {
                     </Col>
                 </Row>
 
+
+
                 {
                     filteredData?.length > 0 &&
-                    <Row className="mt-2 position-relative" style={{ top: '-57px' }}>
+                    <Row className="mt-2 position-relative" style={{ top: '-10px' }}>
                         <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='daitable'>
                             <REGTable
                                 columns={columns}
@@ -954,36 +913,28 @@ const SchemeMasterSimple = (props) => {
                                             </Col>
 
 
-                                            <Col xs={12} sm={12} md={4} lg={4}
-                                             xl={4} xxl={4} className='mb-2'>
-                                                <label class="fw-bold" htmlFor='status'>
-                                                    whether Action is Completed :<span className="text-danger">*</span></label>
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
+                                                <label class="fw-bold" htmlFor='status'>whether Action is Completed :<span className="text-danger">*</span></label>
                                                 <Field name="status">
                                                     {({ field, form }) => (
                                                         <Form.Select
                                                             {...field}
-                                                            onChange={(e) => 
-                                                                {
-                                                                setFieldValue("status", 
-                                                                    e.target.value)
+                                                            onChange={(e) => {
+                                                                setFieldValue("status", e.target.value)
                                                             }}
                                                         >
                                                             <option value="">--Select--</option>
                                                             <option value="0">Not Started</option>
-                                                            <option value="1">Work in progress
-
-                                                            </option>
+                                                            <option value="1">Work in progress</option>
                                                             <option value="9">Completed</option>
 
                                                         </Form.Select>
                                                     )}
                                                 </Field>
-                                                {touched.status && errors.status && 
-                                                <small className="text-danger form-text">{errors.status}</small>}
+                                                {touched.status && errors.status && <small className="text-danger form-text">{errors.status}</small>}
                                             </Col>
 
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} 
-                                            xxl={4} className='mb-2'>
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
                                                 <label class="fw-bold" htmlFor="efileNo">
                                                     e-File No:
                                                 </label>
@@ -1045,29 +996,26 @@ const SchemeMasterSimple = (props) => {
                                                 )}
                                             </Col>
                                         </Row>
-                                        <Col xs={12} sm={12} md={12} lg={12}
-                                         xl={12} xxl={12} className="my-3 text-end">
+                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="my-3 text-end">
                                             <Button type="submit" size='sm'>
-                                                {values?.isEdit ? "Update " : 
-                                                "Save "}
+                                                {values?.isEdit ? "Update " : "Save "}
                                             </Button>
                                             &nbsp; &nbsp; &nbsp;
                                             <Button
-                                                type="button" size='sm'    variant="warning"
-                                             
-                                                onClick={() => 
-                                                    {
+                                                type="button" size='sm'
+                                                variant="warning"
+                                                onClick={() => {
                                                     setshowModal(false);
                                                 }}
                                             >
                                                 Cancel
-                                            </Button>   </Col>
-                                      
+                                            </Button>
+                                        </Col>
 
                                     </form>
                                 )}
-                            </Formik> </Container>
-                        
+                            </Formik>
+                        </Container>
                     </Modal.Body>
                 </Modal>
 
@@ -1076,90 +1024,70 @@ const SchemeMasterSimple = (props) => {
                     size="xl"
                     aria-labelledby="contained-modal-title-vcenter"
                     centered
-
                     show={updateHistoryModal}
                 >
 
                     <Modal.Header>
-                        <Col xs={12} sm={12} 
-                        md={11} lg={11} xl={11} xxl={11}>
+                        <Col xs={12} sm={12} md={11} lg={11} xl={11} xxl={11}>
                             <Modal.Title>
                                 {modalHeading}
                             </Modal.Title>
                         </Col>
-                        <Col xs={12} sm={12} md={1} lg={1} xl={1} 
-                        xxl={1} className='text-end'>
+                        <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} className='text-end'>
                             <Button
                                 type="button"
                                 variant="secondary"
-                                onClick={() => 
-                                    {
+                                onClick={() => {
                                     setUpdateHistoryModal(false);
-                                }} >
-                           
-                                <MdClose /> </Button>
-                           
+                                }}
+                            >
+                                <MdClose />
+                            </Button>
                         </Col>
                     </Modal.Header>
                     <Modal.Body>
-                        <Container 
-                        className='outer-page-content-container-big-large-withoutstyle'>
+                        <Container className='outer-page-content-container-big-large-withoutstyle'>
                             {
                                 updateHistoryData?.length > 0 ?
-                                    <Col xs={12} sm={12} md={12}
-                                     lg={12} xl={12} xxl={12}>
+                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                         <REGTable
-                                            columns={updateHistoryColumns
-
-                                            }
+                                            columns={updateHistoryColumns}
                                             data={updateHistoryData}
                                             pagination={true}
                                             paginationPerPage="10"
-                                            persistTableHead={true
-
-                                            }
+                                            persistTableHead={true}
                                         />
                                     </Col>
                                     :
-                                    <Col xs={12} sm={12} md={12} 
-                                    lg={12} xl={12} xxl={12}>
-                                        <h5 style={{ textAlign: 'center' }}>
-                                            There is No History Available For Priority Subjects</h5>
+                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                        <h5 style={{ textAlign: 'center' }}>There is No History Available For Priority Subjects</h5>
                                     </Col>}
-                            <Col xs={12} sm={12} md={12} lg={12} xl={12} 
-                            xxl={12} className="my-3 text-end">
+                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="my-3 text-end">
                                 <Button
                                     type="button" size='sm'
                                     variant="warning"
                                     onClick={() => {
                                         setUpdateHistoryModal(false);
-                                    }
-                                }
+                                    }}
                                 >
                                     Cancel
                                 </Button>
-                            </Col> </Container>
-                       
+                            </Col>
+                        </Container>
                     </Modal.Body>
                 </Modal>
 
             </Container>
-            <ConfirmationModal show={show} 
-            message="Are you sure want to proceed?" cancel={() => 
-                setShow(false)}
+            <ConfirmationModal show={show} message="Are you sure want to proceed?" cancel={() => setShow(false)}
                 confirm={() => {
                     onClickDeleteData()
                 }}
             />
 
-            <Row style={
-                { marginBottom: '1em' }
-                }>
+            <Row style={{ marginBottom: '1em' }}></Row>
 
-            </Row> </> )
+        </>
 
-
-       
-   
+    )
 }
 export default SchemeMasterSimple;
