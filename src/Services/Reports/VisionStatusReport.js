@@ -282,37 +282,45 @@ const VisionStatusReport = () => {
                                 </div> */}
 
                                 <h3>
-                                    <span style={{ border: '0px solid', color: 'rosybrown', backgroundColor: 'whitesmoke', fontStyle: 'italic' }}>{`(1A) - Vision Document`}</span>
+                                    <span style={{
+                                         border: '0px solid', color: 'rosybrown', backgroundColor: 'whitesmoke', fontStyle: 'italic' }}>{`(1A) - Vision Document`}</span>
                                 </h3>
                                 <Row className="mt-2">
-                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                    <Col xs={12} sm={12} 
+                                    md={12} lg={12} xl={12} xxl={12}>
                                         <REGTable
                                             columns={columns}
-                                            data={visionList.filter(y => ((y?.deptName == x) && (y?.itemId == '1A')))}
+                                            data={visionList.filter(y => (
+                                                (y?.deptName == x) && (y?.itemId == '1A')))}
                                             pagination={true}
                                             paginationPerPage="10"
+
                                             persistTableHead={true}
                                         />
                                     </Col>
                                 </Row>
                                 <h3>
-                                    <span style={{ border: '0px solid', color: 'sandybrown', backgroundColor: 'whitesmoke', fontStyle: 'italic' }}>{`(1B) - GSDP Sensation`}</span>
+                                    <span style={{ border: '0px solid', 
+                                        color: 'sandybrown', backgroundColor: 'whitesmoke', fontStyle: 'italic' }}>{`(1B) - GSDP Sensation`}</span>
                                 </h3>
                                 <Row className="mt-2">
-                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                    <Col xs={12} sm={12} md={12} lg={12} 
+                                    xl={12} xxl={12}>
                                         <REGTable
                                             columns={columns}
-                                            data={visionList.filter(y => ((y?.deptName == x) && (y?.itemId == '1B')))}
+                                            data={visionList.filter(y => (
+                                                (y?.deptName == x) && (y?.itemId == '1B')))}
                                             pagination={true}
                                             paginationPerPage="10"
+
                                             persistTableHead={true}
                                         />
-                                    </Col>
-                                </Row>
+                                    </Col> </Row>
+                               
 
                             </>
-                        )
-                    }
+                        ) }
+                   
                 </div>
 
                 }
@@ -320,11 +328,14 @@ const VisionStatusReport = () => {
                 {/* {
                     groupedData.names && <>
                         {
-                            groupedData.names.map(x => <>
+                            groupedData.names.map(x => 
+                                <>
                                 {x} <br />
-                                <span>1A</span><br />
+                                <span>1A</span>
+                                <br />
                                 {
-                                    groupedData.collect[x]['1A'].map(y => <>
+                                    groupedData.collect[x]['1A'].map(y =>
+                                         <>
                                         {y?.itemDesc}<br />
                                     </>)
                                 }
@@ -341,9 +352,9 @@ const VisionStatusReport = () => {
 
 
 
-            </Container >
+            </Container > </>
 
-        </>
+       
     )
 
 }

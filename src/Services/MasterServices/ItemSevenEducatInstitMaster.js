@@ -99,74 +99,99 @@ const ItemSevenEducatInstitMaster = (props) => {
         {
             Header: 'Updated On',
             accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) || "-",
-            Cell: ({ cell: { value } }) => (< div className="text-center">{value}</div>),
+            Cell: ({ cell: { value } }) => (
+            < div className="text-center">{value
+            }</div>),
         },
         {
             Header: 'Status of the Action Taken',
+
             accessor: 'actionTaken',
             width: 180,
             Cell: ({ cell: { value } }) => {
-                const words = value ? value?.split(' ') : [];
+                const words = value ? value?.split(' ') : 
+                [];
+
                 const shortDescription = words?.slice(0, 2).join(' ');
-                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` :
+                 shortDescription;
 
                 return (
-                    <OverlayTrigger
-                        placement="right"
+                    <OverlayTrigger       placement="right"
+
+                  
                         width='10rem'
                         overlay={
-                            <Tooltip id={`tooltip-${value}`}>
+                            <Tooltip 
+                            id={`tooltip-${value}`}
+                            >
                                 {value}
                             </Tooltip>
                         }
                     >
-                        <div className="d-flex align-items-center">
-                            {displayDescription || '-'}
-                        </div>
-                    </OverlayTrigger>
-                );
-            },
+                        <div 
+                        className="d-flex align-items-center">
+                            {displayDescription || 
+                            '-'}
+                        </div> </OverlayTrigger>
+                   
+                );  },
+          
         },
         {
             Header: 'Remarks',
+
             accessor: 'remarks',
             width: 180,
+
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
+
                 const shortDescription = words?.slice(0, 2).join(' ');
-                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+                const displayDescription = words?.length > 3 ? 
+                `${shortDescription}...` : 
+                shortDescription;
 
                 return (
+
                     <OverlayTrigger
+
                         placement="right"
                         width='10rem'
+
                         overlay={
-                            <Tooltip id={`tooltip-${value}`}>
-                                {value}
+                            <Tooltip
+                             id={`tooltip-${value}`}> {value}
+                               
                             </Tooltip>
                         }
                     >
-                        <div className="d-flex align-items-center">
-                            {displayDescription || '-'}
+                        <div 
+                        className="d-flex align-items-center">
+                            {displayDescription 
+                            || '-'
+                            }
                         </div>
-                    </OverlayTrigger>
-                );
-            },
+                    </OverlayTrigger>   ); },
+             
+           
         },
         {
             Header: 'Whether Action is Completed',
+
             accessor: 'status',
-            Cell: ({ cell: { value } }) => (< div className="">
+            Cell: ({ cell: { value } }) => (
+            < div className="">
                 <b>
-                    {value == 0 ? "Not Started" : value == 1 ? "Work in progress" : value == 9 ? "Completed" : value}
+                    {value == 0 ? "Not Started" : 
+                    value == 1 ?
+                     "Work in progress" : value == 9 ? "Completed" :
+                      value}
                 </b>
-            </div>),
-        },
-        // {
-        //     Header: 'e-File No',
-        //     accessor: 'efileNo',
-        //     Cell: ({ value }) => <div style={{ textAlign: 'center' }}>{value === "" ? "-" : value}</div>
-        // },
+            </div>), },
+       
+       
     ];
 
     const [initialValues, setInitialValues] = useState({

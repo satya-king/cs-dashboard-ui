@@ -243,27 +243,32 @@ const ItemSixBileteralIssuesMaster = (props) => {
                     </OverlayTrigger>);
 
             },
-        },
-        {
+        }, {
+       
             Header: 'Remarks',
+
             accessor: 'remarks',
             width: 180,
             Cell: ({ cell: { value } }) => {
-                const words = value ? value?.split(' ') : [];
+                const words = value ?
+                 value?.split(' ') : [];
                 const shortDescription = words?.slice(0, 2).join(' ');
 
-                const displayDescription = words?.length > 3 ? `${shortDescription}...` :
-                    shortDescription;
+                const displayDescription = words?.length > 3 ?
+                 `${shortDescription}...` : 
+                shortDescription;
 
                 return (
-                    <OverlayTrigger
-                        placement="right"
+                    <OverlayTrigger   placement="right"
+                      
 
                         width='10rem'
                         overlay={
-                            <Tooltip id={`tooltip-${value}`}
+                            <Tooltip 
+                            id={`tooltip-${value}`}
                             >
-                                {value}
+                                {value
+                                }
                             </Tooltip>
                         }
                     >
@@ -272,39 +277,43 @@ const ItemSixBileteralIssuesMaster = (props) => {
                             {displayDescription ||
                                 '-'}
                         </div></OverlayTrigger>
+                    
+                ); }, }, ];
+           
+       
 
-                );
-            },
-        },
-
-
-
-    ];
+       
+   
 
     const [initialValues, setInitialValues] = useState(
         {
-            isEdit: false,
-            deptId: '',
-            itemId: '',
-            subItemId: '',
-            subItemIdAdd: '',
+        isEdit: false,
+        deptId: '',
 
-            summary: '',
-            issue: '',
-            nextSteps: '',
-            remarks: '',
-            actionTaken: '',
-        }
-    )
+        itemId: '',
+        subItemId: '',
+
+        subItemIdAdd: '',
+
+        summary: '',
+        issue: '',
+        nextSteps: '',
+        remarks: '',
+        actionTaken: '',
+    })
+
 
     const columns = [
         {
             id: "S.No",
-            Header: () => <div style={{ textAlign: "center" }}>S.No</div>,
+            Header: () => <div 
+            style={{ textAlign: "center" }}>S.No</div>,
             Footer: '',
             accessor: (originalRow, index) => index + 1,
-            Cell: ({ cell: { value } }) => (< div style={
-                { textAlign: "center" }}>{value}</div>)
+            Cell: ({ cell: { value } }) => (
+            < div style={
+                { textAlign: "center" }}>{value}</div>
+            )
         },
         {
             id: "Department",

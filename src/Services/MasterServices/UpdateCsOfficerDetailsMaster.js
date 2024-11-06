@@ -52,36 +52,45 @@ function UpdateCsOfficerDetailsMaster() {
             Header: "Officer Mobile",
             Footer: '',
             accessor: (originalRow, index) => originalRow?.mobile,
-            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value || '-'}</div>)
+            Cell: ({ cell: { value } }) => (
+            < div style={{ textAlign: "center" }}>
+                {value || '-'}</div>
+                )
         },
         {
             Header: "Actions",
             Footer: '',
             accessor: (originalRow, index) => originalRow,
             Cell: ({ cell: { value } }) => (
-                < div style={{ textAlign: "center" }}>
+                < div style={{ textAlign: "center"
+
+                 }}>
                     <Tooltip title={`Update`}>
                         <Button size="sm" onClick={e => {
                             setShowModal(true);
-                            setInitialValues({ officerName: value?.officerName || "", mobile: value?.mobile  || "",userSerialNo : value?.userSerialNo})
+                            setInitialValues({ officerName: 
+                                value?.officerName || "", mobile: value?.mobile  || 
+                                "",userSerialNo : value?.userSerialNo})
                         }}
-                            style={{ backgroundColor: "#4DB848", borderColor: "#4DB848" }}
+                            style={{ backgroundColor: "#4DB848", borderColor: "#4DB848" }
+                        }
                         >
 
                             <EDIT_ICON />
-                        </Button>
-                    </Tooltip>
+                        </Button> </Tooltip>
+                   
                     &nbsp;&nbsp;&nbsp;
                 </div>
             )
-        },
-    ]
+        },  ]
+  
 
     const getRoleMasterList = () => {
-        masterService.getRolesforUpdateCsOfficerUpdateDetails().then(res => {
+        masterService.getRolesforUpdateCsOfficerUpdateDetails().then(res =>
+             {
             setRoleMasterList(res?.data)
-        })
-    }
+        }) }
+   
 
     const getCsListMaster = (roleId) => {
         masterService.getCsOfficerDetailsList(roleId).then(res => {

@@ -95,67 +95,86 @@ function UpdateDeptOfficerDetailsModal(props) {
                                                     }
                                                 }}
                                             />
-                                            {touched.psName && errors.psName && <small className='text-danger form-text'>{errors.psName}</small>}
+                                            {touched.psName && errors.psName && <small 
+                                            className='text-danger form-text'>{errors.psName}</small>}
                                   </Col>
                                     </Row>
-                                    <Row className='mt-4'>
-                                        <Col xs={12} sm={12} md={12} lg={5} xl={5} xxl={5} className='d-flex justify-content-start align-items-center' >
-                                            <label className='fw-bold' htmlFor='psMobile'>Officer Mobile :<span className='text-danger'>*</span></label>
+                                    <Row 
+                                    className='mt-4'>
+                                        <Col xs={12} sm={12} md={12} lg={5} xl={5} 
+                                        xxl={5} className='d-flex justify-content-start align-items-center' >
+                                            <label className='fw-bold' htmlFor='psMobile'>Officer Mobile :
+                                                <span className='text-danger'>*</span></label>
                                         </Col>
-                                        <Col xs={12} sm={12} md={12} lg={7} xl={7} xxl={7} className='d-flex justify-content-start align-items-center' >
-                                            <Field
-                                                type='text'
+                                        <Col xs={12} sm={12} md={12} lg={7} xl={7} xxl={7} 
+                                        className='d-flex justify-content-start align-items-center' >
+                                            <Field   type='text'
+                                              
                                                 name='psMobile'
                                                 maxLength={10}
                                                 value={values?.psMobile}
                                                 className='form-control'
                                                 onChange={(e) => {
-                                                    if (OnlyNumbers(e.target.value)) {
+                                                    if (OnlyNumbers(e.target.value)) 
+                                                        {
                                                         handleChange(e)
                                                     }
                                                 }}
                                                 onBlur={(e) => {
-                                                    if (isValidMobile(e?.target?.value)) {
+                                                    if (isValidMobile(e?.target?.value)) 
+                                                        {
                                                         handleChange(e)
-                                                    } else {
+                                                    }
+                                                     else
+                                                      {
                                                         showNotification("error", "Enter valid Mobile Number")
                                                         setFieldValue("psMobile", "")
                                                     }
-                                                }}
+                                                }
+                                            }
                                             />
-                                            {touched.psMobile && errors.psMobile && <small className='text-danger form-text'>{errors.psMobile}</small>}
+                                            {touched.psMobile && errors.psMobile && 
+                                            <small className='text-danger form-text'>{errors.psMobile}</small>}
                                         </Col>
                                     </Row>
                                     <Row className='mt-4'>
 
-                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='d-flex justify-content-end align-items-center mt-4' >
+                                        <Col xs={12} sm={12} md={12} 
+                                        lg={12} xl={12} xxl={12} 
+                                        className='d-flex justify-content-end align-items-center mt-4' >
 
                                             <Popconfirm
-                                                title={"Are you sure want to Update Department Officer Details?"}
+                                                title={"Are you sure want to Update Department Officer Details?"
+
+                                                }
                                                 onConfirm={() => {
                                                     submitForm()
                                                 }}
                                                 okText="Yes"
                                                 cancelText="No"
                                             >
-                                                <Button type='button' disabled={(false && true)}
-                                                    style={{ backgroundColor: "#4DB848", borderColor: "#4DB848" }}
+                                                <Button 
+                                                type='button' disabled={(false && true)}
+                                                    style={{ backgroundColor: "#4DB848", 
+                                                        borderColor: "#4DB848" }}
                                                 >
                                                     Submit
-                                                </Button> &nbsp;&nbsp;&nbsp;&nbsp;
-                                            </Popconfirm>
+                                                </Button> &nbsp;&nbsp;&nbsp;&nbsp;</Popconfirm>
+                                            
 
 
-                                            <Button variant='warning' onClick={() => { setShowModal(false) }}>Close</Button>
+                                            <Button variant='warning' onClick={() => 
+                                                { setShowModal(false) }}>Close
+                                                </Button>
                                         </Col>
                                     </Row>
-                                </form>
-                            )}
+                                </form> )}
+                           
                         </Formik>
 
 
-                    </Container>
-                </Modal.Body>
+                    </Container>  </Modal.Body>
+              
             </Modal>
 
         </>
