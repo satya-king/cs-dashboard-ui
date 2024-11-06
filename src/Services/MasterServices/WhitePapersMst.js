@@ -10,10 +10,12 @@ import REGTable from "../Tables/RegularTable";
 import * as Yup from 'yup';
 import ConfirmationModal from "../CommonServices/ConfirmationDialog";
 import { MdClose } from "react-icons/md";
+import { FiFilter } from "react-icons/fi";
 
 const WhitePapersMst = (props) => {
     const [show, setShow] = useState(false);
     const [showModal, setshowModal] = useState(false);
+    const [canBeEdited, setCanBeEdited] = useState(true);
     const [cancelIndex, setCancelIndex] = useState('')
     const [annexureMstData, setAnnexureMstData] = useState([])
     const [annexureMaxId, setAnnexureMaxId] = useState('')
@@ -23,9 +25,11 @@ const WhitePapersMst = (props) => {
     const [deptFilters, setDeptFilters] = useState('')
     const [filteredData, setFilteredData] = useState([]);
     const [dept, setDept] = useState('all');
+    const [status, setStatus] = useState('all');
     const [updateHistoryModal, setUpdateHistoryModal] = useState(false);
     const [updateHistoryData, setUpdateHistoryData] = useState([]);
     const [modalHeading, setModalHeading] = useState('');
+    const deptCode = localStorage.getItem("deptCode")
     const getUpdatedHistoryDetails = (csTxnId, heading) => {
         masterService.getUpdatedHistoryDetails(csTxnId, 4).then(res => {
             setUpdateHistoryData(res?.data)
@@ -117,7 +121,6 @@ const WhitePapersMst = (props) => {
         // },
     ];
 
-    const deptCode = localStorage.getItem("deptCode")
 
     const [initialValues, setInitialValues] = useState({
         csTxnId: annexureMaxId,
@@ -178,7 +181,7 @@ const WhitePapersMst = (props) => {
         {
             Header: 'Reference Page No.',
             accessor: 'refWpPgno',
-            Cell: ({ value }) => <div style={{ textAlign: 'center' }}>{value === "" ? "-" : value}</div>
+            Cell: ({ value }) => <div style={{ textAlign: 'center' }}>{value === null ? "-" : value}</div>
         },
         {
             id: "Gist Action Taken",
@@ -277,33 +280,45 @@ const WhitePapersMst = (props) => {
         })
         setDeptFilters(departmentFilters)
     }
-    const sortData = (dept) => {
-        if (dept == 'all') {
+
+    const statusFilter = (value) => {
+        if (value == 'all') {
             setFilteredData(annexureMstData)
         } else {
-            setFilteredData(annexureMstData?.filter(x => x.deptId == dept))
+            setFilteredData(annexureMstData?.filter(x => x?.status == value))
         }
     }
 
-    const sortDataLoaded = (dept, data) => {
-        if (dept == 'all') {
-            setFilteredData(data)
-        } else {
-            setFilteredData(data?.filter(x => x.deptId == dept))
-        }
-    }
+    // const getAnnexMstData = () => {
+    //     masterService.getAnnexureMasterData().then((res) => {
+    //         setAnnexureMstData(res?.data);
+    //         console.log('getdata', res?.data);
+    //         getFilters(res?.data)
+    //         if (deptCode == 0)
+    //             sortDataLoaded(dept, res?.data)
+    //         else
+    //             sortDataLoaded(deptCode, res?.data)
+    //     });
+    // };
+
     const getAnnexMstData = () => {
-        masterService.getAnnexureMasterData().then((res) => {
-            setAnnexureMstData(res?.data);
-            console.log('getdata', res?.data);
-            getFilters(res?.data)
-            if (deptCode == 0)
-                sortDataLoaded(dept, res?.data)
-            else
-                sortDataLoaded(deptCode, res?.data)
-        });
+        if (deptCode != 0) {
+            masterService.getAnnexureMasterData(deptCode).then((res) => {
+                setAnnexureMstData(res?.data);
+                setFilteredData(res?.data)
+                setStatus("all")
+                getFilters(res?.data)
+            });
+        }
+        else {
+            masterService.getAnnexureMasterData(dept).then((res) => {
+                setAnnexureMstData(res?.data);
+                setFilteredData(res?.data)
+                setStatus("all")
+                getFilters(res?.data)
+            });
+        }
     };
-
     const getDeptListMaster = () => {
         if (deptCode == 0) {
             masterService.getDeptListMaster().then(res => {
@@ -320,6 +335,7 @@ const WhitePapersMst = (props) => {
         getAnnexMaxId()
         getAnexList()
         getDeptListMaster()
+        setCanBeEdited(parseInt(localStorage.getItem('deptCode') == 0) ? true : false)
     }, []);
 
     const onClickSaveData = (values) => {
@@ -423,28 +439,36 @@ const WhitePapersMst = (props) => {
                 <StickyRowTopStrip />
                 {/* for select boxes */}
                 <Row className="m-2  mb-2">
-                    <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6}>
-                        <Col xs={12} sm={12} md={10} lg={10} xl={10} xxl={10}>
-                            <label class="fw-bold" htmlFor="filter2"> Department: </label>
-                            <select
-                                className="form-control"
-                                name='filter2'
-                                onChange={e => {
-                                    sortData(e.target.value)
-                                    setDept(e.target.value);
-                                }}
-                                disabled={departments.length == 1}
-                            >
-                                {departments.length == 1 ? <><option value='all'>{departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option></> : <><option value='all'>ALL</option></>}
-                                {
-                                    departments.filter(x => deptFilters.includes(x?.deptId)).map(x => <>
-                                        <option value={x?.deptId}>{x?.descriptionLong}</option>
-                                    </>)
-                                }
-                            </select>
-                        </Col>
+                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+
+
+                        <label class="fw-bold" htmlFor="filter2"> Department: </label>
+                        <select
+                            className="form-control"
+                            name='filter2'
+                            onChange={e => {
+                                // sortData(task, e.target.value)
+                                setDept(e.target.value);
+                                getAnnexMstData() 
+                            }}
+                            disabled={departments.length == 1}
+                        >
+                            {departments.length == 1 ?
+                                <></> :
+                                <><option value='all'>ALL</option></>}
+                            {
+                                departments.filter(x => deptFilters.includes(x?.deptId)).map(x => <>
+                                    <option value={x?.deptId}>{x?.descriptionLong}</option>
+                                </>)
+                            }
+                        </select>
+
                     </Col>
-                    <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} style={{ textAlign: 'right' }} >
+                    {/* <Col xs={12} sm={12} md={4} lg={3} xl={3} xxl={3} style={{ textAlign: 'left', marginTop: '1.5em' }} >
+                        <Button variant="success" onClick={() => { getAnnexMstData() }}>Get</Button>
+                    </Col> */}
+
+                    <Col xs={12} sm={12} md={4} lg={5} xl={5} xxl={5} style={{ textAlign: 'right' }} >
                         {
                             (deptCode == 0) && <>
                                 <Button size='sm' variant="primary" onClick={() => {
@@ -452,6 +476,28 @@ const WhitePapersMst = (props) => {
                                 }}> <BiPlusCircle />Add Annexure</Button>&nbsp;
                             </>
                         }
+                    </Col>
+                </Row>
+                <Row>
+                    <Col xs={5} sm={5} md={5} lg={12} xl={12} xxl={12} className="mb-2 d-flex justify-content-end">
+                        <label className='mt-2'>
+                            <b> <FiFilter size={18} />&nbsp;&nbsp;Status: </b>
+                        </label>
+                        <div className='mx-2'>
+                            <select className={"form-control"} value={status}
+                                onChange={
+                                    (e) => {
+                                        setStatus(e.target.value)
+                                        statusFilter(e.target.value)
+                                    }
+                                }>
+                                <option value="">--Select--</option>
+                                <option value="all">All</option>
+                                <option value="0">Not Started</option>
+                                <option value="1">Work in progress</option>
+                                <option value="9">Completed</option>
+                            </select >
+                        </div>
                     </Col>
                 </Row>
 

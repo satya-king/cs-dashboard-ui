@@ -283,8 +283,8 @@ class masterService {
   getVisionMasterDataAll(deptId) {
     return axiosLoaderServices.get(GET_VISIONALL_MST_DATA, { params: { deptId: deptId } });
   }
-  getAnnexureMasterData() {
-    return axiosLoaderServices.get(GET_ANNEXURE_MST_DATA);
+  getAnnexureMasterData(deptId) {
+    return axiosLoaderServices.get(GET_ANNEXURE_MST_DATA,{ params: { deptId: deptId } });
   }
   downloandSchemePdf(url) {
     return axiosLoaderServices.get(SCHEME_PDF + url, { responseType: 'blob' });
