@@ -9,6 +9,7 @@ import { DELETE_ICON, DETAILS_OF_WORK_LENGTH, DeleteConfirmationPopupWithIcon, E
 import FormHeader from '../../Components/Header/FormHeader';
 import REGTable from '../Tables/RegularTable';
 import { MdClose } from 'react-icons/md';
+import { FiFilter } from 'react-icons/fi';
 
 const ItemSevenEducatInstitMaster = (props) => {
     const [educatInstituteList, setEducatInstituteList] = useState([]);
@@ -20,6 +21,8 @@ const ItemSevenEducatInstitMaster = (props) => {
     const [deptFilters, setDeptFilters] = useState('')
     const [filteredData, setFilteredData] = useState([]);
     const [dept, setDept] = useState('all');
+    const [statusVar, setStatusVar] = useState('all');
+    const [stateFilters, setstateFilters] = useState([]);
     const deptCode = localStorage.getItem("deptCode")
     const getDeptListMaster = () => {
         if (deptCode == 0) {
@@ -39,13 +42,28 @@ const ItemSevenEducatInstitMaster = (props) => {
                 departmentFilters.push(x?.deptId)
         })
         setDeptFilters(departmentFilters)
+
+        let statusFilters = [];
+        data.map(x => {
+            if (!statusFilters.includes(x?.status))
+                statusFilters.push(x?.status)
+        }
+        )
+        setstateFilters(statusFilters)
     }
 
-    const sortData = (dept) => {
-        if (dept == 'all') {
+    const sortData = (dept, stak) => {
+        if (dept == 'all' && stak == 'all') {
             setFilteredData(educatInstituteList)
-        } else {
+        }
+        else if (dept == 'all') {
+            setFilteredData(educatInstituteList?.filter(x => x.statusDesc == stak))
+        }
+        else if (stak == 'all') {
             setFilteredData(educatInstituteList?.filter(x => x.deptId == dept))
+        }
+        else {
+            setFilteredData(educatInstituteList?.filter(x => x.deptId == dept).filter(x => x.statusDesc == stak))
         }
     }
 
@@ -403,7 +421,7 @@ const ItemSevenEducatInstitMaster = (props) => {
                                     className="form-control"
                                     name='filter2'
                                     onChange={e => {
-                                        sortData(e.target.value)
+                                        sortData(e.target.value, statusVar)
                                         setDept(e.target.value);
                                     }}
                                     disabled={departments.length == 1}
@@ -419,6 +437,32 @@ const ItemSevenEducatInstitMaster = (props) => {
                                 </select>
                             </Col>
                         </Col>
+                        <Col xs={12} sm={12} md={12} lg={3} xl={3} xxl={3}>
+                        </Col>
+                        <Col xs={12} sm={12} md={12} lg={3} xl={3} xxl={3} className="d-flex justify-content-end align-items-center">
+                            <label className='mt-2'>
+                                <b> <FiFilter size={18} />&nbsp;&nbsp;Status: </b>
+                            </label>
+                            <div className='mx-2'>
+                                <select className={"form-control"}
+                                    onChange={
+                                        (e) => {
+                                            sortData(dept, e.target.value)
+                                            setStatusVar(e.target.value)
+                                        }
+                                    }>
+                                    {/* <option value="">--Select--</option> */}
+                                    <option value="all">All</option>
+                                    <option value="Not started">Not Started</option>
+                                    <option value="Work in progress">Work in progress</option>
+                                    <option value="Started">Started</option>
+                                    <option value="Not resolved">Not resolved</option>
+                                </select >
+                            </div>
+                        </Col>
+
+                        
+
                         <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} style={{ textAlign: 'right' }} >
                             <Col xs={12} sm={12} md={4} lg={12} xl={12} xxl={12} style={{ textAlign: 'right' }} >
                                 {
