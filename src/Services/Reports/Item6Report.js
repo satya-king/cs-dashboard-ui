@@ -71,37 +71,44 @@ const Item6Report = () => {
 
 
     // Extend the imported columns with the 'View' column
-    const columns = [
-        {
+    const columns = [ {
+       
             Header: 'Sl.No',
-            accessor: (originalRow, i) => <>{i + 1}</>,
+            accessor: (originalRow, i) => <>{i + 1}
+            </>,
             Cell: ({ cell: { value } }) => (<div>
-                <span style={{ testAlign: "center" }}>
+                <span style={{ testAlign: "center" }
+            }>
                     {value}
                 </span>
             </div>),
         },
         {
             Header: 'Item',
+
             accessor: (originalRow, index) => originalRow,
-            // accessor: 'item',
-            Cell: ({ cell: { value } }) => (<div className=''>
-                {/* <span onClick={() => { performAction(value) }} className='hover-color'> */}
+           
+            Cell: ({ cell: { value } }) => (
+            <div className=''>
+              
                 {value?.item}
-                {/* </span> */}
+              
             </div>),
         },
         {
             Header: 'View',
             accessor: originalRow => originalRow,
-            Cell: ({ cell: { value } }) => (<div className='d-flex justify-content-center align-items-center'>
+            Cell: ({ cell: { value } }) => (
+            <div className='d-flex justify-content-center align-items-center'>
                 <Button
                     variant="success" size='sm'
-                    // onClick={() => { getPSWiseDetailsByScheme(value) }}
-                    onClick={() => { performAction(value) }}
+                   
+                    onClick={() => { performAction(value)
+
+                     }}
                 >
-                    <VIEW_ICON />
-                </Button>
+                    <VIEW_ICON />  </Button>
+              
             </div>),
         },
         {
@@ -303,48 +310,67 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
             <Modal
                 size="xl"
                 aria-labelledby="contained-modal-title-vcenter"
+
                 centered
                 show={show}
             >
                 <Modal.Header >
-                    <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9}> <Modal.Title>{heading || ""}</Modal.Title> </Col>
-                    <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
-                        <Button variant="secondary" style={{ float: 'right' }} onClick={() => { setShow(false) }}><MdClose /></Button>
+                    <Col xs={12} sm={12} md={9}
+                     lg={9} xl={9} xxl={9}> <Modal.Title>{heading || ""}</Modal.Title> </Col>
+                    <Col xs={12} sm={12} md={3} lg={3} xl={3}
+                     xxl={3}>
+                        <Button variant="secondary" style={{ float: 'right' }}
+                         onClick={() => { setShow(false) }}><MdClose />
+                         </Button>
                     </Col>
                 </Modal.Header>
                 <Modal.Body>
                     <Row className='mb-2'>
-                        <Col xs={12} sm={12} md={10} lg={10} xl={10} xxl={10}>
+                        <Col xs={12} sm={12} md={10} lg={10} xl={10}
+                         xxl={10}>
                         </Col>
                         <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2}>
                             <div className='d-flex justify-content-end align-items-center'>
-                                <Button className='me-3' variant='outline-danger' onClick={() => { handlePrint() }}> <PDF_ICON /> </Button>
+                                <Button className='me-3' variant='outline-danger'
+                                 onClick={() => { handlePrint() 
+
+                                 }}> <PDF_ICON /> </Button>
                             </div>
                         </Col>
                     </Row>
                     <Container>
-                        <div className='daitable' ref={componentRef}>
+                        <div className='daitable' 
+                        ref={componentRef}>
                             {
-                                (data.names && data.collect) && <table className="table table-bordered table-hover" size="xl">
+                                (data.names && data.collect) && <table
+                                 className="table table-bordered table-hover" size="xl">
                                     <thead>
                                         <th className='p-3'>S.No.</th>
                                         <th className='p-3'>Department</th>
 
                                         <th className='p-3'>Total</th>
-                                        <th className='p-3'>Completed</th>
+                                        <th className='p-3'>Completed
+
+                                        </th>
+
                                         <th className='p-3'>Work In Progress</th>
-                                        <th className='p-3'>Not Started</th>
+                                        <th className='p-3'>Not Started
+
+                                        </th>
                                     </thead>
                                     <tbody>
 
                                         {
                                             data.names.map((x, id) => <>
                                                 <tr>
-                                                    <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>{numberToLetter(id + 1)}</td>
+                                                    <td style={{ backgroundColor: "rgb(185, 185, 189)",
+                                                         fontWeight: "bold", textAlign: "center" }}>{numberToLetter(id + 1)}</td>
                                                     <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "left" }}>
                                                         {x}
                                                     </td>
-                                                    <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
+                                                    <td style={{ backgroundColor: "rgb(185, 185, 189)", 
+                                                        fontWeight: "bold", textAlign: "center" }
+                                                        }>
                                                         <span
                                                             className='hover-color'
                                                             onClick={() => {
@@ -631,29 +657,49 @@ const DetailsModal = ({ show, setShow, codes, heading }) => {
                     show={show}
                 >
                     <Modal.Header >
-                        <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9} > <Modal.Title>{heading}</Modal.Title> </Col>
+                        <Col xs={12} sm={12} 
+                        md={9} lg={9} 
+                        
+                        xl={9} xxl={9} > <Modal.Title>{heading}</Modal.Title> </Col>
                         <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}  >
-                            <Button variant="secondary" style={{ float: 'right' }} onClick={() => { setShow(false) }}><MdClose /></Button>
-                        </Col>
-                    </Modal.Header>
+                            <Button variant="secondary" style={{ float: 'right' }
+                        } onClick={() => { setShow(false) 
+
+                        }}><MdClose />
+                        </Button>
+                        </Col></Modal.Header>
+                    
                     <Modal.Body>
-                        <Row className='mb-2'>
-                            <Col xs={12} sm={12} md={10} lg={10} xl={10} xxl={10}>
+                        <Row 
+                        className='mb-2'>
+                            <Col xs={12} sm={12} 
+                            md={10} lg={10} xl={10} xxl={10}>
                             </Col>
-                            <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2}>
-                                <div className='d-flex justify-content-end align-items-center'>
-                                    <Button className='me-3' variant='outline-danger' onClick={() => { handlePrint() }}> <PDF_ICON /> </Button>
+                            <Col xs={12} sm={12} md={2} lg={2} xl={2} 
+                            xxl={2}>
+                                <div 
+                                className='d-flex justify-content-end align-items-center'>
+                                    <Button className='me-3'
+                                     variant='outline-danger' 
+                                     onClick={() => { handlePrint() 
+
+                                     }}> <PDF_ICON />
+                                      </Button>
                                 </div>
                             </Col>
-                        </Row>
-                        <Container>
-                            <div ref={componentRef}>
+                        </Row>  <Container>
+                      
+                            <div 
+                            ref={componentRef}>
                                 {
                                     (data.names && data.collect) && (
-                                        (data?.names?.length == 0) ? <>
+                                        (data?.names?.length == 0) ? 
+                                        <>
                                             <Row>
-                                                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                                    <h1 className='text-danger p-5' style={{ textAlign: "center" }}>No Data Found</h1>
+                                                <Col xs={12} sm={12} 
+                                                md={12} lg={12} xl={12} xxl={12}>
+                                                    <h1 className='text-danger p-5' 
+                                                    style={{ textAlign: "center" }}>No Data Found</h1>
                                                 </Col>
                                             </Row>
                                         </> : <>

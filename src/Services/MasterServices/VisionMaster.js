@@ -67,21 +67,26 @@ function VisionMaster() {
             Footer: "",
             accessor: (originalRow, index) => originalRow?.itemId == '1A' ? "Vision document" : "GSDP Sensitization",
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "left" }}>{value}</div>
+                <div style={{ textAlign: "left" }
+            }>{value}</div>
             ),
         },
         {
             Header: 'Department',
             accessor: 'deptId',
-            Cell: ({ cell: { value } }) => (< div className="">
+            Cell: ({ cell: { value } }) => (
+            < div className="">
                 <b>
-                    {departments?.filter(x => x.deptId == value)[0]?.descriptionLong || "-"}
+                    {departments?.filter(x => x.deptId == value)[0]?.descriptionLong ||
+                     "-"}
                 </b>
-            </div>),
+            </div>
+            ),
         },
         {
             id: "Question Description",
-            Header: () => <div style={{ textAlign: "center" }}>Question Description</div>,
+            Header: () => <div 
+            style={{ textAlign: "center" }}>Question Description</div>,
             Footer: "",
             accessor: (originalRow, index) => originalRow?.itemSlNo,
             Cell: ({ cell: { value } }) => (
@@ -92,7 +97,8 @@ function VisionMaster() {
             Header: ' Description Status',
             accessor: 'descStatus',
             Cell: ({ cell: { value } }) => (
-                <div> {value == true ? "Yes" : "No"} </div>
+                <div> {value == true ? "Yes" : "No"} 
+                </div>
             ),
         },
         {
@@ -101,6 +107,7 @@ function VisionMaster() {
             width: 180,
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
+
                 const shortDescription = words?.slice(0, 2).join(' ');
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
 
@@ -109,25 +116,31 @@ function VisionMaster() {
                         placement="right"
                         width='10rem'
                         overlay={
-                            <Tooltip id={`tooltip-${value}`}>
+                            <Tooltip 
+                            id={`tooltip-${value}`}>
                                 {value}
                             </Tooltip>
                         }
                     >
-                        <div className="d-flex align-items-center">
-                            {displayDescription || '-'}
+                        <div
+                         className="d-flex align-items-center">
+                            {displayDescription || 
+                            '-'}
                         </div>
-                    </OverlayTrigger>
-                );
+                    </OverlayTrigger> );
+               
             },
         },
 
         {
             id: "Action",
-            Header: () => <div style={{ textAlign: "center" }}>Action</div>,
+            Header: () => <div 
+            style={{ textAlign: "center" }}>Action
+            </div>,
 
             accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }}>
+                <div style={{ textAlign: "center" }
+                }>
                     <EDIT_ICON
                         size="20"
                         className="text-primary"
@@ -135,17 +148,19 @@ function VisionMaster() {
                             onClickEditData(originalRow);
                         }}
                     />
-                    <REMOVE_ICON size="20" className="text-danger" onClick={() => {
+                    <REMOVE_ICON size="20" className="text-danger" 
+                    onClick={() => {
                         setRow(originalRow)
                         setCancelIndex(index)
                         setShow(true)
-                    }} />
+                    }} 
+                    />
                 </div>
             ),
             button: true,
-        },
+        }, ]
 
-    ]
+   
 
 
     const getVisionMasterData = () => {
@@ -172,32 +187,40 @@ function VisionMaster() {
         });
     };
     const getDeptListMaster = () => {
-        if (deptCode == 0) {
+        if (deptCode == 0) 
+            {
             masterService.getDeptListMaster().then(res => {
+
                 setDepartments(res.data)
             })
-        } else {
+        } else 
+        {
             masterService.getDeptListMasterByCode(deptCode).then(res => {
                 setDepartments(res.data)
-            })
-        }
+            }) }
+       
     }
     const getFilters = (data) => {
         let departmentFilters = [];
         data.map(x => {
+
             if (!departmentFilters.includes(x?.deptId))
                 departmentFilters.push(x?.deptId)
-        })
+        }
+    )
         setDeptFilters(departmentFilters)
     }
 
     const sortData = (dept) => {
-        if (dept == 'all') {
+        if (dept == 'all') 
+            {
             setFilteredData(visionDataALL)
-        } else {
+        } 
+        else 
+        {
             setFilteredData(visionDataALL?.filter(x => x.deptId == dept))
-        }
-    }
+        } }
+   
 
     const sortDataLoaded = (dept, data) => {
         if (dept == 'all') {
@@ -299,27 +322,39 @@ function VisionMaster() {
                 <StickyRowTopStrip />
 
                 <Row >
-                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                        <label className="fw-bold" htmlFor="filter2"> Department: </label>
+                    <Col xs={12} sm={12} 
+                    md={4} lg={4} xl={4} xxl={4}>
+                        <label className="fw-bold" htmlFor="filter2">
+                             Department: </label>
                         <select
                             className="form-control"
                             name='filter2'
-                            onChange={e => {
+                            onChange={e => 
+                                {
                                 sortData(e.target.value)
                                 setDept(e.target.value);
                             }}
-                            disabled={departments.length == 1}
+                            disabled={departments.length == 1
+
+                            }
                         >
-                            {departments.length == 1 ? <><option value='all'>{departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option></> : <><option value='all'>ALL</option></>}
+                            {departments.length == 1 ? <><option value='all'>
+                                {departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option></> : <>
+                                <option value='all'>ALL</option></>}
                             {
                                 departments.map(x => <>
-                                    <option value={x?.deptId}>{x?.descriptionLong}</option>
+                                    <option value={x?.deptId}>{x?.descriptionLong}
+
+                                    </option>
                                 </>)
                             }
                         </select>
                     </Col>
 
-                    <Col xs={12} sm={12} md={6} lg={6} xl={6} xxl={6}></Col>
+                    <Col xs={12} sm={12} md={6}
+                     lg={6} xl={6} xxl={6}>
+
+                     </Col>
 {/* 
                     <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2}>
                         <Button variant='warning' onClick={() => { onAddClick() }} style={{ float: 'right' }}>
@@ -394,7 +429,9 @@ function VisionMaster() {
                                                 )}
                                             </Col> */}
                                             {/* <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label htmlFor="itemType">Type Of Item: <span className="text-danger">*</span></label>
+                                                <label htmlFor="itemType">Type Of Item: 
+                                                <span className="text-danger">*</span>
+                                                </label>
                                                 <Field name="itemType">
                                                     {({ field, form }) => (
                                                         <Form.Select
@@ -402,21 +439,26 @@ function VisionMaster() {
                                                             onChange={(e) => {
 
                                                                 handleChange(e)
-                                                            }}
+                                                            }
+                                                                }
 
                                                         >
                                                             <option value="">Select</option>
                                                             {visionData?.map((option, i) => (
-                                                                <option key={i} value={option?.itemId}>{option?.itemId}-{option?.itemName}</option>
+                                                                <option key={i} 
+                                                                value={option?.itemId}>{option?.itemId}-{option?.itemName}</option>
                                                             ))}
                                                         </Form.Select>
                                                     )}
                                                 </Field>
-                                                {touched.itemType && errors.itemType && <small className="text-danger form-text">{errors.itemType}</small>}
+                                                {touched.itemType && errors.itemType &&
+                                                 <small className="text-danger form-text">{errors.itemType}</small>}
 
                                             </Col> */}
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label htmlFor="deptCodeCode">Department: <span className="text-danger">*</span></label>
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} 
+                                            xxl={4}>
+                                                <label htmlFor="deptCodeCode">Department: 
+                                                    <span className="text-danger">*</span></label>
                                                 <Field name="deptId">
                                                     {({ field, form }) => (
                                                         <Form.Select
@@ -428,38 +470,51 @@ function VisionMaster() {
                                                         >
                                                             <option value="">Select</option>
                                                             {departments?.map((option, i) => (
-                                                                <option key={i} value={option?.deptId}>{option?.deptId} - {option?.descriptionLong}</option>
+                                                                <option key={i} value={option?.deptId}>
+                                                                    {option?.deptId} - {option?.descriptionLong}</option>
                                                             ))}
                                                         </Form.Select>
                                                     )}
                                                 </Field>
-                                                {touched.deptId && errors.deptId && <small className="text-danger form-text">{errors.deptId}</small>}
+                                                {touched.deptId && errors.deptId && <small 
+                                                className="text-danger form-text">{errors.deptId}</small>}
 
                                             </Col>
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label htmlFor="itemId">Type Of Item: <span className="text-danger">*</span></label>
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} 
+                                            xxl={4}>
+                                                <label htmlFor="itemId">Type Of Item: <span className="text-danger">*
+                                                    </span></label>
                                                 <Field name="itemId">
                                                     {({ field, form }) => (
                                                         <Form.Select
                                                             {...field}
                                                             onChange={(e) => {
-                                                                setFieldValue("itemId", e.target.value)
+                                                                setFieldValue("itemId", 
+                                                                    e.target.value)
                                                             }}
                                                             value={values.itemId}
                                                         >
                                                             <option value="">--Select--</option>
-                                                            <option value="1A">Vision document</option>
-                                                            <option value="1B">GSDP Sensitization</option>
+                                                            <option value="1A">Vision document
+
+                                                            </option>
+                                                            <option value="1B">GSDP Sensitization
+
+                                                            </option>
                                                         </Form.Select>
                                                     )}
 
                                                 </Field>
-                                                {touched.itemId && errors.itemId && <small className="text-danger form-text">{errors.itemId}</small>}
+                                                {touched.itemId && errors.itemId && <small className="text-danger form-text">
+                                                    {errors.itemId}</small>}
 
                                             </Col>
 
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label htmlFor="itemSlNo">Item Description: <span className="text-danger">*</span></label>
+                                            <Col xs={12} sm={12} md={4} lg={4} 
+                                            xl={4} xxl={4}>
+                                                <label htmlFor="itemSlNo">Item Description: 
+                                                    <span className="text-danger">*</span>
+                                                    </label>
                                                 <Field name="itemSlNo">
                                                     {({ field, form }) => (
                                                         <Form.Select
@@ -477,7 +532,8 @@ function VisionMaster() {
                                                         </Form.Select>
                                                     )}
                                                 </Field>
-                                                {touched.itemSlNo && errors.itemSlNo && <small className="text-danger form-text">{errors.itemSlNo}</small>}
+                                                {touched.itemSlNo && errors.itemSlNo &&
+                                                 <small className="text-danger form-text">{errors.itemSlNo}</small>}
 
                                             </Col>
                                         </Row>
@@ -529,34 +585,42 @@ function VisionMaster() {
                                             }
 
                                         </Row>
-                                        <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className="m-3">
+                                        <Col xs={12} sm={12} md={3} 
+                                        lg={3} xl={3} xxl={3} 
+                                        className="m-3">
                                             <Button type="submit">
                                                 {values?.isEdit ? "Update " : "Save "}
                                             </Button>
-                                            &nbsp; &nbsp; &nbsp;
+                                            &nbsp; &nbsp; 
+                                            &nbsp;
                                             <Button
                                                 type="button"
                                                 variant="warning"
                                                 onClick={() => {
                                                     setshowModal(false);
-                                                }}
+                                                }
+                                            }
                                             >
                                                 Cancel
-                                            </Button>
-                                        </Col>
+                                            </Button> </Col>
+                                       
 
-                                    </form>
-                                )}
+                                    </form> )}
+                               
                             </Formik>
-                        </Container>
-                    </Modal.Body>
+                        </Container> </Modal.Body>
+                   
                 </Modal>
             </Container>
-            <ConfirmationModal show={show} message="Are you sure want to proceed?" cancel={() => setShow(false)}
+            <ConfirmationModal show={show} 
+            message="Are you sure want to proceed?" 
+            cancel={() => setShow(false)
+
+            }
                 confirm={() => {
                     onClickDeleteData()
-                }}
-            />
+                }} />
+           
         </>
     )
 }

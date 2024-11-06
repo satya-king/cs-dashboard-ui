@@ -31,12 +31,15 @@ const UploadFileAtDepartmentLogin = () => {
 
 
 
-    const columns = [
-        {
+    const columns = [ {
+       
             Header: 'Sl.No',
-            accessor: (originalRow, i) => <>{i + 1}</>,
+            accessor: (originalRow, i) => <>
+            {i + 1}</>,
             Cell: ({ cell: { value } }) => (<div>
-                <span style={{ testAlign: "center" }}>
+                <span style={{ testAlign: "center" 
+
+                }}>
                     {value}
                 </span>
             </div>),
@@ -44,25 +47,30 @@ const UploadFileAtDepartmentLogin = () => {
         {
             Header: 'Item',
             accessor: (originalRow, index) => originalRow,
-            Cell: ({ cell: { value } }) => (<div className=''>
-                {value?.item}
-            </div>),
-        },
+            Cell: ({ cell: { value } }) => (
+            <div className=''>
+                {value?.item
+                }
+            </div>),  },]
+      
 
 
 
 
-    ]
+    
 
 
     const onClickSave = (values) => {
         console.log("values", values)
+
         values["ItemId"] = (values?.items).split("-")[0]
         values["ItemName"] = (values?.items).split("-")[1]
 
         let formData = new FormData();
         Object.keys(values).forEach(key => {
-            formData.append(`${key}`, values[key])
+            formData.append(`${key}`, values[key]
+                
+            )
         })
 
         masterService.saveUploadFileAtDeptLogin(formData).then((res) => {

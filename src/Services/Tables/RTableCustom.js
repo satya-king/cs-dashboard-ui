@@ -13,65 +13,77 @@ function RTableCustom({ columns, data, skipReset, hiddenColumns, isFooter, fileN
     const {
         getTableProps,
         getTableBodyProps,
+
         headerGroups,
         footerGroups,
         prepareRow,
         setGlobalFilter,
-        page, // Instead of using 'rows', we'll use page,
-        // which has only the rows for the active page
+
+        page, 
+        
         exportData,
-        // The rest of these things are super handy, too ;)
+      
         canPreviousPage,
         canNextPage,
         pageOptions,
         pageCount,
+
         gotoPage,
         nextPage,
         previousPage,
         setPageSize,
-        state: { pageIndex, pageSize, globalFilter },
-    } = useTable({
+        state: { pageIndex, 
+            pageSize, globalFilter },
+    } = useTable(
+        {
         columns,
         data,
         getExportFileBlob,
-        //autoResetPage: !skipReset,
-        // autoResetSelectedRows: !skipReset,
-        //autoResetGlobalFilter: ,
         autoResetPage: false,
         autoResetSelectedRows: false,
         autoResetGlobalFilter: !skipReset,
-        initialState: { hiddenColumns: (hiddenColumns || []) }
+        initialState: { hiddenColumns: (hiddenColumns || []) 
+
+        }
     },
         useGlobalFilter,
-        useSortBy,// hook for sorting
+        useSortBy,
         usePagination,
         useExportData,
-        useRowSelect);
+        useRowSelect
+    );
 
 
 
     function getExportFileBlob({ columns, data, fileType }) {
 
 
-        if (fileType === "xlsx") {
+        if (fileType === "xlsx")
+             {
             // XLSX example
 
-            const header = columns.filter((c) => c.Header != 'Action').map((c) => c.exportValue);
+            const header = columns.filter(
+                (c) => c.Header != 'Action').map((c) => c.exportValue);
             const compatibleData = data.map((row) => {
+
                 const obj = {};
                 header.forEach((col, index) => {
+
                     obj[col] = row[index];
                 });
-                return obj;
-            });
+                return obj; });
+           
 
             let wb = XLSX.utils.book_new();
-            let ws1 = XLSX.utils.json_to_sheet(compatibleData, { header });
-            XLSX.utils.book_append_sheet(wb, ws1, sheetName);
-            XLSX.writeFile(wb, `${fileName || 'Data'}.xlsx`);
+            let ws1 = XLSX.utils.json_to_sheet(compatibleData, 
+                { header });
+            XLSX.utils.book_append_sheet(wb, ws1,
+                 sheetName);
+            XLSX.writeFile(wb, 
+                `${fileName || 'Data'}.xlsx`);
         }
-        return false;
-    }
+        return false; }
+   
 
 
 

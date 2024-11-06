@@ -43,18 +43,26 @@ function UpdateDeptOfficerDetailsMaster() {
             Header: "Officer Mobile",
             Footer: '',
             accessor: (originalRow, index) => originalRow?.psMobile,
-            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value || '-'}</div>)
-        },
-        {
+            Cell: ({ cell: { value } }) => (< div 
+                style={{ textAlign: "center" }}>{value || '-'}
+                </div>)
+        },  {
+      
             Header: "Actions",
             Footer: '',
+
             accessor: (originalRow, index) => originalRow,
             Cell: ({ cell: { value } }) => (
-                < div style={{ textAlign: "center" }}>
+                < div style={{ textAlign: "center"
+
+                 }
+                }>
                     <Tooltip title={`Update`}>
-                        <Button size="sm" onClick={e => {
-                            console.log(value);
+                        <Button size="sm" onClick={e => 
+                        {
+                          
                             setCurrentUser(value);
+
                             setShowModal(true);
                         }}
                             style={{ backgroundColor: "#4DB848", borderColor: "#4DB848" }}

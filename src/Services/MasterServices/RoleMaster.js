@@ -340,45 +340,51 @@ const RoleMaster = (props) => {
 
 
 
-                                            <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className="m-3">
+                                            <Col xs={12} sm={12} 
+                                            md={3} lg={3} xl={3} xxl={3} className="m-3">
                                                 <Button type="submit">
-                                                    {values?.isEdit ? "Update " : "Save "}
+                                                    {values?.isEdit ? "Update " : 
+                                                    "Save "}
                                                 </Button>
                                                 &nbsp; &nbsp; &nbsp;
                                                 <Button
                                                     type="button"
                                                     variant="warning"
-                                                    onClick={() => {
+                                                    onClick={() =>
+                                                         {
                                                         setshowModal(false);
                                                     }}
                                                 >
-                                                    Cancel
-                                                </Button>
+                                                    Cancel </Button>
+                                               
                                             </Col>
-                                        </Row>
-                                    </form>
+                                        </Row> </form>
+                                   
                                 )}
                             </Formik>
                         </Container>
-                    </Modal.Body>
-                </Modal>
+                    </Modal.Body> </Modal>
+               
 
             </Container>
-            <ConfirmationModal show={show} message="Are you sure want to proceed?" cancel={() => setShow(false)}
+            <ConfirmationModal show={show}
+             message="Are you sure want to proceed?" 
+             cancel={() => setShow(false)}
                 confirm={() => {
                     onClickDeleteData()
-                }}
-            />
+                }} />
+           
 
 
 
 
 
 
-            <Row style={{ marginBottom: '1em' }}></Row>
+            <Row style={{ marginBottom: '1em' }}
+            ></Row>  </>
 
 
-        </>
+      
 
     )
 }

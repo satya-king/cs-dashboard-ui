@@ -61,37 +61,43 @@ const CsOfficePsAndItemsMapping = (props) => {
         }
         else {
             masterService.saveMappingofCsOfficersAndItemsList(td, selectedItem).then(res => {
-                if (res?.data?.status === 'success') {
+                if (res?.data?.status === 'success') 
+                    {
                     showNotification('success', res?.data?.message)
                 }
-                else if (res?.data?.status === 'error') {
+                else if (res?.data?.status === 'error') 
+                    {
                     showNotification("error", res?.data?.message)
-                }
-            })
-        }
+                } })}
+           
+        
     }
     const handleSect = (e, i, item) => {
         let array = [...data]
-        console.log("array status----", array[i]["status"])
-        console.log("item----", item)
         array[i]["status"] = e.target.checked
         setData(array);
-        console.log("array123---", array)
     }
 
     return (
         <>
-            <FormHeader formHeading="" className=""></FormHeader>
-            <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
+            <FormHeader 
+            formHeading="" className=""></FormHeader>
+            <Container fluid 
+            className='outer-page-content-container-big-large-withoutstyle'>
                     <Row className='mb-4'>
-                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
-                            <div className="inner-herbpage-service-title-menu m-0">
-                                <h1 className=''>Mapping of CS Office PS and Items</h1>
+                        <Col xs={12} sm={12} md={12} 
+                        lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
+                            <div className="inner-herbpage-service-title-menu m-0"
+                            >
+                                <h1 className=''>Mapping of CS Office PS and Items
+
+                                </h1>
                             </div>
                         </Col>
-                    </Row>
-                </Container>
-            <Container className="outer-page-content-container-big-large ">
+                    </Row>  </Container>
+              
+            <Container 
+            className="outer-page-content-container-big-large ">
                 <StickyRowTopStrip />
                 <Formik initialValues={initialValues}
                     enableReinitialize={true}
