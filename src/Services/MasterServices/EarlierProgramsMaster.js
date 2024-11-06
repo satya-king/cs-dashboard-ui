@@ -852,7 +852,7 @@ const EarlierProgramsMaster = (props) => {
                                                     name="briefDetOfProg"
                                                     value={values?.briefDetOfProg}
                                                     className="form-control"
-                                                    // maxLength={10}
+                                                    maxLength={MORE_DETAILS_OF_WORK_LENGTH}
                                                     onChange={(e) => {
                                                         handleChange(e);
                                                     }}
@@ -871,7 +871,7 @@ const EarlierProgramsMaster = (props) => {
                                                     name="remarks"
                                                     value={values?.remarks}
                                                     className="form-control"
-                                                    // maxLength={10}
+                                                    maxLength={DETAILS_OF_WORK_LENGTH}
                                                     onChange={(e) => {
                                                         handleChange(e);
                                                     }}
