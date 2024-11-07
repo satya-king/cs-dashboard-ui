@@ -321,9 +321,9 @@ function ItemFivePostsVisitsOfHcm() {
             deptId: '',
             dateLtrRef: '',
             status: '',
-            statusNotes: '',
+            statusNote: '',
             actionableItem: '',
-            Remarks: '',
+            remarks: '',
             isEdit: false,
 
         })
@@ -426,9 +426,9 @@ function ItemFivePostsVisitsOfHcm() {
             deptId: '',
             dateLtrRef: '',
             status: '',
-            statusNotes: '',
+            statusNote: '',
             actionableItem: '',
-            Remarks: '',
+            remarks: '',
             isEdit: false,
         });
         setshowModal(true);
@@ -440,9 +440,9 @@ function ItemFivePostsVisitsOfHcm() {
             deptId: originalRow?.deptId,
             dateLtrRef: originalRow?.dateLtrRef,
             status: originalRow?.status,
-            statusNotes: originalRow?.statusNotes,
+            statusNote: originalRow?.statusNote,
             actionableItem: originalRow?.actionableItem,
-            Remarks: originalRow?.Remarks,
+            remarks: originalRow?.remarks,
             isEdit: true,
         });
         setshowModal(true);
@@ -724,32 +724,6 @@ function ItemFivePostsVisitsOfHcm() {
                                                     <small className="text-danger form-text">{errors.deptId}</small>}
 
                                             </Col>
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4}
-                                                xxl={4}>
-                                                <label class="fw-bold"
-                                                    htmlFor="dateLtrRef">
-                                                    Date Letter Reference:{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.remarks)
-                                                    }
-                                                </label>
-                                                <Field
-                                                    type="text"
-                                                    name="dateLtrRef"
-                                                    value={values?.dateLtrRef}
-                                                    className="form-control"
-
-                                                    // maxLength={10}
-                                                    onChange={(e) => {
-                                                        handleChange(e);
-                                                    }} />
-
-                                                {touched.dateLtrRef && errors.dateLtrRef && (
-                                                    <small className="text-danger form-text">
-                                                        {errors.dateLtrRef}
-                                                    </small>
-                                                )
-                                                }
-                                            </Col>
-
                                             <Col xs={12} sm={12} md={4} lg={4}
                                                 xl={4} xxl={4}>
                                                 <label class="fw-bold" htmlFor='actionReviewstatus'>Whether Action is Completed :
@@ -783,26 +757,52 @@ function ItemFivePostsVisitsOfHcm() {
                                             <Col xs={12} sm={12} md={12} lg={12} xl={12}
                                                 xxl={12}>
                                                 <label class="fw-bold"
-                                                    htmlFor="statusNotes">
-                                                    Status Notes:{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.statusNotes)}
+                                                    htmlFor="dateLtrRef">
+                                                    Date Letter Reference:{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.dateLtrRef)
+                                                    }
                                                 </label>
                                                 <Form.Control as="textarea"
                                                     rows={3}
-                                                    name="statusNotes"
-                                                    value={values?.statusNotes
+                                                    name="dateLtrRef"
+                                                    value={values?.dateLtrRef}
+                                                    className="form-control"
+
+                                                     maxLength={DETAILS_OF_WORK_LENGTH}
+                                                    onChange={(e) => {
+                                                        handleChange(e);
+                                                    }} />
+
+                                                {touched.dateLtrRef && errors.dateLtrRef && (
+                                                    <small className="text-danger form-text">
+                                                        {errors.dateLtrRef}
+                                                    </small>
+                                                )
+                                                }
+                                            </Col>
+
+                                          
+                                            <Col xs={12} sm={12} md={12} lg={12} xl={12}
+                                                xxl={12}>
+                                                <label class="fw-bold"
+                                                    htmlFor="statusNote">
+                                                    Status Notes:{remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.statusNote)}
+                                                </label>
+                                                <Form.Control as="textarea"
+                                                    rows={3}
+                                                    name="statusNote"
+                                                    value={values?.statusNote
 
                                                     }
                                                     className="form-control"
-                                                    // maxLength={10}
-                                                    onChange={(e) => 
-                                                        {
+                                                     maxLength={MORE_DETAILS_OF_WORK_LENGTH}
+                                                    onChange={(e) => {
                                                         handleChange(e);
                                                     }}
                                                 />
-                                                {touched.statusNotes
-                                                    && errors.statusNotes && (
+                                                {touched.statusNote
+                                                    && errors.statusNote && (
                                                         <small className="text-danger form-text">
-                                                            {errors.statusNotes}
+                                                            {errors.statusNote}
                                                         </small>
                                                     )}
                                             </Col>
@@ -817,7 +817,7 @@ function ItemFivePostsVisitsOfHcm() {
                                                     name="actionableItem"
                                                     value={values?.actionableItem}
                                                     className="form-control"
-
+                                                    maxLength={MORE_DETAILS_OF_WORK_LENGTH}
                                                     onChange={(e) => {
                                                         handleChange(e);
                                                     }
@@ -834,7 +834,7 @@ function ItemFivePostsVisitsOfHcm() {
                                             <Col xs={12} sm={12} md={12}
                                                 lg={12} xl={12} xxl={12}>
                                                 <label class="fw-bold" htmlFor="remarks">
-                                                    Remarks:{remaininCharacters(DETAILS_OF_WORK_LENGTH,
+                                                    Remarks:{remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH,
                                                         values?.remarks)}
                                                 </label>
                                                 <Form.Control as="textarea"
@@ -842,7 +842,7 @@ function ItemFivePostsVisitsOfHcm() {
                                                     name="remarks"
                                                     value={values?.remarks}
                                                     className="form-control"
-                                                    // maxLength={10}
+                                                     maxLength={MORE_DETAILS_OF_WORK_LENGTH}
                                                     onChange={(e) => {
                                                         handleChange(e);
                                                     }}

@@ -707,14 +707,14 @@ const WhitePapersMst = (props) => {
 
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                 <label class="fw-bold" htmlFor="refWpPgno">
-                                                    Regference page No's:<span className="text-danger">*</span>
+                                                    Reference page No's:<span className="text-danger">*</span>
                                                 </label>
                                                 <Field
                                                     type="text"
                                                     name="refWpPgno"
                                                     value={values?.refWpPgno}
                                                     className="form-control"
-                                                    // maxLength={10}
+                                                     maxLength={500}
                                                     onChange={(e) => {
                                                         handleChange(e);
                                                     }}
@@ -765,7 +765,7 @@ const WhitePapersMst = (props) => {
                                                     value={values?.actionableItem}
 
                                                     className="form-control"
-                                                    // maxLength={10}
+                                                     maxLength={MORE_DETAILS_OF_WORK_LENGTH}
                                                     onChange={(e) => {
                                                         handleChange(e);
                                                     }} />
@@ -786,7 +786,7 @@ const WhitePapersMst = (props) => {
                                                     name="actionTaken"
                                                     value={values?.actionTaken}
                                                     className="form-control"
-                                                    // maxLength={10}
+                                                     maxLength={MORE_DETAILS_OF_WORK_LENGTH}
                                                     onChange={(e) => {
                                                         handleChange(e);
                                                     }}
@@ -805,7 +805,7 @@ const WhitePapersMst = (props) => {
                                                     name="gistActionTaken"
                                                     value={values?.gistActionTaken}
                                                     className="form-control"
-                                                    // maxLength={10}
+                                                     maxLength={MORE_DETAILS_OF_WORK_LENGTH}
                                                     onChange={(e) => {
                                                         handleChange(e);
                                                     }}
@@ -819,7 +819,7 @@ const WhitePapersMst = (props) => {
                                             <Col xs={12} sm={12} md={12} lg={12}
                                                 xl={12} xxl={12}>
                                                 <label class="fw-bold" htmlFor="remarks">
-                                                    Remarks:{remaininCharacters(DETAILS_OF_WORK_LENGTH,
+                                                    Remarks:{remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH,
                                                         values?.remarks)}
                                                 </label>
                                                 <Form.Control as="textarea" rows={3}
@@ -827,7 +827,7 @@ const WhitePapersMst = (props) => {
                                                     value={values?.remarks}
 
                                                     className="form-control"
-                                                    // maxLength={10}
+                                                    maxLength={MORE_DETAILS_OF_WORK_LENGTH}
                                                     onChange={(e) => {
                                                         handleChange(e);
                                                     }} />
