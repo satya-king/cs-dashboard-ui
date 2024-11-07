@@ -5,10 +5,11 @@ import { BiPlusCircle } from 'react-icons/bi';
 import * as Yup from 'yup';
 import masterService from '../CommonServices/masterService';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
-import { DELETE_ICON, DETAILS_OF_WORK_LENGTH, DeleteConfirmationPopupWithIcon, EDIT_ICON, OnlyNumbers, VIEW_ICON, dateFormatStringWithoutTimeStamp, isValidNameWithSpecialCharacters, isValidNumberWithZero, remaininCharacters, showNotification } from '../CommonServices/commonFunctions';
+import { DELETE_ICON, DETAILS_OF_WORK_LENGTH, DeleteConfirmationPopupWithIcon, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, OnlyNumbers, VIEW_ICON, dateFormatStringWithoutTimeStamp, isValidNameWithSpecialCharacters, isValidNumberWithZero, remaininCharacters, showNotification } from '../CommonServices/commonFunctions';
 import FormHeader from '../../Components/Header/FormHeader';
 import REGTable from '../Tables/RegularTable';
 import { MdClose } from 'react-icons/md';
+import { FiFilter } from 'react-icons/fi';
 
 const ItemSevenEducatInstitMaster = (props) => {
     const [educatInstituteList, setEducatInstituteList] = useState([]);
@@ -20,6 +21,8 @@ const ItemSevenEducatInstitMaster = (props) => {
     const [deptFilters, setDeptFilters] = useState('')
     const [filteredData, setFilteredData] = useState([]);
     const [dept, setDept] = useState('all');
+    const [statusVar, setStatusVar] = useState('all');
+    const [stateFilters, setstateFilters] = useState([]);
     const deptCode = localStorage.getItem("deptCode")
     const getDeptListMaster = () => {
         if (deptCode == 0) {
@@ -39,13 +42,28 @@ const ItemSevenEducatInstitMaster = (props) => {
                 departmentFilters.push(x?.deptId)
         })
         setDeptFilters(departmentFilters)
+
+        let statusFilters = [];
+        data.map(x => {
+            if (!statusFilters.includes(x?.status))
+                statusFilters.push(x?.status)
+        }
+        )
+        setstateFilters(statusFilters)
     }
 
-    const sortData = (dept) => {
-        if (dept == 'all') {
+    const sortData = (dept, stak) => {
+        if (dept == 'all' && stak == 'all') {
             setFilteredData(educatInstituteList)
-        } else {
+        }
+        else if (dept == 'all') {
+            setFilteredData(educatInstituteList?.filter(x => x.statusDesc == stak))
+        }
+        else if (stak == 'all') {
             setFilteredData(educatInstituteList?.filter(x => x.deptId == dept))
+        }
+        else {
+            setFilteredData(educatInstituteList?.filter(x => x.deptId == dept).filter(x => x.statusDesc == stak))
         }
     }
 
@@ -81,74 +99,99 @@ const ItemSevenEducatInstitMaster = (props) => {
         {
             Header: 'Updated On',
             accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) || "-",
-            Cell: ({ cell: { value } }) => (< div className="text-center">{value}</div>),
+            Cell: ({ cell: { value } }) => (
+            < div className="text-center">{value
+            }</div>),
         },
         {
             Header: 'Status of the Action Taken',
+
             accessor: 'actionTaken',
             width: 180,
             Cell: ({ cell: { value } }) => {
-                const words = value ? value?.split(' ') : [];
+                const words = value ? value?.split(' ') : 
+                [];
+
                 const shortDescription = words?.slice(0, 2).join(' ');
-                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` :
+                 shortDescription;
 
                 return (
-                    <OverlayTrigger
-                        placement="right"
+                    <OverlayTrigger       placement="right"
+
+                  
                         width='10rem'
                         overlay={
-                            <Tooltip id={`tooltip-${value}`}>
+                            <Tooltip 
+                            id={`tooltip-${value}`}
+                            >
                                 {value}
                             </Tooltip>
                         }
                     >
-                        <div className="d-flex align-items-center">
-                            {displayDescription || '-'}
-                        </div>
-                    </OverlayTrigger>
-                );
-            },
+                        <div 
+                        className="d-flex align-items-center">
+                            {displayDescription || 
+                            '-'}
+                        </div> </OverlayTrigger>
+                   
+                );  },
+          
         },
         {
             Header: 'Remarks',
+
             accessor: 'remarks',
             width: 180,
+
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
+
                 const shortDescription = words?.slice(0, 2).join(' ');
-                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+                const displayDescription = words?.length > 3 ? 
+                `${shortDescription}...` : 
+                shortDescription;
 
                 return (
+
                     <OverlayTrigger
+
                         placement="right"
                         width='10rem'
+
                         overlay={
-                            <Tooltip id={`tooltip-${value}`}>
-                                {value}
+                            <Tooltip
+                             id={`tooltip-${value}`}> {value}
+                               
                             </Tooltip>
                         }
                     >
-                        <div className="d-flex align-items-center">
-                            {displayDescription || '-'}
+                        <div 
+                        className="d-flex align-items-center">
+                            {displayDescription 
+                            || '-'
+                            }
                         </div>
-                    </OverlayTrigger>
-                );
-            },
+                    </OverlayTrigger>   ); },
+             
+           
         },
         {
-            Header: 'Weather Action is Completed',
+            Header: 'Whether Action is Completed',
+
             accessor: 'status',
-            Cell: ({ cell: { value } }) => (< div className="">
+            Cell: ({ cell: { value } }) => (
+            < div className="">
                 <b>
-                    {value == 0 ? "Not Started" : value == 1 ? "Work in progress" : value == 9 ? "Completed" : value}
+                    {value == 0 ? "Not Started" : 
+                    value == 1 ?
+                     "Work in progress" : value == 9 ? "Completed" :
+                      value}
                 </b>
-            </div>),
-        },
-        // {
-        //     Header: 'e-File No',
-        //     accessor: 'efileNo',
-        //     Cell: ({ value }) => <div style={{ textAlign: 'center' }}>{value === "" ? "-" : value}</div>
-        // },
+            </div>), },
+       
+       
     ];
 
     const [initialValues, setInitialValues] = useState({
@@ -364,6 +407,7 @@ const ItemSevenEducatInstitMaster = (props) => {
             isEdit: true,
 
         })
+        getStatusList(originalRow?.itemId)
         setshowModal(true)
     }
 
@@ -402,8 +446,9 @@ const ItemSevenEducatInstitMaster = (props) => {
                                     className="form-control"
                                     name='filter2'
                                     onChange={e => {
-                                        sortData(e.target.value)
+                                        sortData(e.target.value, statusVar)
                                         setDept(e.target.value);
+                                        setStatusVar('all')
                                     }}
                                     disabled={departments.length == 1}
                                 >
@@ -418,7 +463,33 @@ const ItemSevenEducatInstitMaster = (props) => {
                                 </select>
                             </Col>
                         </Col>
-                        <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} style={{ textAlign: 'right' }} >
+                        <Col xs={12} sm={12} md={12} lg={3} xl={3} xxl={3}>
+                        </Col>
+                        <Col xs={12} sm={12} md={12} lg={3} xl={3} xxl={3} className="d-flex justify-content-end align-items-center">
+                            <label className='mt-2'>
+                                <b> <FiFilter size={18} />&nbsp;&nbsp;Status: </b>
+                            </label>
+                            <div className='mx-2'>
+                                <select className={"form-control"} value={statusVar}
+                                    onChange={
+                                        (e) => {
+                                            sortData(dept, e.target.value)
+                                            setStatusVar(e.target.value)
+                                        }
+                                    }>
+                                    {/* <option value="">--Select--</option> */}
+                                    <option value="all">All</option>
+                                    <option value="Not started">Not Started</option>
+                                    <option value="Work in progress">Work in progress</option>
+                                    <option value="Started">Started</option>
+                                    <option value="Not resolved">Not resolved</option>
+                                </select >
+                            </div>
+                        </Col>
+
+                        
+
+                      
                             <Col xs={12} sm={12} md={4} lg={12} xl={12} xxl={12} style={{ textAlign: 'right' }} >
                                 {
                                     deptCode == 0 ? <>
@@ -428,7 +499,7 @@ const ItemSevenEducatInstitMaster = (props) => {
                                     </> : <></>
                                 }
                             </Col>
-                        </Col>
+                        
                     </Row>
                     <Row className="mt-2">
                         <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9}></Col>
@@ -441,38 +512,48 @@ const ItemSevenEducatInstitMaster = (props) => {
                                                 <h1 className='text-danger p-5' style={{ textAlign: "center" }}>No Data Found</h1>
                                             </Col>
                                         </Row>
-                                    </> :
-                                        <>
+                                    </> :<>
+                                        
                                             <REGTable
-                                                columns={columns}
+
+                                                columns={columns
+
+                                                }
                                                 data={filteredData}
-                                                persistTableHead={true}
+                                                persistTableHead={true
+
+                                                }
                                                 enableStickyHeader={true}
-                                            />
-                                        </>
+                                            /> </>
+                                       
                                 }
-                            </Col>
-                        </div>
+                            </Col> </div>
+                       
                     </Row>
                     <Modal size="xl"
                         aria-labelledby="contained-modal-title-vcenter"
                         centered
+
                         show={showModal}>
                         <Modal.Header>
-                            <Modal.Title>{initialValues?.isEdit ? "Edit" : "Add"} </Modal.Title>
+                            <Modal.Title>{initialValues?.isEdit ?
+                             "Edit" : "Add"} </Modal.Title>
                         </Modal.Header>
                         <Modal.Body>
                             <Container>
-                                <Formik initialValues={initialValues}
-                                    enableReinitialize={true}
+                                <Formik initialValues={initialValues}  enableReinitialize={true}
+                                   
                                     validationSchema={
                                         Yup.object().shape({
                                             deptId: Yup.number().nullable().required("Required"),
+
                                             itemId: Yup.string().nullable().required("Required"),
                                             subItemId: Yup.string().nullable().required('Required'),
                                             subItemAdd: Yup.string().nullable().required('Required'),
+
                                             subItemName: Yup.string().nullable().required("Required"),
                                             apReOrgIssue: Yup.string().nullable().required("Required"),
+
                                             currentStatus: Yup.string().nullable().required("Required"),
                                             statusId: Yup.string().nullable().required("Required"),
                                         })}
@@ -482,12 +563,19 @@ const ItemSevenEducatInstitMaster = (props) => {
                                         OnClickSave(values);
                                     }}
                                 >
-                                    {({ errors, handleSubmit, touched, values, setFieldValue, handleChange, setValues }) => (
-                                        <form noValidate onSubmit={handleSubmit}
+                                    {({ errors, 
+                                    handleSubmit, touched, values,
+                                     setFieldValue, handleChange, setValues }
+                                    ) => (
+                                        <form noValidate 
+                                        onSubmit={handleSubmit}
                                         >
                                             <Row className='m-3'>
-                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                    <label htmlFor="deptId"><b>Department:</b> <span className="text-danger">*</span></label>
+                                                <Col xs={12} sm={12} 
+                                                md={4} lg={4} xl={4} xxl={4}>
+                                                    <label htmlFor="deptId"><b>Department:</b> 
+                                                    <span className="text-danger">*</span>
+                                                    </label>
                                                     <Field name="deptId">
                                                         {({ field, form }) => (
                                                             <Form.Select
@@ -499,16 +587,22 @@ const ItemSevenEducatInstitMaster = (props) => {
                                                             >
                                                                 <option value="">Select</option>
                                                                 {deptListForItemSixMst?.map((option, i) => (
-                                                                    <option key={i} value={option?.deptId}>{option?.descriptionLong}</option>
+                                                                    <option key={i} value={option?.deptId}>
+                                                                        {option?.descriptionLong}</option>
                                                                 ))}
                                                             </Form.Select>
                                                         )}
                                                     </Field>
-                                                    {touched.deptId && errors.deptId && <small className="text-danger form-text">{errors.deptId}</small>}
+                                                    {touched.deptId && errors.deptId && 
+                                                    <small className="text-danger form-text">
+                                                        {errors.deptId}</small>}
 
                                                 </Col>
-                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                    <label htmlFor="itemId"><b>Item:</b> <span className="text-danger">*</span></label>
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4}
+                                                 xxl={4}>
+                                                    <label htmlFor="itemId"><b>Item:</b> 
+                                                    <span className="text-danger">*</span>
+                                                    </label>
                                                     <Field name="itemId">
                                                         {({ field, form }) => (
                                                             <Form.Select
@@ -578,7 +672,7 @@ const ItemSevenEducatInstitMaster = (props) => {
                                                         name="subItemName"
                                                         value={values?.subItemName}
                                                         className="form-control"
-                                                        // maxLength={10}
+                                                        maxLength={100}
                                                         onChange={(e) => {
                                                             handleChange(e);
                                                         }}
@@ -595,6 +689,7 @@ const ItemSevenEducatInstitMaster = (props) => {
                                                         {({ field, form }) => (
                                                             <Form.Select
                                                                 {...field}
+                                                                disabled={statusList.length == 0}
                                                                 onChange={(e) => {
                                                                     const { name, value } = e.target
                                                                     handleChange(e)
@@ -622,9 +717,9 @@ const ItemSevenEducatInstitMaster = (props) => {
                                             </Row>
                                             <Row className='m-3'>
                                                 <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                                    <label><b>Current Status{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.currentStatus)} :</b><span className="text-danger">*</span></label>
+                                                    <label><b>Current Status{remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.currentStatus)} :</b><span className="text-danger">*</span></label>
                                                     <Field as="textarea" name="currentStatus" value={values?.currentStatus}
-                                                        className="form-control" maxLength={DETAILS_OF_WORK_LENGTH} />
+                                                        className="form-control" maxLength={MORE_DETAILS_OF_WORK_LENGTH} />
                                                     {touched.currentStatus && errors.currentStatus && <small className="text-danger form-text">
                                                         {errors.currentStatus}</small>}
                                                 </Col>
@@ -639,7 +734,11 @@ const ItemSevenEducatInstitMaster = (props) => {
 
                                                 <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='justify content- items-end'>
                                                     <Button type='submit'>{values?.isEdit ? "Update " : "Save "}</Button> &nbsp; &nbsp;
-                                                    <Button type='button' variant='warning' onClick={() => { setshowModal(false) }}>Cancel</Button>
+                                                    <Button type='button' variant='warning'
+                                                        onClick={() => {
+                                                            setshowModal(false);
+                                                            setStatusList([])
+                                                        }}>Cancel</Button>
                                                 </Col>
                                             </Row>
                                         </form>
@@ -659,58 +758,77 @@ const ItemSevenEducatInstitMaster = (props) => {
                     >
 
                         <Modal.Header>
-                            <Col xs={12} sm={12} md={11} lg={11} xl={11} xxl={11}>
-                                <Modal.Title>
+                            <Col xs={12} 
+                            sm={12} md={11} lg={11} xl={11} 
+                            xxl={11}
+                            >
+                                <Modal.Title
+                                >
                                     Change History
                                 </Modal.Title>
                             </Col>
-                            <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} className='text-end'>
+                            <Col xs={12} sm={12} md={1}
+                             lg={1} xl={1} xxl={1} className='text-end'
+                             >
                                 <Button
                                     type="button"
                                     variant="secondary"
-                                    onClick={() => {
+                                    onClick={() => 
+                                        {
                                         setUpdateHistoryModal(false);
-                                    }}
+                                    }
+                                }
                                 >
-                                    <MdClose />
-                                </Button>
+                                    <MdClose /></Button>
+                                
                             </Col>
                         </Modal.Header>
                         <Modal.Body>
-                            <Container className='outer-page-content-container-big-large-withoutstyle'>
+                            <Container 
+                            className='outer-page-content-container-big-large-withoutstyle'
+                            >
                                 {
                                     updateHistoryData?.length > 0 ?
-                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} 
+                                        xxl={12}>
                                             <REGTable
-                                                columns={updateHistoryColumns}
+                                                columns={updateHistoryColumns
+
+                                                }
                                                 data={updateHistoryData}
                                                 pagination={true}
                                                 paginationPerPage="10"
-                                                persistTableHead={true}
+                                                persistTableHead={true
+
+                                                }
                                             />
                                         </Col>
                                         :
-                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                            <h5 style={{ textAlign: 'center' }}>There is No History Available For Priority Subjects</h5>
+                                        <Col xs={12} sm={12} md={12} lg={12} 
+                                        xl={12} xxl={12}>
+                                            <h5 style={{ textAlign: 'center' }
+                                        }>There is No History Available For Priority Subjects</h5>
                                         </Col>}
-                                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="my-3 text-end">
+                                <Col xs={12} sm={12} md={12} lg={12} xl={12} 
+                                xxl={12} className="my-3 text-end">
                                     <Button
                                         type="button" size='sm'
                                         variant="warning"
-                                        onClick={() => {
+                                        onClick={() => 
+                                            {
                                             setUpdateHistoryModal(false);
                                         }}
                                     >
                                         Cancel
                                     </Button>
-                                </Col>
-                            </Container>
-                        </Modal.Body>
-                    </Modal>
+                                </Col> </Container>
+                           
+                        </Modal.Body> </Modal>
+                   
 
                 </Container>
-            </div>
-        </>
+            </div> </>
+       
     )
 }
 

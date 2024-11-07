@@ -1,15 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Button, Col, Container, Row } from "react-bootstrap";
+import { useReactToPrint } from 'react-to-print';
 import FormHeader from '../../Components/Header/FormHeader';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
-import masterService from '../CommonServices/masterService';
-import { getItem_4_GrandTotalsColumns, getItem_4_ModalTable, getItem_4_TotalColumns, getItem_4_ValueColumns, numberToLetter } from './ItemReportsHelper';
-import SchemeThreeFourCoreReport from './SchemeThreeFourCoreReport';
-import { useReactToPrint } from 'react-to-print';
 import { PDF_ICON } from '../CommonServices/commonFunctions';
+import masterService from '../CommonServices/masterService';
+import { numberToLetter } from './ItemReportsHelper';
 
 const Item1StatusReport = () => {
- 
+
     const [data, setData] = useState({});
     const [modalData, setModalData] = useState({});
     const [showModal, setShowModal] = useState(false);
@@ -41,17 +40,23 @@ const Item1StatusReport = () => {
     });
 
     const getCmoTotal = (data, key) => {
-        return data.map(x => (x[key] == "YES" ? 1 : 0)).reduce((i, j) => parseFloat(i) + parseFloat(j))
+        let temp = {
+            yes: data.map(x => (x[key] == "Yes" ? 1 : 0)).reduce((i, j) => parseFloat(i) + parseFloat(j)),
+            no: data.map(x => (x[key] == "No" ? 1 : 0)).reduce((i, j) => parseFloat(i) + parseFloat(j)),
+        }
+        return `${temp.yes + temp.no}/${temp.yes}/${temp.no}`
     }
 
     const getGrandTotal = (data, key) => {
-        return data.names.map(y => {
-            return data.collect[y].map(x => (x[key] == "YES" ? 1 : 0)).reduce((i, j) => parseFloat(i) + parseFloat(j))
-        }).reduce((i, j) => parseFloat(i) + parseFloat(j))
+        let temp = {
+            yes: data.names.map(y => data.collect[y].map(x => (x[key] == "Yes" ? 1 : 0)).reduce((i, j) => parseFloat(i) + parseFloat(j))).reduce((i, j) => parseFloat(i) + parseFloat(j)),
+            no: data.names.map(y => data.collect[y].map(x => (x[key] == "No" ? 1 : 0)).reduce((i, j) => parseFloat(i) + parseFloat(j))).reduce((i, j) => parseFloat(i) + parseFloat(j)),
+        }
+        return `${temp.yes + temp.no}/${temp.yes}/${temp.no}`
     }
 
-    const getPdf = () => {
-        masterService.viewItemOnePdf().then(res => {
+    const getSummaryPdf = () => {
+        masterService.viewItemOneSummaryPdf().then(res => {
             if (res.data) {
                 const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
                 let tab = window.open();
@@ -60,25 +65,64 @@ const Item1StatusReport = () => {
         });
     };
 
+    const getItemPdf = () => {
+        masterService.viewItemOneDetailsPdf().then(res => {
+            if (res.data) 
+                {
+                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }
+
+                ));
+                let tab = window.open();
+                tab.location.href = url;
+            }
+        }); };
+   
+
     return (<>
-        <FormHeader formHeading=""></FormHeader>
+        <FormHeader 
+        formHeading=""></FormHeader>
         <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
             <Row className='mb-4'>
-                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
+                <Col xs={12} sm={12} md={12} 
+                lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
                     <div className="inner-herbpage-service-title-menu m-0">
-                        <h1 className=''>{title}</h1>
+                        <h1 className=''>{title
+                            }</h1>
                     </div>
                 </Col>
             </Row>
         </Container>
-        <Container className="outer-page-content-container-big-large">
+        <Container
+         className="outer-page-content-container-big-large">
             <StickyRowTopStrip />
             <Row className='mb-2'>
-                <Col xs={12} sm={12} md={10} lg={10} xl={10} xxl={10}>
+                <Col xs={12} 
+                sm={12} md={10} lg={10} xl={10} xxl={10}>
                 </Col>
-                <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2}>
+                <Col xs={12} sm={12} md={1} lg={1} xl={1}
+                 xxl={1}>
+                    <div 
+                    className='d-flex justify-content-end align-items-center'>
+                        <Button
+                            variant="warning" size='sm'
+                            onClick={() => { getSummaryPdf() 
+
+                            }}
+                        >
+                            <PDF_ICON /> &nbsp;
+                            Summary
+                        </Button> </div>
+                   
+                </Col>
+                <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1}>
                     <div className='d-flex justify-content-end align-items-center'>
-                        <Button className='me-3' variant='outline-danger' onClick={() => { getPdf() }}> <PDF_ICON /> </Button>
+                        <Button
+                            variant="warning" size='sm'
+                            onClick={() => { getItemPdf() }}
+                        >
+                            <PDF_ICON /> &nbsp;
+                            Detailed
+                        </Button>
                     </div>
                 </Col>
             </Row>
@@ -170,7 +214,7 @@ const Item1StatusReport = () => {
                 }
             </div>
 
-        </Container>
+        </Container >
     </>)
 };
 

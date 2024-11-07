@@ -14,43 +14,47 @@ function SortTable({ children, sectionId, columns, data, skipReset, hiddenColumn
         footerGroups,
         prepareRow,
         setGlobalFilter,
-        page, // Instead of using 'rows', we'll use page,
-        // which has only the rows for the active page
+        page, 
+        
         exportData,
-        // The rest of these things are super handy, too ;)
+       
         canPreviousPage,
         canNextPage,
         pageOptions,
+
         pageCount,
         gotoPage,
         nextPage,
         previousPage,
         setPageSize,
-        state: { pageIndex, pageSize, globalFilter },
-    } = useTable({
+        state: { 
+            pageIndex, pageSize, globalFilter },
+    } = useTable(
+        {
         columns,
         data,
         getExportFileBlob,
-        //autoResetPage: !skipReset,
-        // autoResetSelectedRows: !skipReset,
-        //autoResetGlobalFilter: ,
+      
         autoResetPage: false,
         autoResetSelectedRows: false,
         autoResetGlobalFilter: !skipReset,
-        initialState: { hiddenColumns: (hiddenColumns || []) }
+        initialState: { hiddenColumns: (hiddenColumns || 
+            []) }
     },
         useGlobalFilter,
-        useSortBy,// hook for sorting
+        useSortBy,
         usePagination,
         useExportData,
         useRowSelect);
 
 
 
-    function getExportFileBlob({ columns, data, fileType }) {
+    function getExportFileBlob({ columns, data,
+         fileType }) {
 
 
-        if (fileType === "xlsx") {
+        if (fileType === "xlsx") 
+            {
             // XLSX example
 
             const header = columns.filter((c) => c.Header != 'Action').map((c) => c.exportValue);
@@ -112,54 +116,74 @@ function SortTable({ children, sectionId, columns, data, skipReset, hiddenColumn
                                 {...getTableProps()}
                             >
                                 {/* <thead className='pt-0' style={{ position: "sticky", top: "0px", zIndex: "initial" }}> */}
-                                <thead style={{ position: "sticky", top: "0", zIndex: "1" }}>
+                                <thead style={
+                                    { position: "sticky", top: "0", zIndex: "1" 
+
+                                    }}>
                                     {headerGroups.map((headerGroup) => (
-                                        <tr {...headerGroup.getHeaderGroupProps()} key={headerGroup.id}>
+                                        <tr {...headerGroup.getHeaderGroupProps()} 
+                                        key={headerGroup.id}>
                                             {headerGroup.headers.map((column) => (
                                                 <th
-                                                    {...column.getHeaderProps(column.getSortByToggleProps)}
+                                                    {...column.getHeaderProps(column.getSortByToggleProps)
+
+                                                    }
                                                     key={column.id}
                                                 >
-                                                    <div style={{ display: "flex", alignItems: "center" }}>
-                                                        <span>{column.render("Header")}</span>
+                                                    <div style={{ display: "flex", 
+                                                        alignItems: "center" }}>
+                                                        <span>{column.render("Header")}
+
+                                                        </span>
                                                         &nbsp;
                                                         {column.canSort && (
-                                                            <span className="text-right">
+                                                            <span 
+                                                            className="text-right">
                                                                 {column.isSorted ? (
-                                                                    <span> <DOUBLE_UP_ICON /> </span>
+                                                                    <span> <DOUBLE_UP_ICON /> 
+                                                                    </span>
                                                                 ) : (
-                                                                    <span> <DOUBLE_DOWN_ICON /> </span>
-                                                                )}
+                                                                    <span> <DOUBLE_DOWN_ICON /> </span> )}
+                                                               
                                                             </span>
                                                         )}
-                                                    </div>
-                                                </th>
-                                            ))}
+                                                    </div> </th>
+                                               
+                                            ))
+                                            }
                                         </tr>
-                                    ))}
+                                    ))
+                                    }
                                 </thead>
-                                <tbody {...getTableBodyProps()} >
+                                <tbody {...getTableBodyProps()}
+                                 >
                                     {page.map((row, i) => {
                                         prepareRow(row);
                                         return (
                                             <tr {...row.getRowProps()}>
                                                 {row.cells.map((cell) => {
                                                     return (
-                                                        <td {...cell.getCellProps()} >{cell.render("Cell")}
+                                                        <td {...cell.getCellProps()} >
+                                                            {cell.render("Cell")}
                                                         </td>
                                                     );
-                                                })}
-                                            </tr>
+                                                })
+                                                }</tr>
+                                            
                                         );
-                                    })}
+                                    })
+                                    }
                                 </tbody>
                                 {isFooter &&
                                     <tfoot>
                                         {footerGroups?.map(group => (
                                             <tr {...group?.getFooterGroupProps()}>
                                                 {group?.headers?.map(column => (
-                                                    <td {...column?.getFooterProps()}>{column?.render('Footer')}</td>
-                                                ))}
+                                                    <td {...column?.getFooterProps()}>
+                                                        {column?.render('Footer')
+                                                        }</td>
+                                                ))
+                                                }
                                             </tr>
                                         ))}
                                     </tfoot>}

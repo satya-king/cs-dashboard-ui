@@ -772,41 +772,54 @@ export const excelTemplateRepaySchedule = (excelHeaders, recordData, fileName) =
     excelHeaders?.forEach(item => {
         let temp = []
         Object.keys(item).forEach(i => {
-            temp.push({ v: i, t: "s", s: styles })
-        })
+            temp.push(
+                { v: i, t: "s", s: styles }
+
+            ) })
+       
         aoa?.push(temp)
-        aoa?.push([1, , (parseFloat(recordData?.amountOfLoanDraw) || 0), , , { f: 'D2+E2' }, { f: 'C2-D2' }])
-        aoa?.push([2, , { f: 'G2' }, , , ,])
-    })
+        aoa?.push([1, , (parseFloat(recordData?.amountOfLoanDraw) || 0), , , { f: 'D2+E2' }, { f: 'C2-D2' }]
+    )
+        aoa?.push([2, , { f: 'G2' }, , , ,])    })
+
 
     var ws = XLSX.utils.aoa_to_sheet(aoa);
     var wscols = [];
-    var cols_width = 16; // Default cell width
-    wscols.push({
+    var cols_width = 16;
+    wscols.push(
+        {
         wch: 8
-    }); // Set 1stColumn @32 character wide
+    });
     wscols.push({
         wch: 12
-    }); // Set 1stColumn @32 character wide
+    }
+); 
     for (var i = 0; i < aoa[0].length - 2; i++) {
         wscols.push({
             wch: cols_width
-        });
-    }
+        });}
+    
     ws['!cols'] = wscols;
-    ws['!rows'] = [{
+    ws['!rows'] = [
+        {
         hpx: 60
-    }, // "pixels" in row1
+    },
     ];
     var wb = XLSX.utils.book_new();
+
     XLSX.utils.book_append_sheet(wb, ws, fileName);
 
-    const excelBuffer = XLSX.write(wb, { bookType: "xlsx", type: "array" });
-    const data = new Blob([excelBuffer], { type: fileType });
+    const excelBuffer = XLSX.write(wb, { bookType: "xlsx", type: "array" }
+
+    );
+    const data = new Blob([excelBuffer], { type: fileType }
+
+    );
     FileSaver.saveAs(data, fileName + fileExtension);
 }
 export const excelTemplateBulkPaidData = (excelData, recordData, fileName) => {
     const fileType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8";
+
     const fileExtension = ".xlsx";
 
     let styles = {
@@ -814,72 +827,70 @@ export const excelTemplateBulkPaidData = (excelData, recordData, fileName) => {
             name: "Calibri",
             sz: 12,
             bold: false,
-            color: { rgb: "" }
-        },
+            color: { rgb: "" } },
+       
         alignment: {
-            wrapText: true
-        },
+            wrapText: true },
+       
         fill: {
-            fgColor: { rgb: 'e3dac9' }
-        },
+            fgColor: { rgb: 'e3dac9' }  },
+      
         border: {
             top: { style: "thin" },
             bottom: { style: "thin" },
             left: { style: "thin" },
             right: { style: "thin" }
-        }
-    }
+        } }
+   
     let aoa = []
     excelData?.forEach(item => {
         let temp = []
         Object.keys(item).forEach(i => {
-            temp.push({ v: i, t: "s", s: styles })
-        })
+            temp.push({ v: i, t: "s", s: styles 
+
+            })  })
+      
         aoa?.push(temp)
         aoa?.push([1, , (parseFloat(recordData) || 0), , , { f: 'D2+E2' }, { f: 'C2-D2' }])
         aoa?.push([2, , { f: 'G2' }, , , ,])
-    })
+    }
+)
 
-    // let aoa = [
-    //     [
-    //         { v: "Sl. No.", t: "s", s: styles },
-    //         { v: "Payment Date        (DD-MM-YYYY)", t: "s", s: styles },
-    //         { v: "Opening Balance on Payment date", t: "s", s: styles },
-    //         { v: "Principal paid", t: "s", s: styles },
-    //         { v: "Interest paid", t: "s", s: styles },
-    //         { v: "Total paid (Principal + Interest)", t: "s", s: styles },
-    //         { v: "Closing Balance (Opening balance - Principal paid)", t: "s", s: styles },
-    //     ],
-    //     [1, dateFormatWithoutTime(recordData?.principleRepayStartDate), (parseFloat(recordData?.amountOfLoanDraw) || 0), , , { f: 'D2+E2' }, { f: 'C2-D2' }],
-    // ];
 
     var ws = XLSX.utils.aoa_to_sheet(aoa);
     var wscols = [];
-    var cols_width = 16; // Default cell width
-    wscols.push({
+    var cols_width = 16; 
+    wscols.push(
+        {
         wch: 8
-    }); // Set 1stColumn @32 character wide
+    }); 
     wscols.push({
         wch: 12
-    }); // Set 1stColumn @32 character wide
+    }); 
     for (var i = 0; i < aoa[0].length - 2; i++) {
-        wscols.push({
+        wscols.push(
+            {
             wch: cols_width
         });
     }
     ws['!cols'] = wscols;
     ws['!rows'] = [{
         hpx: 60
-    }, // "pixels" in row1
-    ];
+    },   ];
+  
     var wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, fileName);
 
-    const excelBuffer = XLSX.write(wb, { bookType: "xlsx", type: "array" });
-    const data = new Blob([excelBuffer], { type: fileType });
+    const excelBuffer = XLSX.write(wb, { bookType: "xlsx", type: "array" }
+
+    );
+    const data = new Blob([excelBuffer], { type: fileType }
+
+    );
     FileSaver.saveAs(data, fileName + fileExtension);
 }
 export const excelTemplateAadhar = (excelData, fileName) => {
+
     const fileType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8";
     const fileExtension = ".xlsx";
 
@@ -888,135 +899,144 @@ export const excelTemplateAadhar = (excelData, fileName) => {
             name: "Calibri",
             sz: 12,
             bold: false,
-            color: { rgb: "" }
-        },
+            color: { rgb: "" } },
+       
         alignment: {
             wrapText: true
         },
         fill: {
-            fgColor: { rgb: 'e3dac9' }
-        },
+            fgColor: { rgb: 'e3dac9' } },
+       
         border: {
             top: { style: "thin" },
             bottom: { style: "thin" },
             left: { style: "thin" },
             right: { style: "thin" }
-        }
-    }
+        } }
+   
     let aoa = []
     excelData?.forEach(item => {
         let temp = []
+
         Object.keys(item).forEach(i => {
             temp.push({ v: i, t: "s", s: styles })
-        })
-        aoa?.push(temp)
-        // aoa?.push([1, , (parseFloat(recordData?.amountOfLoanDraw) || 0), , , { f: 'D2+E2' }, { f: 'C2-D2' }])
-        // aoa?.push([2, , { f: 'G2' }, , , ,])
-    })
+        }
+    )
+        aoa?.push(temp) })
 
-    // let aoa = [
-    //     [
-    //         { v: "Sl. No.", t: "s", s: styles },
-    //         { v: "Payment Date        (DD-MM-YYYY)", t: "s", s: styles },
-    //         { v: "Opening Balance on Payment date", t: "s", s: styles },
-    //         { v: "Principal paid", t: "s", s: styles },
-    //         { v: "Interest paid", t: "s", s: styles },
-    //         { v: "Total paid (Principal + Interest)", t: "s", s: styles },
-    //         { v: "Closing Balance (Opening balance - Principal paid)", t: "s", s: styles },
-    //     ],
-    //     [1, dateFormatWithoutTime(recordData?.principleRepayStartDate), (parseFloat(recordData?.amountOfLoanDraw) || 0), , , { f: 'D2+E2' }, { f: 'C2-D2' }],
-    // ];
+       
+   
+
 
     var ws = XLSX.utils.aoa_to_sheet(aoa);
     var wscols = [];
-    var cols_width = 16; // Default cell width
+    var cols_width = 16; 
     wscols.push({
-        wch: 8
-    }); // Set 1stColumn @32 character wide
+        wch: 8   });
+ 
     wscols.push({
         wch: 12
-    }); // Set 1stColumn @32 character wide
+    }); 
     for (var i = 0; i < aoa[0].length - 2; i++) {
-        wscols.push({
+        wscols.push(
+            {
             wch: cols_width
-        });
-    }
+        });  }
+  
     ws['!cols'] = wscols;
     ws['!rows'] = [{
         hpx: 60
     }, // "pixels" in row1
     ];
     var wb = XLSX.utils.book_new();
+
     XLSX.utils.book_append_sheet(wb, ws, fileName);
 
     const excelBuffer = XLSX.write(wb, { bookType: "xlsx", type: "array" });
-    const data = new Blob([excelBuffer], { type: fileType });
+    const data = new Blob([excelBuffer], { type: fileType 
+
+    });
     FileSaver.saveAs(data, fileName + fileExtension);
 }
 
 export const excelTemplateDRMS = (excelData, recordData, fileName) => {
     const fileType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8";
     const fileExtension = ".xlsx";
-
     let styles = {
         font: {
             name: "Calibri",
             sz: 12,
             bold: false,
-            color: { rgb: "" }
+            color: { rgb: ""
+
+             }
         },
         alignment: {
             wrapText: true
         },
         fill: {
-            fgColor: { rgb: 'e3dac9' }
+            fgColor: { rgb: 'e3dac9' 
+
+            }
         },
         border: {
             top: { style: "thin" },
             bottom: { style: "thin" },
             left: { style: "thin" },
-            right: { style: "thin" }
-        }
-    }
+            right: { style: "thin"
+
+             }
+        }  }
+  
     let aoa = []
     excelData?.forEach(item => {
         let temp = []
         Object.keys(item).forEach(i => {
-            temp.push({ v: i, t: "s", s: styles })
+            temp.push({ v: i, t: "s",
+                 s: styles })
         })
         aoa?.push(temp)
-        aoa?.push([1, dateFormatWithoutTime(recordData?.principleRepayStartDate), (parseFloat(recordData?.amountOfLoanDraw) || 0), , ,])
+        aoa?.push([1, dateFormatWithoutTime(recordData?.principleRepayStartDate), 
+            (parseFloat(recordData?.amountOfLoanDraw) 
+            || 0), , ,])
     })
 
     var ws = XLSX.utils.aoa_to_sheet(aoa);
     var wscols = [];
-    var cols_width = 16; // Default cell width
-    wscols.push({
+    var cols_width = 16; 
+    wscols.push(
+        {
         wch: 8
-    }); // Set 1stColumn @32 character wide
+    });
     wscols.push({
-        wch: 12
-    }); // Set 1stColumn @32 character wide
+        wch: 12}); 
+    
     for (var i = 0; i < aoa[0].length - 2; i++) {
-        wscols.push({
+        wscols.push(
+            {
             wch: cols_width
         });
     }
     ws['!cols'] = wscols;
     ws['!rows'] = [{
+
         hpx: 60
-    }, // "pixels" in row1
+    }, 
     ];
     var wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, fileName);
 
-    const excelBuffer = XLSX.write(wb, { bookType: "xlsx", type: "array" });
-    const data = new Blob([excelBuffer], { type: fileType });
-    FileSaver.saveAs(data, fileName + fileExtension);
-}
+    const excelBuffer = XLSX.write(wb, { bookType: "xlsx", type: "array" 
+
+    });
+    const data = new Blob([excelBuffer], 
+        { type: fileType });
+    FileSaver.saveAs(data, fileName + fileExtension);}
+
 
 export const excelTemplateAuditDetails = (excelHeaders, recordData, fileName, corpRegActId) => {
     const fileType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8";
+
     const fileExtension = ".xlsx";
 
     let styles = {
@@ -1027,35 +1047,42 @@ export const excelTemplateAuditDetails = (excelHeaders, recordData, fileName, co
             color: { rgb: "" }
         },
         alignment: {
-            wrapText: true
-        },
+            wrapText: true },
+       
         fill: {
-            fgColor: { rgb: 'e3dac9' }
+            fgColor: { 
+                rgb: 'e3dac9' }
         },
         border: {
             top: { style: "thin" },
             bottom: { style: "thin" },
-            left: { style: "thin" },
+            left: {
+                 style: "thin" },
             right: { style: "thin" }
         }
     }
     let aoa = []
-    console.log("corp red act id in excel function----->>>", corpRegActId == '4');
-    console.log("Record data in excel function----->>>", recordData);
-    if (corpRegActId == '1' || corpRegActId == '3' || corpRegActId == '5' || corpRegActId == '6') {
+
+    if (corpRegActId == '1' || corpRegActId == '3' || corpRegActId == '5' || corpRegActId == '6') 
+        {
         excelHeaders?.forEach(item => {
             let temp = []
             Object.keys(item).forEach(i => {
-                temp.push({ v: i, t: "s", s: styles })
+                temp.push({ v: i, t: "s",
+                     s: styles })
             })
             aoa?.push(temp)
             for (let i = 0; i < recordData.length; i++) {
-                aoa?.push([i + 1, recordData[i]?.category || '-', recordData[i]?.orgId || '-', recordData[i]?.nameOfTheCorporation || '-',
-               recordData[i]?.corpProfileUploaded, recordData[i]?.dataEntredGuaranteeLoans || 0, recordData[i]?.dataEnteredNonGuaranteeLoans || 0,
+                aoa?.push([i + 1, recordData[i]?.category || '-', recordData[i]?.orgId 
+                    || '-', recordData[i]?.nameOfTheCorporation || '-',
+               recordData[i]?.corpProfileUploaded, recordData[i]?.dataEntredGuaranteeLoans 
+               || 0, recordData[i]?.dataEnteredNonGuaranteeLoans || 0,
                 recordData[i]?.dataEnteredTotalLoans || 0, recordData[i]?.guaranteeLoans || 0,
                 recordData[i]?.nonGuaranteeLoans || 0, recordData[i]?.totalLoans || 0,
-                recordData[i]?.legacyLoansStatusName || '-', recordData[i]?.auditReportStatus || '-', recordData[i]?.nameOfTheSectretariat || '-',
-                recordData[i]?.nameOfTheCorporationRegAct || '-', recordData[i]?.ifOthers || '-',
+                recordData[i]?.legacyLoansStatusName || '-', recordData[i]?.auditReportStatus 
+                || '-', recordData[i]?.nameOfTheSectretariat || '-',
+                recordData[i]?.nameOfTheCorporationRegAct || '-', 
+                recordData[i]?.ifOthers || '-',
                 // recordData[i]?.pendingUploadsRemarks || '-',
                 recordData[i]?.remarks || '-',
                 recordData[i]?.corpFormDate || '-',
@@ -1075,46 +1102,50 @@ export const excelTemplateAuditDetails = (excelHeaders, recordData, fileName, co
                 recordData[i]?.boardApprovedCAGReport || '-',
               
                 ])
-            }
-        })
+            }  })
+      
     }
-    else if (corpRegActId == '4') {
+    else if (corpRegActId == '4')
+         {
         excelHeaders?.forEach(item => {
             let temp = []
             Object.keys(item).forEach(i => {
-                temp.push({ v: i, t: "s", s: styles })
-            })
+                temp.push({ v: i,
+                     t: "s", s: styles }) })
+           
             aoa?.push(temp)
             for (let i = 0; i < recordData.length; i++) {
-                aoa?.push([i + 1, recordData[i]?.category || '-', recordData[i]?.orgId || '-', recordData[i]?.nameOfTheCorporation || '-',
+                aoa?.push([i + 1, recordData[i]?.category || '-', 
+                    recordData[i]?.orgId || '-', recordData[i]?.nameOfTheCorporation || '-',
              recordData[i]?.corpProfileUploaded, recordData[i]?.dataEntredGuaranteeLoans || 0, recordData[i]?.dataEnteredNonGuaranteeLoans || 0,
                 recordData[i]?.dataEnteredTotalLoans || 0, recordData[i]?.guaranteeLoans || 0,
-                recordData[i]?.nonGuaranteeLoans || 0, recordData[i]?.totalLoans || 0,
-                recordData[i]?.legacyLoansStatusName || '-', recordData[i]?.auditReportStatus || '-',
+                recordData[i]?.nonGuaranteeLoans || 0,
+                 recordData[i]?.totalLoans || 0,
+                recordData[i]?.legacyLoansStatusName || '-', 
+                recordData[i]?.auditReportStatus || '-',
                  recordData[i]?.nameOfTheSectretariat || '-',
                 recordData[i]?.nameOfTheCorporationRegAct || '-',
                 recordData[i]?.ifOthers || '-',
                 recordData[i]?.remarks || '-',
                 recordData[i]?.corpFormDate || '-',
-                recordData[i]?.latestAuditPlaced || '-',
-                recordData[i]?.submittedCAGauditedAnnualAccountsToStateAuditDepartment || '-',
-
+                recordData[i]?.latestAuditPlaced || '-',      recordData[i]?.submittedCAGauditedAnnualAccountsToStateAuditDepartment || '-',
                 recordData[i]?.preparationOfProvisionalFinancialAccounts || '-',
                 recordData[i]?.approvedByMunicipalStandingCommittee || '-',
                 recordData[i]?.submittedToStateAuditDepartment || '-',
                 recordData[i]?.submittedForCAGAudit || '-',
                 recordData[i]?.receivedAuditReportFromCAG || '-',
              
+            ])
 
 
 
-
-                ])
-            }
-        })
+              
+            } })
+       
 
     }
-    else {
+    else
+     {
 
         excelHeaders?.forEach(item => {
             let temp = []
@@ -1123,155 +1154,190 @@ export const excelTemplateAuditDetails = (excelHeaders, recordData, fileName, co
             })
             aoa?.push(temp)
             for (let i = 0; i < recordData.length; i++) {
-                aoa?.push([i + 1, recordData[i]?.category || '-', recordData[i]?.orgId || '-', recordData[i]?.nameOfTheCorporation || '-',
+                aoa?.push([i + 1, recordData[i]?.category || '-', recordData[i]?.orgId || '-',
+                     recordData[i]?.nameOfTheCorporation || '-',
               recordData[i]?.corpProfileUploaded, recordData[i]?.dataEntredGuaranteeLoans || 0, recordData[i]?.dataEnteredNonGuaranteeLoans || 0,
                 recordData[i]?.dataEnteredTotalLoans || 0, recordData[i]?.guaranteeLoans || 0,
                 recordData[i]?.nonGuaranteeLoans || 0, recordData[i]?.totalLoans || 0,
-                recordData[i]?.legacyLoansStatusName || '-', recordData[i]?.auditReportStatus || '-', recordData[i]?.nameOfTheSectretariat || '-',
+                recordData[i]?.legacyLoansStatusName || '-', recordData[i]?.auditReportStatus || '-',
+                 recordData[i]?.nameOfTheSectretariat || '-',
                 recordData[i]?.nameOfTheCorporationRegAct || '-', recordData[i]?.ifOthers || '-',
                 recordData[i]?.remarks || '-',
-                recordData[i]?.corpFormDate || '-',
-                recordData[i]?.latestAuditPlaced || '-',
+                recordData[i]?.corpFormDate || '-', recordData[i]?.latestAuditPlaced || '-',
+               
                 recordData[i]?.placedInGeneralBodymeeting || '-',
           
 
                 recordData[i]?.annualAccountsPrepared || '-',
-                recordData[i]?.auditByInternalAuditorCompleted || '-',
-                recordData[i]?.auditorAppointedByTheChiefAuditorOfCoOperativeSocieties || '-',
+                recordData[i]?.auditByInternalAuditorCompleted || '-',  recordData[i]?.auditorAppointedByTheChiefAuditorOfCoOperativeSocieties || '-',
+              
                 recordData[i]?.auditCertificateIssiuedByChiefAuditor || '-',
                
 
 
                 ])
             }
-        })
+        }) }
 
-    }
+   
 
     var ws = XLSX.utils.aoa_to_sheet(aoa);
     var wscols = [];
-    var cols_width = 16; // Default cell width
-    wscols.push({
+    var cols_width = 16;
+    wscols.push(
+        {
         wch: 8
-    }); // Set 1stColumn @32 character wide
+    }); 
     wscols.push({
-        wch: 12
-    }); // Set 1stColumn @32 character wide
+        wch: 12 });
+   
     for (var i = 0; i < aoa[0].length - 2; i++) {
         wscols.push({
             wch: cols_width
         });
     }
     ws['!cols'] = wscols;
-    ws['!rows'] = [{
+    ws['!rows'] = [
+        {
         hpx: 60
-    }, // "pixels" in row1
+    },
     ];
     var wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, fileName);
+    XLSX.utils.book_append_sheet(wb, ws, 
+        fileName);
 
     const excelBuffer = XLSX.write(wb, { bookType: "xlsx", type: "array" });
-    const data = new Blob([excelBuffer], { type: fileType });
+    const data = new Blob([excelBuffer],
+         { type: fileType });
     FileSaver.saveAs(data, fileName + fileExtension);
 }
 export const excelTemplateAuditDetailsAll = (excelHeaders, recordData, fileName, corpRegActId) => {
     const fileType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8";
+
     const fileExtension = ".xlsx";
 
     let styles = {
         font: {
             name: "Calibri",
             sz: 12,
+
             bold: false,
-            color: { rgb: "" }
+            color: { rgb: "" 
+
+            }
         },
         alignment: {
             wrapText: true
         },
         fill: {
-            fgColor: { rgb: 'e3dac9' }
+            fgColor: { rgb: 'e3dac9' 
+                
+            }
         },
         border: {
-            top: { style: "thin" },
+            top: { style: "thin" 
+
+            },
             bottom: { style: "thin" },
             left: { style: "thin" },
-            right: { style: "thin" }
+            right: { style: "thin"
+
+             }
         }
     }
     let aoa = []
-    console.log("corp red act id in excel function----->>>", corpRegActId == '4');
-    console.log("Record data in excel function----->>>", recordData);
+
 
     excelHeaders?.forEach(item => {
         let temp = []
         Object.keys(item).forEach(i => {
-            temp.push({ v: i, t: "s", s: styles })
-        })
+            temp.push({ v: i, t: "s", s: styles }
+
+            )  })
+      
         aoa?.push(temp)
         for (let i = 0; i < recordData.length; i++) {
             aoa?.push([i + 1, recordData[i]?.category || '-', recordData[i]?.orgId || '-', recordData[i]?.nameOfTheCorporation || '-',
-          recordData[i]?.corpProfileUploaded, recordData[i]?.dataEntredGuaranteeLoans || 0, recordData[i]?.dataEnteredNonGuaranteeLoans || 0,
+          recordData[i]?.corpProfileUploaded, 
+          recordData[i]?.dataEntredGuaranteeLoans || 0, recordData[i]?.dataEnteredNonGuaranteeLoans || 0,
             recordData[i]?.dataEnteredTotalLoans || 0, recordData[i]?.guaranteeLoans || 0,
             recordData[i]?.nonGuaranteeLoans || 0, recordData[i]?.totalLoans || 0,
-            recordData[i]?.legacyLoansStatusName || '-', recordData[i]?.auditReportStatus || '-', recordData[i]?.nameOfTheSectretariat || '-',
-            recordData[i]?.nameOfTheCorporationRegAct || '-', recordData[i]?.ifOthers || '-',
+            recordData[i]?.legacyLoansStatusName || '-',
+             recordData[i]?.auditReportStatus || '-', 
+            recordData[i]?.nameOfTheSectretariat || '-',
+            recordData[i]?.nameOfTheCorporationRegAct || '-', 
+            recordData[i]?.ifOthers || '-',
             recordData[i]?.remarks || '-',
             recordData[i]?.corpFormDate || '-',
             recordData[i]?.latestAuditPlaced || '-',
             recordData[i]?.submittedCAGAuditedAnnualAccountsToSecretariatDepartment || '-',
 
 
-            recordData[i]?.preparationOfProvisionalFinancialAccounts || '-', recordData[i]?.provisionalFinancialAccountsApprovedByBoard || '-',
+            recordData[i]?.preparationOfProvisionalFinancialAccounts || '-',
+             recordData[i]?.provisionalFinancialAccountsApprovedByBoard || '-',
             recordData[i]?.appointedStatutoryAuditor || '-', recordData[i]?.statutoryAuditCompleted || '-',
             recordData[i]?.statutoryAuditReportApprovedByBoard || '-', recordData[i]?.statutoryAuditorReportApprovedByAGM || '-',
             recordData[i]?.submittedForCAGAudit || '-', recordData[i]?.receivedRemarksFromCAG || '-',
-            recordData[i]?.repliedToauditRemarksByCAG || '-', recordData[i]?.receivedAuditReportFromCAG || '-',
+            recordData[i]?.repliedToauditRemarksByCAG || '-', 
+            recordData[i]?.receivedAuditReportFromCAG || '-',
             recordData[i]?.boardApprovedCAGReport || '-',
             recordData[i]?.approvedByMunicipalStandingCommittee || '-', recordData[i]?.submittedToStateAuditDepartment || '-',
             recordData[i]?.submittedCAGauditedAnnualAccountsToStateAuditDepartment || '-', 
             recordData[i]?.annualAccountsPrepared || '-',
             recordData[i]?.auditByInternalAuditorCompleted || '-', recordData[i]?.auditorAppointedByTheChiefAuditorOfCoOperativeSocieties || '-',
-            recordData[i]?.auditCertificateIssiuedByChiefAuditor || '-', recordData[i]?.placedInGeneralBodymeeting || '-',
+            recordData[i]?.auditCertificateIssiuedByChiefAuditor || '-',
+             recordData[i]?.placedInGeneralBodymeeting || '-',
             ])
-        }
-    })
+        }  })
+  
 
     var ws = XLSX.utils.aoa_to_sheet(aoa);
     var wscols = [];
-    var cols_width = 16; // Default cell width
-    wscols.push({
+    var cols_width = 16;
+    wscols.push(
+        {
         wch: 8
-    }); // Set 1stColumn @32 character wide
-    wscols.push({
+    }); 
+    wscols.push(
+        {
         wch: 12
-    }); // Set 1stColumn @32 character wide
+    });
     for (var i = 0; i < aoa[0].length - 2; i++) {
-        wscols.push({
+        wscols.push(
+            {
             wch: cols_width
         });
     }
     ws['!cols'] = wscols;
+
     ws['!rows'] = [{
         hpx: 60
-    }, // "pixels" in row1
+    },
     ];
     var wb = XLSX.utils.book_new();
+
     XLSX.utils.book_append_sheet(wb, ws, fileName);
 
-    const excelBuffer = XLSX.write(wb, { bookType: "xlsx", type: "array" });
-    const data = new Blob([excelBuffer], { type: fileType });
-    FileSaver.saveAs(data, fileName + fileExtension);
-}
+    const excelBuffer = XLSX.write(wb, { bookType: "xlsx", type: "array" }
+
+    );
+    const data = new Blob([excelBuffer], { type: fileType 
+
+    });
+    FileSaver.saveAs(data, fileName + fileExtension);}
+
 
 
 
 
 
 export function OnlyNumbers(value) {
-    if (value !== '') {
+    if (value !== '') 
+        {
         var pattern = /^[1-9]\d*(\.\d+(?:\.\d{1,2}))?$/
         return pattern.test(value)
-    } else {
+    } else 
+    {
         return true;
     }
 }

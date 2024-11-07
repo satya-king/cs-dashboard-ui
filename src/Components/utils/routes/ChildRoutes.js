@@ -42,6 +42,8 @@ import ItemOneItemAddingMaster from '../../../Services/MasterServices/ItemOneIte
 import NewVisionMst from '../../../Services/MasterServices/NewVisionMst'
 import VisionStatusReport from '../../../Services/Reports/VisionStatusReport'
 import Item1StatusReport from '../../../Services/Reports/Item1StatusReport'
+import Item6Report from '../../../Services/Reports/Item6Report'
+import TwoLevelReport from '../../../Services/Reports/CommonReport/TwoLevelReport'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -85,15 +87,10 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/SchemesItemMaster"><SchemesItemMaster /></Route>
             <Route path="/SchemeMaster"><SchemeMasterSimple /></Route>
             <Route path="/WhitePapersMst">< WhitePapersMst /></Route>
-
             <Route path="/SchemesPdf"><SchemesPdf /></Route>
 
             {/* Upload File at Department Login */}
             <Route path="/UploadFileAtDepartmentLogin"><UploadFileAtDepartmentLogin /></Route>
-
-
-
-
             <Route path="/NewVisionMst"><NewVisionMst /></Route>
             {/* SUPER SET */}
             <Route path="/SupersetDashboard"><SupersetDashboard /></Route>
@@ -108,12 +105,14 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/ItemThreeReport"><Scheme3Report /></Route>
             <Route path="/ItemFourReport"><Scheme4Report /></Route>
             <Route path="/UploadDocumentReport"><UploadDocumentReport /></Route>
-            <Route path="/ItemSixReport"><FollowUpActionOfBileteralIssues /></Route>
+            {/* <Route path="/ItemSixReport"><FollowUpActionOfBileteralIssues /></Route> */}
             <Route path="/ItemFiveReport"><Scheme5Report /></Route>
             <Route path="/ContextOfItemsReport"><ContextOfItemsReport /></Route>
             <Route path="/ItemSevenReport"><Item7Report /></Route>
             <Route path="/ItemOneReport"><Item1Report /></Route>
             <Route path="/ItemOneStatusReport"><Item1StatusReport /></Route>
+            <Route path="/ItemSixReport"><Item6Report /></Route>
+            <Route path="/TwoLevelReport"><TwoLevelReport /></Route>
 
         </>
     )

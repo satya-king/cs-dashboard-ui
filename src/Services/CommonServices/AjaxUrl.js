@@ -107,6 +107,8 @@ export const GET_SCHEME_MST_MAX_ID = API_URL + '/getMaxSchemeItemId'
 
 export const SCHEME_PDF = API_URL + "/"
 export const SCHEME_SUMMARY_PDF = API_URL + "/getSummaryPdf"
+export const SCHEME_SUMMARY_4_AND_5_PDF = API_URL + "/getSummary4and5Pdf"
+export const SCHEME_ITEM_4_AND_5_PDF = API_URL + "/getItem4and5Pdf"
 export const SCHEME_COMBINED_PDF = API_URL + "/getItemPdf"
 
 export const GET_SCHEME_MST = API_URL + '/getNewSchemeMst'
@@ -114,7 +116,11 @@ export const SAVE_SCHEME_MST = API_URL + '/saveNewSchemeMst'
 export const SAVE_EARLIER_MST = API_URL + '/saveActivity3Mst'
 export const SAVE_VISION_MST = API_URL + '/saveItemOneVisionMaster'
 export const SAVE_VISION_MST1 = API_URL + '/saveItemOneVisionMaster1'
+export const GET_VALIDATION_CHECK_DEPT_ID_ITEM_IDS = API_URL + '/getValidationCheckDeptIdItemIds'
+export const GET_UNIQUE_ITEM_SL_NO_AND_ITEM_ID_DATA = API_URL + '/getUniqueItemSlNoandItemIdDData'
+
 export const UPDATE_VISION_MST1 = API_URL + '/updateItemOneVisionMaster/'
+export const DELETE_ITEM_ONE_VISION_MST = API_URL + '/deleteItemOneVisionMaster/'
 export const SAVE_ANNEXURE_MST = API_URL + '/saveActivity4Mst'
 export const UPDATE_ANNEXURE_MST = API_URL + '/updateActivity4Mst/'
 export const UPDATE_SCHEME_MST = API_URL + '/updateNewSchemeMst/'
@@ -221,10 +227,23 @@ export const GET_ITEM_7_DETAILS = API_URL + "/getItem7DataForReport"
 
 // Item 1 Master
 export const GET_ITEM_NAME_DROP_DOWN = API_URL + '/getItemNameDropDown'
+export const GET_ITEM_NAME_DROP_DOWN_WITH_DEPT_ID = API_URL + '/getItemNamesbyDeptId'
 export const GET_ITEM_ONE_MST = API_URL + '/getItemOneVisionMaster'
 export const GET_MAX_NO_OF_ITEM = API_URL + '/getMaxNoOfItem'
 export const SAVE_ITEM_ONE_MST= API_URL + '/saveItemOneMst'
 export const UPDATE_ITEM_ONE_MST = API_URL + '/updateItemOneMst/'
 
 export const GET_ITEM_1_SUMMARY = API_URL + "/getItem1Summary"
+export const GET_ITEM_1_DETAILS = API_URL + "/getItem1ADetailsPdf"
 export const GET_ITEM_1_PDF = API_URL + "/getItem1APdf"
+
+export const GET_ITEM_7_SUMMARY_PDF = API_URL + "/getItem7SummaryPdf"
+export const GET_ITEM_7_DETAILS_PDF = API_URL + "/getItem7DetailsPdf"
+///Item 7
+export const GET_ITEM_6_NAMES = API_URL + '/getItem6Names'
+export const GET_ITEM_6_SUMMARY = API_URL + "/getItem6Summary"
+export const GET_ITEM_6_DETAILS = API_URL + "/getItem6DetailsByStatus"
+export const GET_ITEM_6_DETAILS_BY_CMO = API_URL + "/getItem6DetailsByStatusAndCmo"
+export const GET_ITEM_6_DETAILS_BY_DEPT = API_URL + "/getItem6DetailsByStatusAndDept"
+export const GET_ITEM_6_SUMMARY_PDF = API_URL + "/getItem6SummaryPdf"
+export const GET_ITEM_6_DETAILS_PDF = API_URL + "/getItem6DetailsPdf"

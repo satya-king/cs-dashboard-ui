@@ -1,14 +1,14 @@
 import { Field, Formik } from 'formik';
 import React, { useEffect, useRef, useState } from 'react';
 import { Button, Col, Container, Form, Modal, Row, Table } from "react-bootstrap";
+import { PDF_ICON, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
+import RTableCustom from '../Tables/RTableCustom';
 import * as Yup from 'yup';
 import FormHeader from '../../Components/Header/FormHeader';
-import { PDF_ICON, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
-import masterService from '../CommonServices/masterService';
-import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
-import RTableCustom from '../Tables/RTableCustom';
 import { useReactToPrint } from 'react-to-print'
 import { MdClose } from 'react-icons/md';
+import masterService from '../CommonServices/masterService';
+import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 import REGTable from '../Tables/RegularTable';
 
 import { schemesColumns } from './COlumns';
@@ -27,36 +27,66 @@ const Item7Report = () => {
 
     useEffect(() => {
         masterService.getItem7Names().then(res => {
-            setData(res.data.map(x => ({
+            setData(res.data.map(x => (
+                {
                 item: x?.itemName + ' - ' + x?.itemDescription,
                 action: `getItem${x?.itemName}Pdf`,
+
                 action2: x?.itemName,
                 action3: x?.itemName,
-            })));
-        });
-    }, []);
+            }))); });
+       
+    }, 
+    []);
 
     const performAction = (item) => {
         setCode(item?.action3);
         setHeading(item?.item);
-        setShowModal(true);
-    }
+
+        setShowModal(true);  }
+  
 
     const getPSWiseDetailsByScheme = (item) => {
         setHeading(item?.item);
-        masterService.getPSWiseDetailsByScheme(item?.action3).then(res => {
+        masterService.getPSWiseDetailsByScheme(item?.action3).then(res =>
+             {
             setSmallData(res?.data)
             setSmallModal(true)
-        })
-    }
+        }) }
+   
 
-    // Extend the imported columns with the 'View' column
+    const getSummaryPdf = (key) => {
+        masterService.viewItemSevenSummaryPdf(key).then(res => {
+            if (res.data) 
+                {
+                const url = window.URL.createObjectURL(new Blob([res.data], 
+                    { type: "application/pdf" }));
+                let tab = window.open();
+                tab.location.href = url;
+            } });
+       
+    };
+    const getDetailsPdf = (key) => {
+        masterService.viewItemSevenDetailsPdf(key).then(res => {
+            if (res.data) {
+                const url = window.URL.createObjectURL(new Blob([res.data], 
+                    { type: "application/pdf" }));
+                let tab = window.open();
+                tab.location.href = url;
+            }
+        });};
+    
+
+    
+ 
     const columns = [
         {
             Header: 'Sl.No',
             accessor: (originalRow, i) => <>{i + 1}</>,
-            Cell: ({ cell: { value } }) => (<div>
-                <span style={{ testAlign: "center" }}>
+            Cell: ({ cell: { value } }) => (
+            <div>
+                <span style={{ testAlign: "center" }
+            }>
                     {value}
                 </span>
             </div>),
@@ -65,49 +95,60 @@ const Item7Report = () => {
             Header: 'Item',
             accessor: (originalRow, index) => originalRow,
             // accessor: 'item',
-            Cell: ({ cell: { value } }) => (<div className=''>
-                {/* <span onClick={() => { performAction(value) }} className='hover-color'> */}
+            Cell: ({ cell: { value } }) => (<div 
+            className=''>
+             
                 {value?.item}
-                {/* </span> */}
+               
             </div>),
         },
         {
             Header: 'View',
             accessor: originalRow => originalRow,
-            Cell: ({ cell: { value } }) => (<div className='d-flex justify-content-center align-items-center'>
+            Cell: ({ cell: { value } }) => (<div 
+            className='d-flex justify-content-center align-items-center'>
                 <Button
                     variant="success" size='sm'
                     // onClick={() => { getPSWiseDetailsByScheme(value) }}
-                    onClick={() => { performAction(value) }}
+                    onClick={() => { performAction(value) 
+
+                    }}
                 >
-                    <VIEW_ICON />
-                </Button>
+                    <VIEW_ICON />   </Button>
+             
             </div>),
         },
-        // {
-        //     Header: 'Summary',
-        //     accessor: 'action2',
-        //     Cell: ({ cell: { value } }) => (<div className='d-flex justify-content-center align-items-center'>
-        //         <Button
-        //             variant="warning" size='sm'
-        //             onClick={() => { getSummaryPdf(value) }}
-        //         >
-        //             <PDF_ICON />
-        //         </Button>
-        //     </div>),
-        // },
-        // {
-        //     Header: 'Details',
-        //     accessor: 'action',
-        //     Cell: ({ cell: { value } }) => (<div className='d-flex justify-content-center align-items-center'>
-        //         <Button
-        //             variant="warning" size='sm'
-        //             onClick={() => { getPdf(value) }}
-        //         >
-        //             <PDF_ICON />
-        //         </Button>
-        //     </div>),
-        // },
+        {
+            id: "Summary",
+            Header: 'Summary',
+            accessor: 'action2',
+            Cell: ({ cell: { value } }) => (<div 
+            className='d-flex justify-content-center align-items-center'>
+                <Button
+                    variant="warning" size='sm'
+                    onClick={() => { getSummaryPdf(value) }
+                }
+                >
+                    <PDF_ICON />  </Button>
+              
+            </div>),
+        },
+        {
+            id: "Details",
+            Header: 'Details',
+            accessor: 'action2',
+            Cell: ({ cell: { value } }) => (<div 
+            className='d-flex justify-content-center align-items-center'>
+                <Button
+                    variant="warning" size='sm'
+                    onClick={() => { 
+                        getDetailsPdf(value) }}
+                >
+                    <PDF_ICON />
+                </Button>
+            </div>
+            ),
+        },
         // {
         //     Header: 'Both',
         //     accessor: 'action3',
@@ -124,22 +165,31 @@ const Item7Report = () => {
 
     return (
         <>
-            <FormHeader formHeading="" className=""></FormHeader>
+            <FormHeader formHeading="" 
+            className=""></FormHeader>
             <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
                 <Row className='mb-4'>
-                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
+                    <Col xs={12} sm={12} md={12} lg={12} 
+                    xl={12} xxl={12} 
+                    className="page-titlespacing mb-0 ">
                         <div className="inner-herbpage-service-title-menu m-0">
-                            <h1 className=''>AP Reorganisation Act - Educational Institutions and Infrastructure Projects</h1>
+                            <h1 className=''>AP Reorganisation Act - Educational Institutions and Infrastructure Projects
+
+                            </h1>
                         </div>
                     </Col>
-                </Row>
-            </Container>
-            <Container className="outer-page-content-container-big-large ">
+                </Row>  </Container>
+          
+            <Container 
+            className="outer-page-content-container-big-large ">
                 <StickyRowTopStrip />
 
                 <REGTable
-                    columns={columns || []}
-                    data={data || []}
+                    columns={columns || 
+                        []}
+                    data={data || []
+
+                    }
                 />
                 {/* <Row>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
@@ -155,20 +205,26 @@ const Item7Report = () => {
                         show={smallModal}
                     >
                         <Modal.Header >
-                            <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9}> <Modal.Title>{heading || "Details"}</Modal.Title> </Col>
+                            <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9}> 
+                            <Modal.Title>{heading || "Details"}</Modal.Title> </Col>
                             <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
-                                <Button variant="warning" style={{ float: 'right' }} onClick={() => setSmallModal(false)}>Cancel</Button>
+                                <Button variant="warning" style={{ float: 'right' }} 
+                                onClick={() => setSmallModal(false)}>Cancel
+                                </Button>
                             </Col>
                         </Modal.Header>
                         <Modal.Body>
                             <Container>
-                                <table className="table table-bordered table-hover" size="xl">
+                                <table className="table table-bordered table-hover" 
+                                size="xl">
                                     <thead>
                                         <th className='p-3'>S.No.</th>
                                         <th className='p-3'>Name</th>
                                         <th className='p-3'>Total</th>
                                         <th className='p-3'>Completed</th>
-                                        <th className='p-3'>Processed & Found Financial</th>
+                                        <th className='p-3'>Processed & Found Financial
+
+                                        </th>
                                         <th className='p-3'>Work In Progress</th>
                                         <th className='p-3'>Not Started</th>
                                     </thead>
@@ -177,37 +233,45 @@ const Item7Report = () => {
                                             smallData.map((x, index) => <>
                                                 <tr>
                                                     <td style={{ textAlign: "center" }} >{index + 1}</td>
-                                                    <td style={{ textAlign: "left" }}>{x?.positionName}</td>
+                                                    <td style={{ textAlign: "left" }}>{x?.positionName}
+
+                                                    </td>
                                                     <td style={{ textAlign: "center" }}>{
                                                         x?.completed +
                                                         x?.processedFoundFinancial +
                                                         x?.workInProgress +
+
                                                         x?.notStarted
                                                     }</td>
-                                                    <td style={{ textAlign: "center" }}>{x?.completed}</td>
+                                                    <td style={{ textAlign: "center" }}>
+                                                        {x?.completed}</td>
                                                     <td style={{ textAlign: "center" }}>{x?.processedFoundFinancial}</td>
                                                     <td style={{ textAlign: "center" }}>{x?.workInProgress}</td>
                                                     <td style={{ textAlign: "center" }}>{x?.notStarted}</td>
                                                 </tr>
-                                            </>)
+                                            </>
+                                            )
                                         }
                                         <tr>
-                                            <td colSpan={2} style={{ textAlign: "center", fontWeight: "bold" }}>Total</td>
+                                            <td colSpan={2} style={{ textAlign: "center",
+                                                 fontWeight: "bold" }}>Total</td>
                                             <td style={{ textAlign: "center", fontWeight: "bold" }}>{smallData.map(x => (
                                                 x?.completed +
                                                 x?.processedFoundFinancial +
                                                 x?.workInProgress +
                                                 x?.notStarted
                                             )).reduce((i, j) => parseFloat(i) + parseFloat(j))}</td>
-                                            <td style={{ textAlign: "center", fontWeight: "bold" }}>{smallData.map(x => x?.completed).reduce((i, j) => parseFloat(i) + parseFloat(j))}</td>
+                                            <td style={{ textAlign: "center", fontWeight: "bold" }}>
+                                                {smallData.map(x => x?.completed).reduce((i, j) => parseFloat(i) + parseFloat(j))}</td>
                                             <td style={{ textAlign: "center", fontWeight: "bold" }}>{smallData.map(x => x?.processedFoundFinancial).reduce((i, j) => parseFloat(i) + parseFloat(j))}</td>
                                             <td style={{ textAlign: "center", fontWeight: "bold" }}>{smallData.map(x => x?.workInProgress).reduce((i, j) => parseFloat(i) + parseFloat(j))}</td>
-                                            <td style={{ textAlign: "center", fontWeight: "bold" }}>{smallData.map(x => x?.notStarted).reduce((i, j) => parseFloat(i) + parseFloat(j))}</td>
+                                            <td style={{ textAlign: "center", fontWeight: "bold" }}>{smallData.map(x => x?.notStarted).reduce((i, j) => parseFloat(i) + parseFloat(j))
+                                                }</td>
                                         </tr>
                                     </tbody>
-                                </table>
+                                </table>   </Container>
 
-                            </Container>
+                         
                         </Modal.Body>
                     </Modal >
 
@@ -217,39 +281,46 @@ const Item7Report = () => {
 
 
                 {
-                    (code && heading) && <SummaryModal show={showModal} setShow={setShowModal} code={code} heading={heading} />
+                    (code && heading) && <SummaryModal 
+                    show={showModal} setShow={setShowModal} code={code}
+                     heading={heading} />
                 }
-            </Container >
+            </Container >  </>)
 
-        </>
-    )
+      
+    
 
 }
 export default Item7Report;
 
 
 
-const SummaryModal = ({ show, setShow, code, heading }) => {
+const SummaryModal = ({ show, setShow,
+     code, heading }) => {
 
     const componentRef = useRef();
 
-    const handlePrint = useReactToPrint({
+    const handlePrint = useReactToPrint(
+        {
         content: () => componentRef?.current,
         documentTitle: heading,
-        pageStyle: { size: 'A4' }
-    });
+        pageStyle: { size: 'A4' }  });
+  
 
-    const [showModal, setShowModal] = useState(false);
-    const [data, setData] = useState({});
+    const [showModal, setShowModal] = useState(
+        false);
+    const [data, setData] = useState({}
+
+    );
     const [codes, setCodes] = useState({
         status: null,
         scheme: null,
-        deptId: null
-    })
+        deptId: null })
+   
     const getItem7Summary = (targetCode) => {
         if (targetCode != null)
             masterService.getItem7Summary(targetCode).then(res => {
-                console.log("xyz", res);
+               
                 setData(res.data)
             })
     }
@@ -270,34 +341,47 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
         <>
             <Modal
                 size="xl"
+
                 aria-labelledby="contained-modal-title-vcenter"
                 centered
                 show={show}
             >
                 <Modal.Header >
-                    <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9}> <Modal.Title>{heading || ""}</Modal.Title> </Col>
+                    <Col xs={12} sm={12}
+                     md={9} lg={9} xl={9} xxl={9}> <Modal.Title>{heading || ""}</Modal.Title> </Col>
                     <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
-                        <Button variant="secondary" style={{ float: 'right' }} onClick={() => {  setShow(false) }}><MdClose /></Button>
+                        <Button variant="secondary" style={{ float: 'right' }} 
+                        onClick={() => {  setShow(false) }}><MdClose />
+                        </Button>
                     </Col>
                 </Modal.Header>
                 <Modal.Body>
                     <Row className='mb-2'>
-                        <Col xs={12} sm={12} md={10} lg={10} xl={10} xxl={10}>
+                        <Col xs={12} sm={12} md={10} lg={10} xl={10}
+                         xxl={10}>
                         </Col>
-                        <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2}>
+                        <Col 
+                        xs={12} sm={12} md={2} lg={2} xl={2} xxl={2}>
                             <div className='d-flex justify-content-end align-items-center'>
-                                <Button className='me-3' variant='outline-danger' onClick={() => { handlePrint() }}> <PDF_ICON /> </Button>
+                                <Button className='me-3' variant='outline-danger' onClick={() => { 
+                                    handlePrint() }}> <PDF_ICON /> 
+                                    </Button>
                             </div>
                         </Col>
                     </Row>
                     <Container>
-                        <div className='daitable' ref={componentRef}>
+                        <div className='daitable' 
+                        ref={componentRef}>
                             {
-                                (data.length > 0) && <table className="table table-bordered table-hover" size="xl">
+                                (data.length > 0) && <table 
+                                className="table table-bordered table-hover" 
+                                size="xl">
                                     <thead>
                                         {
                                             code == '7A' ? <>
-                                                <th className='p-3'>S.No.</th>
+                                                <th className='p-3'>S.No.
+
+                                                </th>
                                                 <th className='p-3'>Institute</th>
 
                                                 <th className='p-3'>Total</th>
@@ -648,40 +732,52 @@ const DetailsModal = ({ show, setShow, codes, heading }) => {
 
     return (
         <>
-            <div className='secondPop'>
-                <Modal className='secondPopup'
-                    size="xl"
+            <div 
+            className='secondPop'>
+                <Modal className='secondPopup'   size="xl"
+                  
                     aria-labelledby="contained-modal-title-vcenter"
                     centered
                     show={show}
                 >
                     <Modal.Header >
-                        <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9} > <Modal.Title>{heading}</Modal.Title> </Col>
+                        <Col xs={12} sm={12} md={9} lg={9} xl={9} 
+                        xxl={9} > <Modal.Title>{heading}</Modal.Title> </Col>
                         <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}  >
-                            <Button variant="secondary" style={{ float: 'right' }} onClick={() => { setShow(false) }}><MdClose /></Button>
+                            <Button variant="secondary" style={{ float: 'right' }} onClick={() => 
+                                { setShow(false) }}>
+                                    <MdClose /></Button>
                         </Col>
                     </Modal.Header>
                     <Modal.Body>
                         <Row className='mb-2'>
-                            <Col xs={12} sm={12} md={10} lg={10} xl={10} xxl={10}>
+                            <Col xs={12} sm={12} md={10} 
+                            lg={10} xl={10} xxl={10}>
                             </Col>
                             <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2}>
                                 <div className='d-flex justify-content-end align-items-center'>
-                                    <Button className='me-3' variant='outline-danger' onClick={() => { handlePrint() }}> <PDF_ICON /> </Button>
+                                    <Button className='me-3' variant='outline-danger' onClick={() => { handlePrint()
+
+                                     }}> <PDF_ICON /> </Button>
                                 </div>
-                            </Col>
-                        </Row>
+                            </Col></Row>
+                        
                         <Container>
-                            <div ref={componentRef}>
+                            <div ref={componentRef}
+                            >
                                 {
                                     (data.length > 0) && (
                                         <>
-                                            <div className='daitable'>
-                                                <table className="table table-bordered table-hover" size="xl">
+                                            <div
+                                             className='daitable'>
+                                                <table className="table table-bordered table-hover" 
+                                                size="xl">
                                                     <thead>
                                                         <th className='p-3'>S.No </th>
                                                         <th className='p-3'>AP Reorganisation Issue</th>
-                                                        <th className='p-3'>Started/Pipeline/Not Started</th>
+                                                        <th className='p-3'>Started/Pipeline/Not Started
+
+                                                        </th>
                                                         <th className='p-3'>Current Status</th>
                                                     </thead>
 
