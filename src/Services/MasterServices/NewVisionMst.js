@@ -32,7 +32,7 @@ function NewVisionMst() {
 
     const [deptFilters, setDeptFilters] = useState('')
     const [filteredData, setFilteredData] = useState([]);
-    const [dept, setDept] = useState('all');
+    const [dept, setDept] = useState(0);
     const [itemNameDropDown, setItemNameDropDown] = useState([]);
     const [itemNameDropDownForNames, setItemNameDropDownForNames] = useState([]);
 
@@ -191,14 +191,18 @@ function NewVisionMst() {
             accessor: (originalRow, index) => (
                 <div style={{ textAlign: "center" }
                 }>
+
                     <EDIT_ICON
                         size="20"
                         className="text-primary"
+                        // disabled={dept == 'all' || dept == 0 }
                         onClick={() => {
+                            console.log("dept----", dept)
                             onClickEditData(originalRow);
-                        }
-                        }
+                        }}
                     />
+
+
                     {/* <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON size="20" className="text-danger" /></>} confirm={() => {
                         onClickDeleteData(originalRow?.csTxnId,originalRow)
                     }} />  */}
@@ -422,19 +426,25 @@ function NewVisionMst() {
         setshowModal(true);
     };
     const onClickEditData = (originalRow) => {
-        setInitialValues({
-            ...initialValues,
-            csTxnId: originalRow?.csTxnId,
-            itemId: originalRow?.itemId,
-            itemNo: originalRow?.itemNo,
-            deptId: originalRow?.deptId,
-            annexRemarks: originalRow?.annexRemarks,
-            descStatus: originalRow?.descStatus,
-            itemSlNo: originalRow?.itemSlNo,
-            subItemId: originalRow?.subItemId,
-            isEdit: true,
-        });
-        setShowEditModal(true);
+
+        if (dept != 'all' || dept != 0) {
+            setInitialValues({
+                ...initialValues,
+                csTxnId: originalRow?.csTxnId,
+                itemId: originalRow?.itemId,
+                itemNo: originalRow?.itemNo,
+                deptId: originalRow?.deptId,
+                annexRemarks: originalRow?.annexRemarks,
+                descStatus: originalRow?.descStatus,
+                itemSlNo: originalRow?.itemSlNo,
+                subItemId: originalRow?.subItemId,
+                isEdit: true,
+            });
+            setShowEditModal(true);
+        }
+        else {
+            showNotification("error", "Select Any Department to Update");
+        }
     };
 
     const onClickSaveData = (values) => {
@@ -547,7 +557,7 @@ function NewVisionMst() {
                                 disabled={departments.length == 1}
                             >
                                 {departments.length == 1 ?
-                                    <><option value='all'>{departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option></>
+                                    <><option value='0'>{departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option></>
                                     : <><option value='0'>ALL</option></>
                                 }
 
@@ -909,6 +919,7 @@ function NewVisionMst() {
                                                                     e.target.value)
                                                             }}
                                                             value={values.itemId}
+                                                            disabled
                                                         >
                                                             <option value="">--Select--
 
@@ -941,6 +952,7 @@ function NewVisionMst() {
 
                                                                 handleChange(e)
                                                             }}
+                                                            disabled
 
                                                         >
                                                             <option value="">Select</option>
