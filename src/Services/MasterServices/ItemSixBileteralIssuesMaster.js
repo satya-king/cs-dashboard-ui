@@ -1,5 +1,5 @@
 import { Field, Formik } from 'formik';
-import { DELETE_ICON, DETAILS_OF_WORK_LENGTH, DeleteConfirmationPopupWithIcon, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, OnlyNumbers, VIEW_ICON, dateFormatStringWithoutTimeStamp, isValidNameWithSpecialCharacters, isValidNumberWithZero, remaininCharacters, showNotification } from '../CommonServices/commonFunctions';
+import { DELETE_ICON, DETAILS_OF_WORK_LENGTH, DeleteConfirmationPopupWithIcon, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, OnlyNumbers, VIEW_ICON, changeDateFormatForUpdatedOn, dateFormatStringWithoutTimeStamp, isValidNameWithSpecialCharacters, isValidNumberWithZero, remaininCharacters, showNotification } from '../CommonServices/commonFunctions';
 import FormHeader from '../../Components/Header/FormHeader';
 import { Button, Col, Container, Form, Modal, OverlayTrigger, Row, Tooltip } from 'react-bootstrap';
 import { BiPlusCircle } from 'react-icons/bi';
@@ -367,7 +367,13 @@ const ItemSixBileteralIssuesMaster = (props) => {
                     value == 9 ? "Completed" : value}
             </div>),
         },
-
+        {
+            Header: 'Last Update On',
+            accessor: 'updatedOn',
+            Cell: ({ cell: { value } }) => (< div className="">
+                {changeDateFormatForUpdatedOn(value)}
+            </div>),
+        },
         {
             id: 'Action',
             Header: () => (<div style={{ textAlign: "center" }}>Action</div>),
