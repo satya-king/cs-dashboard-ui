@@ -389,7 +389,7 @@ function ItemNineMst() {
                 setHiddenColumns(['Completion Date', 'Agreement Signing', 'Project Completion (%)', 'Scheduled Completion Date'])
             }
             else {
-                setHiddenColumns([])
+                setHiddenColumns(['Completion Date','Agreement Signing', 'Project Completion (%)', 'Scheduled Completion Date', 'Targetted Bidding Completion Date', 'Proposed Project Timeline'])
             }
 
         });
