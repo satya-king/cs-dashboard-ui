@@ -5,7 +5,7 @@ import { Button, Col, Container, Form, Modal, OverlayTrigger, Row, Tooltip } fro
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 import { BsFillPlusCircleFill } from 'react-icons/bs';
 import REGTable from '../Tables/RegularTable';
-import { dateFormatStringWithoutTimeStamp, DETAILS_OF_WORK_LENGTH, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, REMOVE_ICON, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
+import { changeDateFormatForUpdatedOn, dateFormatStringWithoutTimeStamp, DETAILS_OF_WORK_LENGTH, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, REMOVE_ICON, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
 import { Field, Formik } from 'formik';
 import * as Yup from 'yup';
 import ConfirmationModal from '../CommonServices/ConfirmationDialog';
@@ -271,7 +271,13 @@ function ItemFivePostsVisitsOfHcm() {
                         "Work in progress" : value == 9 ? "Completed" : value}
                 </div>),
         },
-
+        {
+            Header: 'Last Update On',
+            accessor: 'updatedOn',
+            Cell: ({ cell: { value } }) => (< div className="">
+                {changeDateFormatForUpdatedOn(value)}
+            </div>),
+        },
         {
             id: "Action",
             Header: () => <div style={
