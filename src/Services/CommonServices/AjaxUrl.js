@@ -258,9 +258,10 @@ export const UPDATE_NINE_ITEM_SERVICE = API_URL + "/updateItemNine"
 
 //  Item 10 Mst
 export const GET_TEN_ITEM_TYPES = API_URL + "/getTenItemTypes"
-export const GET_ITEM_TEN_TOTAL_DATA = API_URL + "/getTenData"
+export const GET_ITEM_TEN_TOTAL_DATA = API_URL + "/getItemTenData"
 export const GET_ITEM_TEN_SIZE = API_URL + "/getTenItemSize"
 export const GET_ITEM_TEN_CATEGORY = API_URL + "/getTenItemCategory"
+export const GET_ITEM_TEN_DISTRICT = API_URL + "/getTenItemDist"
 export const GET_MAX_NO_OF_SUB_ITEM_ID_FOR_TEN = API_URL + "/getTenMaxSerialNo"
 export const SAVE_TEN_ITEM_SERVICE = API_URL + "/saveItemTen"
 export const UPDATE_TEN_ITEM_SERVICE = API_URL + "/updateItemTen"
