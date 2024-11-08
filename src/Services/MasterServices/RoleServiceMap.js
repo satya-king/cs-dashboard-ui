@@ -23,60 +23,62 @@ function RoleServiceMap() {
         roleId: "",
         serviceId: ""
     })
-    const columns = [ {
-       
-            id: "S.No",
-            Header: () => <div style={
-                { textAlign: "left" }}>S.No</div>,
-            Footer: '',
-            accessor: (originalRow, index) => index + 1,
-            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }
-            }>{value}</div>
+    const columns = [{
+
+        id: "S.No",
+        Header: () => <div style={
+            { textAlign: "left" }}>S.No</div>,
+        Footer: '',
+        accessor: (originalRow, index) => index + 1,
+        Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }
+        }>{value}</div>
         )
-        },
+    },
 
-        {
-            id: "Service Id",
-            Header: () => <div style={{ textAlign: "left" }}>Service Id</div>,
-            Footer: '',
-            accessor: (originalRow, index) => originalRow?.serviceId,
-            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>
-                {value}</div>
-                )
-        },
+    {
+        id: "Service Id",
+        Header: () => <div style={{ textAlign: "left" }}>Service Id</div>,
+        Footer: '',
+        accessor: (originalRow, index) => originalRow?.serviceId,
+        Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>
+            {value}</div>
+        )
+    },
 
-        {
-            id: "Service Name",
-            Header: () => <div style={{ textAlign: "left" }}>Service Name</div>,
-            Footer: '',
-            accessor: (originalRow, index) => originalRow?.serviceName,
-            Cell: ({ cell: { value } }) => (< div style={
-                { textAlign: "left" }}>{value}</div>
-            )
-        }, {
+    {
+        id: "Service Name",
+        Header: () => <div style={{ textAlign: "left" }}>Service Name</div>,
+        Footer: '',
+        accessor: (originalRow, index) => originalRow?.serviceName,
+        Cell: ({ cell: { value } }) => (< div style={
+            { textAlign: "left" }}>{value}</div>
+        )
+    }, {
 
-       
-            id: 'Action',
-            Header: () => (<div style={
-                { textAlign: "left" }}>Action</div>
-            ),
-            accessor: (originalRow, index) =>
-                <div style={{ textAlign: "left" }}>
-                        <DeleteConfirmationPopupWithIcon component={<>
-                            <DELETE_ICON size="20" className="text-danger" /></>} 
-                            confirm={() => {
-                            deleteRoleServiceMap(originalRow?.mapid)
-                        }} />  </div>,
-                
-              
-            button: true, }
-       
+
+        id: 'Action',
+        Header: () => (<div style={
+            { textAlign: "left" }}>Action</div>
+        ),
+        accessor: (originalRow, index) =>
+            <div style={{ textAlign: "left" }}>
+                <DeleteConfirmationPopupWithIcon component={<>
+                    <DELETE_ICON size="20" className="text-danger" /></>}
+                    confirm={() => {
+                        deleteRoleServiceMap(originalRow?.mapid)
+                    }} />  </div>,
+
+
+        button: true,
+    }
+
     ]
     const getRoleMaster = () => {
         masterService.getRoleMaster().then((res) => {
             setRoleMasterData(res?.data);
-        }); };
-   
+        });
+    };
+
     const getServiceMaster = (roleId) => {
         masterService.getserviceMasterNotMapped(roleId).then((res) => {
             setServicesData(res?.data);
@@ -106,14 +108,14 @@ function RoleServiceMap() {
                 getMappedServices(roleId);
                 getServiceMaster(roleId)
             }
-            else  {
+            else {
                 showNotification("error", res?.data?.message)
             }
         })
     }
 
     const deleteRoleServiceMap = (id) => {
-        console.log('xyz',id);
+        console.log('xyz', id);
         masterService.deleteRoleServiceMap(id).then(res => {
             if (res?.data?.status === 'success') {
                 showNotification('success', res?.data?.message)
@@ -131,7 +133,7 @@ function RoleServiceMap() {
         )
     }
 
-  
+
 
 
     return (
@@ -176,7 +178,7 @@ function RoleServiceMap() {
                         </Col>
                         <Col xs={12} sm={12} md={6} lg={6} xl={6} xxl={6} style={{ textAlign: 'right' }} >
                             <Button size='sm' variant="primary" onClick={() => {
-                                 if (roleId != '') {
+                                if (roleId != '') {
                                     onClickAdd()
                                 }
                                 else {
@@ -223,75 +225,71 @@ function RoleServiceMap() {
                             >
                                 {({ errors, handleSubmit, touched, values, setFieldValue, handleChange, setValues }) => (
 
-                                    <form noValidate onSubmit={handleSubmit}
-                                    >
-                                        <Row className='p-4'>
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label htmlFor='roleId'>Role :<span className="text-danger">*</span></label>
-                                                <Field type="hidden" name="roleId" className="form-control" value={values?.roleId}></Field>
-                                                <input type="text" className="form-control" value={roleNameData} disabled />
-                                              
-                                            </Col>
-                                            <Col xs={12} sm={12} md={12} lg={8} 
-                                            xl={8} xxl={8} className="">
-                                                <label htmlFor="serviceId">Services : <span 
-                                                className="text-danger"> * </span></label>
-                                                <Field name="serviceId" value={values?.serviceId}>
-                                                    {({ field, form }) => (
-                                                        <Form.Select {...field} value={values?.serviceId} 
-                                                        onChange={(e) => {
-                                                            handleChange(e);
-                                                        }}>
-                                                            <option value="">--select--
-
-                                                            </option>
-                                                            {servicesData.map((item, i) => (
-                                                                <option key={i} value={item?.serviceId} 
-                                                                label={item?.serviceName}/>
-                                                            ))}
-                                                        </Form.Select>
-                                                    )}
-                                                </Field>
-                                                {touched.serviceId && errors.serviceId && <small 
-                                                className="text-danger form-text">{errors.serviceId}
-                                                </small>}
-                                            </Col>
-
-                                        </Row>
+                                    <form noValidate onSubmit={handleSubmit}>
                                         <Row className='d-flex justify-content-end'>
+                                            <Row className='p-4'>
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                    <label htmlFor='roleId'>Role :<span className="text-danger">*</span></label>
+                                                    <Field type="hidden" name="roleId" className="form-control" value={values?.roleId}></Field>
+                                                    <input type="text" className="form-control" value={roleNameData} disabled />
+
+                                                </Col>
+                                                <Col xs={12} sm={12} md={12} lg={8}
+                                                    xl={8} xxl={8} className="">
+                                                    <label htmlFor="serviceId">Services : <span
+                                                        className="text-danger"> * </span></label>
+                                                    <Field name="serviceId" value={values?.serviceId}>
+                                                        {({ field, form }) => (
+                                                            <Form.Select {...field} value={values?.serviceId}
+                                                                onChange={(e) => {
+                                                                    handleChange(e);
+                                                                }}>
+                                                                <option value="">--select--
+
+                                                                </option>
+                                                                {servicesData.map((item, i) => (
+                                                                    <option key={i} value={item?.serviceId}
+                                                                        label={item?.serviceName} />
+                                                                ))}
+                                                            </Form.Select>
+                                                        )}
+                                                    </Field>
+                                                    {touched.serviceId && errors.serviceId && <small
+                                                        className="text-danger form-text">{errors.serviceId}
+                                                    </small>}
+                                                </Col>
+
+                                            </Row>
                                             <Col xs={12} sm={12} md={1} lg={1} xl={1}
-                                             xxl={1}>
-                                                <Button variant="warning" 
-                                                onClick={() => setShowModal(false)} style={{ marginTop: '22px' }}>
+                                                xxl={1}>
+                                                <Button variant="warning"
+                                                    onClick={() => setShowModal(false)} style={{ marginTop: '22px' }}>
                                                     Cancel</Button>
                                             </Col>
-                                            <Col xs={12} sm={12} md={1} lg={1} xl={1} 
-                                            xxl={1}>
+                                            <Col xs={12} sm={12} md={1} lg={1} xl={1}
+                                                xxl={1}>
 
                                                 {values?.isEdit ?
-                                                    <Button type="submit" variant="primary" 
-                                                    style={{ marginTop: '22px' }}>Update </Button> :
+                                                    <Button type="submit" variant="primary"
+                                                        style={{ marginTop: '22px' }}>Update </Button> :
                                                     <Button type="submit" variant="primary" style={
                                                         { marginTop: '22px' }}>Save
-                                                         </Button>
+                                                    </Button>
                                                 }
                                             </Col>
-                                        </Row>  </form>
-                                  
-                                )} </Formik>
-                           
-                        </Container> </Modal.Body>
+                                        </Row>
 
+                                    </form>
 
-                   
+                                )} 
+                                </Formik>
+
+                        </Container>
+                    </Modal.Body>
                 </Modal>
-                <Row style={
-                    { marginBottom: '1em' }}>
+            </div>
+        </>
 
-                    </Row>
-
-            </div> </>
-       
     )
 }
 export default RoleServiceMap

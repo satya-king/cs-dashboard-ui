@@ -4,7 +4,7 @@ import { Button, Col, Container, Modal, Form, Row, OverlayTrigger, Tooltip } fro
 import StickyRowTopStrip from "../../Components/utils/StickyRowTopStrip";
 import { useEffect, useState } from "react";
 import masterService from "../CommonServices/masterService";
-import { dateFormatStringWithoutTimeStamp, DETAILS_OF_WORK_LENGTH, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, REMOVE_ICON, showNotification, VIEW_ICON } from "../CommonServices/commonFunctions";
+import { changeDateFormatForUpdatedOn, dateFormatStringWithoutTimeStamp, DETAILS_OF_WORK_LENGTH, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, REMOVE_ICON, showNotification, VIEW_ICON } from "../CommonServices/commonFunctions";
 import { BiPlusCircle } from "react-icons/bi";
 import REGTable from "../Tables/RegularTable";
 import * as Yup from 'yup';
@@ -252,7 +252,15 @@ const WhitePapersMst = (props) => {
                         <div>{item},</div>))}
                 </div>
             }
-        }, {
+        },
+        {
+            Header: 'Last Update On',
+            accessor: 'updatedOn',
+            Cell: ({ cell: { value } }) => (< div className="">
+                {changeDateFormatForUpdatedOn(value)}
+            </div>),
+        },
+        {
 
 
             id: "Action",
@@ -321,10 +329,10 @@ const WhitePapersMst = (props) => {
         })
         setDeptFilters(departmentFilters)
     }
-   
 
-    const sortData = (dept,statusData) => {
-      
+
+    const sortData = (dept, statusData) => {
+
         if (dept == 'all' && statusData == 'all') {
             setFilteredData(annexureMstData)
         }
@@ -496,7 +504,7 @@ const WhitePapersMst = (props) => {
                                 className="form-control"
                                 name='filter2'
                                 onChange={e => {
-                                    sortData(e.target.value,status)
+                                    sortData(e.target.value, status)
 
                                     setDept(e.target.value);
                                     setStatus('all')
@@ -532,14 +540,14 @@ const WhitePapersMst = (props) => {
                         }
                     </Col>
                 </Row>
-           
+
                 <Row>
                     <Col xs={5} sm={5} md={5} lg={12} xl={12} xxl={12} className="mb-2 d-flex justify-content-end">
                         <label className='mt-2'>
                             <b> <FiFilter size={18} />&nbsp;&nbsp;Status: </b>
                         </label>
                         <div className='mx-2'>
-                        <select className={"form-control"}  value={status}
+                            <select className={"form-control"} value={status}
                                 onChange={
                                     (e) => {
                                         sortData(dept, e.target.value)
@@ -714,7 +722,7 @@ const WhitePapersMst = (props) => {
                                                     name="refWpPgno"
                                                     value={values?.refWpPgno}
                                                     className="form-control"
-                                                     maxLength={500}
+                                                    maxLength={500}
                                                     onChange={(e) => {
                                                         handleChange(e);
                                                     }}
@@ -765,7 +773,7 @@ const WhitePapersMst = (props) => {
                                                     value={values?.actionableItem}
 
                                                     className="form-control"
-                                                     maxLength={MORE_DETAILS_OF_WORK_LENGTH}
+                                                    maxLength={MORE_DETAILS_OF_WORK_LENGTH}
                                                     onChange={(e) => {
                                                         handleChange(e);
                                                     }} />
@@ -786,7 +794,7 @@ const WhitePapersMst = (props) => {
                                                     name="actionTaken"
                                                     value={values?.actionTaken}
                                                     className="form-control"
-                                                     maxLength={MORE_DETAILS_OF_WORK_LENGTH}
+                                                    maxLength={MORE_DETAILS_OF_WORK_LENGTH}
                                                     onChange={(e) => {
                                                         handleChange(e);
                                                     }}
@@ -805,7 +813,7 @@ const WhitePapersMst = (props) => {
                                                     name="gistActionTaken"
                                                     value={values?.gistActionTaken}
                                                     className="form-control"
-                                                     maxLength={MORE_DETAILS_OF_WORK_LENGTH}
+                                                    maxLength={MORE_DETAILS_OF_WORK_LENGTH}
                                                     onChange={(e) => {
                                                         handleChange(e);
                                                     }}

@@ -7,7 +7,7 @@ import { MdClose } from 'react-icons/md';
 import { BsFillPlusCircleFill } from 'react-icons/bs';
 import REGTable from '../Tables/RegularTable';
 import masterService from '../CommonServices/masterService';
-import { EDIT_ICON, VIEW_ICON } from '../CommonServices/commonFunctions';
+import { changeDateFormatForUpdatedOn, EDIT_ICON, VIEW_ICON } from '../CommonServices/commonFunctions';
 
 const Item8iService = () => {
 
@@ -217,6 +217,13 @@ const Item8iService = () => {
             Header: () => <div style={{ textAlign: "center" }}>Present Status of Work</div>,
             accessor: (originalRow, index) => originalRow?.status,
             Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value == 1 ? "Stalled" : "Restarted"}</div>)
+        },
+        {
+            Header: 'Last Update On',
+            accessor: 'updatedOn',
+            Cell: ({ cell: { value } }) => (< div className="">
+                {changeDateFormatForUpdatedOn(value)}
+            </div>),
         },
         {
             id: "Edit",

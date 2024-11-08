@@ -3,7 +3,7 @@ import FormHeader from '../../Components/Header/FormHeader'
 import { Button, Col, Container, Form, Modal, OverlayTrigger, Row, Tooltip, Table } from 'react-bootstrap'
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip'
 import REGTable from '../Tables/RegularTable'
-import { DETAILS_OF_WORK_LENGTH, EDIT_ICON, remaininCharacters, isValidRate, REMOVE_ICON, showNotification, VIEW_ICON, DeleteConfirmationPopupWithIcon, DELETE_ICON, dateFormatStringWithoutTimeStamp } from '../CommonServices/commonFunctions'
+import { DETAILS_OF_WORK_LENGTH, EDIT_ICON, remaininCharacters, isValidRate, REMOVE_ICON, showNotification, VIEW_ICON, DeleteConfirmationPopupWithIcon, DELETE_ICON, dateFormatStringWithoutTimeStamp, changeDateFormatForUpdatedOn } from '../CommonServices/commonFunctions'
 import ConfirmationModal from '../CommonServices/ConfirmationDialog'
 import { Field, Formik } from 'formik'
 import * as Yup from 'yup';
@@ -182,7 +182,13 @@ function NewVisionMst() {
             },
 
         },
-
+        {
+            Header: 'Last Update On',
+            accessor: 'updatedOn',
+            Cell: ({ cell: { value } }) => (< div className="">
+                {changeDateFormatForUpdatedOn(value)}
+            </div>),
+        },
         {
             id: "Action",
             Header: () => <div style={
@@ -284,7 +290,8 @@ function NewVisionMst() {
                 {value == true ?
                     "Yes" : "No"}
             </div>),
-        }, {
+        },
+        {
 
             Header: 'Remarks',
             accessor: 'annexRemarks',

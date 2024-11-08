@@ -554,7 +554,7 @@ function ItemTenMstServiceScreen() {
                                     //     is: (val) => val === "9C",
                                     //     then: Yup.string().required("Required")
                                     // }),
-                                    status: Yup.string().nullable().required("Required"),
+                                    // status: Yup.string().nullable().required("Required"),
 
                                 })}
                                 onSubmit={(values, { resetForm }) => {
