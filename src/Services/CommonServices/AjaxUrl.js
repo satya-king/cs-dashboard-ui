@@ -230,7 +230,7 @@ export const GET_ITEM_NAME_DROP_DOWN = API_URL + '/getItemNameDropDown'
 export const GET_ITEM_NAME_DROP_DOWN_WITH_DEPT_ID = API_URL + '/getItemNamesbyDeptId'
 export const GET_ITEM_ONE_MST = API_URL + '/getItemOneVisionMaster'
 export const GET_MAX_NO_OF_ITEM = API_URL + '/getMaxNoOfItem'
-export const SAVE_ITEM_ONE_MST= API_URL + '/saveItemOneMst'
+export const SAVE_ITEM_ONE_MST = API_URL + '/saveItemOneMst'
 export const UPDATE_ITEM_ONE_MST = API_URL + '/updateItemOneMst/'
 
 export const GET_ITEM_1_SUMMARY = API_URL + "/getItem1Summary"
@@ -251,3 +251,11 @@ export const GET_ITEM_6_DETAILS_PDF = API_URL + "/getItem6DetailsPdf"
 ///all report calls
 export const GET_ITEM_DETAILS = API_URL + "/getItemDetails"
 export const GET_ITEM_NAME_BY_ITEM_ID = API_URL + "/getItemNameBySchemeName"
+export const GET_ITEM_8_FIELDS = API_URL + "/getItemEightIFields"
+export const GET_ITEM_8_SAVE = API_URL + "/saveItemEightI"
+export const GET_ITEM_8_UPDATE = API_URL + "/updateItemEightI"
+export const GET_SEC_DEPT = API_URL + "/getSecDept"
+export const GET_HOD_DEPT = API_URL + "/getHod"
+export const GET_TYPE_EIGHT_MAIN_DATA = API_URL + "/getItemEightIMainDate"
+export const GET_TYPE_EIGHT_BC_DATA_BY_TXN_ID = API_URL + "/getItemEightISubMainDate"
+export const GET_TYPE_EIGHT_MAX_ID = API_URL + "/getMaxItemId"
