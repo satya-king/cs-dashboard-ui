@@ -6,7 +6,7 @@ import { MdClose } from 'react-icons/md'
 import * as Yup from 'yup'
 import FormHeader from '../../Components/Header/FormHeader'
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip'
-import { dateFormatStringWithoutTimeStamp, EDIT_ICON, isValidNumberWithZero, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions'
+import { changeDateFormatForUpdatedOn, dateFormatStringWithoutTimeStamp, EDIT_ICON, isValidNumberWithZero, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions'
 import masterService from '../CommonServices/masterService'
 import REGTable from '../Tables/RegularTable'
 
@@ -266,7 +266,13 @@ function ItemNineMst() {
                     </b>
                 </div>),
             },
-
+            {
+                Header: 'Last Update On',
+                accessor: 'updatedOn',
+                Cell: ({ cell: { value } }) => (< div className="">
+                    {changeDateFormatForUpdatedOn(value)}
+                </div>),
+            },    
             {
                 id: "Action",
                 Header: () => <div style={
@@ -730,7 +736,7 @@ function ItemNineMst() {
                                     setValues,
                                 }) => (
                                     <form noValidate onSubmit={handleSubmit}>
-                                        {JSON.stringify(errors)}
+                                        {/* {JSON.stringify(errors)} */}
                                         <div>
                                             <Row className="m-3">
                                                 <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
