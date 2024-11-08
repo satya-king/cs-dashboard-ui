@@ -44,6 +44,8 @@ import VisionStatusReport from '../../../Services/Reports/VisionStatusReport'
 import Item1StatusReport from '../../../Services/Reports/Item1StatusReport'
 import Item6Report from '../../../Services/Reports/Item6Report'
 import TwoLevelReport from '../../../Services/Reports/CommonReport/TwoLevelReport'
+import ItemNineMst from '../../../Services/MasterServices/ItemNineMst'
+import ItemTenMstServiceScreen from '../../../Services/MasterServices/ItemTenMstServiceScreen'
 import Item8iService from '../../../Services/MasterServices/Item8iService'
 
 
@@ -65,9 +67,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/UpdateDeptOfficerDetailsMaster"><UpdateDeptOfficerDetailsMaster /></Route>
             <Route path="/UpdateCsOfficerDetailsMaster"><UpdateCsOfficerDetailsMaster /></Route>
             <Route path="/CsOfficePsAndItemsMapping"><CsOfficePsAndItemsMapping /></Route>
-            <Route path="/ItemSixBileteralIssuesMaster"><ItemSixBileteralIssuesMaster /></Route>
-            <Route path="/ItemSevenEducatInstitMaster"><ItemSevenEducatInstitMaster /></Route>
-            <Route path="/ItemOneMaster"><ItemOneItemAddingMaster /></Route>
+
 
 
             <Route path="/DownloadFiles"><DownloadFiles /></Route>
@@ -89,6 +89,11 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/SchemeMaster"><SchemeMasterSimple /></Route>
             <Route path="/WhitePapersMst">< WhitePapersMst /></Route>
             <Route path="/SchemesPdf"><SchemesPdf /></Route>
+            <Route path="/ItemSixBileteralIssuesMaster"><ItemSixBileteralIssuesMaster /></Route>
+            <Route path="/ItemSevenEducatInstitMaster"><ItemSevenEducatInstitMaster /></Route>
+            <Route path="/ItemOneMaster"><ItemOneItemAddingMaster /></Route>
+            <Route path="/ItemNineMst"><ItemNineMst /></Route>
+            <Route path="/ItemTenMstServiceScreen"><ItemTenMstServiceScreen /></Route>
 
             {/* Upload File at Department Login */}
             <Route path="/UploadFileAtDepartmentLogin"><UploadFileAtDepartmentLogin /></Route>
