@@ -247,3 +247,23 @@ export const GET_ITEM_6_DETAILS_BY_CMO = API_URL + "/getItem6DetailsByStatusAndC
 export const GET_ITEM_6_DETAILS_BY_DEPT = API_URL + "/getItem6DetailsByStatusAndDept"
 export const GET_ITEM_6_SUMMARY_PDF = API_URL + "/getItem6SummaryPdf"
 export const GET_ITEM_6_DETAILS_PDF = API_URL + "/getItem6DetailsPdf"
+
+//  Item 9 Mst
+export const GET_NINE_ITEM_TABLE_TYPES = API_URL + "/getNineItemTypes"
+export const GET_NINE_PROJECT_TYPES = API_URL + "/getNineProjectTypes"
+export const GET_ITEM_NINE_TOTAL_DATA = API_URL + "/getNineData"
+export const GET_MAX_NO_OF_SUB_ITEM_ID_FOR_NINE = API_URL + "/getNineMaxSerialNo"
+export const SAVE_NINE_ITEM_SERVICE = API_URL + "/saveItemNine"
+export const UPDATE_NINE_ITEM_SERVICE = API_URL + "/updateItemNine"
+
+//  Item 10 Mst
+export const GET_TEN_ITEM_TYPES = API_URL + "/getTenItemTypes"
+export const GET_ITEM_TEN_TOTAL_DATA = API_URL + "/getTenData"
+export const GET_MAX_NO_OF_SUB_ITEM_ID_FOR_TEN = API_URL + "/getTenMaxSerialNo"
+export const SAVE_TEN_ITEM_SERVICE = API_URL + "/saveItemTen"
+export const UPDATE_TEN_ITEM_SERVICE = API_URL + "/updateItemTen"
+
+export const GET_ITEM_NAME_BY_ITEM_ID = API_URL + "/getItemNameBySchemeName"
+
+
+
