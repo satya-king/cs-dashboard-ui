@@ -93,7 +93,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/ItemSevenEducatInstitMaster"><ItemSevenEducatInstitMaster /></Route>
             <Route path="/ItemOneMaster"><ItemOneItemAddingMaster /></Route>
             <Route path="/ItemNineMst"><ItemNineMst /></Route>
-            <Route path="/ItemTenMstServiceScreen"><ItemTenMstServiceScreen /></Route>
+            <Route path="/ItemTenServiceScreen"><ItemTenMstServiceScreen /></Route>
 
             {/* Upload File at Department Login */}
             <Route path="/UploadFileAtDepartmentLogin"><UploadFileAtDepartmentLogin /></Route>
