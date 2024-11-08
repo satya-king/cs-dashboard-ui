@@ -1,0 +1,375 @@
+import React, { useEffect, useState } from 'react';
+import FormHeader from '../../Components/Header/FormHeader';
+import { Button, Col, Container, Modal, Row } from 'react-bootstrap';
+import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
+import Item8iServiceForm from './Item8iServiceForm';
+import { MdClose } from 'react-icons/md';
+import { BsFillPlusCircleFill } from 'react-icons/bs';
+import REGTable from '../Tables/RegularTable';
+import masterService from '../CommonServices/masterService';
+import { EDIT_ICON, VIEW_ICON } from '../CommonServices/commonFunctions';
+
+const Item8iService = () => {
+
+    const [title, setTitle] = useState("Review of Financial Position along with FPS");
+    const [showModal, setShowModal] = useState(false);
+    const [readOnlyMode, setReadOnlyMode] = useState(false);
+    const [data, setData] = useState([]);
+    const [fieldData, setFieldData] = useState([]);
+    const [departments, setDepartments] = useState([]);
+    const [secDept, setSecDept] = useState([]);
+    const [txnCode, setTxnCode] = useState(null);
+    const [maxId, setMaxId] = useState(0);
+    const [initialValues, setInitialValues] = useState({
+        slNo: maxId,
+        secDeptId: "",
+        deptId: "",
+        centSecScheme: "",
+
+        briefDescOfScheme: "",
+        centSchemeCode: "",
+        stateLinkSchemeCode: "",
+        stateLinkSchemeName: "",
+        status: "",
+
+        typeB: [],
+        typeC: [],
+    })
+    const getItemNameBySchemeName = (code) => {
+        masterService.getItemNameBySchemeName(code).then(res => {
+            setTitle(res.data)
+        })
+    }
+
+    const getEightMaxSerialNo = () => {
+        masterService.getEightMaxSerialNo().then(res => {
+            setMaxId(res.data)
+        })
+    }
+
+    const get8iFields = () => {
+        masterService.getItem8iFields().then(res => {
+            setFieldData(res.data.itemEightI)
+            makeFormData(res.data.itemEightI)
+        })
+    }
+
+    const makeFormData = (data) => {
+        const typeB = []
+        const typeC = []
+        data['B'].map(x => {
+            typeB.push({
+                amount: 0,
+                quantity: 0,
+                remarks: '',
+                fieldId: x?.fieldId
+            })
+        })
+        data['C'].map(x => {
+            typeC.push({
+                amount: 0,
+                quantity: 0,
+                remarks: '',
+                fieldId: x?.fieldId
+            })
+        })
+        // console.log('xyz', {
+        //     typeB,
+        //     typeC
+        // });
+        setInitialValues({
+            ...initialValues,
+            slNo: maxId,
+            secDeptId: "",
+            deptId: "",
+            centSecScheme: "",
+
+            briefDescOfScheme: "",
+            centSchemeCode: "",
+            stateLinkSchemeCode: "",
+            stateLinkSchemeName: "",
+            status: "",
+            typeB,
+            typeC,
+            isEdit: false
+        })
+    }
+
+    const deptCode = localStorage.getItem("deptCode")
+
+    const onAddClick = () => {
+        // setInitialValues({
+        //     ...initialValues,
+        //     slNo: "",
+        //     secDeptId: "",
+        //     deptId: "",
+        //     centSecScheme: "",
+
+        //     briefDescOfScheme: "",
+        //     centSchemeCode: "",
+        //     stateLinkSchemeCode: "",
+        //     stateLinkSchemeName: "",
+        //     status: "",
+        // })
+        setShowModal(true)
+    }
+    const getSecDept = () => {
+        masterService.getSecDept().then(res => {
+            setSecDept(res.data)
+        })
+    }
+
+    const getDeptListMaster = () => {
+        if (deptCode == 0) {
+            masterService.getDeptListMaster().then(res => {
+                setDepartments(res.data)
+            }
+            )
+        }
+        else {
+            masterService.getDeptListMasterByCode(deptCode).then(res => {
+                setDepartments(res.data)
+            })
+        }
+
+    }
+
+    const getItem8MainData = () => {
+        masterService.getItem8MainData().then(res => {
+            setData(res.data)
+        })
+    }
+
+    const columns = [
+        {
+            id: "S.No",
+            Header: () => <div style={{ textAlign: "center" }}>S.No</div>,
+            accessor: (originalRow, index) => index + 1,
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value}</div>)
+        },
+        // {
+        //     id: "slNo",
+        //     Header: () => <div style={{ textAlign: "center" }}>Sl.No.</div>,
+        //     accessor: (originalRow, index) => originalRow?.slNo,
+        //     Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value}</div>)
+        // },
+        // {
+        //     id: "secDeptId",
+        //     Header: () => <div style={{ textAlign: "center" }}>Sec Dept Id</div>,
+        //     accessor: (originalRow, index) => originalRow?.secDeptId,
+        //     Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value}</div>)
+        // },
+        {
+            id: "secDeptId",
+            Header: () => <div style={{ textAlign: "center" }}>	Name of the Secretariat Department</div>,
+            accessor: (originalRow, index) => originalRow?.secDeptId,
+            Cell: ({ cell: { value } }) => (< div className="">
+                <b>
+                    {secDept?.filter(x => x.deptId == value)[0]?.deptName || "-"}
+                </b>
+            </div>),
+        },
+
+        {
+            id: 'Department',
+            Header: () => <div style={{ textAlign: "center" }}>Name of the HOD</div>,
+            accessor: 'deptId',
+            Cell: ({ cell: { value } }) => (< div className="">
+                <b>
+                    {departments?.filter(x => x.deptId == value)[0]?.descriptionLong || "-"}
+                </b>
+            </div>),
+        },
+
+        {
+            id: "centSecScheme",
+            Header: () => <div style={{ textAlign: "center" }}>Name of the Central Sector Scheme</div>,
+            accessor: (originalRow, index) => originalRow?.centralSectorScheme,
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value}</div>)
+        },
+        {
+            id: "briefDescOfScheme",
+            Header: () => <div style={{ textAlign: "center" }}>Brief description of Scheme</div>,
+            accessor: (originalRow, index) => originalRow?.briefDescriptionOfScheme,
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value}</div>)
+        },
+        {
+            id: "centSchemeCode",
+            Header: () => <div style={{ textAlign: "center" }}>Central Scheme Code</div>,
+            accessor: (originalRow, index) => originalRow?.centralSchemeCode,
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value}</div>)
+        },
+
+        {
+            id: "stateLinkSchemeCode",
+            Header: () => <div style={{ textAlign: "center" }}>State Linked Scheme Code</div>,
+            accessor: (originalRow, index) => originalRow?.stateLinkedSchemeCode,
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value}</div>)
+        },
+        {
+            id: "stateLinkSchemeName",
+            Header: () => <div style={{ textAlign: "center" }}>Name of the State Linked Scheme</div>,
+            accessor: (originalRow, index) => originalRow?.stateLinkedSchemeName,
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value}</div>)
+        },
+        {
+            id: "status",
+            Header: () => <div style={{ textAlign: "center" }}>Present Status of Work</div>,
+            accessor: (originalRow, index) => originalRow?.status,
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value == 1 ? "Stalled" : "Restarted"}</div>)
+        },
+        {
+            id: "Edit",
+            Header: () => <div style={{ textAlign: "center" }}>Edit</div>,
+
+            accessor: (originalRow, index) => (
+                <div style={{ textAlign: "center" }}>
+                    <EDIT_ICON
+                        size="20"
+                        className="text-success"
+                        onClick={() => {
+                            // console.log('xyz', originalRow);
+                            setTxnCode(originalRow)
+                            setShowModal(true);
+                            // getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
+                            // setUpdateHistoryModal(true);
+                        }}
+                    />
+                </div>
+            ),
+            button: true,
+        },
+        {
+            id: "View",
+            Header: () => <div style={{ textAlign: "center" }}>View</div>,
+
+            accessor: (originalRow, index) => (
+                <div style={{ textAlign: "center" }}>
+                    <VIEW_ICON
+                        size="20"
+                        className="text-primary"
+                        onClick={() => {
+                            // console.log('xyz', originalRow);
+                            setReadOnlyMode(true)
+                            setTxnCode(originalRow)
+                            setShowModal(true);
+                            // getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
+                            // setUpdateHistoryModal(true);
+                        }}
+                    />
+                </div>
+            ),
+            button: true,
+        },    
+    ]
+
+    useEffect(() => {
+        getItem8MainData()
+        getDeptListMaster()
+        getSecDept()
+        get8iFields()
+        getItemNameBySchemeName("8");
+        getEightMaxSerialNo()
+    }, [])
+
+    const afterSave = () => {
+        getItem8MainData()
+        get8iFields()
+        setShowModal(false)
+        setReadOnlyMode(false)
+        getEightMaxSerialNo()
+    }
+
+    return (
+        <>
+            <FormHeader formHeading="" className=""></FormHeader>
+            <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
+                <Row className='mb-4'>
+                    <Col xs={12} sm={12} md={12} lg={12}
+                        xl={12} xxl={12}
+                        className="page-titlespacing mb-0 ">
+                        <div className="inner-herbpage-service-title-menu m-0">
+                            <h1 className=''>{title}</h1>
+                        </div>
+                    </Col>
+                </Row>
+            </Container>
+
+            <Container className="outer-page-content-container-big-large ">
+                <StickyRowTopStrip />
+
+                <Row className="m-2 mb-2">
+
+                    <Col xs={12} sm={12} md={4} lg={12}
+                        xl={12} xxl={12} style={{ textAlign: 'right' }} >
+
+                        <button onClick={() => {
+                            setTxnCode({})
+                            get8iFields()
+                            onAddClick()
+                        }} className='btn btn-warning'>
+                            <BsFillPlusCircleFill className='me-2 fs-6' />Add
+                        </button>
+                    </Col>
+                </Row>
+
+                <Row>
+                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                        <REGTable
+                            columns={columns}
+                            data={data}
+                        />
+                    </Col>
+                </Row>
+
+
+                <Modal size="lg"
+
+                    aria-labelledby="contained-modal-title-vcenter"
+                    centered
+                    show={showModal}
+                >
+                    <Modal.Header>
+                        <Col xs={12} sm={12} md={11}
+                            lg={11} xl={11} xxl={11}
+                        >
+                            <Modal.Title>
+                                {initialValues?.isEdit ? 'Update' : 'Add'} {title}
+                            </Modal.Title>
+                        </Col>
+                        <Col xs={12} sm={12} md={1} lg={1} xl={1}
+                            xxl={1} className='text-end'>
+                            <Button
+                                type="button"
+                                variant="secondary"
+                                onClick={() => {
+                                    setReadOnlyMode(false)
+                                    setShowModal(false);
+                                }}
+                            >
+                                <MdClose />
+                            </Button>
+                        </Col>
+                    </Modal.Header>
+
+                    <Modal.Body>
+                        <Item8iServiceForm
+                            txnCode={txnCode?.csTxnId}
+                            secDept={secDept}
+                            data={fieldData}
+                            initialValues={initialValues}
+                            setInitialValues={setInitialValues}
+                            mainData={txnCode}
+                            afterSave={afterSave}
+                            view={readOnlyMode}
+                            setReadOnlyMode={setReadOnlyMode}
+                        />
+                    </Modal.Body>
+                </Modal>
+
+            </Container >
+
+        </>)
+
+}
+export default Item8iService;
