@@ -46,6 +46,7 @@ import Item6Report from '../../../Services/Reports/Item6Report'
 import TwoLevelReport from '../../../Services/Reports/CommonReport/TwoLevelReport'
 import ItemNineMst from '../../../Services/MasterServices/ItemNineMst'
 import ItemTenMstServiceScreen from '../../../Services/MasterServices/ItemTenMstServiceScreen'
+import Item8iService from '../../../Services/MasterServices/Item8iService'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -117,7 +118,11 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/ItemOneReport"><Item1Report /></Route>
             <Route path="/ItemOneStatusReport"><Item1StatusReport /></Route>
             <Route path="/ItemSixReport"><Item6Report /></Route>
-            <Route path="/TwoLevelReport"><TwoLevelReport /></Route>
+            <Route path="/ItemTwoAReport"><TwoLevelReport code={"2A"} /></Route>
+            <Route path="/ItemTwoBReport"><TwoLevelReport code={"2B"} /></Route>
+            <Route path="/ItemTwoCReport"><TwoLevelReport code={"2C"} /></Route>
+
+            <Route path="/ItemEightIService"><Item8iService /></Route>
 
         </>
     )
