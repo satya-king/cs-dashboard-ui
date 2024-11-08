@@ -610,30 +610,30 @@ function ItemTenMstServiceScreen() {
                                     sector: Yup.string().nullable().required("Required"),
                                     implementingAgency: Yup.string().nullable().required("Required"),
                                     projectCostInCrs: Yup.string().nullable().required("Required"),
-                                    completionDate: Yup.string().when("itemId", {
-                                        is: (val) => val === "9A",
-                                        then: Yup.string().required("Required")
-                                    }),
-                                    agreementSigning: Yup.string().when("itemId", {
-                                        is: (val) => val === "9B",
-                                        then: Yup.string().required("Required")
-                                    }),
-                                    projectCompletionPercent: Yup.string().when("itemId", {
-                                        is: (val) => val === "9B",
-                                        then: Yup.string().required("Required")
-                                    }),
-                                    scheduledCompletionDate: Yup.string().when("itemId", {
-                                        is: (val) => val === "9B",
-                                        then: Yup.string().required("Required")
-                                    }),
-                                    targetBiddingCompletionDate: Yup.string().when("itemId", {
-                                        is: (val) => val === "9C",
-                                        then: Yup.string().required("Required")
-                                    }),
-                                    proposedProjectTimeline: Yup.string().when("itemId", {
-                                        is: (val) => val === "9C",
-                                        then: Yup.string().required("Required")
-                                    }),
+                                    // completionDate: Yup.string().when("itemId", {
+                                    //     is: (val) => val === "9A",
+                                    //     then: Yup.string().required("Required")
+                                    // }),
+                                    // agreementSigning: Yup.string().when("itemId", {
+                                    //     is: (val) => val === "9B",
+                                    //     then: Yup.string().required("Required")
+                                    // }),
+                                    // projectCompletionPercent: Yup.string().when("itemId", {
+                                    //     is: (val) => val === "9B",
+                                    //     then: Yup.string().required("Required")
+                                    // }),
+                                    // scheduledCompletionDate: Yup.string().when("itemId", {
+                                    //     is: (val) => val === "9B",
+                                    //     then: Yup.string().required("Required")
+                                    // }),
+                                    // targetBiddingCompletionDate: Yup.string().when("itemId", {
+                                    //     is: (val) => val === "9C",
+                                    //     then: Yup.string().required("Required")
+                                    // }),
+                                    // proposedProjectTimeline: Yup.string().when("itemId", {
+                                    //     is: (val) => val === "9C",
+                                    //     then: Yup.string().required("Required")
+                                    // }),
                                     status: Yup.string().nullable().required("Required"),
 
                                 })}
