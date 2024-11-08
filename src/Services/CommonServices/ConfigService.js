@@ -19,6 +19,13 @@
 
 
 // Test URL's
+// export const LOGIN_API_URL = 'https://api.test.herb.apcfss.in/'
+// export const API_URL = 'https://api.test.nidhi.apcfss.in/csdash';
+// export const REFRESH_TOKEN_URL = 'https://api.test.herb.apcfss.in/login/genratetoken'
+// export const LOGIN_API = 'https://api.test.herb.apcfss.in/'
+
+
+// Prd URL's
 export const LOGIN_API_URL = 'https://api.test.herb.apcfss.in/'
 export const API_URL = 'https://api.test.nidhi.apcfss.in/csdash';
 export const REFRESH_TOKEN_URL = 'https://api.test.herb.apcfss.in/login/genratetoken'
