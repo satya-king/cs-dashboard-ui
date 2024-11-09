@@ -868,10 +868,8 @@ function NewVisionMst() {
                                 }) => (
                                     <form noValidate onSubmit={handleSubmit}>
                                         <Row className="mb-3">
-
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label htmlFor="deptCodeCode">Department:
-                                                    <span className="text-danger">*</span></label>
+                                                <label htmlFor="deptCodeCode">Department :<span className="text-danger">*</span></label>
                                                 <Field name="deptId">
                                                     {({ field, form }) => (
                                                         <Form.Select
@@ -889,14 +887,11 @@ function NewVisionMst() {
                                                         </Form.Select>
                                                     )}
                                                 </Field>
-                                                {touched.deptId && errors.deptId &&
-                                                    <small className="text-danger form-text">{errors.deptId}</small>}
+                                                {touched.deptId && errors.deptId && <small className="text-danger form-text">{errors.deptId}</small>}
 
                                             </Col>
-                                            <Col xs={12} sm={12} md={4} lg={4}
-                                                xl={4} xxl={4}>
-                                                <label htmlFor="itemId">Type Of Item: <span
-                                                    className="text-danger">*</span></label>
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                <label htmlFor="itemId">Type Of Item: <span className="text-danger">*</span></label>
                                                 <Field name="itemId">
                                                     {({ field, form }) => (
                                                         <Form.Select
@@ -907,9 +902,7 @@ function NewVisionMst() {
                                                             }}
                                                             value={values.itemId}
                                                         >
-                                                            <option value="">--Select--
-
-                                                            </option>
+                                                            <option value="">--Select--</option>
                                                             {/* <option value="1A">Vision document</option>
                                                             <option value="1B">GSDP Sensitization</option> */}
                                                             {itemNameDropDownForNames?.map((option, i) => (
@@ -920,25 +913,18 @@ function NewVisionMst() {
                                                     )}
 
                                                 </Field>
-                                                {touched.itemId && errors.itemId && <small
-                                                    className="text-danger form-text">{errors.itemId}</small>}
-
+                                                {touched.itemId && errors.itemId && <small className="text-danger form-text">{errors.itemId}</small>}
                                             </Col>
 
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4}
-                                                xxl={4}>
-                                                <label htmlFor="itemSlNo">Item Description: <span className="text-danger">*
-                                                </span></label>
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                <label htmlFor="itemSlNo">Item Description: <span className="text-danger">*</span></label>
                                                 <Field name="itemSlNo">
                                                     {({ field, form }) => (
                                                         <Form.Select
                                                             {...field}
-
                                                             onChange={(e) => {
-
                                                                 handleChange(e)
                                                             }}
-
                                                         >
                                                             <option value="">Select</option>
                                                             {itemSlNoDesc?.filter(x => x.itemId == values.itemId).map((option, i) => (
@@ -949,16 +935,14 @@ function NewVisionMst() {
                                                     )}
                                                 </Field>
                                                 {touched.itemSlNo && errors.itemSlNo &&
-                                                    <small className="text-danger form-text">{errors.itemSlNo}</small>}
-
+                                                    <small className="text-danger form-text">{errors.itemSlNo}</small>
+                                                }
                                             </Col>
                                         </Row>
 
                                         <Row>
-                                            <Col xs={12} sm={12} md={4} lg={4}
-                                                xl={4} xxl={4}>
-                                                <label class="fw-bold" htmlFor='descStatus'>
-                                                    Description Status :<span className="text-danger">*</span></label>
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                <label class="fw-bold" htmlFor='descStatus'>Description Status :<span className="text-danger">*</span></label>
                                                 <Field name="descStatus">
                                                     {({ field, form }) => (
                                                         <Form.Select
@@ -988,7 +972,9 @@ function NewVisionMst() {
                                                 <label class="fw-bold" htmlFor="annexRemarks">
                                                     Remarks:{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.annexRemarks)}
                                                 </label>
-                                                <Form.Control as="textarea" rows={3}
+                                                <Form.Control
+                                                    as="textarea"
+                                                    rows={3}
                                                     name="annexRemarks"
                                                     value={values?.annexRemarks}
                                                     className="form-control"
@@ -998,20 +984,18 @@ function NewVisionMst() {
                                                     }}
                                                 />
                                                 {touched.annexRemarks && errors.annexRemarks && (
-                                                    <small className="text-danger form-text">
-                                                        {errors.annexRemarks}
-                                                    </small>
+                                                    <small className="text-danger form-text">{errors.annexRemarks}</small>
                                                 )}
                                             </Col>
 
                                             {/* } */}
 
                                         </Row>
+
                                         <Col xs={12} sm={12} md={3} lg={3}
                                             xl={3} xxl={3} className="m-3">
                                             <Button type="submit">
-                                                {values?.isEdit ? "Update " : "Save "
-                                                }
+                                                {values?.isEdit ? "Update " : "Save "}
                                             </Button> &nbsp; &nbsp; &nbsp;
 
                                             <Button
@@ -1025,11 +1009,11 @@ function NewVisionMst() {
                                                 Cancel
                                             </Button>
                                         </Col>
-
-
                                     </form>
                                 )}
-                            </Formik>  </Container> </Modal.Body>
+                            </Formik>
+                        </Container>
+                    </Modal.Body>
 
 
                 </Modal>
@@ -1039,31 +1023,22 @@ function NewVisionMst() {
                     size="xl"
                     aria-labelledby="contained-modal-title-vcenter"
                     centered
-
                     show={updateHistoryModal}
                 >
 
                     <Modal.Header>
-                        <Col xs={12} sm={12}
-                            md={11} lg={11} xl={11} xxl={11}>
-                            <Modal.Title>
-                                Change History
-                            </Modal.Title>
+                        <Col xs={12} sm={12} md={11} lg={11} xl={11} xxl={11}>
+                            <Modal.Title>Change History</Modal.Title>
                         </Col>
-                        <Col xs={12} sm={12} md={1} lg={1}
-                            xl={1} xxl={1}
-                            className='text-end'>
+                        <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} className='text-end'>
                             <Button
-                                type="button"
                                 variant="secondary"
-
                                 onClick={() => {
                                     setUpdateHistoryModal(false);
-                                }}  >
-
-                                <MdClose />
-                            </Button> </Col>
-
+                                }}
+                            > <MdClose />
+                            </Button>
+                        </Col>
                     </Modal.Header>
                     <Modal.Body>
                         <Container

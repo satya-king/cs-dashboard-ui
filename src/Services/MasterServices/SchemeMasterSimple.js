@@ -7,7 +7,7 @@ import { MdClose } from "react-icons/md";
 import Select from "react-select";
 import * as Yup from 'yup';
 import FormHeader from '../../Components/Header/FormHeader';
-import { dateFormatStringWithoutTimeStamp, DETAILS_OF_WORK_LENGTH, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
+import { changeDateFormatForUpdatedOn, dateFormatStringWithoutTimeStamp, DETAILS_OF_WORK_LENGTH, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
 import ConfirmationModal from '../CommonServices/ConfirmationDialog';
 import masterService from '../CommonServices/masterService';
 import REGTable from '../Tables/RegularTable';
@@ -161,20 +161,20 @@ const SchemeMasterSimple = (props) => {
             </div>
             ),
         }, {
-       
+
             Header: 'Status of the Action Taken',
 
             accessor: 'actionTaken',
             width: 180,
             Cell: ({ cell: { value } }) => {
-                const words = value ? value?.split(' ') : 
-                [];
+                const words = value ? value?.split(' ') :
+                    [];
 
                 const shortDescription = words?.slice(0, 2).join(' ');
 
                 const displayDescription = words?.length > 3 ?
-                 `${shortDescription}...` : 
-                 shortDescription;
+                    `${shortDescription}...` :
+                    shortDescription;
 
                 return (
                     <OverlayTrigger
@@ -183,21 +183,23 @@ const SchemeMasterSimple = (props) => {
                         width='10rem'
                         overlay={
                             <Tooltip
-                             id={`tooltip-${value}`
-                             }>
-                                 {value}
-                               
-                            </Tooltip> }      >
-                       
-              
-                        <div 
-                        className="d-flex align-items-center">
+                                id={`tooltip-${value}`
+                                }>
+                                {value}
+
+                            </Tooltip>}      >
+
+
+                        <div
+                            className="d-flex align-items-center">
                             {displayDescription
-                             || '-'
-                             }
+                                || '-'
+                            }
                         </div>
-                    </OverlayTrigger>  );  },          },             
-          
+                    </OverlayTrigger>);
+            },
+        },
+
 
 
         {
@@ -206,25 +208,24 @@ const SchemeMasterSimple = (props) => {
             accessor: 'deptId',
             Cell: ({ cell: { value } }) => (< div className="">
                 <b>
-                    {departments?.filter(x => x.deptId == value)[0]?.descriptionLong || 
-                    "-"
+                    {departments?.filter(x => x.deptId == value)[0]?.descriptionLong ||
+                        "-"
                     }  </b>
-              
-            </div> ),      },
-           
-  
+
+            </div>),
+        },
         {
             Header: 'Remarks',
 
             accessor: 'remarks',
             width: 180,
             Cell: ({ cell: { value } }) => {
-                const words = value ? value?.split(' ') : 
-                [];
+                const words = value ? value?.split(' ') :
+                    [];
                 const shortDescription = words?.slice(0, 2).join(' ');
 
-                const displayDescription = words?.length > 3 ? 
-                `${shortDescription}...` : shortDescription;
+                const displayDescription = words?.length > 3 ?
+                    `${shortDescription}...` : shortDescription;
 
                 return (
                     <OverlayTrigger
@@ -232,31 +233,40 @@ const SchemeMasterSimple = (props) => {
                         placement="right"
                         width='10rem'
                         overlay={
-                            <Tooltip 
-                            id={`tooltip-${value}`}>
-                                {value}</Tooltip>  }
-                            
-                      
+                            <Tooltip
+                                id={`tooltip-${value}`}>
+                                {value}</Tooltip>}
+
+
                     >
-                        <div 
-                        className="d-flex align-items-center">
-                            {displayDescription 
-                            || '-'}
+                        <div
+                            className="d-flex align-items-center">
+                            {displayDescription
+                                || '-'}
                         </div>
-                    </OverlayTrigger>  );  },
-              
-          
+                    </OverlayTrigger>);
+            },
+
+
+        },
+        {
+            Header: 'Last Update On',
+            accessor: 'updatedOn',
+            Cell: ({ cell: { value } }) => (< div className="">
+                {changeDateFormatForUpdatedOn(value)}
+            </div>),
         },
         {
             id: "Action",
-            Header: () => <div 
-            style={{ textAlign: "center" }
-            }>Action     </div>,
-       
+            Header: () => <div
+                style={{ textAlign: "center" }
+                }>Action     </div>,
+
 
             accessor: (originalRow, index) => (
-                <div style={{ 
-                    textAlign: "center" }}>
+                <div style={{
+                    textAlign: "center"
+                }}>
                     <EDIT_ICON
                         size="20"
 
@@ -304,67 +314,68 @@ const SchemeMasterSimple = (props) => {
                 <div style={{ textAlign: "center" }}>{value}</div>
             ),
         }, {
-       
+
             Header: 'Updated On',
             accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) ||
-             "-",
+                "-",
             Cell: ({ cell: { value } }) => (
-            < div className="text-center">
-                {value}</div>),
+                < div className="text-center">
+                    {value}</div>),
         }, {
-       
+
             Header: 'Status of the Action Taken',
 
             accessor: 'actionTaken',
             width: 180,
             Cell: ({ cell: { value } }) => {
-                const words = value ? value?.split(' ') : 
-                [];
+                const words = value ? value?.split(' ') :
+                    [];
                 const shortDescription = words?.slice(0, 2).join(' ');
 
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` :
-                 shortDescription;
+                    shortDescription;
 
                 return (
-                    <OverlayTrigger  width='10rem'
+                    <OverlayTrigger width='10rem'
                         placement="right"
 
-                       
+
                         overlay={
-                            
-                            <Tooltip 
-                            id={`tooltip-${value}`}
+
+                            <Tooltip
+                                id={`tooltip-${value}`}
                             >
                                 {value}
                             </Tooltip>
                         }
                     >
-                        <div 
-                        className="d-flex align-items-center">
-                            {displayDescription || 
-                            '-'}
-                        </div> </OverlayTrigger>                ); },
-                   
+                        <div
+                            className="d-flex align-items-center">
+                            {displayDescription ||
+                                '-'}
+                        </div> </OverlayTrigger>);
+            },
 
-           
-        },  {
-      
+
+
+        }, {
+
             Header: 'Remarks',
 
             accessor: 'remarks',
             width: 180,
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') :
-                 [];
+                    [];
                 const shortDescription = words?.slice(0, 2).join(' ');
 
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` :
-                 shortDescription;
+                    shortDescription;
 
                 return (
-                    <OverlayTrigger  placement="right"    width='10rem'
-                       
-                     
+                    <OverlayTrigger placement="right" width='10rem'
+
+
                         overlay={
                             <Tooltip id={`tooltip-${value}`}>
                                 {value}
@@ -375,17 +386,19 @@ const SchemeMasterSimple = (props) => {
                             {displayDescription || '-'}
                         </div>
                     </OverlayTrigger>
-                ); },   },
-           
-     
+                );
+            },
+        },
+
+
         {
             Header: 'Whether Action is Completed',
             accessor: 'status',
             Cell: ({ cell: { value } }) => (< div className="">
                 <b>
-                    {value == 0 ? "Not Started" : 
-                    value == 1 ? "Work in progress" :
-                     value == 9 ? "Completed" : value}
+                    {value == 0 ? "Not Started" :
+                        value == 1 ? "Work in progress" :
+                            value == 9 ? "Completed" : value}
                 </b>
             </div>),
         },

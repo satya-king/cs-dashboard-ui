@@ -5,7 +5,7 @@ import { BiPlusCircle } from 'react-icons/bi';
 import * as Yup from 'yup';
 import masterService from '../CommonServices/masterService';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
-import { DELETE_ICON, DETAILS_OF_WORK_LENGTH, DeleteConfirmationPopupWithIcon, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, OnlyNumbers, VIEW_ICON, dateFormatStringWithoutTimeStamp, isValidNameWithSpecialCharacters, isValidNumberWithZero, remaininCharacters, showNotification } from '../CommonServices/commonFunctions';
+import { DELETE_ICON, DETAILS_OF_WORK_LENGTH, DeleteConfirmationPopupWithIcon, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, OnlyNumbers, VIEW_ICON, changeDateFormatForUpdatedOn, dateFormatStringWithoutTimeStamp, isValidNameWithSpecialCharacters, isValidNumberWithZero, remaininCharacters, showNotification } from '../CommonServices/commonFunctions';
 import FormHeader from '../../Components/Header/FormHeader';
 import REGTable from '../Tables/RegularTable';
 import { MdClose } from 'react-icons/md';
@@ -271,7 +271,13 @@ const ItemSevenEducatInstitMaster = (props) => {
             accessor: (originalRow, index) => originalRow?.statusDesc,
             Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
         },
-
+        {
+            Header: 'Last Update On',
+            accessor: 'updatedOn',
+            Cell: ({ cell: { value } }) => (< div className="">
+                {changeDateFormatForUpdatedOn(value)}
+            </div>),
+        },
         {
             id: 'Action',
             Header: () => (<div style={{ textAlign: "center" }}>Action</div>),
