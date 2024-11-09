@@ -555,11 +555,11 @@ function NewVisionMst() {
                             }
                         </select>
                     </Col>
-                    <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2}></Col>
+                    <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6}></Col>
                     {
-                        <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} className='d-flex justify-content-end'>
+                        <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2} className='d-flex justify-content-end'>
                             <Button
-                                variant='warning'
+                                variant='outline-success'
                                 disabled={dept == 'all' || dept == 0}
                                 onClick={() => {
                                     if (validationCheckDeptIdItemIds == true) {
