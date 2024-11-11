@@ -466,7 +466,7 @@ function ItemNineMst() {
     };
 
     const onClickEditData = (originalRow) => {
-        getNineProjectTypes(originalRow?.itemId)
+        getNineProjectTypes()
         setInitialValues({
             ...initialValues,
             csTxnId: originalRow?.csTxnId,
@@ -511,7 +511,7 @@ function ItemNineMst() {
             masterService.updateNineItemService(values?.csTxnId, formData).then((res) => {
                 if (res?.data?.status === "success") {
                     showNotification("success", res?.data?.message);
-                    getItemNineTotalData(dept, itemIdData)
+                    getItemNineTotalData()
                     setshowModal(false);
                 } else {
                     showNotification("warning", res?.data?.message);
@@ -523,7 +523,7 @@ function ItemNineMst() {
             masterService.saveNineItemService(formData).then((res) => {
                 if (res?.data?.status === "success") {
                     showNotification("success", res?.data?.message);
-                    getItemNineTotalData(dept, itemIdData)
+                    getItemNineTotalData()
                     setshowModal(false);
                 } else {
                     showNotification("warning", res?.data?.message);
@@ -735,7 +735,7 @@ function ItemNineMst() {
                                                                 {...field}
                                                                 onChange={(e) => {
                                                                     setFieldValue("itemId", e.target.value)
-                                                                    getNineProjectTypes(e.target.value)
+                                                                    getNineProjectTypes()
                                                                     console.log("itemId-----------------", e.target.value)
                                                                     if (values?.isEdit === false) {
                                                                         masterService.getMaxNoOfSubItemIdForNine(dept, e.target.value).then((res) => {

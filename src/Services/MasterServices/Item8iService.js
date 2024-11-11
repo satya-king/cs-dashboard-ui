@@ -59,16 +59,16 @@ const Item8iService = () => {
         const typeC = []
         data['B'].map(x => {
             typeB.push({
-                amount: 0,
-                quantity: 0,
+                amount: null,
+                quantity: null,
                 remarks: '',
                 fieldId: x?.fieldId
             })
         })
         data['C'].map(x => {
             typeC.push({
-                amount: 0,
-                quantity: 0,
+                amount: null,
+                quantity: null,
                 remarks: '',
                 fieldId: x?.fieldId
             })

@@ -3,8 +3,8 @@ import FormHeader from '../../Components/Header/FormHeader';
 import { Button, Col, Container, Form, Row } from 'react-bootstrap';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 import masterService from '../CommonServices/masterService';
-import * as Yup from 'yup'
-import { Field, FieldArray, Formik } from 'formik';
+import * as yup from 'yup'
+import { ErrorMessage, Field, FieldArray, Formik } from 'formik';
 import { showNotification } from '../CommonServices/commonFunctions';
 
 const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialValues, mainData, afterSave, view, setReadOnlyMode }) => {
@@ -18,6 +18,9 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
     const headerStyleLeft = { textAlign: "left" }
     const headerStyleRemarks = { textAlign: "center", width: "500px" }
 
+    const maxRemarksLength = 5000
+    const maxMainDataTextLength = 500
+    const maxMainCodeTextLength = 50
     const tableStyle = {}
     // const [secDept, setSecDept] = useState([]);
     const [hodDept, setHodDept] = useState([]);
@@ -145,9 +148,46 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
             <Formik
                 initialValues={initialValues}
                 enableReinitialize={true}
-                validationSchema={Yup.object().shape({
-
-
+                validationSchema={yup.object({
+                    slNo: yup.string().required("ID cannot be empty"),
+                    secDeptId: yup.string().required("Name of the Secretariat Department cannot be empty"),
+                    deptId: yup.string().required("Name of the HOD cannot be empty"),
+                    centSecScheme: yup.string().required("Name of the Central Sector Scheme cannot be empty"),
+                    briefDescOfScheme: yup.string().required("Brief description of Scheme cannot be empty"),
+                    centSchemeCode: yup.string().required("Central Scheme Code cannot be empty"),
+                    stateLinkSchemeCode: yup.string().required("State Linked Scheme Code cannot be empty"),
+                    stateLinkSchemeName: yup.string().required("Name of the State Linked Scheme cannot be empty"),
+                    status: yup.string().required("Select a Status"),
+                    typeB: yup.array().of(
+                        yup.object().shape({
+                            amount: yup
+                                .number()
+                                .required("Enter Amount")
+                                .typeError("Amount must be a number"),
+                            // remarks: yup
+                            //     .string()
+                            //     .required("Enter Remarks")
+                            //     .max(maxRemarksLength, `Max ${maxRemarksLength} characters`),
+                            // Add any other properties here
+                        })
+                    ),
+                    typeC: yup.array().of(
+                        yup.object().shape({
+                            amount: yup
+                                .number()
+                                .required("Enter Amount")
+                                .typeError("Amount must be a number"),
+                            quantity: yup
+                                .number()
+                                .required("Enter Quantity")
+                                .typeError("Quantity must be a number"),
+                            // remarks: yup
+                            //     .string()
+                            //     .required("Enter Remarks")
+                            //     .max(maxRemarksLength, `Max ${maxRemarksLength} characters`),
+                            // Add any other properties here
+                        })
+                    ),
                 })}
                 onSubmit={(values, { resetForm }) => {
                     // onClickConfirm(values, resetForm);
@@ -197,6 +237,7 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                             // maxLength={10}
                                                             disabled
                                                         />
+                                                        <ErrorMessage className='text-danger' name={`slNo`} component="div" />
                                                     </>
                                                 }
                                             </td>
@@ -224,7 +265,8 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                                     className='form-control'
                                                                     onChange={(e) => {
                                                                         setFieldValue(e.target.name, e.target.value);
-                                                                        getHodDept(e.target.value);
+                                                                        if (e.target.value != '')
+                                                                            getHodDept(e.target.value);
                                                                     }}
                                                                 >
                                                                     <option value=''>--select--</option>
@@ -235,7 +277,7 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                                 </Form.Select>
                                                             )}
                                                         </Field>
-                                                        {errors.secDeptId && touched.secDeptId && (<small className='text-danger form-text'>{errors.secDeptId}</small>)}
+                                                        <ErrorMessage className='text-danger' name={`secDeptId`} component="div" />
                                                     </>
                                                 }
                                             </td>
@@ -259,6 +301,7 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                             {({ field, form }) => (
                                                                 <Form.Select
                                                                     {...field} name='deptId' className='form-control'
+                                                                    disabled={hodDept.length == 0}
                                                                     onChange={(e) => {
                                                                         setFieldValue(e.target.name, e.target.value);
                                                                     }}
@@ -270,7 +313,7 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                                 </Form.Select>
                                                             )}
                                                         </Field>
-                                                        {errors.deptId && touched.deptId && (<small className='text-danger form-text'>{errors.deptId}</small>)}
+                                                        <ErrorMessage className='text-danger' name={`deptId`} component="div" />
                                                     </>
                                                 }
 
@@ -285,8 +328,10 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                     view ? <>
                                                         {values?.centSecScheme}
                                                     </> : <>
+                                                        <span> <b> Remaining characters : </b> {maxMainDataTextLength - (values.centSecScheme.length || 0)} </span>
                                                         <Form.Control
                                                             as="textarea"
+                                                            maxLength={maxMainDataTextLength}
                                                             rows={3}
                                                             name={`centSecScheme`}
                                                             value={values?.centSecScheme}
@@ -295,6 +340,7 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                                 setFieldValue(e.target.name, e.target.value);
                                                             }}
                                                         />
+                                                        <ErrorMessage className='text-danger' name={`centSecScheme`} component="div" />
                                                     </>
                                                 }
                                             </td>
@@ -308,8 +354,10 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                     view ? <>
                                                         {values?.briefDescOfScheme}
                                                     </> : <>
+                                                        <span> <b> Remaining characters : </b> {maxMainDataTextLength - (values.briefDescOfScheme.length || 0)} </span>
                                                         <Form.Control
                                                             as="textarea"
+                                                            maxLength={maxMainDataTextLength}
                                                             rows={3}
                                                             name={`briefDescOfScheme`}
                                                             value={values?.briefDescOfScheme}
@@ -318,6 +366,7 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                                 setFieldValue(e.target.name, e.target.value);
                                                             }}
                                                         />
+                                                        <ErrorMessage className='text-danger' name={`briefDescOfScheme`} component="div" />
                                                     </>
                                                 }
                                             </td>
@@ -331,8 +380,10 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                     view ? <>
                                                         {values?.centSchemeCode}
                                                     </> : <>
+                                                        <span> <b> Remaining characters : </b> {maxMainCodeTextLength - (values.centSchemeCode.length || 0)} </span>
                                                         <Form.Control
                                                             as="textarea"
+                                                            maxLength={maxMainCodeTextLength}
                                                             rows={3}
                                                             name={`centSchemeCode`}
                                                             value={values?.centSchemeCode}
@@ -341,6 +392,7 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                                 setFieldValue(e.target.name, e.target.value);
                                                             }}
                                                         />
+                                                        <ErrorMessage className='text-danger' name={`centSchemeCode`} component="div" />
                                                     </>
                                                 }
                                             </td>
@@ -354,8 +406,10 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                     view ? <>
                                                         {values?.stateLinkSchemeCode}
                                                     </> : <>
+                                                        <span> <b> Remaining characters : </b> {maxMainCodeTextLength - (values.stateLinkSchemeCode.length || 0)} </span>
                                                         <Form.Control
                                                             as="textarea"
+                                                            maxLength={maxMainCodeTextLength}
                                                             rows={3}
                                                             name={`stateLinkSchemeCode`}
                                                             value={values?.stateLinkSchemeCode}
@@ -364,6 +418,7 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                                 setFieldValue(e.target.name, e.target.value);
                                                             }}
                                                         />
+                                                        <ErrorMessage className='text-danger' name={`stateLinkSchemeCode`} component="div" />
                                                     </>
                                                 }
                                             </td>
@@ -377,8 +432,10 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                     view ? <>
                                                         {values?.stateLinkSchemeName}
                                                     </> : <>
+                                                        <span> <b> Remaining characters : </b> {maxMainDataTextLength - (values.stateLinkSchemeName.length || 0)} </span>
                                                         <Form.Control
                                                             as="textarea"
+                                                            maxLength={maxMainDataTextLength}
                                                             rows={3}
                                                             name={`stateLinkSchemeName`}
                                                             value={values?.stateLinkSchemeName}
@@ -387,6 +444,7 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                                 setFieldValue(e.target.name, e.target.value);
                                                             }}
                                                         />
+                                                        <ErrorMessage className='text-danger' name={`stateLinkSchemeName`} component="div" />
                                                     </>
                                                 }
 
@@ -425,6 +483,7 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                                             }}
                                                                             placeholder="Enter a number"
                                                                         />
+                                                                        <ErrorMessage className='text-danger' name={`typeB[${index * 2}].amount`} component="div" />
                                                                     </>
                                                                 }
                                                             </td>
@@ -433,9 +492,11 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                                     view ? <>
                                                                         {values.typeB[index * 2].remarks}
                                                                     </> : <>
+                                                                        <span> <b> Remaining characters : </b> {maxRemarksLength - (values.typeB[index * 2].remarks.length || 0)} </span>
                                                                         <Form.Control
                                                                             as="textarea"
                                                                             rows={3}
+                                                                            maxLength={maxRemarksLength}
                                                                             value={values.typeB[index * 2].remarks}
                                                                             name={`typeB[${index * 2}].remarks`}
                                                                             onChange={(e) => {
@@ -443,6 +504,7 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                                             }}
                                                                             className="form-control"
                                                                         />
+                                                                        <ErrorMessage className='text-danger' name={`typeB[${index * 2}].remarks`} component="div" />
                                                                     </>
                                                                 }
                                                             </td>
@@ -467,6 +529,7 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                                             }}
                                                                             placeholder="Enter a number"
                                                                         />
+                                                                        <ErrorMessage className='text-danger' name={`typeB[${(index * 2) + 1}].amount`} component="div" />
                                                                     </>
                                                                 }
                                                             </td>
@@ -475,9 +538,11 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                                     view ? <>
                                                                         {values.typeB[(index * 2) + 1].remarks}
                                                                     </> : <>
+                                                                        <span> <b> Remaining characters : </b> {maxRemarksLength - (values.typeB[(index * 2) + 1].remarks.length || 0)} </span>
                                                                         <Form.Control
                                                                             as="textarea"
                                                                             rows={3}
+                                                                            maxLength={maxRemarksLength}
                                                                             value={values.typeB[(index * 2) + 1].remarks}
                                                                             name={`typeB[${(index * 2) + 1}].remarks`}
                                                                             onChange={(e) => {
@@ -485,6 +550,7 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                                             }}
                                                                             className="form-control"
                                                                         />
+                                                                        <ErrorMessage className='text-danger' name={`typeB[${(index * 2) + 1}].remarks`} component="div" />
                                                                     </>
                                                                 }
                                                             </td>
@@ -548,6 +614,7 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                                             }}
                                                                             placeholder="Enter a number"
                                                                         />
+                                                                        <ErrorMessage className='text-danger' name={`typeC[${index * 2}].quantity`} component="div" />
                                                                     </>
                                                                 }
                                                             </td>
@@ -565,7 +632,7 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                                             }}
                                                                             placeholder="Enter a number"
                                                                         />
-
+                                                                        <ErrorMessage className='text-danger' name={`typeC[${index * 2}].amount`} component="div" />
                                                                     </>
                                                                 }
                                                             </td>
@@ -574,9 +641,11 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                                     view ? <>
                                                                         {values?.typeC[index * 2].remarks}
                                                                     </> : <>
+                                                                        <span> <b> Remaining characters : </b> {maxRemarksLength - (values?.typeC[index * 2].remarks.length || 0)} </span>
                                                                         <Form.Control
                                                                             as="textarea"
                                                                             rows={3}
+                                                                            maxLength={maxRemarksLength}
                                                                             value={values?.typeC[index * 2].remarks}
                                                                             name={`typeC[${index * 2}].remarks`}
                                                                             onChange={(e) => {
@@ -584,6 +653,7 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                                             }}
                                                                             className="form-control"
                                                                         />
+                                                                        <ErrorMessage className='text-danger' name={`typeC[${index * 2}].remarks`} component="div" />
                                                                     </>
                                                                 }
                                                             </td>
@@ -608,6 +678,7 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                                             }}
                                                                             placeholder="Enter a number"
                                                                         />
+                                                                        <ErrorMessage className='text-danger' name={`typeC[${(index * 2) + 1}].quantity`} component="div" />
                                                                     </>
                                                                 }
                                                             </td>
@@ -625,6 +696,7 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                                             }}
                                                                             placeholder="Enter a number"
                                                                         />
+                                                                        <ErrorMessage className='text-danger' name={`typeC[${(index * 2) + 1}].amount`} component="div" />
                                                                     </>
                                                                 }
                                                             </td>
@@ -633,9 +705,11 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                                     view ? <>
                                                                         {values?.typeC[(index * 2) + 1].remarks}
                                                                     </> : <>
+                                                                        <span> <b> Remaining characters : </b> {maxRemarksLength - (values?.typeC[(index * 2) + 1].remarks.length || 0)} </span>
                                                                         <Form.Control
                                                                             as="textarea"
                                                                             rows={3}
+                                                                            maxLength={maxRemarksLength}
                                                                             value={values?.typeC[(index * 2) + 1].remarks}
                                                                             name={`typeC[${(index * 2) + 1}].remarks`}
                                                                             onChange={(e) => {
@@ -643,7 +717,7 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                                             }}
                                                                             className="form-control"
                                                                         />
-
+                                                                        <ErrorMessage className='text-danger' name={`typeC[${(index * 2) + 1}].remarks`} component="div" />
                                                                     </>
                                                                 }
                                                             </td>
@@ -713,7 +787,7 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                                 </Form.Select>
                                                             )}
                                                         </Field>
-                                                        {errors.status && touched.status && (<small className='text-danger form-text'>{errors.status}</small>)}
+                                                        <ErrorMessage className='text-danger' name={`status`} component="div" />
                                                     </>
                                                 }
                                             </td>
