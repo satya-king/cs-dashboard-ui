@@ -31,7 +31,7 @@ function ItemNineMst() {
         isEdit: false,
         itemId: "",
         projectTypeId: "",
-        itemIdData:"",
+        itemIdData: "",
         subItemId: "",
         subItemIdAdd: "",
         deptId: "",
@@ -266,13 +266,13 @@ function ItemNineMst() {
                     </b>
                 </div>),
             },
-            {
-                Header: 'Last Update On',
-                accessor: 'updatedOn',
-                Cell: ({ cell: { value } }) => (< div className="">
-                    {changeDateFormatForUpdatedOn(value)}
-                </div>),
-            },    
+            // {
+            //     Header: 'Last Update On',
+            //     accessor: 'updatedOn',
+            //     Cell: ({ cell: { value } }) => (< div className="">
+            //         {changeDateFormatForUpdatedOn(value)}
+            //     </div>),
+            // },
             {
                 id: "Action",
                 Header: () => <div style={
@@ -389,7 +389,7 @@ function ItemNineMst() {
                 setHiddenColumns(['Completion Date', 'Agreement Signing', 'Project Completion (%)', 'Scheduled Completion Date'])
             }
             else {
-                setHiddenColumns(['Completion Date','Agreement Signing', 'Project Completion (%)', 'Scheduled Completion Date', 'Targetted Bidding Completion Date', 'Proposed Project Timeline'])
+                setHiddenColumns(['Completion Date', 'Agreement Signing', 'Project Completion (%)', 'Scheduled Completion Date', 'Targetted Bidding Completion Date', 'Proposed Project Timeline'])
             }
 
         });
@@ -400,15 +400,15 @@ function ItemNineMst() {
         });
     };
 
-   
- 
-	
+
+
+
     const getItemNameBySchemeName = (code) => {
         masterService.getItemNameBySchemeName(code).then(res => {
             setTitle(res.data)
         })
     }
- 
+
 
     const getDeptListMaster = () => {
         if (deptCode == 0) {
@@ -557,7 +557,8 @@ function ItemNineMst() {
 
     return (
         <>
-            <FormHeader formHeading=""></FormHeader>
+            <FormHeader />
+
             <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
                 <Row className='mb-4'>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
@@ -567,70 +568,66 @@ function ItemNineMst() {
                     </Col>
                 </Row>
             </Container>
+
             <Container className="outer-page-content-container-big-large ">
                 <StickyRowTopStrip />
-                <Row className="m-2 mb-2">
-                    <Row className="m-2 mb-2">
+                <Row className="mb-2">
 
-                        <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
-                            <label class="fw-bold" htmlFor="filter"> Item: </label>
-                            <select
-                                className="form-control"
-                                name='filter'
-                                onChange={e => {
-                                    // if (e.target.value != "" && dept != "") {
-                                    //     getItemNineTotalData(e.target.value, dept)
-                                    // }
-                                    setItemIdData(e.target.value);
+                    <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
+                        <label class="fw-bold" htmlFor="filter"> Item: </label>
+                        <select
+                            className="form-control"
+                            name='filter'
+                            onChange={e => {
+                                // if (e.target.value != "" && dept != "") {
+                                //     getItemNineTotalData(e.target.value, dept)
+                                // }
+                                setItemIdData(e.target.value);
 
-                                }}
-                            >
-                                <option value='0'>ALL</option>
-                                {nineItemTableTypes?.map((option, i) => (
-                                    <option key={i} value={option?.itemId}> {option?.itemName}</option>
-                                ))}
-                            </select>
-                        </Col>
-                        <Col xs={12} sm={12} md={4} lg={3} xl={3} xxl={3}>
-                            <label class="fw-bold" htmlFor="filter2"> Department: </label>
-                            <select
-                                className="form-control"
-                                name='filter2'
-                                onChange={e => {
-                                    // sortData(e.target.value)
-                                    // if (e.target.value != "" && itemIdData != "") {
-                                    //     getItemNineTotalData(dept, e.target.value)
-                                    // }
-                                    setDept(e.target.value);
+                            }}
+                        >
+                            <option value='0'>ALL</option>
+                            {nineItemTableTypes?.map((option, i) => (
+                                <option key={i} value={option?.itemId}> {option?.itemName}</option>
+                            ))}
+                        </select>
+                    </Col>
+                    <Col xs={12} sm={12} md={4} lg={3} xl={3} xxl={3}>
+                        <label class="fw-bold" htmlFor="filter2"> Department: </label>
+                        <select
+                            className="form-control"
+                            name='filter2'
+                            onChange={e => {
+                                // sortData(e.target.value)
+                                // if (e.target.value != "" && itemIdData != "") {
+                                //     getItemNineTotalData(dept, e.target.value)
+                                // }
+                                setDept(e.target.value);
 
-                                }}
-                                disabled={departments.length == 1}
-                            >
-                                {departments.length == 1 ?
-                                    <><option value='0'>{departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option></>
-                                    : <><option value='0'>ALL</option></>
-                                }
+                            }}
+                            disabled={departments.length == 1}
+                        >
+                            {departments.length == 1 ?
+                                <><option value='0'>{departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option></>
+                                : <><option value='0'>ALL</option></>
+                            }
 
-                                {
-                                    departments.map(x => <>
-                                        <option value={x?.deptId}>{x?.descriptionLong}</option>
-                                    </>)
-                                }
-                            </select>
-                        </Col>
+                            {
+                                departments.map(x => <>
+                                    <option value={x?.deptId}>{x?.descriptionLong}</option>
+                                </>)
+                            }
+                        </select>
+                    </Col>
 
-                        <Col xs={12} sm={12} md={4} lg={3} xl={3} xxl={3} style={{ textAlign: 'left', marginTop: '1.5em' }} >
-                            <Button variant="success" onClick={() => { getItemNineTotalData() }}>Get</Button>
-                        </Col>
-
-
-
-                    </Row>
-
+                    <Col xs={12} sm={12} md={4} lg={3} xl={3} xxl={3} style={{ textAlign: 'left', marginTop: '1.5em' }} >
+                        <Button variant="success" onClick={() => { getItemNineTotalData() }}>Get</Button>
+                    </Col>
                 </Row>
-                <Row className='m-3'>
+
+                <Row>
                     {
-                        <Col xs={12} sm={12} md={4} lg={12} xl={12} xxl={12} className='d-flex justify-content-end'>
+                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='d-flex justify-content-end'>
                             <button
                                 disabled={dept == 'all' || dept == 0 || itemIdData == 0}
                                 onClick={() => {
@@ -645,21 +642,14 @@ function ItemNineMst() {
                                 <BsFillPlusCircleFill className='me-2 fs-6' />Add
                             </button>
                         </Col>
-
                     }
                 </Row>
                 {filteredData?.length > 0 ?
-
-                    <Row className="mt-2">
-
-                        <REGTable
-                            columns={columns}
-                            data={filteredData}
-                            hiddenColumns={hiddenColumns}
-                        />
-
-
-                    </Row>
+                    <REGTable
+                        columns={columns}
+                        data={filteredData}
+                        hiddenColumns={hiddenColumns}
+                    />
                     : <Row>
                         <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                             <h1 className='text-danger p-5' style={{ textAlign: "center" }}>No Data Found</h1>
@@ -781,8 +771,8 @@ function ItemNineMst() {
                                                                 onChange={(e) => {
                                                                     setFieldValue("projectTypeId", e.target.value)
                                                                     console.log("projectTypeId-----------------", e.target.value)
-                                                                    setFieldValue("itemId",itemIdData)
-                                                                    setFieldValue("subItemId",subItemIdData)
+                                                                    setFieldValue("itemId", itemIdData)
+                                                                    setFieldValue("subItemId", subItemIdData)
                                                                 }}
                                                                 value={values.projectTypeId}
                                                             >
@@ -831,7 +821,6 @@ function ItemNineMst() {
 
                                             {itemIdData != "" &&
                                                 <Row className='m-3'>
-
                                                     <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                         <label className="fw-bold" htmlFor="filter2"> Department: </label>
                                                         <select
@@ -881,10 +870,9 @@ function ItemNineMst() {
                                                             </small>
                                                         )}
                                                     </Col>
+
                                                     <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
-                                                        <label class="fw-bold" htmlFor="pppType">
-                                                            PPP Type:<span className="text-danger">*</span>
-                                                        </label>
+                                                        <label class="fw-bold" htmlFor="pppType"> PPP Type:<span className="text-danger">*</span> </label>
                                                         <Field
                                                             type="text"
                                                             name="pppType"
@@ -903,9 +891,7 @@ function ItemNineMst() {
                                                     </Col>
 
                                                     <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
-                                                        <label class="fw-bold" htmlFor="projectLocation">
-                                                            Project Location:<span className="text-danger">*</span>
-                                                        </label>
+                                                        <label class="fw-bold" htmlFor="projectLocation">  Project Location:<span className="text-danger">*</span></label>
                                                         <Field
                                                             type="text"
                                                             name="projectLocation"
@@ -916,16 +902,10 @@ function ItemNineMst() {
                                                                 handleChange(e);
                                                             }}
                                                         />
-                                                        {touched.projectLocation && errors.projectLocation && (
-                                                            <small className="text-danger form-text">
-                                                                {errors.projectLocation}
-                                                            </small>
-                                                        )}
+                                                        {touched.projectLocation && errors.projectLocation && (<small className="text-danger form-text"> {errors.projectLocation} </small>)}
                                                     </Col>
                                                     <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
-                                                        <label class="fw-bold" htmlFor="sector">
-                                                            Sector:<span className="text-danger">*</span>
-                                                        </label>
+                                                        <label class="fw-bold" htmlFor="sector"> Sector:<span className="text-danger">*</span></label>
                                                         <Field
                                                             type="text"
                                                             name="sector"
@@ -936,12 +916,9 @@ function ItemNineMst() {
                                                                 handleChange(e);
                                                             }}
                                                         />
-                                                        {touched.sector && errors.sector && (
-                                                            <small className="text-danger form-text">
-                                                                {errors.sector}
-                                                            </small>
-                                                        )}
+                                                        {touched.sector && errors.sector && (<small className="text-danger form-text"> {errors.sector}</small>)}
                                                     </Col>
+
                                                     <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
                                                         <label class="fw-bold" htmlFor="implementingAgency">
                                                             Implementing Agency:<span className="text-danger">*</span>
@@ -1138,11 +1115,9 @@ function ItemNineMst() {
                                                 </Row>
                                             }
 
-                                            <Col xs={12} sm={12} md={3} lg={3}
-                                                xl={3} xxl={3} className="m-3">
+                                            <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className="m-3">
                                                 <Button type="submit">
                                                     {values?.isEdit ? "Update " : "Save "} </Button>
-
                                                 &nbsp; &nbsp;
                                                 &nbsp;
                                                 <Button
@@ -1158,26 +1133,17 @@ function ItemNineMst() {
                                                 </Button>
                                             </Col>
                                         </div>
-
-
                                     </form>
                                 )}
                             </Formik>
-
-                        </Container></Modal.Body>
-
+                        </Container>
+                    </Modal.Body>
                 </Modal>
-
-
-
-
-
 
                 <Modal
                     size="xl"
                     aria-labelledby="contained-modal-title-vcenter"
                     centered
-
                     show={updateHistoryModal}
                 >
 
@@ -1188,19 +1154,16 @@ function ItemNineMst() {
                                 Change History
                             </Modal.Title>
                         </Col>
-                        <Col xs={12} sm={12} md={1} lg={1}
-                            xl={1} xxl={1}
-                            className='text-end'>
+                        <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} className='text-end'>
                             <Button
                                 type="button"
                                 variant="secondary"
-
                                 onClick={() => {
                                     setUpdateHistoryModal(false);
                                 }}  >
-
                                 <MdClose />
-                            </Button> </Col>
+                            </Button>
+                        </Col>
 
                     </Modal.Header>
                     <Modal.Body>
