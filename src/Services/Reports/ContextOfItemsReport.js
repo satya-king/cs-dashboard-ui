@@ -22,14 +22,14 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
 
     const [initialValues, setInitialValues] = useState(
         {
-        itemId: "",
-        itemName: "",
-        itemSlNo: schemMaxId,
+            itemId: "",
+            itemName: "",
+            itemSlNo: schemMaxId,
 
-        itemDescription: "",
-        isEdit: false,
-    }
-);
+            itemDescription: "",
+            isEdit: false,
+        }
+    );
 
     const columns = [
 
@@ -52,13 +52,14 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             Footer: "",
             accessor: (originalRow, index) => originalRow?.itemId,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "center" 
+                <div style={{
+                    textAlign: "center"
 
                 }}>{value}</div>
             ),
         },
 
-   
+
         {
             id: "Item",
             Header: () => <div style={{ textAlign: "left" }}>Item ( Name + Description )
@@ -77,7 +78,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             id: "Action",
             Header: () => <div style={
                 { textAlign: "center" }}>Action
-                </div>,
+            </div>,
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }
                 }>
@@ -105,11 +106,35 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                 else if (originalRow?.itemId === 7) {
                                     history.push("/ItemSevenReport")
                                 }
+                                else if (originalRow?.itemId === 12) {
+                                    var url = "https://sspensions.ap.gov.in/SSP/Home/DashBoard";
+                                    if (originalRow?.itemName == "12C") {
+                                        url = "https://annacanteenstrust.ap.gov.in/#/publicdashboard";
+                                    }
+                                    window.location.href = url;
+                                }
+
                             }}
                         >
                             {[1, 2, 3, 4, 5, 6, 7].includes(originalRow?.itemId) && <VIEW_ICON />}
                         </Button>
-                        : '-'}
+                        : ([12].includes(originalRow?.itemId) && (["12A", "12C"].includes(originalRow?.itemName))) ?
+                            <Button size='sm' data-tip="View" variant="primary"
+                                onClick={() => {
+                                    if (originalRow?.itemId === 12) {
+                                        var url = "https://sspensions.ap.gov.in/SSP/Home/DashBoard";
+                                        if (originalRow?.itemName == "12C") {
+                                            url = "https://annacanteenstrust.ap.gov.in/#/publicdashboard";
+                                        }
+                                        // window.location.href = url;
+                                        window.open(url, '_blank');
+                                    }
+
+                                }}
+                            >
+                                {[12].includes(originalRow?.itemId) && <VIEW_ICON />}
+                            </Button>
+                            : '-'}
                 </div>
             ),
             button: true,
@@ -252,34 +277,32 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
         });
     };
     const getSummary6Pdf = (key) => {
-        masterService.viewItem6SummaryPdf(key).then(res => 
-            {
-            if (res.data) 
-                {
+        masterService.viewItem6SummaryPdf(key).then(res => {
+            if (res.data) {
                 const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" })
-            );
+                );
                 let tab = window.open();
                 tab.location.href = url;
-            } });
-       
+            }
+        });
+
     };
 
     const getItemPdf = (key) => {
         masterService.viewSchemeItem4and5Pdf(key).then(res => {
-            if (res.data) 
-                {
-                const url = window.URL.createObjectURL(new Blob([res.data], 
+            if (res.data) {
+                const url = window.URL.createObjectURL(new Blob([res.data],
                     { type: "application/pdf" }));
                 let tab = window.open();
                 tab.location.href = url;
             }
-        });  };
-  
+        });
+    };
+
 
     const getItem2Pdf = (url) => {
         masterService.downloandSchemePdf(url).then(res => {
-            if (res.data)
-                {
+            if (res.data) {
                 const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
                 let tab = window.open();
                 tab.location.href = url;
@@ -335,23 +358,23 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                     </Row>
                 </Container>
 
-                <Container fluid 
-                className='outer-page-content-container-big-large'>
+                <Container fluid
+                    className='outer-page-content-container-big-large'>
                     <StickyRowTopStrip />
                     <Row className="mb-2">
-                        <Col xs={12} sm={12} 
-                        md={12} lg={9} xl={9} xxl={9}>
+                        <Col xs={12} sm={12}
+                            md={12} lg={9} xl={9} xxl={9}>
                         </Col>
-                        <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} 
-                        style={{ textAlign: 'right' }} >
+                        <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}
+                            style={{ textAlign: 'right' }} >
                         </Col>
                     </Row>
 
 
 
                     <Col xs={12} sm={12} md={12} lg={12} xl={12}
-                     xxl={12} className="mt-2 daitable"
-                     >
+                        xxl={12} className="mt-2 daitable"
+                    >
                         <REGTable
                             columns={columns}
 
@@ -361,12 +384,12 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                             persistTableHead={true}
                         />
                     </Col>
-                   
+
                 </Container> </div>
 
 
 
-           
+
         </>
 
     )
