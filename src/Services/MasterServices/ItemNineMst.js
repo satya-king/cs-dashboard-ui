@@ -538,7 +538,7 @@ function ItemNineMst() {
     useEffect(() => {
         getItemNameBySchemeName(9)
         getNineProjectTypes()
-        getItemNineTotalData(deptCode, 0)
+        getItemNineTotalData()
         getNineItemTableTypes()
         getDeptListMaster();
     }, []);
