@@ -36,24 +36,24 @@ const SchemesItemMaster = ({ props, homeScreen }) => {
     });
 
     const columns = [
-        // {
-        //     id: "S.No",
-        //     Header: () => <div style={{ textAlign: "center" }}>S.No</div>,
-        //     Footer: "",
-        //     accessor: (originalRow, index) => index + 1,
-        //     Cell: ({ cell: { value } }) => (
-        //         <div style={{ textAlign: "center" }}>{value}</div>
-        //     ),
-        // },
         {
-            id: "Item Sl.No",
-            Header: () => <div style={{ textAlign: "center" }}>Sl.No</div>,
+            id: "Sl.No",
+            Header: () => <div style={{ textAlign: "center" }}>S.No</div>,
             Footer: "",
-            accessor: (originalRow, index) => originalRow?.itemSlNo,
+            accessor: (originalRow, index) => index + 1,
             Cell: ({ cell: { value } }) => (
                 <div style={{ textAlign: "center" }}>{value}</div>
             ),
         },
+        // {
+        //     id: "Item Sl.No",
+        //     Header: () => <div style={{ textAlign: "center" }}>Sl.No</div>,
+        //     Footer: "",
+        //     accessor: (originalRow, index) => originalRow?.itemSlNo,
+        //     Cell: ({ cell: { value } }) => (
+        //         <div style={{ textAlign: "center" }}>{value}</div>
+        //     ),
+        // },
         {
             id: "Item Id",
             Header: () => <div style={{ textAlign: "center" }}>Item Id</div>,
