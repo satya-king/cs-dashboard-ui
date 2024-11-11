@@ -6,7 +6,7 @@ import { MdClose } from 'react-icons/md'
 import * as Yup from 'yup'
 import FormHeader from '../../Components/Header/FormHeader'
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip'
-import { changeDateFormatForUpdatedOn, dateFormatStringWithoutTimeStamp, DETAILS_OF_WORK_LENGTH, EDIT_ICON, isValidNumberWithZero, isValidRate, isValidRate4Decimals, remaininCharacters, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions'
+import { changeDateFormatForUpdatedOn, dateFormatStringWithoutTimeStamp, DETAILS_OF_WORK_LENGTH, EDIT_ICON, isValidNumberWithZero, isValidRate, isValidRate4Decimals, PDF_ICON, remaininCharacters, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions'
 import masterService from '../CommonServices/masterService'
 import REGTable from '../Tables/RegularTable'
 
@@ -51,7 +51,15 @@ function ItemNineMst() {
     });
 
 
-
+        const getItemNinePdf = () => {
+        masterService.viewItemNinePdf().then(res => {
+            if (res.data) {
+                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
+                let tab = window.open();
+                tab.location.href = url;
+            }
+        });
+    };
 
     const getProjectTypeIdName = (projectTypeId) => {
         return nineProjectTypes?.filter(x => x?.projectTypeId == projectTypeId)[0]?.projectTypeName || 0
@@ -609,8 +617,18 @@ function ItemNineMst() {
                         </Col>
 
                         <Col xs={12} sm={12} md={4} lg={3} xl={3} xxl={3} style={{ textAlign: 'left', marginTop: '1.5em' }} >
-                            <Button variant="success" onClick={() => { getItemNineTotalData() }}>Get</Button>
+                            <Button variant="success" onClick={() => { getItemNineTotalData() }}>Get</Button>&nbsp; &nbsp;
+                            <Button
+                                    variant="warning" 
+                                    onClick={() => {
+                                        getItemNinePdf()
+                                    }}
+                                >
+                                    <PDF_ICON /> &nbsp;
+                                    Details
+                                </Button>
                         </Col>
+                      
 
 
 
@@ -949,9 +967,9 @@ function ItemNineMst() {
                                                             className="form-control"
                                                             // maxLength={10}
                                                             onChange={(e) => {
-                                                              if (isValidRate4Decimals(e.target.value)) {
-                                                                handleChange(e);
-                                                            }
+                                                                if (isValidRate4Decimals(e.target.value)) {
+                                                                    handleChange(e);
+                                                                }
                                                             }}
                                                         />
                                                         {touched.projectCostInCrs && errors.projectCostInCrs && (

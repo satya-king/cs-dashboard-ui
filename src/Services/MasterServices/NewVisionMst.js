@@ -208,23 +208,20 @@ function NewVisionMst() {
         },
         {
             id: "View",
-            Header: () => <div style={{ textAlign: "center" }
-            }>View</div>,
-
+            Header: () => <div style={
+                { textAlign: "center" }}>View</div>,
             accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }
-                }>
-                    <VIEW_ICON
-                        size="20"
+                <div style={{
+                    textAlign: "center"
 
-                        className="text-primary"
+                }}>
+                    <VIEW_ICON
+                        size="20" className="text-primary"
                         onClick={() => {
                             getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
                             setUpdateHistoryModal(true);
-                        }}
-
-                    /> </div>
-
+                        }} />
+                </div>
             ),
             button: true,
         }
@@ -233,21 +230,20 @@ function NewVisionMst() {
     const updateHistoryColumns = [
         {
             id: "S.No",
-            Header: () => <div
-                style={{ textAlign: "center" }}>S.No</div>,
-
+            Header: () => <div style={{ textAlign: "center" }
+            }>S.No</div>,
             Footer: "",
             accessor: (originalRow, index) => index + 1,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "center" }}>
-                    {value}</div>
+                <div style={{ textAlign: "center" }
+                }>{value}</div>
             ),
-        },
-        {
+        }, {
             Header: 'Updated On',
             accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) || "-",
-            Cell: ({ cell: { value } }) => (< div
-                className="text-center">{value}</div>),
+            Cell: ({ cell: { value } }) => (<div className="text-center"
+            >{value}
+            </div>),
         },
         {
             id: "Item Name",
@@ -534,23 +530,19 @@ function NewVisionMst() {
                             name='filter2'
                             onChange={e => {
                                 sortData(e.target.value)
-                                setDept(e.target.value);
-                                getVisionDataMst(e.target.value)
+                                setDept(e.target.value); getVisionDataMst(e.target.value)
                                 getValidationCheckDeptIdItemIds(e.target.value)
                                 getItemNameDropDown(e.target.value)
-                                getVisionMasterData(e.target.value)
-                                getItemSlNoDesc(e.target.value)
+                                getVisionMasterData(e.target.value); getItemSlNoDesc(e.target.value)
                             }}
-                            disabled={departments.length == 1}
-                        >
+                            disabled={departments.length == 1}>
                             {departments.length == 1 ?
                                 <><option value='all'>{departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option></>
-                                : <><option value='0'>ALL</option></>
+                                : <><option value='0'>
+                                    ALL</option></>
                             }
-
                             {
-                                departments.map(x => <>
-                                    <option value={x?.deptId}>{x?.descriptionLong}</option>
+                                departments.map(x => <> <option value={x?.deptId}>{x?.descriptionLong}</option>
                                 </>)
                             }
                         </select>
@@ -596,12 +588,9 @@ function NewVisionMst() {
                     centered
                     show={showModal}
                 >
-                    <Modal.Header>
-                        <Modal.Title>
-                            {initialValues?.isEdit === true ? "Edit Questions " : "Add Questions "}
-                        </Modal.Title>
-                    </Modal.Header>
-                    <Modal.Body>
+                    <Modal.Header><Modal.Title>{initialValues?.isEdit === true ? "Edit Questions " : "Add Questions "}
+                    </Modal.Title>
+                    </Modal.Header> <Modal.Body>
                         <Container className='outer-page-content-container-big-large-withoutstyle'>
                             <Formik
                                 initialValues={initialValues}
@@ -633,24 +622,18 @@ function NewVisionMst() {
                                                         name='filter2'
                                                         value={dept}
                                                         onChange={e => {
-                                                            // sortData(e.target.value)
-                                                            // setDept(e.target.value);
-                                                            // if (departments.length == 1) {
-                                                            //     getVisionMasterData()
-                                                            // }
                                                             setFieldValue("deptId", dept)
                                                         }}
                                                         disabled
                                                     >
-                                                        {departments.length == 1 ? <>
-                                                            <option value='all'>{departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}
-                                                            </option>
+                                                        {departments.length == 1 ? <><option value='all'>{departments
+                                                            .filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option>
 
-                                                        </> : <><option value='all'>ALL</option></>}
+                                                        </> : <><option value='all'>
+                                                            ALL</option></>}
                                                         {
-                                                            departments.map(x => <>
-                                                                <option value={x?.deptId}>{x?.descriptionLong}</option>
-                                                            </>)
+                                                            departments.map(x => <><option value={x?.deptId}>{x?.descriptionLong}
+                                                            </option></>)
                                                         }
                                                     </select>
                                                 </Col>
@@ -664,11 +647,9 @@ function NewVisionMst() {
                                                                     setFieldValue("itemId", e.target.value)
                                                                     console.log("itemId-----------------", e.target.value)
                                                                 }}
-                                                                value={values.itemId}
-                                                            >
+                                                                value={values.itemId}>
                                                                 <option value="">--Select--</option>
-                                                                {itemNameDropDown?.map((option, i) => (
-                                                                    <option key={i} value={option?.itemId}> {option?.itemName}</option>
+                                                                {itemNameDropDown?.map((option, i) => (<option key={i} value={option?.itemId}> {option?.itemName}</option>
                                                                 ))}
                                                             </Form.Select>
                                                         )}
