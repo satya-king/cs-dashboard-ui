@@ -384,7 +384,7 @@ function ItemTenMstServiceScreen() {
             masterService.updateTenItemService(values?.csTxnId, formData).then((res) => {
                 if (res?.data?.status === "success") {
                     showNotification("success", res?.data?.message);
-                    getItemTenTotalData(dept)
+                    getItemTenTotalData()
                     setshowModal(false);
                 } else {
                     showNotification("warning", res?.data?.message);
@@ -396,7 +396,7 @@ function ItemTenMstServiceScreen() {
             masterService.saveTenItemService(formData).then((res) => {
                 if (res?.data?.status === "success") {
                     showNotification("success", res?.data?.message);
-                    getItemTenTotalData(dept)
+                    getItemTenTotalData()
                     setshowModal(false);
                 } else {
                     showNotification("warning", res?.data?.message);
@@ -415,7 +415,7 @@ function ItemTenMstServiceScreen() {
 
     useEffect(() => {
         // getNineProjectTypes()
-        getItemTenTotalData(0)
+        getItemTenTotalData()
         getTenItemTypes()
         getItemNameBySchemeName(10)
 

@@ -521,7 +521,7 @@ function ItemNineMst() {
             masterService.updateNineItemService(values?.csTxnId, formData).then((res) => {
                 if (res?.data?.status === "success") {
                     showNotification("success", res?.data?.message);
-                    getItemNineTotalData(dept, itemIdData)
+                    getItemNineTotalData()
                     setshowModal(false);
                 } else {
                     showNotification("warning", res?.data?.message);
@@ -533,7 +533,7 @@ function ItemNineMst() {
             masterService.saveNineItemService(formData).then((res) => {
                 if (res?.data?.status === "success") {
                     showNotification("success", res?.data?.message);
-                    getItemNineTotalData(dept, itemIdData)
+                    getItemNineTotalData()
                     setshowModal(false);
                 } else {
                     showNotification("warning", res?.data?.message);
@@ -548,7 +548,7 @@ function ItemNineMst() {
     useEffect(() => {
         getItemNameBySchemeName(9)
         getNineProjectTypes()
-        getItemNineTotalData(deptCode, 0)
+        getItemNineTotalData()
         console.log("Allideptuseeffect", deptCode, 0)
         getNineItemTableTypes()
         getDeptListMaster();

@@ -73,7 +73,7 @@ const TwoLevelReport = ({ code }) => {
         data.names.map((x, id) => {
             let tempRes = []
             let tempTotal = {}
-            tableKeys.map((_, id) => {
+            tableKeys.forEach((_, id) => {
                 tempTotal[`col${id + 1}`] = 0
             })
             data.collect[x].map((y, index) => {
