@@ -476,7 +476,7 @@ function ItemNineMst() {
         setshowModal(true);
     };
     const onClickEditData = (originalRow) => {
-        getNineProjectTypes(originalRow?.itemId)
+        getNineProjectTypes()
         setInitialValues({
             ...initialValues,
             csTxnId: originalRow?.csTxnId,
@@ -746,7 +746,7 @@ function ItemNineMst() {
                                                                 {...field}
                                                                 onChange={(e) => {
                                                                     setFieldValue("itemId", e.target.value)
-                                                                    getNineProjectTypes(e.target.value)
+                                                                    getNineProjectTypes()
                                                                     console.log("itemId-----------------", e.target.value)
                                                                     if (values?.isEdit === false) {
                                                                         masterService.getMaxNoOfSubItemIdForNine(dept, e.target.value).then((res) => {
