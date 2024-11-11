@@ -280,3 +280,5 @@ export const GET_HOD_DEPT = API_URL + "/getHod"
 export const GET_TYPE_EIGHT_MAIN_DATA = API_URL + "/getItemEightIMainDate"
 export const GET_TYPE_EIGHT_BC_DATA_BY_TXN_ID = API_URL + "/getItemEightISubMainDate"
 export const GET_TYPE_EIGHT_MAX_ID = API_URL + "/getMaxItemId"
+
+export const GET_ITEM_10_DETAILS_PDF = API_URL + "/getItem10Pdf"

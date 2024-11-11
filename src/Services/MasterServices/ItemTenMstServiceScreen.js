@@ -6,7 +6,7 @@ import { MdClose } from 'react-icons/md'
 import * as Yup from 'yup'
 import FormHeader from '../../Components/Header/FormHeader'
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip'
-import { dateFormatStringWithoutTimeStamp, EDIT_ICON, isValidNumberWithZero, isValidRate4Decimals, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions'
+import { dateFormatStringWithoutTimeStamp, EDIT_ICON, isValidNumberWithZero, isValidRate4Decimals, MORE_DETAILS_OF_WORK_LENGTH, PDF_ICON, remaininCharacters, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions'
 import masterService from '../CommonServices/masterService'
 import REGTable from '../Tables/RegularTable'
 
@@ -55,7 +55,7 @@ function ItemTenMstServiceScreen() {
 
 
 
-  
+
     const [updateHistoryData, setUpdateHistoryData] = useState([]);
     const [modalHeading, setModalHeading] = useState('');
     const getUpdatedHistoryDetails = (csTxnId, heading) => {
@@ -68,14 +68,15 @@ function ItemTenMstServiceScreen() {
         () => [
             {
                 id: "S.No ",
-                Header: () => <div style={
-                    { textAlign: "center" }}>S.No</div>,
-
+                Header: () => <div style={{ textAlign: "center" }
+                }>
+                    S.No</div>,
                 Footer: "",
                 accessor: (originalRow, index) => index + 1,
                 Cell: ({ cell: { value } }) => (
-                    <div style={{ textAlign: "center" }}>
-                        {value}</div>
+                    <div style={{ textAlign: "center" }
+                    }>{value}
+                    </div>
                 ),
             },
 
@@ -93,7 +94,7 @@ function ItemTenMstServiceScreen() {
                         {value || '-'}</div>
                 ),
             },
-      
+
             {
                 id: "Investment Type",
                 Header: () => <div style={{ textAlign: "left" }}>Investment Type</div>,
@@ -105,46 +106,29 @@ function ItemTenMstServiceScreen() {
                         textAlign: "left"
 
                     }}>
-                        {value ||'-'}</div>
+                        {value || '-'}</div>
                 ),
             },
             {
                 id: "Line Of Activity",
-                Header: () => <div style={{ textAlign: "left" }}>Line Of Activity</div>,
-
+                Header: () => <div style={{ textAlign: "left" }}>Line Of Activity
+                </div>,
                 Footer: "",
                 accessor: (originalRow, index) => originalRow?.lineOfActivity,
                 Cell: ({ cell: { value } }) => (
                     <div style={{
                         textAlign: "left"
-
                     }}>
-                        {value ||'-'}</div>
+                        {value || '-'}
+                    </div>
                 ),
             },
-            // {
-            //     id: "District",
-            //     Header: () => <div style={{ textAlign: "left" }}>District</div>,
-
-            //     Footer: "",
-            //     accessor: (originalRow, index) => originalRow?.districtCode,
-            //     Cell: ({ cell: { value } }) => (
-            //         <div style={{
-            //             textAlign: "left"
-
-            //         }}>
-            //             {getDistNameById(value)}</div>
-            //     ),
-            // },
-      
             {
                 Header: 'Whether Action is Completed',
                 accessor: 'status',
                 Cell: ({ cell: { value } }) => (< div className="">
-                    <b>
-                        {value == 0 ? "Not Started" :
-                            value == 1 ? "Work in progress" :
-                                value == 9 ? "Completed" : value || '-'}
+                    <b>                        {value == 0 ? "Not Started" :
+                        value == 1 ? "Work in progress" : value == 9 ? "Completed" : value || '-'}
                     </b>
                 </div>),
             },
@@ -174,72 +158,50 @@ function ItemTenMstServiceScreen() {
                 accessor: (originalRow, index) => (
                     <div style={{ textAlign: "center" }
                     }>
-
                         <EDIT_ICON
-                            size="20"
-                            className="text-primary"
+                            size="20" className="text-primary"
                             onClick={() => {
                                 onClickEditData(originalRow);
                                 setItemIdData(originalRow?.itemId)
-                            }}
-                        />
+                            }} />
                     </div>
-                ), button: true,
-
+                ),
+                button: true,
             },
-               // {
-            //     id: "ItemId",
-            //     Header: () => <div style={{ textAlign: "left" }}>Item Name</div>,
-
-            //     Footer: "",
-            //     accessor: (originalRow, index) => originalRow?.itemId,
-            //     Cell: ({ cell: { value } }) => (
-            //         <div style={{
-            //             textAlign: "left"
-
-            //         }}>
-            //             {getItemNameById(value)}</div>
-            //     ),
-            // },
-
             {
                 id: "View",
                 Header: () => <div style={{ textAlign: "center" }
                 }>View</div>,
 
                 accessor: (originalRow, index) => (
-                    <div style={{ textAlign: "center" }
-                    }>
+                    <div style={{
+                        textAlign: "center"
+                    }}>
                         <VIEW_ICON
-                            size="20"
-
-                            className="text-primary"
+                            size="20" className="text-primary"
                             onClick={() => {
                                 getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
                                 setUpdateHistoryModal(true);
-                            }}
-
-                        /> </div>
-
+                            }} />
+                    </div>
                 ),
                 button: true,
             }
-            
-         
         ],
         [hiddenColumns]
     )
     const updateHistoryColumns = [
         {
             id: "S.No",
-            Header: () => <div
-                style={{ textAlign: "center" }}>S.No</div>,
-
+            Header: () => <div style={{ textAlign: "center" }
+            }>
+                S.No
+            </div>,
             Footer: "",
             accessor: (originalRow, index) => index + 1,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "center" }}>
-                    {value}</div>
+                <div style={{ textAlign: "center" }}>{value}
+                </div>
             ),
         },
 
@@ -247,12 +209,10 @@ function ItemTenMstServiceScreen() {
         {
             Header: 'Updated On',
             accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) || "-",
-            Cell: ({ cell: { value } }) => (< div
-                className="text-center">{value}</div>),
-        },
-     
-
-        {
+            Cell: ({ cell: { value } }) => (< div className="text-center"
+            >{value}
+            </div>),
+        }, {
             Header: 'Whether Action is Completed',
             accessor: 'status',
             Cell: ({ cell: { value } }) => (< div className="">
@@ -264,7 +224,7 @@ function ItemTenMstServiceScreen() {
             </div>),
         },
 
-        
+
         {
             id: " Remarks",
             Header: () => <div style={{ textAlign: "left" }}> Remarks</div>,
@@ -434,7 +394,7 @@ function ItemTenMstServiceScreen() {
             setTitle(res.data)
         })
     }
- 
+
 
     useEffect(() => {
         // getNineProjectTypes()
@@ -443,12 +403,22 @@ function ItemTenMstServiceScreen() {
 
         getItemNameBySchemeName(10)
         getItemTenDistrictData()
-        
+
 
 
 
     }, []);
 
+
+    const getSummaryPdf = () => {
+        masterService.getItem10Pdf().then(res => {
+            if (res.data) {
+                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
+                let tab = window.open();
+                tab.location.href = url;
+            }
+        });
+    };
 
     return (
         <>
@@ -456,14 +426,26 @@ function ItemTenMstServiceScreen() {
             <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
                 <Row className='mb-4'>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
-                        <div className="inner-herbpage-service-title-menu m-0">
-                            <h1>{title}</h1>
+                        <div className="inner-herbpage-service-title-menu m-0"> <h1>{title}</h1>
                         </div>
-                    </Col>
-                </Row>
+                    </Col></Row>
             </Container>
             <Container className="outer-page-content-container-big-large ">
                 <StickyRowTopStrip />
+                <Row className='mb-2'>
+                    <Col xs={12} sm={12} md={11} lg={11} xl={11} xxl={11}></Col>
+                    <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1}>
+                        {/* <div className='d-flex justify-content-end align-items-center'
+                        >
+                            <Button
+                                variant="warning" size='sm'
+                                onClick={() => { getSummaryPdf() }}>
+                                <PDF_ICON /> &nbsp; Detailed
+                            </Button>
+                        </div> */}
+                    </Col>
+                </Row>
+
                 <Row className="m-2 mb-2">
                     <Row className="m-2 mb-2">
 
@@ -725,9 +707,9 @@ function ItemTenMstServiceScreen() {
                                                             value={values?.lineOfActivity}
                                                             className="form-control"
                                                             onChange={(e) => {
-                                                              
-                                                                    handleChange(e);
-                                                                
+
+                                                                handleChange(e);
+
                                                             }}
                                                         />
                                                         {touched.lineOfActivity && errors.lineOfActivity && <small className="text-danger form-text">{errors.lineOfActivity}</small>}
@@ -818,10 +800,10 @@ function ItemTenMstServiceScreen() {
                                                             {touched.employment && errors.employment && <small className="text-danger form-text">{errors.employment}</small>}
                                                         </Col>
                                                         <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                                    <label> Status Remarks {remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.statusRemarks)} :<span className="text-danger">*</span></label>
-                                                    <Field as="textarea" name="statusRemarks" value={values?.statusRemarks} className="form-control" maxLength={MORE_DETAILS_OF_WORK_LENGTH} />
-                                                    {touched.statusRemarks && errors.statusRemarks && <small className="text-danger form-text">{errors.statusRemarks}</small>}
-                                                </Col>
+                                                            <label> Status Remarks {remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.statusRemarks)} :<span className="text-danger">*</span></label>
+                                                            <Field as="textarea" name="statusRemarks" value={values?.statusRemarks} className="form-control" maxLength={MORE_DETAILS_OF_WORK_LENGTH} />
+                                                            {touched.statusRemarks && errors.statusRemarks && <small className="text-danger form-text">{errors.statusRemarks}</small>}
+                                                        </Col>
                                                     </>
                                                 }
 
@@ -890,9 +872,9 @@ function ItemTenMstServiceScreen() {
                                                                 // maxLength={10}
                                                                 onChange={(e) => {
                                                                     if (isValidRate4Decimals(e.target.value)) {
-                                                                      handleChange(e);
-                                                                  }
-                                                                  }}
+                                                                        handleChange(e);
+                                                                    }
+                                                                }}
                                                             />
                                                             {touched.investmentInCr && errors.investmentInCr && (
                                                                 <small className="text-danger form-text">
