@@ -179,79 +179,60 @@ const ItemOneItemAddingMaster = (props) => {
                 <Container className="outer-page-content-container-big-large">
                     <StickyRowTopStrip />
                     <Row className="m-2 mb-2">
-
-                        <Col xs={12} sm={12} md={4} lg={12} 
-                        xl={12} xxl={12} style={{ textAlign: 'right' }} >
-                            <Button size='sm' variant="primary" 
-                            onClick={() => {
-                                onClickAdd()
-                            }}> <BiPlusCircle />Add 
+                        <Col xs={12} sm={12} md={4} lg={12} xl={12} xxl={12} style={{ textAlign: 'right' }} >
+                            <Button size='sm' variant="primary"
+                                onClick={() => {
+                                    onClickAdd()
+                                }}> <BiPlusCircle />Add
                             </Button>&nbsp;
                         </Col>
                     </Row>
                     <Row className="mt-2">
-                        <Col xs={12} sm={12} md={9} 
-                        lg={9} xl={9} xxl={9}></Col>
-                        <div >
-                            <Col xs={12} sm={12} md={12} lg={12} xl={12}
-                             xxl={12}>
+                        <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9}></Col>
+                        <div>
+                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                 <REGTable
                                     columns={columns}
                                     data={itemsList}
-
                                     persistTableHead={true}
                                     enableStickyHeader={true}
                                 />
                             </Col>
                         </div>
                     </Row>
-                    <Modal size="xl"  aria-labelledby="contained-modal-title-vcenter"
-                       
+                    <Modal size="xl" aria-labelledby="contained-modal-title-vcenter"
                         centered
                         show={showModal}>
                         <Modal.Header>
                             <Modal.Title>{initialValues?.isEdit ?
-                             "Edit" : "Add"} </Modal.Title>
+                                "Edit" : "Add"} </Modal.Title>
                         </Modal.Header>
                         <Modal.Body>
                             <Container>
-                                <Formik initialValues={initialValues}  enableReinitialize={true}
-                                   
+                                <Formik initialValues={initialValues} enableReinitialize={true}
+
                                     validationSchema={
                                         Yup.object().shape({
                                             itemNo: Yup.number().nullable().required("Required"),
                                             itemId: Yup.string().nullable().required('Required'),
-
                                             itemName: Yup.string().nullable().required('Required'),
                                             itemDesc: Yup.string().nullable().required("Required"),
-
                                         })}
 
                                     onSubmit={(values, { resetForm }) => {
-
-                                        OnClickSave(values
-
-                                        );
+                                        OnClickSave(values);
                                     }}
                                 >
-                                    {({ errors, handleSubmit, 
-                                    touched, values, setFieldValue, handleChange, setValues }) => (
-                                        <form noValidate onSubmit={handleSubmit}
-                                        >
+                                    {({ errors, handleSubmit, touched, values, setFieldValue, handleChange, setValues }) => (
+                                        <form noValidate onSubmit={handleSubmit} >
                                             <Row className='m-3'>
-                                                <Col xs={12} sm={12} md={6} lg={6} 
-                                                xl={6} xxl={6}>
-                                                    <p style={{ color: 'red' }}><b>Note :
-                                                        </b>Click Add icon To add New item Id and Item Name
-                                                        </p>
+                                                <Col xs={12} sm={12} md={6} lg={6} xl={6} xxl={6}>
+                                                    <p style={{ color: 'red' }}><b>Note :</b>Click Add icon To add New item Id and Item Name </p>
                                                 </Col>
                                             </Row>
                                             <Row className='m-3'>
-                                                <Col xs={12} sm={12} md={4} lg={4} 
-                                                xl={4} xxl={4}>
-                                                    <label htmlFor="itemId">
-                                                        <b> Item Id :</b><span className="text-danger">*</span>
-                                                    </label>
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                    <label htmlFor="itemId"><b> Item Id :</b><span className="text-danger">*</span></label>
                                                     <div className="d-flex align-items-center">
                                                         {showItemIdTextField ? (
                                                             <Field
@@ -295,7 +276,7 @@ const ItemOneItemAddingMaster = (props) => {
                                                             size="20px"
                                                             onClick={() => {
                                                                 setFieldValue("itemId", "");
-                                                                
+
                                                                 setShowItemIdTextField((prev) => !prev);
                                                                 if (showItemIdTextField) {
                                                                     setFieldValue("itemId", "");
@@ -304,15 +285,11 @@ const ItemOneItemAddingMaster = (props) => {
                                                             style={{ cursor: "pointer" }}
                                                         />
                                                     </div>
-                                                    {touched.itemId && errors.itemId && (
-                                                        <small className="text-danger form-text">{errors.itemId}</small>
-                                                    )}
+                                                    {touched.itemId && errors.itemId && (<small className="text-danger form-text">{errors.itemId}</small>)}
                                                 </Col>
 
                                                 <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                    <label htmlFor="itemName">
-                                                        <b> Item Name :</b><span className="text-danger">*</span>
-                                                    </label>
+                                                    <label htmlFor="itemName"><b> Item Name :</b><span className="text-danger">*</span></label>
                                                     <div className="d-flex align-items-center">
                                                         {showItemNameTextField ? (
                                                             <Field
@@ -360,9 +337,7 @@ const ItemOneItemAddingMaster = (props) => {
                                                 </Col>
 
                                                 <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                    <label htmlFor="itemNo">
-                                                        <b> Item No :</b><span className="text-danger">*</span>
-                                                    </label>
+                                                    <label htmlFor="itemNo"> <b>Item No :</b><span className="text-danger">*</span></label>
                                                     <Field
                                                         type="text"
                                                         name="itemNo"
@@ -371,24 +346,16 @@ const ItemOneItemAddingMaster = (props) => {
                                                         // maxLength={10}
                                                         onChange={(e) => {
                                                             handleChange(e);
-
                                                         }}
                                                         disabled
                                                     />
-                                                    {touched.itemNo && errors.itemNo && (
-                                                        <small className="text-danger form-text">
-                                                            {errors.itemNo}
-                                                        </small>
-                                                    )}
+                                                    {touched.itemNo && errors.itemNo && (<small className="text-danger form-text"> {errors.itemNo} </small>)}
                                                 </Col>
-
                                             </Row>
 
                                             <Row className='m-3'>
                                                 <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                    <label htmlFor="itemDesc">
-                                                        <b> Item Desc :</b><span className="text-danger">*</span>
-                                                    </label>
+                                                    <label htmlFor="itemDesc"> <b> Item Desc :</b><span className="text-danger">*</span> </label>
                                                     <Field
                                                         type="text"
                                                         name="itemDesc"
@@ -399,18 +366,12 @@ const ItemOneItemAddingMaster = (props) => {
                                                             handleChange(e);
                                                         }}
                                                     />
-                                                    {touched.itemDesc && errors.itemDesc && (
-                                                        <small className="text-danger form-text">
-                                                            {errors.itemDesc}
-                                                        </small>
-                                                    )}
+                                                    {touched.itemDesc && errors.itemDesc && (<small className="text-danger form-text">  {errors.itemDesc} </small>)}
                                                 </Col>
                                             </Row>
 
                                             <Row>
-                                                <Col xs={12} sm={12} md={8} lg={8} xl={8} xxl={8}>
-                                                </Col>
-
+                                                <Col xs={12} sm={12} md={8} lg={8} xl={8} xxl={8}></Col>
                                                 <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='justify content- items-end'>
                                                     <Button type='submit'>{values?.isEdit ? "Update " : "Save "}</Button> &nbsp; &nbsp;
                                                     <Button type='button' variant='warning' onClick={() => {
@@ -423,14 +384,9 @@ const ItemOneItemAddingMaster = (props) => {
                                         </form>
                                     )}
                                 </Formik>
-
-
                             </Container>
                         </Modal.Body>
                     </Modal>
-
-
-
                 </Container>
             </div>
         </>

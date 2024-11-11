@@ -528,7 +528,7 @@ function NewVisionMst() {
                 <StickyRowTopStrip />
                 <Row className="mb-2">
                     <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                        <label class="fw-bold" htmlFor="filter2"> Department: </label>
+                        <label class="fw-bold" htmlFor="filter2"> Department :</label>
                         <select
                             className="form-control"
                             name='filter2'
@@ -555,11 +555,11 @@ function NewVisionMst() {
                             }
                         </select>
                     </Col>
-                    <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6}></Col>
+                    <Col xs={12} sm={12} md={6} lg={6} xl={6} xxl={6}></Col>
                     {
-                        <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2} className='d-flex justify-content-end'>
+                        <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2} className='mt-4 d-flex justify-content-end'>
                             <Button
-                                variant='outline-success'
+                                variant='success'
                                 disabled={dept == 'all' || dept == 0}
                                 onClick={() => {
                                     if (validationCheckDeptIdItemIds == true) {
@@ -572,7 +572,6 @@ function NewVisionMst() {
                                 <BsFillPlusCircleFill className='fs-6' />&nbsp;Add Status
                             </Button>
                         </Col>
-
                     }
                 </Row>
 
@@ -604,7 +603,6 @@ function NewVisionMst() {
                     </Modal.Header>
                     <Modal.Body>
                         <Container className='outer-page-content-container-big-large-withoutstyle'>
-
                             <Formik
                                 initialValues={initialValues}
                                 enableReinitialize={true}
@@ -691,9 +689,7 @@ function NewVisionMst() {
                                                                     <th rowSpan={3}>Name of Description</th>
                                                                     <th rowSpan={3}>Description Status</th>
                                                                     <th rowSpan={3}>Remarks</th>
-
                                                                 </tr>
-
                                                             </thead>
                                                             <tbody>
 
