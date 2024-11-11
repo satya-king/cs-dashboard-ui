@@ -67,7 +67,7 @@ function ItemTenMstServiceScreen() {
     const columns = React.useMemo(
         () => [
             {
-                id: "S.No",
+                id: "S.No ",
                 Header: () => <div style={
                     { textAlign: "center" }}>S.No</div>,
 
@@ -79,20 +79,6 @@ function ItemTenMstServiceScreen() {
                 ),
             },
 
-            // {
-            //     id: "ItemId",
-            //     Header: () => <div style={{ textAlign: "left" }}>Item Name</div>,
-
-            //     Footer: "",
-            //     accessor: (originalRow, index) => originalRow?.itemId,
-            //     Cell: ({ cell: { value } }) => (
-            //         <div style={{
-            //             textAlign: "left"
-
-            //         }}>
-            //             {getItemNameById(value)}</div>
-            //     ),
-            // },
             {
                 id: "Investor / Company Name",
                 Header: () => <div style={{ textAlign: "left" }}>Investor / Company Name</div>,
@@ -201,6 +187,21 @@ function ItemTenMstServiceScreen() {
                 ), button: true,
 
             },
+               // {
+            //     id: "ItemId",
+            //     Header: () => <div style={{ textAlign: "left" }}>Item Name</div>,
+
+            //     Footer: "",
+            //     accessor: (originalRow, index) => originalRow?.itemId,
+            //     Cell: ({ cell: { value } }) => (
+            //         <div style={{
+            //             textAlign: "left"
+
+            //         }}>
+            //             {getItemNameById(value)}</div>
+            //     ),
+            // },
+
             {
                 id: "View",
                 Header: () => <div style={{ textAlign: "center" }
@@ -223,7 +224,8 @@ function ItemTenMstServiceScreen() {
                 ),
                 button: true,
             }
-
+            
+         
         ],
         [hiddenColumns]
     )
@@ -240,6 +242,8 @@ function ItemTenMstServiceScreen() {
                     {value}</div>
             ),
         },
+
+
         {
             Header: 'Updated On',
             accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) || "-",
@@ -247,6 +251,7 @@ function ItemTenMstServiceScreen() {
                 className="text-center">{value}</div>),
         },
      
+
         {
             Header: 'Whether Action is Completed',
             accessor: 'status',
@@ -258,6 +263,8 @@ function ItemTenMstServiceScreen() {
                 </b>
             </div>),
         },
+
+        
         {
             id: " Remarks",
             Header: () => <div style={{ textAlign: "left" }}> Remarks</div>,
