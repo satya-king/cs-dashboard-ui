@@ -6,7 +6,7 @@ import { MdClose } from 'react-icons/md'
 import * as Yup from 'yup'
 import FormHeader from '../../Components/Header/FormHeader'
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip'
-import { changeDateFormatForUpdatedOn, dateFormatStringWithoutTimeStamp, EDIT_ICON, isValidNumberWithZero, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions'
+import { changeDateFormatForUpdatedOn, dateFormatStringWithoutTimeStamp, DETAILS_OF_WORK_LENGTH, EDIT_ICON, isValidNumberWithZero, isValidRate, isValidRate4Decimals, remaininCharacters, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions'
 import masterService from '../CommonServices/masterService'
 import REGTable from '../Tables/RegularTable'
 
@@ -31,7 +31,7 @@ function ItemNineMst() {
         isEdit: false,
         itemId: "",
         projectTypeId: "",
-        itemIdData:"",
+        itemIdData: "",
         subItemId: "",
         subItemIdAdd: "",
         deptId: "",
@@ -60,7 +60,7 @@ function ItemNineMst() {
     const [updateHistoryData, setUpdateHistoryData] = useState([]);
     const [modalHeading, setModalHeading] = useState('');
     const getUpdatedHistoryDetails = (csTxnId, heading) => {
-        masterService.getUpdatedHistoryDetails(csTxnId, 1).then(res => {
+        masterService.getUpdatedHistoryDetails(csTxnId, 9).then(res => {
             setUpdateHistoryData(res?.data)
             setModalHeading(heading)
         })
@@ -91,7 +91,7 @@ function ItemNineMst() {
                         textAlign: "center"
 
                     }}>
-                        {value}</div>
+                        {getItemNameById(value)}</div>
                 ),
             },
             {
@@ -272,7 +272,7 @@ function ItemNineMst() {
                 Cell: ({ cell: { value } }) => (< div className="">
                     {changeDateFormatForUpdatedOn(value)}
                 </div>),
-            },    
+            },
             {
                 id: "Action",
                 Header: () => <div style={
@@ -339,20 +339,30 @@ function ItemNineMst() {
                 className="text-center">{value}</div>),
         },
         {
-            id: "ItemId",
-            Header: () => <div style={{ textAlign: "center" }}>Item </div>,
+            id: "Project Name",
+            Header: () => <div style={{ textAlign: "left" }}>Project Name</div>,
 
             Footer: "",
-            accessor: (originalRow, index) => originalRow?.itemId,
+            accessor: (originalRow, index) => originalRow?.projectName,
             Cell: ({ cell: { value } }) => (
                 <div style={{
-                    textAlign: "center"
+                    textAlign: "left"
 
                 }}>
-                    {value}</div>
+                    {value || '-'}</div>
             ),
         },
-
+        {
+            Header: 'Whether Action is Completed',
+            accessor: 'status',
+            Cell: ({ cell: { value } }) => (< div className="">
+                <b>
+                    {value == 0 ? "Not Started" :
+                        value == 1 ? "Work in progress" :
+                            value == 9 ? "Completed" : value || '-'}
+                </b>
+            </div>),
+        },
 
 
     ];
@@ -389,7 +399,7 @@ function ItemNineMst() {
                 setHiddenColumns(['Completion Date', 'Agreement Signing', 'Project Completion (%)', 'Scheduled Completion Date'])
             }
             else {
-                setHiddenColumns(['Completion Date','Agreement Signing', 'Project Completion (%)', 'Scheduled Completion Date', 'Targetted Bidding Completion Date', 'Proposed Project Timeline'])
+                setHiddenColumns(['Completion Date', 'Agreement Signing', 'Project Completion (%)', 'Scheduled Completion Date', 'Targetted Bidding Completion Date', 'Proposed Project Timeline'])
             }
 
         });
@@ -400,15 +410,17 @@ function ItemNineMst() {
         });
     };
 
-   
- 
-	
+
+
+
     const getItemNameBySchemeName = (code) => {
         masterService.getItemNameBySchemeName(code).then(res => {
             setTitle(res.data)
         })
     }
- 
+    const getItemNameById = (id) => {
+        return nineItemTableTypes?.filter(x => x?.itemId == id)[0]?.itemName || 0
+    }
 
     const getDeptListMaster = () => {
         if (deptCode == 0) {
@@ -423,29 +435,6 @@ function ItemNineMst() {
 
         }
     }
-
-    // const sortData = (dept) => {
-    //     if (dept == 'all') {
-    //         setFilteredData(itemNineTotalData)
-    //     }
-    //     else {
-    //         setFilteredData(itemNineTotalData?.filter(x => x.deptId == dept))
-    //     }
-    // }
-    // const sortData = (itemIdData, dept) => {
-    //     if (itemIdData == '0' && dept == '0') {
-    //         setFilteredData(itemNineTotalData)
-    //     } else {
-    //         if (itemIdData == '0') {
-    //             setFilteredData(itemNineTotalData?.filter(x => x.deptId == dept))
-    //         } else if (dept == '0') {
-    //             setFilteredData(itemNineTotalData?.filter(x => x.itemId == itemIdData))
-    //         } else {
-    //             setFilteredData(itemNineTotalData?.filter(x => x.itemId == itemIdData).filter(x => x.deptId == dept))
-    //         }
-    //     }
-    // }
-
 
     const onAddClick = (originalRow) => {
 
@@ -475,6 +464,7 @@ function ItemNineMst() {
         );
         setshowModal(true);
     };
+
     const onClickEditData = (originalRow) => {
         getNineProjectTypes(originalRow?.itemId)
         setInitialValues({
@@ -549,7 +539,6 @@ function ItemNineMst() {
         getItemNameBySchemeName(9)
         getNineProjectTypes()
         getItemNineTotalData(deptCode, 0)
-        console.log("Allideptuseeffect", deptCode, 0)
         getNineItemTableTypes()
         getDeptListMaster();
     }, []);
@@ -781,8 +770,8 @@ function ItemNineMst() {
                                                                 onChange={(e) => {
                                                                     setFieldValue("projectTypeId", e.target.value)
                                                                     console.log("projectTypeId-----------------", e.target.value)
-                                                                    setFieldValue("itemId",itemIdData)
-                                                                    setFieldValue("subItemId",subItemIdData)
+                                                                    setFieldValue("itemId", itemIdData)
+                                                                    setFieldValue("subItemId", subItemIdData)
                                                                 }}
                                                                 value={values.projectTypeId}
                                                             >
@@ -806,7 +795,7 @@ function ItemNineMst() {
                                                         value={values?.isEdit ? values?.subItemId : subItemIdData}
                                                         className="form-control"
                                                         onChange={(e) => {
-                                                            if (isValidNumberWithZero(e.target.value)) { // Assuming isValidNumberWithZero is defined
+                                                            if (isValidNumberWithZero(e.target.value)) {
                                                                 handleChange(e);
                                                             }
                                                         }}
@@ -861,25 +850,11 @@ function ItemNineMst() {
                                                         </select>
                                                     </Col>
 
-                                                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
-                                                        <label class="fw-bold" htmlFor="projectName">
-                                                            Project Name:<span className="text-danger">*</span>
-                                                        </label>
-                                                        <Field
-                                                            type="text"
-                                                            name="projectName"
-                                                            value={values?.projectName}
-                                                            className="form-control"
-                                                            // maxLength={10}
-                                                            onChange={(e) => {
-                                                                handleChange(e);
-                                                            }}
-                                                        />
-                                                        {touched.projectName && errors.projectName && (
-                                                            <small className="text-danger form-text">
-                                                                {errors.projectName}
-                                                            </small>
-                                                        )}
+
+                                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                                        <label>Project Name {remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.projectName)} :<span className="text-danger">*</span></label>
+                                                        <Field as="textarea" name="projectName" value={values?.projectName} className="form-control" maxLength={DETAILS_OF_WORK_LENGTH} />
+                                                        {touched.projectName && errors.projectName && <small className="text-danger form-text">{errors.projectName}</small>}
                                                     </Col>
                                                     <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
                                                         <label class="fw-bold" htmlFor="pppType">
@@ -890,7 +865,7 @@ function ItemNineMst() {
                                                             name="pppType"
                                                             value={values?.pppType}
                                                             className="form-control"
-                                                            // maxLength={10}
+                                                            // maxLength={50}
                                                             onChange={(e) => {
                                                                 handleChange(e);
                                                             }}
@@ -974,7 +949,9 @@ function ItemNineMst() {
                                                             className="form-control"
                                                             // maxLength={10}
                                                             onChange={(e) => {
+                                                              if (isValidRate4Decimals(e.target.value)) {
                                                                 handleChange(e);
+                                                            }
                                                             }}
                                                         />
                                                         {touched.projectCostInCrs && errors.projectCostInCrs && (

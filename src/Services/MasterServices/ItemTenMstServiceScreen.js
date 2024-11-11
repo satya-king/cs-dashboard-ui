@@ -6,7 +6,7 @@ import { MdClose } from 'react-icons/md'
 import * as Yup from 'yup'
 import FormHeader from '../../Components/Header/FormHeader'
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip'
-import { dateFormatStringWithoutTimeStamp, EDIT_ICON, isValidNumberWithZero, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions'
+import { dateFormatStringWithoutTimeStamp, EDIT_ICON, isValidNumberWithZero, isValidRate4Decimals, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions'
 import masterService from '../CommonServices/masterService'
 import REGTable from '../Tables/RegularTable'
 
@@ -49,20 +49,17 @@ function ItemTenMstServiceScreen() {
         statusRemarks: "",
         status: "",
         discussionsOngoing: "",
-        committed: "",
+        committedRemarks: "",
     });
 
 
 
 
-     const getItemName = (itemId) => {
-        return tenItemTypes?.filter(x => x?.itemId == itemId)[0]?.itemName || 0
-
-    }
+  
     const [updateHistoryData, setUpdateHistoryData] = useState([]);
     const [modalHeading, setModalHeading] = useState('');
     const getUpdatedHistoryDetails = (csTxnId, heading) => {
-        masterService.getUpdatedHistoryDetails(csTxnId, 1).then(res => {
+        masterService.getUpdatedHistoryDetails(csTxnId, 10).then(res => {
             setUpdateHistoryData(res?.data)
             setModalHeading(heading)
         })
@@ -84,16 +81,16 @@ function ItemTenMstServiceScreen() {
 
             // {
             //     id: "ItemId",
-            //     Header: () => <div style={{ textAlign: "center" }}>Item Name</div>,
+            //     Header: () => <div style={{ textAlign: "left" }}>Item Name</div>,
 
             //     Footer: "",
             //     accessor: (originalRow, index) => originalRow?.itemId,
             //     Cell: ({ cell: { value } }) => (
             //         <div style={{
-            //             textAlign: "center"
+            //             textAlign: "left"
 
             //         }}>
-            //             {getItemName(value)}</div>
+            //             {getItemNameById(value)}</div>
             //     ),
             // },
             {
@@ -107,7 +104,7 @@ function ItemTenMstServiceScreen() {
                         textAlign: "left"
 
                     }}>
-                        {value}</div>
+                        {value || '-'}</div>
                 ),
             },
       
@@ -122,7 +119,7 @@ function ItemTenMstServiceScreen() {
                         textAlign: "left"
 
                     }}>
-                        {value}</div>
+                        {value ||'-'}</div>
                 ),
             },
             {
@@ -136,23 +133,23 @@ function ItemTenMstServiceScreen() {
                         textAlign: "left"
 
                     }}>
-                        {value}</div>
+                        {value ||'-'}</div>
                 ),
             },
-            {
-                id: "District",
-                Header: () => <div style={{ textAlign: "left" }}>District</div>,
+            // {
+            //     id: "District",
+            //     Header: () => <div style={{ textAlign: "left" }}>District</div>,
 
-                Footer: "",
-                accessor: (originalRow, index) => originalRow?.lineOfActivity,
-                Cell: ({ cell: { value } }) => (
-                    <div style={{
-                        textAlign: "left"
+            //     Footer: "",
+            //     accessor: (originalRow, index) => originalRow?.districtCode,
+            //     Cell: ({ cell: { value } }) => (
+            //         <div style={{
+            //             textAlign: "left"
 
-                    }}>
-                        {value}</div>
-                ),
-            },
+            //         }}>
+            //             {getDistNameById(value)}</div>
+            //     ),
+            // },
       
             {
                 Header: 'Whether Action is Completed',
@@ -197,6 +194,7 @@ function ItemTenMstServiceScreen() {
                             className="text-primary"
                             onClick={() => {
                                 onClickEditData(originalRow);
+                                setItemIdData(originalRow?.itemId)
                             }}
                         />
                     </div>
@@ -248,18 +246,30 @@ function ItemTenMstServiceScreen() {
             Cell: ({ cell: { value } }) => (< div
                 className="text-center">{value}</div>),
         },
+     
         {
-            id: "ItemId",
-            Header: () => <div style={{ textAlign: "center" }}>Item </div>,
+            Header: 'Whether Action is Completed',
+            accessor: 'status',
+            Cell: ({ cell: { value } }) => (< div className="">
+                <b>
+                    {value == 0 ? "Not Started" :
+                        value == 1 ? "Work in progress" :
+                            value == 9 ? "Completed" : value || '-'}
+                </b>
+            </div>),
+        },
+        {
+            id: " Remarks",
+            Header: () => <div style={{ textAlign: "left" }}> Remarks</div>,
 
             Footer: "",
-            accessor: (originalRow, index) => originalRow?.itemId,
+            accessor: (originalRow, index) => originalRow?.remarks,
             Cell: ({ cell: { value } }) => (
                 <div style={{
-                    textAlign: "center"
+                    textAlign: "left"
 
                 }}>
-                    {value}</div>
+                    {value || '-'}</div>
             ),
         },
 
@@ -303,7 +313,13 @@ function ItemTenMstServiceScreen() {
 
 
 
+    const getDistNameById = (id) => {
+        return itemTenDistrictData?.filter(x => x?.distId == id)[0]?.distName || "-"
+    }
 
+    const getItemNameById = (id) => {
+        return tenItemTypes?.filter(x => x?.itemId == id)[0]?.itemName || '-'
+    }
 
 
     const onAddClick = (originalRow) => {
@@ -332,7 +348,7 @@ function ItemTenMstServiceScreen() {
                 statusRemarks: "",
                 status: "",
                 discussionsOngoing: "",
-                committed: "",
+                committedRemarks: "",
             }
         );
         setshowModal(true);
@@ -362,7 +378,7 @@ function ItemTenMstServiceScreen() {
             status: originalRow?.status || "",
             remarks: originalRow?.remarks || "",
             discussionsOngoing: originalRow?.discussionsOngoing || "",
-            committed: originalRow?.committed || "",
+            committedRemarks: originalRow?.committedRemarks || "",
             isEdit: true,
         })
 
@@ -415,9 +431,12 @@ function ItemTenMstServiceScreen() {
 
     useEffect(() => {
         // getNineProjectTypes()
-        getItemTenTotalData(0)
         getTenItemTypes()
+        getItemTenTotalData(0)
+
         getItemNameBySchemeName(10)
+        getItemTenDistrictData()
+        
 
 
 
@@ -792,7 +811,7 @@ function ItemTenMstServiceScreen() {
                                                             {touched.employment && errors.employment && <small className="text-danger form-text">{errors.employment}</small>}
                                                         </Col>
                                                         <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                                    <label><b> Status Remarks {remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.statusRemarks)} :</b><span className="text-danger">*</span></label>
+                                                    <label> Status Remarks {remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.statusRemarks)} :<span className="text-danger">*</span></label>
                                                     <Field as="textarea" name="statusRemarks" value={values?.statusRemarks} className="form-control" maxLength={MORE_DETAILS_OF_WORK_LENGTH} />
                                                     {touched.statusRemarks && errors.statusRemarks && <small className="text-danger form-text">{errors.statusRemarks}</small>}
                                                 </Col>
@@ -863,8 +882,10 @@ function ItemTenMstServiceScreen() {
                                                                 className="form-control"
                                                                 // maxLength={10}
                                                                 onChange={(e) => {
-                                                                    handleChange(e);
-                                                                }}
+                                                                    if (isValidRate4Decimals(e.target.value)) {
+                                                                      handleChange(e);
+                                                                  }
+                                                                  }}
                                                             />
                                                             {touched.investmentInCr && errors.investmentInCr && (
                                                                 <small className="text-danger form-text">
@@ -934,29 +955,29 @@ function ItemTenMstServiceScreen() {
                                                             )}
                                                         </Col>
                                                         <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
-                                                            <label class="fw-bold" htmlFor="committed">
+                                                            <label class="fw-bold" htmlFor="committedRemarks">
                                                                 Committed:<span className="text-danger">*</span>
                                                             </label>
                                                             <Field
                                                                 type="text"
-                                                                name="committed"
-                                                                value={values?.committed}
+                                                                name="committedRemarks"
+                                                                value={values?.committedRemarks}
                                                                 className="form-control"
                                                                 // maxLength={10}
                                                                 onChange={(e) => {
                                                                     handleChange(e);
                                                                 }}
                                                             />
-                                                            {touched.committed && errors.committed && (
+                                                            {touched.committedRemarks && errors.committedRemarks && (
                                                                 <small className="text-danger form-text">
-                                                                    {errors.committed}
+                                                                    {errors.committedRemarks}
                                                                 </small>
                                                             )}
                                                         </Col>
                                                     </>
                                                 }
                                                 <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                                    <label><b>Remarks {remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.remarks)} :</b><span className="text-danger">*</span></label>
+                                                    <label>Remarks {remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.remarks)} :<span className="text-danger">*</span></label>
                                                     <Field as="textarea" name="remarks" value={values?.remarks} className="form-control" maxLength={MORE_DETAILS_OF_WORK_LENGTH} />
                                                     {touched.remarks && errors.remarks && <small className="text-danger form-text">{errors.remarks}</small>}
                                                 </Col>

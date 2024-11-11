@@ -334,6 +334,15 @@ export function isValidRate(value) {
     }
 
 }
+export function isValidRate4Decimals(value) {
+    if (value !== '') {
+        var pattern = /^[0-9]+(?:\.)?(\d{1,4})?$/
+        return pattern.test(value)
+    } else {
+        return true;
+    }
+
+}
 export const validatedChallan = (obj) => {
     return masterService.validateChallan(obj)
 }
