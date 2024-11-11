@@ -6,7 +6,7 @@ import { MdClose } from 'react-icons/md'
 import * as Yup from 'yup'
 import FormHeader from '../../Components/Header/FormHeader'
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip'
-import { dateFormatStringWithoutTimeStamp, EDIT_ICON, isValidNumberWithZero, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions'
+import { dateFormatStringWithoutTimeStamp, EDIT_ICON, isValidNumberWithZero, isValidRate4Decimals, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions'
 import masterService from '../CommonServices/masterService'
 import REGTable from '../Tables/RegularTable'
 
@@ -17,9 +17,14 @@ function ItemTenMstServiceScreen() {
     const [filteredData, setFilteredData] = useState([]);
     const [dept, setDept] = useState(0);
     const [tenItemTypes, setTenItemTypes] = useState([]);
+    const [itemTenSize, setItemTenSize] = useState([]);
+    const [itemTenDistrictData, setItemTenDistrictData] = useState([]);
+    const [itemTenCategory, setItemTenCategory] = useState([]);
     // const [nineProjectTypes, setNineProjectTypes] = useState([]);
     const [itemTenTotalData, setItemTenTotalData] = useState([]);
     const [hiddenColumns, setHiddenColumns] = useState([])
+    const [itemIdData, setItemIdData] = useState('0');
+    const [title, setTitle] = useState("Review of all investments in the state and employment generation");
 
     const deptCode = localStorage.getItem("deptCode")
 
@@ -28,36 +33,33 @@ function ItemTenMstServiceScreen() {
         csTxnId: "",
         isEdit: false,
         itemId: "",
-        projectTypeId: "",
         subItemId: "",
+        companyUnitName: "",
         subItemIdAdd: "",
-        deptId: "",
-        projectName: "",
-        pppType: "",
-        projectLocation: "",
         sector: "",
-        implementingAgency: "",
-        projectCostInCrs: "",
-        completionDate: "",
-        agreementSigning: "",
-        projectCompletionPercent: "",
-        scheduledCompletionDate: "",
-        targetBiddingCompletionDate: "",
-        proposedProjectTimeline: "",
+        investmentType: "",
+        lineOfActivity: "",
+        districtCode: "",
+        investmentInCr: "",
+        sourceOfLead: "",
+        pointOfContact: "",
+        employment: "",
+        projectSize: "",
+        category: "",
+        statusRemarks: "",
         status: "",
+        discussionsOngoing: "",
+        committedRemarks: "",
     });
 
 
 
 
-    // const getProjectTypeIdName = (projectTypeId) => {
-    //     return nineProjectTypes?.filter(x => x?.projectTypeId == projectTypeId)[0]?.projectTypeName || 0
-
-    // }
+  
     const [updateHistoryData, setUpdateHistoryData] = useState([]);
     const [modalHeading, setModalHeading] = useState('');
     const getUpdatedHistoryDetails = (csTxnId, heading) => {
-        masterService.getUpdatedHistoryDetails(csTxnId, 1).then(res => {
+        masterService.getUpdatedHistoryDetails(csTxnId, 10).then(res => {
             setUpdateHistoryData(res?.data)
             setModalHeading(heading)
         })
@@ -65,7 +67,7 @@ function ItemTenMstServiceScreen() {
     const columns = React.useMemo(
         () => [
             {
-                id: "S.No",
+                id: "S.No ",
                 Header: () => <div style={
                     { textAlign: "center" }}>S.No</div>,
 
@@ -78,180 +80,63 @@ function ItemTenMstServiceScreen() {
             },
 
             {
-                id: "ItemId",
-                Header: () => <div style={{ textAlign: "center" }}>Item Name</div>,
+                id: "Investor / Company Name",
+                Header: () => <div style={{ textAlign: "left" }}>Investor / Company Name</div>,
 
                 Footer: "",
-                accessor: (originalRow, index) => originalRow?.itemId,
+                accessor: (originalRow, index) => originalRow?.companyUnitName,
                 Cell: ({ cell: { value } }) => (
                     <div style={{
-                        textAlign: "center"
+                        textAlign: "left"
 
                     }}>
-                        {value}</div>
+                        {value || '-'}</div>
+                ),
+            },
+      
+            {
+                id: "Investment Type",
+                Header: () => <div style={{ textAlign: "left" }}>Investment Type</div>,
+
+                Footer: "",
+                accessor: (originalRow, index) => originalRow?.investmentType,
+                Cell: ({ cell: { value } }) => (
+                    <div style={{
+                        textAlign: "left"
+
+                    }}>
+                        {value ||'-'}</div>
+                ),
+            },
+            {
+                id: "Line Of Activity",
+                Header: () => <div style={{ textAlign: "left" }}>Line Of Activity</div>,
+
+                Footer: "",
+                accessor: (originalRow, index) => originalRow?.lineOfActivity,
+                Cell: ({ cell: { value } }) => (
+                    <div style={{
+                        textAlign: "left"
+
+                    }}>
+                        {value ||'-'}</div>
                 ),
             },
             // {
-            //     id: "Project Type",
-            //     Header: () => <div style={{ textAlign: "center" }}>Project Type</div>,
+            //     id: "District",
+            //     Header: () => <div style={{ textAlign: "left" }}>District</div>,
 
             //     Footer: "",
-            //     accessor: (originalRow, index) => originalRow?.projectTypeId,
+            //     accessor: (originalRow, index) => originalRow?.districtCode,
             //     Cell: ({ cell: { value } }) => (
             //         <div style={{
-            //             textAlign: "center"
+            //             textAlign: "left"
 
             //         }}>
-            //             {getProjectTypeIdName(value)}</div>
+            //             {getDistNameById(value)}</div>
             //     ),
             // },
-            {
-                Header: 'Department',
-                accessor: 'deptId',
-                Cell: ({ cell: { value } }) => (< div
-                    className="">
-                    <b>
-                        {departments?.filter(x => x.deptId == value)[0]?.descriptionLong ||
-                            "-"}
-                    </b>
-                </div>),
-                width: '50px',
-            },
-
-            // {
-            //     id: "Project Name",
-            //     Header: () => <div style={
-            //         { textAlign: "center" }}>Project Name</div>,
-            //     Footer: "",
-            //     accessor: (originalRow, index) => originalRow?.projectName,
-            //     Cell: ({ cell: { value } }) => (
-            //         <div style={{ textAlign: "left" }}>
-            //             {value || '-'}</div>
-            //     ),
-            // },
-
-            // {
-            //     id: "PPP Type",
-            //     Header: () => <div style={
-            //         { textAlign: "center" }}>PPP Type</div>,
-            //     Footer: "",
-            //     accessor: (originalRow, index) => originalRow?.pppType,
-            //     Cell: ({ cell: { value } }) => (
-            //         <div style={{ textAlign: "left" }}>
-            //             {value || '-'}</div>
-            //     ),
-            // },
-            // {
-            //     id: "Project Location",
-            //     Header: () => <div style={
-            //         { textAlign: "center" }}>Project Location</div>,
-            //     Footer: "",
-            //     accessor: (originalRow, index) => originalRow?.projectLocation,
-            //     Cell: ({ cell: { value } }) => (
-            //         <div style={{ textAlign: "left" }}>
-            //             {value || '-'}</div>
-            //     ),
-            // },
-            // {
-            //     id: "Sector",
-            //     Header: () => <div style={
-            //         { textAlign: "center" }}>Sector</div>,
-            //     Footer: "",
-            //     accessor: (originalRow, index) => originalRow?.sector,
-            //     Cell: ({ cell: { value } }) => (
-            //         <div style={{ textAlign: "left" }}>
-            //             {value || '-'}</div>
-            //     ),
-            // },
-            // {
-            //     id: "Implementing Agency",
-            //     Header: () => <div style={
-            //         { textAlign: "center" }}>Implementing Agency</div>,
-            //     Footer: "",
-            //     accessor: (originalRow, index) => originalRow?.implementingAgency,
-            //     Cell: ({ cell: { value } }) => (
-            //         <div style={{ textAlign: "left" }}>
-            //             {value || '-'}</div>
-            //     ),
-            // },
-            // {
-            //     id: "Project Cost (In Crs.)",
-            //     Header: () => <div style={
-            //         { textAlign: "center" }}>Project Cost (In Crs.)</div>,
-            //     Footer: "",
-            //     accessor: (originalRow, index) => originalRow?.projectCostInCrs,
-            //     Cell: ({ cell: { value } }) => (
-            //         <div style={{ textAlign: "left" }}>
-            //             {value || '-'}</div>
-            //     ),
-            // },
-            // {
-            //     id: "Completion Date",
-            //     Header: () => <div style={
-            //         { textAlign: "center" }}>Completion Date</div>,
-            //     Footer: "",
-            //     accessor: (originalRow, index) => originalRow?.completionDate,
-            //     Cell: ({ cell: { value } }) => (
-            //         <div style={{ textAlign: "left" }}>
-            //             {value || '-'}</div>
-            //     ),
-            // },
-            // {
-            //     id: "Agreement Signing",
-            //     Header: () => <div style={
-            //         { textAlign: "center" }}>Agreement Signing</div>,
-            //     Footer: "",
-            //     accessor: (originalRow, index) => originalRow?.agreementSigning,
-            //     Cell: ({ cell: { value } }) => (
-            //         <div style={{ textAlign: "left" }}>
-            //             {value || '-'}</div>
-            //     ),
-            // },
-            // {
-            //     id: "Project Completion (%)",
-            //     Header: () => <div style={
-            //         { textAlign: "center" }}>Project Completion (%)</div>,
-            //     Footer: "",
-            //     accessor: (originalRow, index) => originalRow?.projectCompletionPercent,
-            //     Cell: ({ cell: { value } }) => (
-            //         <div style={{ textAlign: "left" }}>
-            //             {value || '-'}</div>
-            //     ),
-            // },
-            // {
-            //     id: "Scheduled Completion Date",
-            //     Header: () => <div style={
-            //         { textAlign: "center" }}>Scheduled Completion Date</div>,
-            //     Footer: "",
-            //     accessor: (originalRow, index) => originalRow?.scheduledCompletionDate,
-            //     Cell: ({ cell: { value } }) => (
-            //         <div style={{ textAlign: "left" }}>
-            //             {value || '-'}</div>
-            //     ),
-            // },
-            // {
-            //     id: "Targetted Bidding Completion Date",
-            //     Header: () => <div style={
-            //         { textAlign: "center" }}>Targetted Bidding Completion Date</div>,
-            //     Footer: "",
-            //     accessor: (originalRow, index) => originalRow?.targetBiddingCompletionDate,
-            //     Cell: ({ cell: { value } }) => (
-            //         <div style={{ textAlign: "left" }}>
-            //             {value || '-'}</div>
-            //     ),
-            // },
-            // {
-            //     id: "Proposed Project Timeline",
-            //     Header: () => <div style={
-            //         { textAlign: "center" }}>Proposed Project Timeline</div>,
-            //     Footer: "",
-            //     accessor: (originalRow, index) => originalRow?.proposedProjectTimeline,
-            //     Cell: ({ cell: { value } }) => (
-            //         <div style={{ textAlign: "left" }}>
-            //             {value || '-'}</div>
-            //     ),
-            // },
-
+      
             {
                 Header: 'Whether Action is Completed',
                 accessor: 'status',
@@ -263,6 +148,23 @@ function ItemTenMstServiceScreen() {
                     </b>
                 </div>),
             },
+            {
+                id: "Status Remarks",
+                Header: () => <div style={{ textAlign: "left" }}>Status Remarks</div>,
+
+                Footer: "",
+                accessor: (originalRow, index) => originalRow?.statusRemarks,
+                Cell: ({ cell: { value } }) => (
+                    <div style={{
+                        textAlign: "left"
+
+                    }}>
+                        {value || '-'}</div>
+                ),
+            },
+
+
+
 
             {
                 id: "Action",
@@ -278,12 +180,28 @@ function ItemTenMstServiceScreen() {
                             className="text-primary"
                             onClick={() => {
                                 onClickEditData(originalRow);
+                                setItemIdData(originalRow?.itemId)
                             }}
                         />
                     </div>
                 ), button: true,
 
             },
+               // {
+            //     id: "ItemId",
+            //     Header: () => <div style={{ textAlign: "left" }}>Item Name</div>,
+
+            //     Footer: "",
+            //     accessor: (originalRow, index) => originalRow?.itemId,
+            //     Cell: ({ cell: { value } }) => (
+            //         <div style={{
+            //             textAlign: "left"
+
+            //         }}>
+            //             {getItemNameById(value)}</div>
+            //     ),
+            // },
+
             {
                 id: "View",
                 Header: () => <div style={{ textAlign: "center" }
@@ -306,7 +224,8 @@ function ItemTenMstServiceScreen() {
                 ),
                 button: true,
             }
-
+            
+         
         ],
         [hiddenColumns]
     )
@@ -323,24 +242,41 @@ function ItemTenMstServiceScreen() {
                     {value}</div>
             ),
         },
+
+
         {
             Header: 'Updated On',
             accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) || "-",
             Cell: ({ cell: { value } }) => (< div
                 className="text-center">{value}</div>),
         },
+     
+
         {
-            id: "ItemId",
-            Header: () => <div style={{ textAlign: "center" }}>Item </div>,
+            Header: 'Whether Action is Completed',
+            accessor: 'status',
+            Cell: ({ cell: { value } }) => (< div className="">
+                <b>
+                    {value == 0 ? "Not Started" :
+                        value == 1 ? "Work in progress" :
+                            value == 9 ? "Completed" : value || '-'}
+                </b>
+            </div>),
+        },
+
+        
+        {
+            id: " Remarks",
+            Header: () => <div style={{ textAlign: "left" }}> Remarks</div>,
 
             Footer: "",
-            accessor: (originalRow, index) => originalRow?.itemId,
+            accessor: (originalRow, index) => originalRow?.remarks,
             Cell: ({ cell: { value } }) => (
                 <div style={{
-                    textAlign: "center"
+                    textAlign: "left"
 
                 }}>
-                    {value}</div>
+                    {value || '-'}</div>
             ),
         },
 
@@ -357,15 +293,25 @@ function ItemTenMstServiceScreen() {
             setTenItemTypes(res?.data);
         });
     };
+    const getItemTenSize = () => {
+        masterService.getItemTenSize().then((res) => {
+            setItemTenSize(res?.data);
+        });
+    };
+    const getItemTenDistrictData = () => {
+        masterService.getItemTenDistrictData().then((res) => {
+            setItemTenDistrictData(res?.data);
+        });
+    };
 
-    // const getNineProjectTypes = () => {
-    //     masterService.getNineProjectTypes().then((res) => {
-    //         setNineProjectTypes(res?.data);
-    //     });
-    // };
+    const getItemTenCategory = (itemId) => {
+        masterService.getItemTenCategory(itemId).then((res) => {
+            setItemTenCategory(res?.data);
+        });
+    };
 
-    const getItemTenTotalData = (deptId) => {
-        masterService.getItemTenTotalData(deptId).then((res) => {
+    const getItemTenTotalData = () => {
+        masterService.getItemTenTotalData(itemIdData).then((res) => {
             setItemTenTotalData(res?.data);
             // setHiddenColumns(['Category'])
             setFilteredData(res?.data)
@@ -374,81 +320,72 @@ function ItemTenMstServiceScreen() {
 
 
 
-    const getDeptListMaster = () => {
-        if (deptCode == 0) {
-            masterService.getDeptListMaster().then(res => {
-                setDepartments(res.data)
-            })
-        } else {
-            masterService.getDeptListMasterByCode(deptCode).then(res => {
-                setDepartments(res.data)
-            }
-            )
-
-        }
+    const getDistNameById = (id) => {
+        return itemTenDistrictData?.filter(x => x?.distId == id)[0]?.distName || "-"
     }
 
-    const sortData = (dept) => {
-        if (dept == 'all') {
-            setFilteredData(itemTenTotalData)
-        }
-        else {
-            setFilteredData(itemTenTotalData?.filter(x => x.deptId == dept))
-        }
+    const getItemNameById = (id) => {
+        return tenItemTypes?.filter(x => x?.itemId == id)[0]?.itemName || '-'
     }
 
 
     const onAddClick = (originalRow) => {
+        getItemTenCategory(itemIdData)
+        getItemTenDistrictData()
+        getItemTenSize()
 
         setInitialValues(
             {
                 ...initialValues,
-                deptId: dept,
                 isEdit: false,
-                itemId: "",
-                projectTypeId: "",
+                itemId: itemIdData,
                 subItemId: "",
+                companyUnitName: "",
                 subItemIdAdd: "",
-                projectName: "",
-                pppType: "",
-                projectLocation: "",
                 sector: "",
-                implementingAgency: "",
-                projectCostInCrs: "",
-                completionDate: "",
-                agreementSigning: "",
-                projectCompletionPercent: "",
-                scheduledCompletionDate: "",
-                targetBiddingCompletionDate: "",
-                proposedProjectTimeline: "",
-                status: '',
+                investmentType: "",
+                lineOfActivity: "",
+                districtCode: "",
+                investmentInCr: "",
+                sourceOfLead: "",
+                pointOfContact: "",
+                employment: "",
+                projectSize: "",
+                category: "",
+                statusRemarks: "",
+                status: "",
+                discussionsOngoing: "",
+                committedRemarks: "",
             }
         );
         setshowModal(true);
     };
     const onClickEditData = (originalRow) => {
-        // getNineProjectTypes(originalRow?.itemId)
+        getItemTenCategory(itemIdData)
+        getItemTenDistrictData()
+        getItemTenSize()
         setInitialValues({
             ...initialValues,
             csTxnId: originalRow?.csTxnId,
-            itemId: originalRow?.itemId,
-            subItemId: originalRow?.subItemId,
-            subItemIdAdd: originalRow?.subItemIdAdd,
-            projectTypeId: originalRow?.projectTypeId,
-            deptId: originalRow?.deptId,
-            projectName: originalRow?.projectName,
-            pppType: originalRow?.pppType,
-            projectLocation: originalRow?.projectLocation,
-            sector: originalRow?.sector,
-            implementingAgency: originalRow?.implementingAgency,
-            projectCostInCrs: originalRow?.projectCostInCrs,
-            completionDate: originalRow?.completionDate,
-            agreementSigning: originalRow?.agreementSigning,
-            projectCompletionPercent: originalRow?.projectCompletionPercent,
-            scheduledCompletionDate: originalRow?.scheduledCompletionDate,
-            targetBiddingCompletionDate: originalRow?.targetBiddingCompletionDate,
-            proposedProjectTimeline: originalRow?.proposedProjectTimeline,
-            status: originalRow?.status,
+            itemId: originalRow?.itemId || "",
+            subItemId: originalRow?.subItemId || "",
+            companyUnitName: originalRow?.companyUnitName || "",
+            subItemIdAdd: originalRow?.subItemIdAdd || "",
+            sector: originalRow?.sector || "",
+            investmentType: originalRow?.investmentType || "",
+            lineOfActivity: originalRow?.lineOfActivity || "",
+            districtCode: originalRow?.districtCode || "",
+            investmentInCr: originalRow?.investmentInCr || "",
+            sourceOfLead: originalRow?.sourceOfLead || "",
+            pointOfContact: originalRow?.pointOfContact || "",
+            employment: originalRow?.employment || "",
+            projectSize: originalRow?.projectSize || "",
+            category: originalRow?.category || "",
+            statusRemarks: originalRow?.statusRemarks || "",
+            status: originalRow?.status || "",
+            remarks: originalRow?.remarks || "",
+            discussionsOngoing: originalRow?.discussionsOngoing || "",
+            committedRemarks: originalRow?.committedRemarks || "",
             isEdit: true,
         })
 
@@ -459,6 +396,7 @@ function ItemTenMstServiceScreen() {
     const onClickSaveData = (values) => {
         let formData = { ...values };
         values["deptId"] = dept;
+        values["itemId"] = itemIdData;
 
         formData = Object.fromEntries(
             Object.entries(formData).filter(([key, value]) => value !== "" && value !== null && value !== undefined)
@@ -469,7 +407,7 @@ function ItemTenMstServiceScreen() {
             masterService.updateTenItemService(values?.csTxnId, formData).then((res) => {
                 if (res?.data?.status === "success") {
                     showNotification("success", res?.data?.message);
-                    getItemTenTotalData(dept)
+                    getItemTenTotalData()
                     setshowModal(false);
                 } else {
                     showNotification("warning", res?.data?.message);
@@ -481,7 +419,7 @@ function ItemTenMstServiceScreen() {
             masterService.saveTenItemService(formData).then((res) => {
                 if (res?.data?.status === "success") {
                     showNotification("success", res?.data?.message);
-                    getItemTenTotalData(dept)
+                    getItemTenTotalData()
                     setshowModal(false);
                 } else {
                     showNotification("warning", res?.data?.message);
@@ -491,13 +429,24 @@ function ItemTenMstServiceScreen() {
 
     };
 
-
+    const getItemNameBySchemeName = (code) => {
+        masterService.getItemNameBySchemeName(code).then(res => {
+            setTitle(res.data)
+        })
+    }
+ 
 
     useEffect(() => {
         // getNineProjectTypes()
-        getItemTenTotalData(deptCode)
         getTenItemTypes()
-        getDeptListMaster();
+        getItemTenTotalData()
+
+        getItemNameBySchemeName(10)
+        getItemTenDistrictData()
+        
+
+
+
     }, []);
 
 
@@ -508,7 +457,7 @@ function ItemTenMstServiceScreen() {
                 <Row className='mb-4'>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
                         <div className="inner-herbpage-service-title-menu m-0">
-                            <h1>Item Nine Master</h1>
+                            <h1>{title}</h1>
                         </div>
                     </Col>
                 </Row>
@@ -519,52 +468,56 @@ function ItemTenMstServiceScreen() {
                     <Row className="m-2 mb-2">
 
 
-                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                            <label class="fw-bold" htmlFor="filter2"> Department: </label>
-                            <select
-                                className="form-control"
-                                name='filter2'
-                                onChange={e => {
-                                    sortData(e.target.value)
-                                    setDept(e.target.value);
-                                    getItemTenTotalData(e.target.value)
+                        <Row className="m-2 mb-2">
 
-                                }}
-                                disabled={departments.length == 1}
-                            >
-                                {departments.length == 1 ?
-                                    <><option value='0'>{departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option></>
-                                    : <><option value='0'>ALL</option></>
-                                }
+                            <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
+                                <label class="fw-bold" htmlFor="filter"> Item: </label>
+                                <select
+                                    className="form-control"
+                                    name='filter'
+                                    onChange={e => {
 
-                                {
-                                    departments.map(x => <>
-                                        <option value={x?.deptId}>{x?.descriptionLong}</option>
-                                    </>)
-                                }
-                            </select>
-                        </Col>
-                        {
-                            <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} className='d-flex justify-content-end'>
-                                <button
-                                    disabled={dept == 'all' || dept == 0}
-                                    onClick={() => {
-                                        // if (validationCheckDeptIdItemIds == true) {
-                                        //     showNotification("error", "Data Already Existed")
-                                        // }
-                                        // else {
-                                        onAddClick()
-                                        // }
+                                        setItemIdData(e.target.value);
 
-                                    }} className='btn btn-warning'>
-                                    <BsFillPlusCircleFill className='me-2 fs-6' />Add
-                                </button>
+                                    }}
+                                >
+                                    <option value='0'>ALL</option>
+                                    {tenItemTypes?.map((option, i) => (
+                                        <option key={i} value={option?.itemId}> {option?.itemName}</option>
+                                    ))}
+                                </select>
                             </Col>
 
-                        }
-                    </Row>
 
+                            <Col xs={12} sm={12} md={4} lg={3} xl={3} xxl={3} style={{ textAlign: 'left', marginTop: '1.5em' }} >
+                                <Button variant="success" onClick={() => { getItemTenTotalData() }}>Get</Button>
+                            </Col>
+
+
+
+                        </Row>
+
+                    </Row>
+                    {
+                        <Col xs={12} sm={12} md={4} lg={12} xl={12} xxl={12} className='d-flex justify-content-end'>
+                            <button
+                                disabled={itemIdData == 0}
+                                onClick={() => {
+                                    // if (validationCheckDeptIdItemIds == true) {
+                                    //     showNotification("error", "Data Already Existed")
+                                    // }
+                                    // else {
+                                    onAddClick()
+                                    // }
+
+                                }} className='btn btn-warning'>
+                                <BsFillPlusCircleFill className='me-2 fs-6' />Add
+                            </button>
+                        </Col>
+
+                    }
                 </Row>
+
                 {filteredData?.length > 0 ?
 
                     <Row className="mt-2">
@@ -601,40 +554,33 @@ function ItemTenMstServiceScreen() {
                                 enableReinitialize={true}
                                 validationSchema={Yup.object().shape({
 
-                                    itemId: Yup.string().nullable().required("Required"),
-                                    projectTypeId: Yup.string().nullable().required("Required"),
-                                    deptId: Yup.string().nullable().required("Required"),
-                                    projectName: Yup.string().nullable().required("Required"),
-                                    pppType: Yup.string().nullable().required("Required"),
-                                    projectLocation: Yup.string().nullable().required("Required"),
-                                    sector: Yup.string().nullable().required("Required"),
-                                    implementingAgency: Yup.string().nullable().required("Required"),
-                                    projectCostInCrs: Yup.string().nullable().required("Required"),
-                                    completionDate: Yup.string().when("itemId", {
-                                        is: (val) => val === "9A",
-                                        then: Yup.string().required("Required")
-                                    }),
-                                    agreementSigning: Yup.string().when("itemId", {
-                                        is: (val) => val === "9B",
-                                        then: Yup.string().required("Required")
-                                    }),
-                                    projectCompletionPercent: Yup.string().when("itemId", {
-                                        is: (val) => val === "9B",
-                                        then: Yup.string().required("Required")
-                                    }),
-                                    scheduledCompletionDate: Yup.string().when("itemId", {
-                                        is: (val) => val === "9B",
-                                        then: Yup.string().required("Required")
-                                    }),
-                                    targetBiddingCompletionDate: Yup.string().when("itemId", {
-                                        is: (val) => val === "9C",
-                                        then: Yup.string().required("Required")
-                                    }),
-                                    proposedProjectTimeline: Yup.string().when("itemId", {
-                                        is: (val) => val === "9C",
-                                        then: Yup.string().required("Required")
-                                    }),
-                                    status: Yup.string().nullable().required("Required"),
+                                    // itemId: Yup.string().nullable().required("Required"),
+
+                                    // completionDate: Yup.string().when("itemId", {
+                                    //     is: (val) => val === "9A",
+                                    //     then: Yup.string().required("Required")
+                                    // }),
+                                    // agreementSigning: Yup.string().when("itemId", {
+                                    //     is: (val) => val === "9B",
+                                    //     then: Yup.string().required("Required")
+                                    // }),
+                                    // projectCompletionPercent: Yup.string().when("itemId", {
+                                    //     is: (val) => val === "9B",
+                                    //     then: Yup.string().required("Required")
+                                    // }),
+                                    // scheduledCompletionDate: Yup.string().when("itemId", {
+                                    //     is: (val) => val === "9B",
+                                    //     then: Yup.string().required("Required")
+                                    // }),
+                                    // targetBiddingCompletionDate: Yup.string().when("itemId", {
+                                    //     is: (val) => val === "9C",
+                                    //     then: Yup.string().required("Required")
+                                    // }),
+                                    // proposedProjectTimeline: Yup.string().when("itemId", {
+                                    //     is: (val) => val === "9C",
+                                    //     then: Yup.string().required("Required")
+                                    // }),
+                                    // status: Yup.string().nullable().required("Required"),
 
                                 })}
                                 onSubmit={(values, { resetForm }) => {
@@ -653,6 +599,7 @@ function ItemTenMstServiceScreen() {
                                     <form noValidate onSubmit={handleSubmit}>
                                         <div>
                                             <Row className="m-3">
+
                                                 <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                     <label htmlFor="itemId">Item: <span className="text-danger">*</span></label>
                                                     <Field name="itemId">
@@ -661,15 +608,10 @@ function ItemTenMstServiceScreen() {
                                                                 {...field}
                                                                 onChange={(e) => {
                                                                     setFieldValue("itemId", e.target.value)
-                                                                    console.log("itemId-----------------", e.target.value)
-                                                                    if (values?.isEdit === false) {
-                                                                        masterService.getMaxNoOfSubItemIdForTen(dept, e.target.value).then((res) => {
-                                                                            const newSubItemId = (res?.data || 0);
-                                                                            setFieldValue("subItemId", newSubItemId);
-                                                                        });
-                                                                    }
+
                                                                 }}
-                                                                value={values.itemId}
+                                                                value={values?.isEdit ? values.itemId : itemIdData}
+                                                                disabled
                                                             >
                                                                 <option value="">--Select--</option>
                                                                 {tenItemTypes?.map((option, i) => (
@@ -679,34 +621,10 @@ function ItemTenMstServiceScreen() {
                                                         )}
 
                                                     </Field>
+
                                                     {touched.itemId && errors.itemId && <small className="text-danger form-text">{errors.itemId}</small>}
 
                                                 </Col>
-
-
-                                                {/* <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                    <label htmlFor="projectTypeId">Project Type: <span className="text-danger">*</span></label>
-                                                    <Field name="projectTypeId">
-                                                        {({ field, form }) => (
-                                                            <Form.Select
-                                                                {...field}
-                                                                onChange={(e) => {
-                                                                    setFieldValue("projectTypeId", e.target.value)
-                                                                    console.log("projectTypeId-----------------", e.target.value)
-                                                                }}
-                                                                value={values.projectTypeId}
-                                                            >
-                                                                <option value="">--Select--</option>
-                                                                {nineProjectTypes?.map((option, i) => (
-                                                                    <option key={i} value={option?.projectTypeId}> {option?.projectTypeName}</option>
-                                                                ))}
-                                                            </Form.Select>
-                                                        )}
-
-                                                    </Field>
-                                                    {touched.projectTypeId && errors.projectTypeId && <small className="text-danger form-text">{errors.projectTypeId}</small>}
-
-                                                </Col> */}
 
                                                 <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                     <label htmlFor="subItemId">Sub Item Id:<span className="text-danger">*</span></label>
@@ -723,8 +641,6 @@ function ItemTenMstServiceScreen() {
                                                     />
                                                     {touched.subItemId && errors.subItemId && <small className="text-danger form-text">{errors.subItemId}</small>}
                                                 </Col>
-                                            </Row>
-                                            <Row className='m-3'>
                                                 <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                     <label htmlFor="subItemIdAdd">Sub Item Id Add:</label>
                                                     <Field
@@ -737,318 +653,363 @@ function ItemTenMstServiceScreen() {
                                                     />
                                                     {touched.subItemIdAdd && errors.subItemIdAdd && <small className="text-danger form-text">{errors.subItemIdAdd}</small>}
                                                 </Col>
+
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                    <label htmlFor="companyUnitName">{itemIdData == "10D" ? "Investor/Company Name" : "Unit Name"}:<span className="text-danger">*</span></label>
+                                                    <Field
+                                                        type="text"
+                                                        name="companyUnitName"
+                                                        value={values?.companyUnitName}
+                                                        className="form-control"
+                                                        onChange={(e) => {
+
+                                                            handleChange(e);
+
+                                                        }}
+                                                    />
+                                                    {touched.companyUnitName && errors.companyUnitName && <small className="text-danger form-text">{errors.companyUnitName}</small>}
+                                                </Col>
+
+                                                {itemIdData == "10A" &&
+                                                    <>
+                                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                            <label htmlFor="investmentType">Investment Type:<span className="text-danger">*</span></label>
+                                                            <Field
+                                                                type="text"
+                                                                name="investmentType"
+                                                                value={values?.investmentType}
+                                                                className="form-control"
+                                                                onChange={(e) => {
+
+                                                                    handleChange(e);
+
+                                                                }}
+                                                            />
+                                                            {touched.investmentType && errors.investmentType && <small className="text-danger form-text">{errors.investmentType}</small>}
+                                                        </Col>
+                                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                            <label htmlFor="projectSize">Size: <span className="text-danger">*</span></label>
+                                                            <Field name="projectSize">
+                                                                {({ field, form }) => (
+                                                                    <Form.Select
+                                                                        {...field}
+                                                                        onChange={(e) => {
+                                                                            setFieldValue("projectSize", e.target.value)
+                                                                            console.log("projectSize-----------------", e.target.value)
+                                                                        }}
+                                                                        value={values.projectSize}
+                                                                    >
+                                                                        <option value="">--Select--</option>
+                                                                        {itemTenSize?.map((option, i) => (
+                                                                            <option key={i} value={option?.projectSizeId}> {option?.projectSizeName}</option>
+                                                                        ))}
+                                                                    </Form.Select>
+                                                                )}
+
+                                                            </Field>
+                                                            {touched.projectSize && errors.projectSize && <small className="text-danger form-text">{errors.projectSize}</small>}
+
+                                                        </Col>
+
+                                                    </>
+                                                }
+
+
+
+                                                {(itemIdData == "10A" || itemIdData == "10B") &&
+                                                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                        <label htmlFor="lineOfActivity">Line Of Activity:<span className="text-danger">*</span></label>
+                                                        <Field
+                                                            type="text"
+                                                            name="lineOfActivity"
+                                                            value={values?.lineOfActivity}
+                                                            className="form-control"
+                                                            onChange={(e) => {
+                                                              
+                                                                    handleChange(e);
+                                                                
+                                                            }}
+                                                        />
+                                                        {touched.lineOfActivity && errors.lineOfActivity && <small className="text-danger form-text">{errors.lineOfActivity}</small>}
+                                                    </Col>
+                                                }
+                                                {(itemIdData == "10B" || itemIdData == "10C") &&
+                                                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                        <label htmlFor="category">Category: <span className="text-danger">*</span></label>
+                                                        <Field name="category">
+                                                            {({ field, form }) => (
+                                                                <Form.Select
+                                                                    {...field}
+                                                                    onChange={(e) => {
+                                                                        setFieldValue("category", e.target.value)
+                                                                        console.log("category-----------------", e.target.value)
+                                                                    }}
+                                                                    value={values.category}
+                                                                >
+                                                                    <option value="">--Select--</option>
+                                                                    {itemTenCategory?.map((option, i) => (
+                                                                        <option key={i} value={option?.projectCategoryId}> {option?.projectCategoryName}</option>
+                                                                    ))}
+                                                                </Form.Select>
+                                                            )}
+
+                                                        </Field>
+                                                        {touched.category && errors.category && <small className="text-danger form-text">{errors.category}</small>}
+
+                                                    </Col>
+                                                }
+
+
+
+                                                {(itemIdData == "10A" || itemIdData == "10B" || itemIdData == "10C") &&
+                                                    <>
+                                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                            <label htmlFor="districtCode">District : <span className="text-danger">*</span></label>
+                                                            <Field name="districtCode">
+                                                                {({ field, form }) => (
+                                                                    <Form.Select
+                                                                        {...field}
+                                                                        onChange={(e) => {
+                                                                            setFieldValue("districtCode", e.target.value)
+                                                                            console.log("districtCode-----------------", e.target.value)
+                                                                        }}
+                                                                        value={values.districtCode}
+                                                                    >
+                                                                        <option value="">--Select--</option>
+                                                                        {itemTenDistrictData?.map((option, i) => (
+                                                                            <option key={i} value={option?.distId}> {option?.distName}</option>
+                                                                        ))}
+                                                                    </Form.Select>
+                                                                )}
+
+                                                            </Field>
+                                                            {touched.districtCode && errors.districtCode && <small className="text-danger form-text">{errors.districtCode}</small>}
+
+                                                        </Col>
+
+                                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                            <label htmlFor="investmentInCr">Investment(Rs. Cr):<span className="text-danger">*</span></label>
+                                                            <Field
+                                                                type="text"
+                                                                name="investmentInCr"
+                                                                value={values?.investmentInCr}
+                                                                className="form-control"
+                                                                onChange={(e) => {
+                                                                    if (isValidNumberWithZero(e.target.value)) { // Assuming isValidNumberWithZero is defined
+                                                                        handleChange(e);
+                                                                    }
+                                                                }}
+                                                            />
+                                                            {touched.investmentInCr && errors.investmentInCr && <small className="text-danger form-text">{errors.investmentInCr}</small>}
+                                                        </Col>
+                                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                            <label htmlFor="employment">Employment:<span className="text-danger">*</span></label>
+                                                            <Field
+                                                                type="text"
+                                                                name="employment"
+                                                                value={values?.employment}
+                                                                className="form-control"
+                                                                onChange={(e) => {
+                                                                    if (isValidNumberWithZero(e.target.value)) {
+                                                                        handleChange(e);
+                                                                    }
+                                                                }}
+                                                            />
+                                                            {touched.employment && errors.employment && <small className="text-danger form-text">{errors.employment}</small>}
+                                                        </Col>
+                                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                                    <label> Status Remarks {remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.statusRemarks)} :<span className="text-danger">*</span></label>
+                                                    <Field as="textarea" name="statusRemarks" value={values?.statusRemarks} className="form-control" maxLength={MORE_DETAILS_OF_WORK_LENGTH} />
+                                                    {touched.statusRemarks && errors.statusRemarks && <small className="text-danger form-text">{errors.statusRemarks}</small>}
+                                                </Col>
+                                                    </>
+                                                }
+
+                                                {(itemIdData == "10C" || itemIdData == "10D") &&
+                                                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                        <label htmlFor="sector">Sector:<span className="text-danger">*</span></label>
+                                                        <Field
+                                                            type="text"
+                                                            name="sector"
+                                                            value={values?.sector}
+                                                            className="form-control"
+                                                            onChange={(e) => {
+
+                                                                handleChange(e);
+
+                                                            }}
+                                                        />
+                                                        {touched.sector && errors.sector && <small className="text-danger form-text">{errors.sector}</small>}
+                                                    </Col>
+                                                }
                                             </Row>
 
-                                            {values?.itemId != "" &&
 
 
-                                                <Row className='m-3'>
 
-                                                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                        <label className="fw-bold" htmlFor="filter2"> Department: </label>
-                                                        <select
+
+                                            <Row className='m-3'>
+
+
+                                                {(itemIdData == "10A" && itemIdData == "10B") &&
+
+                                                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
+                                                        <label class="fw-bold" htmlFor="lineOfActivity">
+                                                            Line  of Activity  :<span className="text-danger">*</span>
+                                                        </label>
+                                                        <Field
+                                                            type="text"
+                                                            name="lineOfActivity"
+                                                            value={values?.lineOfActivity}
                                                             className="form-control"
-                                                            name='filter2'
-                                                            value={dept}
-                                                            onChange={e => {
-                                                                // sortData(e.target.value)
-                                                                // setDept(e.target.value);
-                                                                // if (departments.length == 1) {
-                                                                //     getVisionMasterData()
-                                                                // }
-                                                                setFieldValue("deptId", dept)
+                                                            // maxLength={10}
+                                                            onChange={(e) => {
+                                                                handleChange(e);
                                                             }}
-                                                            disabled
-                                                        >
-                                                            {departments.length == 1 ? <>
-                                                                <option value='all'>{departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}
-                                                                </option>
-
-                                                            </> : <><option value='all'>ALL</option></>}
-                                                            {
-                                                                departments.map(x => <>
-                                                                    <option value={x?.deptId}>{x?.descriptionLong}</option>
-                                                                </>)
-                                                            }
-                                                        </select>
+                                                        />
+                                                        {touched.lineOfActivity && errors.lineOfActivity && (
+                                                            <small className="text-danger form-text">
+                                                                {errors.lineOfActivity}
+                                                            </small>
+                                                        )}
                                                     </Col>
 
 
-                                                    {(values?.itemId == "10A" && values?.itemId == "10B" )&&
-                                                    
-                                                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
-                                                    <label class="fw-bold" htmlFor="lineOfActivity">
-                                                    Line  of Activity  :<span className="text-danger">*</span>
-                                                    </label>
-                                                    <Field
-                                                        type="text"
-                                                        name="lineOfActivity"
-                                                        value={values?.lineOfActivity}
-                                                        className="form-control"
-                                                        // maxLength={10}
-                                                        onChange={(e) => {
-                                                            handleChange(e);
-                                                        }}
-                                                    />
-                                                    {touched.lineOfActivity && errors.lineOfActivity && (
-                                                        <small className="text-danger form-text">
-                                                            {errors.lineOfActivity}
-                                                        </small>
-                                                    )}
-                                                </Col>
-                                               
-                                             
-                                                    }
-                                                    {values?.itemId == '10D' &&
-                                                        <>
-                                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
-                                                                <label class="fw-bold" htmlFor="investmentInCr">
-                                                                    Proposed Investment (Rs. Cr):<span className="text-danger">*</span>
-                                                                </label>
-                                                                <Field
-                                                                    type="text"
-                                                                    name="investmentInCr"
-                                                                    value={values?.investmentInCr}
-                                                                    className="form-control"
-                                                                    // maxLength={10}
-                                                                    onChange={(e) => {
-                                                                        handleChange(e);
-                                                                    }}
-                                                                />
-                                                                {touched.investmentInCr && errors.investmentInCr && (
-                                                                    <small className="text-danger form-text">
-                                                                        {errors.investmentInCr}
-                                                                    </small>
-                                                                )}
-                                                            </Col>
-                                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
-                                                                <label class="fw-bold" htmlFor="sourceOfLead">
-                                                                    Source of Lead:<span className="text-danger">*</span>
-                                                                </label>
-                                                                <Field
-                                                                    type="text"
-                                                                    name="sourceOfLead"
-                                                                    value={values?.sourceOfLead}
-                                                                    className="form-control"
-                                                                    // maxLength={10}
-                                                                    onChange={(e) => {
-                                                                        handleChange(e);
-                                                                    }}
-                                                                />
-                                                                {touched.sourceOfLead && errors.sourceOfLead && (
-                                                                    <small className="text-danger form-text">
-                                                                        {errors.sourceOfLead}
-                                                                    </small>
-                                                                )}
-                                                            </Col>
-
-                                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
-                                                                <label class="fw-bold" htmlFor="pointOfContact">
-                                                                    Point of Contact:<span className="text-danger">*</span>
-                                                                </label>
-                                                                <Field
-                                                                    type="text"
-                                                                    name="pointOfContact"
-                                                                    value={values?.pointOfContact}
-                                                                    className="form-control"
-                                                                    // maxLength={10}
-                                                                    onChange={(e) => {
-                                                                        handleChange(e);
-                                                                    }}
-                                                                />
-                                                                {touched.pointOfContact && errors.pointOfContact && (
-                                                                    <small className="text-danger form-text">
-                                                                        {errors.pointOfContact}
-                                                                    </small>
-                                                                )}
-                                                            </Col>
-                                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
-                                                                <label class="fw-bold" htmlFor="discussionsOngoing">
-                                                                    Discussions ongoing:<span className="text-danger">*</span>
-                                                                </label>
-                                                                <Field
-                                                                    type="text"
-                                                                    name="discussionsOngoing"
-                                                                    value={values?.discussionsOngoing}
-                                                                    className="form-control"
-                                                                    // maxLength={10}
-                                                                    onChange={(e) => {
-                                                                        handleChange(e);
-                                                                    }}
-                                                                />
-                                                                {touched.discussionsOngoing && errors.discussionsOngoing && (
-                                                                    <small className="text-danger form-text">
-                                                                        {errors.discussionsOngoing}
-                                                                    </small>
-                                                                )}
-                                                            </Col>
-                                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
-                                                                <label class="fw-bold" htmlFor="committed">
-                                                                    Committed:<span className="text-danger">*</span>
-                                                                </label>
-                                                                <Field
-                                                                    type="text"
-                                                                    name="committed"
-                                                                    value={values?.committed}
-                                                                    className="form-control"
-                                                                    // maxLength={10}
-                                                                    onChange={(e) => {
-                                                                        handleChange(e);
-                                                                    }}
-                                                                />
-                                                                {touched.committed && errors.committed && (
-                                                                    <small className="text-danger form-text">
-                                                                        {errors.committed}
-                                                                    </small>
-                                                                )}
-                                                            </Col>
-                                                        </>
-                                                    }
-
-
-                                                    {(values?.itemId == '10B' && values?.itemId == '10C') &&
-
+                                                }
+                                                {itemIdData == '10D' &&
+                                                    <>
                                                         <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
-                                                            <label class="fw-bold" htmlFor="category">
-                                                                Category:<span className="text-danger">*</span>
+                                                            <label class="fw-bold" htmlFor="investmentInCr">
+                                                                Proposed Investment (Rs. Cr):<span className="text-danger">*</span>
                                                             </label>
                                                             <Field
                                                                 type="text"
-                                                                name="category"
-                                                                value={values?.category}
+                                                                name="investmentInCr"
+                                                                value={values?.investmentInCr}
+                                                                className="form-control"
+                                                                // maxLength={10}
+                                                                onChange={(e) => {
+                                                                    if (isValidRate4Decimals(e.target.value)) {
+                                                                      handleChange(e);
+                                                                  }
+                                                                  }}
+                                                            />
+                                                            {touched.investmentInCr && errors.investmentInCr && (
+                                                                <small className="text-danger form-text">
+                                                                    {errors.investmentInCr}
+                                                                </small>
+                                                            )}
+                                                        </Col>
+                                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
+                                                            <label class="fw-bold" htmlFor="sourceOfLead">
+                                                                Source of Lead:<span className="text-danger">*</span>
+                                                            </label>
+                                                            <Field
+                                                                type="text"
+                                                                name="sourceOfLead"
+                                                                value={values?.sourceOfLead}
                                                                 className="form-control"
                                                                 // maxLength={10}
                                                                 onChange={(e) => {
                                                                     handleChange(e);
                                                                 }}
                                                             />
-                                                            {touched.category && errors.category && (
+                                                            {touched.sourceOfLead && errors.sourceOfLead && (
                                                                 <small className="text-danger form-text">
-                                                                    {errors.category}
+                                                                    {errors.sourceOfLead}
                                                                 </small>
                                                             )}
                                                         </Col>
 
-                                                    }
-
-                                                    {(values?.itemId == '10A' && values?.itemId == '10B' && values?.itemId == '10C') &&
-                                                        <>
-                                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
-                                                                <label class="fw-bold" htmlFor="districtCode">
-                                                                District  :<span className="text-danger">*</span>
-                                                                </label>
-                                                                <Field
-                                                                    type="text"
-                                                                    name="districtCode"
-                                                                    value={values?.districtCode}
-                                                                    className="form-control"
-                                                                    // maxLength={10}
-                                                                    onChange={(e) => {
-                                                                        handleChange(e);
-                                                                    }}
-                                                                />
-                                                                {touched.districtCode && errors.districtCode && (
-                                                                    <small className="text-danger form-text">
-                                                                        {errors.districtCode}
-                                                                    </small>
-                                                                )}
-                                                            </Col>
-                                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
-                                                                <label class="fw-bold" htmlFor="investmentInCr">
-                                                                Investment (Rs. Cr):<span className="text-danger">*</span>
-                                                                </label>
-                                                                <Field
-                                                                    type="text"
-                                                                    name="investmentInCr"
-                                                                    value={values?.investmentInCr}
-                                                                    className="form-control"
-                                                                    // maxLength={10}
-                                                                    onChange={(e) => {
-                                                                        handleChange(e);
-                                                                    }}
-                                                                />
-                                                                {touched.investmentInCr && errors.investmentInCr && (
-                                                                    <small className="text-danger form-text">
-                                                                        {errors.investmentInCr}
-                                                                    </small>
-                                                                )}
-                                                            </Col>
-                                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
-                                                                <label class="fw-bold" htmlFor="employment">
-                                                                    Employment:<span className="text-danger">*</span>
-                                                                </label>
-                                                                <Field
-                                                                    type="text"
-                                                                    name="employment"
-                                                                    value={values?.employment}
-                                                                    className="form-control"
-                                                                    // maxLength={10}
-                                                                    onChange={(e) => {
-                                                                        handleChange(e);
-                                                                    }}
-                                                                />
-                                                                {touched.employment && errors.employment && (
-                                                                    <small className="text-danger form-text">
-                                                                        {errors.employment}
-                                                                    </small>
-                                                                )}
-                                                            </Col>
-                                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
-                                                                <label class="fw-bold" htmlFor="statusRemarks">
-                                                                    Status Remarks:<span className="text-danger">*</span>
-                                                                </label>
-                                                                <Field
-                                                                    type="text"
-                                                                    name="statusRemarks"
-                                                                    value={values?.statusRemarks}
-                                                                    className="form-control"
-                                                                    // maxLength={10}
-                                                                    onChange={(e) => {
-                                                                        handleChange(e);
-                                                                    }}
-                                                                />
-                                                                {touched.statusRemarks && errors.statusRemarks && (
-                                                                    <small className="text-danger form-text">
-                                                                        {errors.statusRemarks}
-                                                                    </small>
-                                                                )}
-                                                            </Col>
-                                                        </>
-
-                                                    }
-
-
-
-
-
-                                                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
-                                                        <label class="fw-bold" htmlFor='status'>whether Action is Completed :<span className="text-danger">*</span></label>
-                                                        <Field name="status">
-                                                            {({ field, form }) => (
-                                                                <Form.Select
-                                                                    {...field}
-                                                                    onChange={(e) => {
-                                                                        setFieldValue("status", e.target.value)
-                                                                    }}
-                                                                >
-                                                                    <option value="">--Select--</option>
-                                                                    <option value="0">Not Started</option>
-                                                                    <option value="1">Work in progress</option>
-                                                                    <option value="9">Completed</option>
-
-                                                                </Form.Select>
+                                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
+                                                            <label class="fw-bold" htmlFor="pointOfContact">
+                                                                Point of Contact:<span className="text-danger">*</span>
+                                                            </label>
+                                                            <Field
+                                                                type="text"
+                                                                name="pointOfContact"
+                                                                value={values?.pointOfContact}
+                                                                className="form-control"
+                                                                // maxLength={10}
+                                                                onChange={(e) => {
+                                                                    handleChange(e);
+                                                                }}
+                                                            />
+                                                            {touched.pointOfContact && errors.pointOfContact && (
+                                                                <small className="text-danger form-text">
+                                                                    {errors.pointOfContact}
+                                                                </small>
                                                             )}
-                                                        </Field>
-                                                        {touched.status && errors.status && <small className="text-danger form-text">{errors.status}</small>}
-                                                    </Col>
+                                                        </Col>
+                                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
+                                                            <label class="fw-bold" htmlFor="discussionsOngoing">
+                                                                Discussions ongoing:<span className="text-danger">*</span>
+                                                            </label>
+                                                            <Field
+                                                                type="text"
+                                                                name="discussionsOngoing"
+                                                                value={values?.discussionsOngoing}
+                                                                className="form-control"
+                                                                // maxLength={10}
+                                                                onChange={(e) => {
+                                                                    handleChange(e);
+                                                                }}
+                                                            />
+                                                            {touched.discussionsOngoing && errors.discussionsOngoing && (
+                                                                <small className="text-danger form-text">
+                                                                    {errors.discussionsOngoing}
+                                                                </small>
+                                                            )}
+                                                        </Col>
+                                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
+                                                            <label class="fw-bold" htmlFor="committedRemarks">
+                                                                Committed:<span className="text-danger">*</span>
+                                                            </label>
+                                                            <Field
+                                                                type="text"
+                                                                name="committedRemarks"
+                                                                value={values?.committedRemarks}
+                                                                className="form-control"
+                                                                // maxLength={10}
+                                                                onChange={(e) => {
+                                                                    handleChange(e);
+                                                                }}
+                                                            />
+                                                            {touched.committedRemarks && errors.committedRemarks && (
+                                                                <small className="text-danger form-text">
+                                                                    {errors.committedRemarks}
+                                                                </small>
+                                                            )}
+                                                        </Col>
+                                                    </>
+                                                }
+                                                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                                    <label>Remarks {remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.remarks)} :<span className="text-danger">*</span></label>
+                                                    <Field as="textarea" name="remarks" value={values?.remarks} className="form-control" maxLength={MORE_DETAILS_OF_WORK_LENGTH} />
+                                                    {touched.remarks && errors.remarks && <small className="text-danger form-text">{errors.remarks}</small>}
+                                                </Col>
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
+                                                    <label class="fw-bold" htmlFor='status'>whether Action is Completed :<span className="text-danger">*</span></label>
+                                                    <Field name="status">
+                                                        {({ field, form }) => (
+                                                            <Form.Select
+                                                                {...field}
+                                                                onChange={(e) => {
+                                                                    setFieldValue("status", e.target.value)
+                                                                }}
+                                                            >
+                                                                <option value="">--Select--</option>
+                                                                <option value="0">Not Started</option>
+                                                                <option value="1">Work in progress</option>
+                                                                <option value="9">Completed</option>
 
-                                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                                        <label><b>Remarks {remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.remarks)} :</b><span className="text-danger">*</span></label>
-                                                        <Field as="textarea" name="remarks" value={values?.remarks} className="form-control" maxLength={MORE_DETAILS_OF_WORK_LENGTH} />
-                                                        {touched.remarks && errors.remarks && <small className="text-danger form-text">{errors.remarks}</small>}
-                                                    </Col>
-                                                </Row>
-                                            }
+                                                            </Form.Select>
+                                                        )}
+                                                    </Field>
+                                                    {touched.status && errors.status && <small className="text-danger form-text">{errors.status}</small>}
+                                                </Col>
+                                            </Row>
+
 
                                             <Col xs={12} sm={12} md={3} lg={3}
                                                 xl={3} xxl={3} className="m-3">
@@ -1153,7 +1114,7 @@ function ItemTenMstServiceScreen() {
                     </Modal.Body>
                 </Modal>
 
-            </Container>
+            </Container >
 
         </>
     )
