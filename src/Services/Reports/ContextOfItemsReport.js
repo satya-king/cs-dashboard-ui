@@ -33,16 +33,30 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
 
     const columns = [
 
+        // {
+        //     id: "Item Sl.No",
+        //     Header: () => <div style={{ textAlign: "center" }}>
+        //         Sl.No</div>,
+        //     Footer: "",
+        //     accessor: (originalRow, index) => originalRow?.itemSlNo,
+        //     Cell: ({ cell: { value } }) => (
+        //         <div style={{ textAlign: "center" }}>
+        //             {value}</div>
+        //     ),
+        // },
+
         {
-            id: "Item Sl.No",
-            Header: () => <div style={{ textAlign: "center" }}>
-                Sl.No</div>,
-            Footer: "",
-            accessor: (originalRow, index) => originalRow?.itemSlNo,
-            Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "center" }}>
-                    {value}</div>
-            ),
+       
+            Header: 'Sl.No',
+            accessor: (originalRow, i) => <>
+            {i + 1}</>,
+            Cell: ({ cell: { value } }) => (<div>
+                <span style={{ testAlign: "center" 
+
+                }}>
+                    {value}
+                </span>
+            </div>),
         },
         {
             id: "Item Id",
