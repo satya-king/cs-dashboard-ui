@@ -255,6 +255,7 @@ export const GET_ITEM_NINE_TOTAL_DATA = API_URL + "/getNineData"
 export const GET_MAX_NO_OF_SUB_ITEM_ID_FOR_NINE = API_URL + "/getNineMaxSerialNo"
 export const SAVE_NINE_ITEM_SERVICE = API_URL + "/saveItemNine"
 export const UPDATE_NINE_ITEM_SERVICE = API_URL + "/updateItemNine"
+export const VIEW_ITEM_9_PDF = API_URL + "/getItem9DetailsPdf"
 
 //  Item 10 Mst
 export const GET_TEN_ITEM_TYPES = API_URL + "/getTenItemTypes"
