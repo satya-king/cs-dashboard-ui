@@ -91,8 +91,8 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
 
         {
             id: "Action",
-            Header: () => <div style={
-                { textAlign: "center" }}>Action
+            Header: () => <div style={{ textAlign: "center" }
+            }>View
             </div>,
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }
