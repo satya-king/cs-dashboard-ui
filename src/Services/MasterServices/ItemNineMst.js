@@ -295,6 +295,7 @@ function ItemNineMst() {
                             className="text-primary"
                             onClick={() => {
                                 onClickEditData(originalRow);
+                                setItemIdData(originalRow?.itemId)
                             }}
                         />
                     </div>
