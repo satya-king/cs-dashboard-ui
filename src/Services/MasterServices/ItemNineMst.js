@@ -568,8 +568,8 @@ function ItemNineMst() {
 
             <Container className="outer-page-content-container-big-large ">
                 <StickyRowTopStrip />
-                <Row className="mb-2">
 
+                <Row className="mb-2">
                     <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
                         <label class="fw-bold" htmlFor="filter"> Item: </label>
                         <select
@@ -589,7 +589,7 @@ function ItemNineMst() {
                             ))}
                         </select>
                     </Col>
-                    <Col xs={12} sm={12} md={4} lg={3} xl={3} xxl={3}>
+                    <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
                         <label class="fw-bold" htmlFor="filter2"> Department: </label>
                         <select
                             className="form-control"
@@ -616,12 +616,27 @@ function ItemNineMst() {
                             }
                         </select>
                     </Col>
-
-                    <Col xs={12} sm={12} md={4} lg={3} xl={3} xxl={3} style={{ textAlign: 'left', marginTop: '1.5em' }} >
+                    <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} style={{ textAlign: 'left', marginTop: '1.5em' }} >
                         <Button variant="success" onClick={() => { getItemNineTotalData() }}>Get</Button>
                     </Col>
-                </Row>
+                    <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className='mt-4 d-flex justify-content-end'>
+                        <Button
+                            variant='warning'
+                            disabled={dept == 'all' || dept == 0 || itemIdData == 0}
+                            onClick={() => {
+                                // if (validationCheckDeptIdItemIds == true) {
+                                //     showNotification("error", "Data Already Existed")
+                                // }
+                                // else {
+                                onAddClick()
+                                // }
 
+                            }}>
+                            <BsFillPlusCircleFill className='me-2 fs-6' />Add
+                        </Button>
+                    </Col>
+                </Row>
+                {/* 
                 <Row>
                     {
                         <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='d-flex justify-content-end'>
@@ -640,7 +655,8 @@ function ItemNineMst() {
                             </button>
                         </Col>
                     }
-                </Row>
+                </Row> */}
+
                 {filteredData?.length > 0 ?
                     <REGTable
                         columns={columns}

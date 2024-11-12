@@ -22,14 +22,14 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
 
     const [initialValues, setInitialValues] = useState(
         {
-        itemId: "",
-        itemName: "",
-        itemSlNo: schemMaxId,
+            itemId: "",
+            itemName: "",
+            itemSlNo: schemMaxId,
 
-        itemDescription: "",
-        isEdit: false,
-    }
-);
+            itemDescription: "",
+            isEdit: false,
+        }
+    );
 
     const columns = [
 
@@ -46,12 +46,13 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
         // },
 
         {
-       
+
             Header: 'Sl.No',
             accessor: (originalRow, i) => <>
-            {i + 1}</>,
+                {i + 1}</>,
             Cell: ({ cell: { value } }) => (<div>
-                <span style={{ testAlign: "center" 
+                <span style={{
+                    testAlign: "center"
 
                 }}>
                     {value}
@@ -66,13 +67,14 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             Footer: "",
             accessor: (originalRow, index) => originalRow?.itemId,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "center" 
+                <div style={{
+                    textAlign: "center"
 
                 }}>{value}</div>
             ),
         },
 
-   
+
         {
             id: "Item",
             Header: () => <div style={{ textAlign: "left" }}>Item ( Name + Description )
@@ -89,9 +91,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
 
         {
             id: "Action",
-            Header: () => <div style={
-                { textAlign: "center" }}>Action
-                </div>,
+            Header: () => <div style={{ textAlign: "center" }}>View </div>,
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }
                 }>
@@ -266,34 +266,32 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
         });
     };
     const getSummary6Pdf = (key) => {
-        masterService.viewItem6SummaryPdf(key).then(res => 
-            {
-            if (res.data) 
-                {
+        masterService.viewItem6SummaryPdf(key).then(res => {
+            if (res.data) {
                 const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" })
-            );
+                );
                 let tab = window.open();
                 tab.location.href = url;
-            } });
-       
+            }
+        });
+
     };
 
     const getItemPdf = (key) => {
         masterService.viewSchemeItem4and5Pdf(key).then(res => {
-            if (res.data) 
-                {
-                const url = window.URL.createObjectURL(new Blob([res.data], 
+            if (res.data) {
+                const url = window.URL.createObjectURL(new Blob([res.data],
                     { type: "application/pdf" }));
                 let tab = window.open();
                 tab.location.href = url;
             }
-        });  };
-  
+        });
+    };
+
 
     const getItem2Pdf = (url) => {
         masterService.downloandSchemePdf(url).then(res => {
-            if (res.data)
-                {
+            if (res.data) {
                 const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
                 let tab = window.open();
                 tab.location.href = url;
@@ -349,23 +347,23 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                     </Row>
                 </Container>
 
-                <Container fluid 
-                className='outer-page-content-container-big-large'>
+                <Container fluid
+                    className='outer-page-content-container-big-large'>
                     <StickyRowTopStrip />
                     <Row className="mb-2">
-                        <Col xs={12} sm={12} 
-                        md={12} lg={9} xl={9} xxl={9}>
+                        <Col xs={12} sm={12}
+                            md={12} lg={9} xl={9} xxl={9}>
                         </Col>
-                        <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} 
-                        style={{ textAlign: 'right' }} >
+                        <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}
+                            style={{ textAlign: 'right' }} >
                         </Col>
                     </Row>
 
 
 
                     <Col xs={12} sm={12} md={12} lg={12} xl={12}
-                     xxl={12} className="mt-2 daitable"
-                     >
+                        xxl={12} className="mt-2 daitable"
+                    >
                         <REGTable
                             columns={columns}
 
@@ -375,12 +373,12 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                             persistTableHead={true}
                         />
                     </Col>
-                   
+
                 </Container> </div>
 
 
 
-           
+
         </>
 
     )
