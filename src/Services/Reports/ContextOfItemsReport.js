@@ -161,35 +161,47 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             Header: () => <div style={{ textAlign: "center" }}>Summary</div>,
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
-                    {[1, 2, 3, 4, 5, 6, 7].includes(originalRow?.itemId) ?
-                        <Button size='sm' data-tip="View" variant="danger"
-                            onClick={() => {
-                                if (originalRow?.itemId === 1) {
-                                    getSummary1Pdf();
-                                }
-                                else if (originalRow?.itemId === 2) {
-                                    getSummary2Pdf(originalRow?.itemName)
-                                }
-                                else if (originalRow?.itemId === 3) {
-                                    getSummaryPdf(3)
-                                }
-                                else if (originalRow?.itemId === 4) {
-                                    getSummaryPdf(4)
-                                }
-                                else if (originalRow?.itemId === 5) {
-                                    getSummaryPdf(5)
-                                }
-                                else if (originalRow?.itemId === 6) {
-                                    getSummary6Pdf(originalRow?.itemName)
-                                }
-                                else if (originalRow?.itemId === 7) {
-                                    getSummary7Pdf(originalRow?.itemName)
-                                }
-                            }}
-                        >
-                            {[1, 2, 3, 4, 5, 6, 7].includes(originalRow?.itemId) && <PDF_ICON />}
-                        </Button>
-                        : '-'}
+                    {
+                        ['1', '2A','2B','2C', '3', '4', '5', '6A', '6B', '7A','7B', '8(ii)', '13'].includes(originalRow?.itemName) ?
+
+                            <Button size='sm' data-tip="View" variant="danger"
+                                onClick={() => {
+                                    if (originalRow?.itemId === 1) {
+                                        getSummary1Pdf();
+                                    }
+                                    else if (originalRow?.itemId === 2) {
+                                        getSummary2Pdf(originalRow?.itemName)
+                                    }
+                                    else if (originalRow?.itemId === 3) {
+                                        getSummaryPdf(3)
+                                    }
+                                    else if (originalRow?.itemId === 4) {
+                                        getSummaryPdf(4)
+                                    }
+                                    else if (originalRow?.itemId === 5) {
+                                        getSummaryPdf(5)
+                                    }
+                                    else if (originalRow?.itemId === 6) {
+                                        getSummary6Pdf(originalRow?.itemName)
+                                    }
+                                    else if (originalRow?.itemId === 7) {
+                                        getSummary7Pdf(originalRow?.itemName)
+                                    }
+
+                                    else if (originalRow?.itemName === "8(ii)") {
+
+                                        getSummary8Pdf()
+                                    }
+                                    else if (originalRow?.itemId == "13") {
+                                        getSummary13Pdf()
+                                    }
+                                }}
+                            >
+
+                                {[1, 2, 3, 4, 5, 6, 7, 8, 13].includes(originalRow?.itemId) && <PDF_ICON />}
+                            </Button>
+
+                            : '-'}
                 </div>
             ),
             button: true,
@@ -292,6 +304,24 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
 
     const getSummary7Pdf = (key) => {
         masterService.viewItemSevenSummaryPdf(key).then(res => {
+            if (res.data) {
+                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
+                let tab = window.open();
+                tab.location.href = url;
+            }
+        });
+    };
+    const getSummary8Pdf = () => {
+        masterService.getItem8ReportPdfGeneration().then(res => {
+            if (res.data) {
+                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
+                let tab = window.open();
+                tab.location.href = url;
+            }
+        });
+    };
+    const getSummary13Pdf = () => {
+        masterService.getItem13ReportPdfGeneration().then(res => {
             if (res.data) {
                 const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
                 let tab = window.open();
