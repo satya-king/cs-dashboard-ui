@@ -132,13 +132,15 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                         >
                             {[1, 2, 3, 4, 5, 6, 7].includes(originalRow?.itemId) && <VIEW_ICON />}
                         </Button>
-                        : ([12].includes(originalRow?.itemId) && (["12A", "12C"].includes(originalRow?.itemName))) ?
+                        : ([12].includes(originalRow?.itemId) && (["12A", "12B", "12C"].includes(originalRow?.itemName))) ?
                             <Button size='sm' data-tip="View" variant="primary"
                                 onClick={() => {
                                     if (originalRow?.itemId === 12) {
                                         var url = "https://sspensions.ap.gov.in/SSP/Home/DashBoard";
                                         if (originalRow?.itemName == "12C") {
                                             url = "https://annacanteenstrust.ap.gov.in/#/publicdashboard";
+                                        } else if (originalRow?.itemName == "12B") {
+                                            url = "https://sand.ap.gov.in/#/auth/dashboardfive";
                                         }
                                         // window.location.href = url;
                                         window.open(url, '_blank');
