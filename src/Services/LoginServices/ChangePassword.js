@@ -174,6 +174,11 @@ const ChangePassword = () => {
                                             </Col>
                                         </Row>
 
+                                        <Row>
+                                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                           <h6 style={{color : 'red'}}><b>Note : </b> Allowed Special Characters are [ @$!%*?& ]</h6>
+                                        </Col> 
+                                        </Row>
 
                                         {/* <Col xs={12} sm={12} md={12} lg={4} xl={4} xxl={4}>
                                             <div className="d-grid gap-2 mt-2 border">
