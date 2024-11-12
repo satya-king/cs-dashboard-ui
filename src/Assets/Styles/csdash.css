@@ -1917,7 +1917,7 @@ iframe {
 }
  
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 9px;
   height: 6px;
 }
  

@@ -22,27 +22,42 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
 
     const [initialValues, setInitialValues] = useState(
         {
-        itemId: "",
-        itemName: "",
-        itemSlNo: schemMaxId,
+            itemId: "",
+            itemName: "",
+            itemSlNo: schemMaxId,
 
-        itemDescription: "",
-        isEdit: false,
-    }
-);
+            itemDescription: "",
+            isEdit: false,
+        }
+    );
 
     const columns = [
 
+        // {
+        //     id: "Item Sl.No",
+        //     Header: () => <div style={{ textAlign: "center" }}>
+        //         Sl.No</div>,
+        //     Footer: "",
+        //     accessor: (originalRow, index) => originalRow?.itemSlNo,
+        //     Cell: ({ cell: { value } }) => (
+        //         <div style={{ textAlign: "center" }}>
+        //             {value}</div>
+        //     ),
+        // },
+
         {
-            id: "Item Sl.No",
-            Header: () => <div style={{ textAlign: "center" }}>
-                Sl.No</div>,
-            Footer: "",
-            accessor: (originalRow, index) => originalRow?.itemSlNo,
-            Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "center" }}>
-                    {value}</div>
-            ),
+
+            Header: 'Sl.No',
+            accessor: (originalRow, i) => <>
+                {i + 1}</>,
+            Cell: ({ cell: { value } }) => (<div>
+                <span style={{
+                    testAlign: "center"
+
+                }}>
+                    {value}
+                </span>
+            </div>),
         },
         {
             id: "Item Id",
@@ -52,13 +67,14 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             Footer: "",
             accessor: (originalRow, index) => originalRow?.itemId,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "center" 
+                <div style={{
+                    textAlign: "center"
 
                 }}>{value}</div>
             ),
         },
 
-   
+
         {
             id: "Item",
             Header: () => <div style={{ textAlign: "left" }}>Item ( Name + Description )
@@ -75,9 +91,9 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
 
         {
             id: "Action",
-            Header: () => <div style={
-                { textAlign: "center" }}>Action
-                </div>,
+            Header: () => <div style={{ textAlign: "center" }
+            }>View
+            </div>,
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }
                 }>
@@ -105,11 +121,37 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                 else if (originalRow?.itemId === 7) {
                                     history.push("/ItemSevenReport")
                                 }
+                                else if (originalRow?.itemId === 12) {
+                                    var url = "https://sspensions.ap.gov.in/SSP/Home/DashBoard";
+                                    if (originalRow?.itemName == "12C") {
+                                        url = "https://annacanteenstrust.ap.gov.in/#/publicdashboard";
+                                    }
+                                    window.location.href = url;
+                                }
+
                             }}
                         >
                             {[1, 2, 3, 4, 5, 6, 7].includes(originalRow?.itemId) && <VIEW_ICON />}
                         </Button>
-                        : '-'}
+                        : ([12].includes(originalRow?.itemId) && (["12A", "12B", "12C"].includes(originalRow?.itemName))) ?
+                            <Button size='sm' data-tip="View" variant="primary"
+                                onClick={() => {
+                                    if (originalRow?.itemId === 12) {
+                                        var url = "https://sspensions.ap.gov.in/SSP/Home/DashBoard";
+                                        if (originalRow?.itemName == "12C") {
+                                            url = "https://annacanteenstrust.ap.gov.in/#/publicdashboard";
+                                        } else if (originalRow?.itemName == "12B") {
+                                            url = "https://sand.ap.gov.in/#/auth/dashboardfive";
+                                        }
+                                        // window.location.href = url;
+                                        window.open(url, '_blank');
+                                    }
+
+                                }}
+                            >
+                                {[12].includes(originalRow?.itemId) && <VIEW_ICON />}
+                            </Button>
+                            : '-'}
                 </div>
             ),
             button: true,
@@ -119,35 +161,47 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             Header: () => <div style={{ textAlign: "center" }}>Summary</div>,
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
-                    {[1, 2, 3, 4, 5, 6, 7].includes(originalRow?.itemId) ?
-                        <Button size='sm' data-tip="View" variant="danger"
-                            onClick={() => {
-                                if (originalRow?.itemId === 1) {
-                                    getSummary1Pdf();
-                                }
-                                else if (originalRow?.itemId === 2) {
-                                    getSummary2Pdf(originalRow?.itemName)
-                                }
-                                else if (originalRow?.itemId === 3) {
-                                    getSummaryPdf(3)
-                                }
-                                else if (originalRow?.itemId === 4) {
-                                    getSummaryPdf(4)
-                                }
-                                else if (originalRow?.itemId === 5) {
-                                    getSummaryPdf(5)
-                                }
-                                else if (originalRow?.itemId === 6) {
-                                    getSummary6Pdf(originalRow?.itemName)
-                                }
-                                else if (originalRow?.itemId === 7) {
-                                    getSummary7Pdf(originalRow?.itemName)
-                                }
-                            }}
-                        >
-                            {[1, 2, 3, 4, 5, 6, 7].includes(originalRow?.itemId) && <PDF_ICON />}
-                        </Button>
-                        : '-'}
+                    {
+                        ['1', '2A','2B','2C', '3', '4', '5', '6A', '6B', '7A','7B', '8(ii)', '13'].includes(originalRow?.itemName) ?
+
+                            <Button size='sm' data-tip="View" variant="danger"
+                                onClick={() => {
+                                    if (originalRow?.itemId === 1) {
+                                        getSummary1Pdf();
+                                    }
+                                    else if (originalRow?.itemId === 2) {
+                                        getSummary2Pdf(originalRow?.itemName)
+                                    }
+                                    else if (originalRow?.itemId === 3) {
+                                        getSummaryPdf(3)
+                                    }
+                                    else if (originalRow?.itemId === 4) {
+                                        getSummaryPdf(4)
+                                    }
+                                    else if (originalRow?.itemId === 5) {
+                                        getSummaryPdf(5)
+                                    }
+                                    else if (originalRow?.itemId === 6) {
+                                        getSummary6Pdf(originalRow?.itemName)
+                                    }
+                                    else if (originalRow?.itemId === 7) {
+                                        getSummary7Pdf(originalRow?.itemName)
+                                    }
+
+                                    else if (originalRow?.itemName === "8(ii)") {
+
+                                        getSummary8Pdf()
+                                    }
+                                    else if (originalRow?.itemId == "13") {
+                                        getSummary13Pdf()
+                                    }
+                                }}
+                            >
+
+                                {[1, 2, 3, 4, 5, 6, 7, 8, 13].includes(originalRow?.itemId) && <PDF_ICON />}
+                            </Button>
+
+                            : '-'}
                 </div>
             ),
             button: true,
@@ -157,7 +211,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             Header: () => <div style={{ textAlign: "center" }}>Details</div>,
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
-                    {[1, 2, 3, 4, 5, 6, 7].includes(originalRow?.itemId) ?
+                    {[1, 2, 3, 4, 5, 6, 7, 9, 10].includes(originalRow?.itemId) ?
                         <Button size='sm' data-tip="View" variant="danger"
                             onClick={() => {
                                 if (originalRow?.itemId === 1) {
@@ -181,9 +235,15 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                 else if (originalRow?.itemId === 7) {
                                     getItem7Pdf(originalRow?.itemName)
                                 }
+                                else if (originalRow?.itemId === 9) {
+                                    getItem9Pdf()
+                                }
+                                else if (originalRow?.itemId === 10) {
+                                    getSummary10Pdf()
+                                }
                             }}
                         >
-                            {[1, 2, 3, 4, 5, 6, 7].includes(originalRow?.itemId) && <PDF_ICON />}
+                            {[1, 2, 3, 4, 5, 6, 7, 9, 10].includes(originalRow?.itemId) && <PDF_ICON />}
                         </Button>
                         : '-'}
                 </div>
@@ -251,35 +311,51 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             }
         });
     };
-    const getSummary6Pdf = (key) => {
-        masterService.viewItem6SummaryPdf(key).then(res => 
-            {
-            if (res.data) 
-                {
-                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" })
-            );
+    const getSummary8Pdf = () => {
+        masterService.getItem8ReportPdfGeneration().then(res => {
+            if (res.data) {
+                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
                 let tab = window.open();
                 tab.location.href = url;
-            } });
-       
+            }
+        });
+    };
+    const getSummary13Pdf = () => {
+        masterService.getItem13ReportPdfGeneration().then(res => {
+            if (res.data) {
+                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
+                let tab = window.open();
+                tab.location.href = url;
+            }
+        });
+    };
+    const getSummary6Pdf = (key) => {
+        masterService.viewItem6SummaryPdf(key).then(res => {
+            if (res.data) {
+                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" })
+                );
+                let tab = window.open();
+                tab.location.href = url;
+            }
+        });
+
     };
 
     const getItemPdf = (key) => {
         masterService.viewSchemeItem4and5Pdf(key).then(res => {
-            if (res.data) 
-                {
-                const url = window.URL.createObjectURL(new Blob([res.data], 
+            if (res.data) {
+                const url = window.URL.createObjectURL(new Blob([res.data],
                     { type: "application/pdf" }));
                 let tab = window.open();
                 tab.location.href = url;
             }
-        });  };
-  
+        });
+    };
+
 
     const getItem2Pdf = (url) => {
         masterService.downloandSchemePdf(url).then(res => {
-            if (res.data)
-                {
+            if (res.data) {
                 const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
                 let tab = window.open();
                 tab.location.href = url;
@@ -315,6 +391,28 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
         });
     };
 
+    const getItem9Pdf = () => {
+        masterService.viewItemNinePdf()
+            .then(res => {
+                if (res.data) {
+                    const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
+                    let tab = window.open();
+                    tab.location.href = url;
+                }
+            });
+    };
+
+    const getSummary10Pdf = () => {
+        masterService.getItem10Pdf().then(res => {
+            if (res.data) {
+                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
+                let tab = window.open();
+                tab.location.href = url;
+            }
+        });
+    };
+
+
     const localHistory = window.history;
 
 
@@ -335,23 +433,23 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                     </Row>
                 </Container>
 
-                <Container fluid 
-                className='outer-page-content-container-big-large'>
+                <Container fluid
+                    className='outer-page-content-container-big-large'>
                     <StickyRowTopStrip />
                     <Row className="mb-2">
-                        <Col xs={12} sm={12} 
-                        md={12} lg={9} xl={9} xxl={9}>
+                        <Col xs={12} sm={12}
+                            md={12} lg={9} xl={9} xxl={9}>
                         </Col>
-                        <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} 
-                        style={{ textAlign: 'right' }} >
+                        <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}
+                            style={{ textAlign: 'right' }} >
                         </Col>
                     </Row>
 
 
 
                     <Col xs={12} sm={12} md={12} lg={12} xl={12}
-                     xxl={12} className="mt-2 daitable"
-                     >
+                        xxl={12} className="mt-2 daitable"
+                    >
                         <REGTable
                             columns={columns}
 
@@ -361,12 +459,12 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                             persistTableHead={true}
                         />
                     </Col>
-                   
+
                 </Container> </div>
 
 
 
-           
+
         </>
 
     )

@@ -435,14 +435,14 @@ function ItemTenMstServiceScreen() {
                 <Row className='mb-2'>
                     <Col xs={12} sm={12} md={11} lg={11} xl={11} xxl={11}></Col>
                     <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1}>
-                        {/* <div className='d-flex justify-content-end align-items-center'
+                        <div className='d-flex justify-content-end align-items-center'
                         >
                             <Button
                                 variant="warning" size='sm'
                                 onClick={() => { getSummaryPdf() }}>
                                 <PDF_ICON /> &nbsp; Detailed
                             </Button>
-                        </div> */}
+                        </div>
                     </Col>
                 </Row>
 
