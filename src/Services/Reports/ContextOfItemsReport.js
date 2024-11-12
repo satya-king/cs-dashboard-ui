@@ -46,12 +46,13 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
         // },
 
         {
-       
+
             Header: 'Sl.No',
             accessor: (originalRow, i) => <>
-            {i + 1}</>,
+                {i + 1}</>,
             Cell: ({ cell: { value } }) => (<div>
-                <span style={{ testAlign: "center" 
+                <span style={{
+                    testAlign: "center"
 
                 }}>
                     {value}
@@ -198,7 +199,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             Header: () => <div style={{ textAlign: "center" }}>Details</div>,
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
-                    {[1, 2, 3, 4, 5, 6, 7].includes(originalRow?.itemId) ?
+                    {[1, 2, 3, 4, 5, 6, 7, 9, 10].includes(originalRow?.itemId) ?
                         <Button size='sm' data-tip="View" variant="danger"
                             onClick={() => {
                                 if (originalRow?.itemId === 1) {
@@ -222,9 +223,15 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                 else if (originalRow?.itemId === 7) {
                                     getItem7Pdf(originalRow?.itemName)
                                 }
+                                else if (originalRow?.itemId === 9) {
+                                    getItem9Pdf()
+                                }
+                                else if (originalRow?.itemId === 10) {
+                                    getSummary10Pdf()
+                                }
                             }}
                         >
-                            {[1, 2, 3, 4, 5, 6, 7].includes(originalRow?.itemId) && <PDF_ICON />}
+                            {[1, 2, 3, 4, 5, 6, 7, 9, 10].includes(originalRow?.itemId) && <PDF_ICON />}
                         </Button>
                         : '-'}
                 </div>
@@ -353,6 +360,28 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             }
         });
     };
+
+    const getItem9Pdf = () => {
+        masterService.viewItemNinePdf()
+            .then(res => {
+                if (res.data) {
+                    const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
+                    let tab = window.open();
+                    tab.location.href = url;
+                }
+            });
+    };
+
+    const getSummary10Pdf = () => {
+        masterService.getItem10Pdf().then(res => {
+            if (res.data) {
+                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
+                let tab = window.open();
+                tab.location.href = url;
+            }
+        });
+    };
+
 
     const localHistory = window.history;
 

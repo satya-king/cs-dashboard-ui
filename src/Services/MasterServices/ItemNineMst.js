@@ -568,6 +568,21 @@ function ItemNineMst() {
 
             <Container className="outer-page-content-container-big-large ">
                 <StickyRowTopStrip />
+                <Row className='mb-2'>
+                    <Col xs={12} sm={12} md={11} lg={11} 
+                    xl={11} xxl={11}></Col>
+                    <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1}>
+                        <div className='d-flex justify-content-end align-items-center'
+                        >
+                            <Button
+                                variant="warning" size='sm'
+                                onClick={() => { getItemNinePdf() }}><PDF_ICON /> 
+                                &nbsp; Detailed
+                            </Button>
+                        </div>
+                    </Col>
+                </Row>
+
                 <Row className="mb-2">
 
                     <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
