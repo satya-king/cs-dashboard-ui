@@ -283,3 +283,17 @@ export const GET_TYPE_EIGHT_BC_DATA_BY_TXN_ID = API_URL + "/getItemEightISubMain
 export const GET_TYPE_EIGHT_MAX_ID = API_URL + "/getMaxItemId"
 
 export const GET_ITEM_10_DETAILS_PDF = API_URL + "/getItem10Pdf"
+export const GET_COMBINED_DETAILS_PDF = API_URL + "/makeCombinedPdfByDeptCode"
+
+
+// Item8 Report Pdf Generation 
+export const GET_ITEM8_REPORT_PDF_GEN = API_URL + "/getItem8ReportPdfGeneration"
+
+// Item13 Report Pdf Generation 
+export const GET_ITEM_13_REPORT_PDF_GEN = API_URL + "/getItem13ReportPdfGeneration"
+
+// Sms Sending 
+export const GET_TEMPLATE_BY_SENDER = API_URL + "/smsTemplateBySenderType"
+
+export const SEND_SMS = API_URL + "/sendSms"
+export const GET_ALL_ITEM_SEC_SUMMARY_PDF = API_URL + "/getItemSummarySecWise"

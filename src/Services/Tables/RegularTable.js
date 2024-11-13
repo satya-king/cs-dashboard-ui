@@ -9,7 +9,7 @@ import { DOUBLE_DOWN_ICON, DOUBLE_UP_ICON, EXECEL_ICON } from "../CommonServices
 import { RiFileExcel2Fill } from "react-icons/ri";
 
 
-function REGTable({ children, sectionId, columns, data, skipReset, hiddenColumns, isFooter, fileName, sheetName, tableBorder, backgroundColor }) {
+function REGTable({ children, sectionId, columns, data, skipReset, hiddenColumns, isFooter, fileName, sheetName, tableBorder, backgroundColor, hideExcel }) {
     const {
         getTableProps,
         getTableBodyProps,
@@ -106,17 +106,24 @@ function REGTable({ children, sectionId, columns, data, skipReset, hiddenColumns
                     />
                 </Col>
                 <Col xs={12} sm={12} md={6} lg={8} xl={8} xxl={8} className="d-flex justify-content-end">
-                    <button className="btn btn-outline-success mr-1"
-                        onClick={() => { exportData("xlsx", true); }} >
-                        <RiFileExcel2Fill size={20} /> &nbsp;{'Export'}
-                    </button>{' '}
+                    {
+                        hideExcel ? <></> : <>
+                            <button className="btn btn-outline-success mr-1"
+                                onClick={() => { exportData("xlsx", true); }} >
+                                <RiFileExcel2Fill size={20} /> &nbsp;{'Export'}
+                            </button>{' '}
+                        </>
+                    }
                 </Col>
             </Row>
 
             <Row className="mb-3">
                 <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="daitable">
+                    {/* <table className="table table-bordered table-hover" size="xl" {...getTableProps()} >
+                        <thead style={{ position: "sticky", top: "64px", zIndex: "1" }}> */}
+
                     <table className="table table-bordered table-hover" size="xl" {...getTableProps()} >
-                        <thead style={{ position: "sticky", top: "64px", zIndex: "1" }}>
+                        <thead>
                             {headerGroups.map((headerGroup) => (
                                 <tr {...headerGroup.getHeaderGroupProps()} key={headerGroup.id}>
                                     {headerGroup.headers.map((column) => (

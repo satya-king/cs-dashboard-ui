@@ -147,9 +147,6 @@ function ItemTenMstServiceScreen() {
                 ),
             },
 
-
-
-
             {
                 id: "Action",
                 Header: () => <div style={
@@ -422,96 +419,67 @@ function ItemTenMstServiceScreen() {
 
     return (
         <>
-            <FormHeader formHeading=""></FormHeader>
+            <FormHeader />
             <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
                 <Row className='mb-4'>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
                         <div className="inner-herbpage-service-title-menu m-0"> <h1>{title}</h1>
                         </div>
-                    </Col></Row>
+                    </Col>
+                </Row>
             </Container>
             <Container className="outer-page-content-container-big-large ">
                 <StickyRowTopStrip />
-                <Row className='mb-2'>
-                    <Col xs={12} sm={12} md={11} lg={11} xl={11} xxl={11}></Col>
-                    <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1}>
-                        <div className='d-flex justify-content-end align-items-center'
+
+                <Row className="mb-2">
+                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                        <label class="fw-bold" htmlFor="filter"> Item: </label>
+                        <select
+                            className="form-control"
+                            name='filter'
+                            onChange={e => {
+                                setItemIdData(e.target.value);
+                            }}
                         >
-                            <Button
-                                variant="warning" size='sm'
-                                onClick={() => { getSummaryPdf() }}>
-                                <PDF_ICON /> &nbsp; Detailed
-                            </Button>
-                        </div>
+                            <option value='0'>ALL</option>
+                            {tenItemTypes?.map((option, i) => (
+                                <option key={i} value={option?.itemId}> {option?.itemName}</option>
+                            ))}
+                        </select>
+                    </Col>
+                    <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} style={{ textAlign: 'left', marginTop: '1.5em' }} >
+                        <Button variant="success" onClick={() => { getItemTenTotalData() }}>Get</Button>
+                    </Col>
+                    <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2}></Col>
+                    <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className='mt-4 d-flex justify-content-end'>
+                        <Button
+                            variant="warning"
+                            className='me-2'
+                            onClick={() => { getSummaryPdf() }}>
+                            <PDF_ICON /> &nbsp; Detailed
+                        </Button>
+                        <Button
+                            disabled={itemIdData == 0}
+                            onClick={() => {
+                                // if (validationCheckDeptIdItemIds == true) {
+                                //     showNotification("error", "Data Already Existed")
+                                // }
+                                // else {
+                                onAddClick()
+                                // }
+
+                            }} variant='warning'>
+                            <BsFillPlusCircleFill className='me-2 fs-6' />Add
+                        </Button>
                     </Col>
                 </Row>
 
-                <Row className="m-2 mb-2">
-                    <Row className="m-2 mb-2">
-
-
-                        <Row className="m-2 mb-2">
-
-                            <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
-                                <label class="fw-bold" htmlFor="filter"> Item: </label>
-                                <select
-                                    className="form-control"
-                                    name='filter'
-                                    onChange={e => {
-
-                                        setItemIdData(e.target.value);
-
-                                    }}
-                                >
-                                    <option value='0'>ALL</option>
-                                    {tenItemTypes?.map((option, i) => (
-                                        <option key={i} value={option?.itemId}> {option?.itemName}</option>
-                                    ))}
-                                </select>
-                            </Col>
-
-
-                            <Col xs={12} sm={12} md={4} lg={3} xl={3} xxl={3} style={{ textAlign: 'left', marginTop: '1.5em' }} >
-                                <Button variant="success" onClick={() => { getItemTenTotalData() }}>Get</Button>
-                            </Col>
-
-
-
-                        </Row>
-
-                    </Row>
-                    {
-                        <Col xs={12} sm={12} md={4} lg={12} xl={12} xxl={12} className='d-flex justify-content-end'>
-                            <button
-                                disabled={itemIdData == 0}
-                                onClick={() => {
-                                    // if (validationCheckDeptIdItemIds == true) {
-                                    //     showNotification("error", "Data Already Existed")
-                                    // }
-                                    // else {
-                                    onAddClick()
-                                    // }
-
-                                }} className='btn btn-warning'>
-                                <BsFillPlusCircleFill className='me-2 fs-6' />Add
-                            </button>
-                        </Col>
-
-                    }
-                </Row>
-
                 {filteredData?.length > 0 ?
-
-                    <Row className="mt-2">
-
-                        <REGTable
-                            columns={columns}
-                            data={filteredData}
-                            hiddenColumns={hiddenColumns}
-                        />
-
-
-                    </Row>
+                    <REGTable
+                        columns={columns}
+                        data={filteredData}
+                        hiddenColumns={hiddenColumns}
+                    />
                     : <Row>
                         <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                             <h1 className='text-danger p-5' style={{ textAlign: "center" }}>No Data Found</h1>
