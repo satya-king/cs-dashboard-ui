@@ -172,9 +172,9 @@ const Item8iService = () => {
 
         {
             id: 'Department',
-            Header: () => <div style={{ textAlign: "center" }}>Name of the HOD</div>,
+            Header: () => <div style={{ textAlign: "left" }}>Name of the HOD</div>,
             accessor: 'deptId',
-            Cell: ({ cell: { value } }) => (< div className="">
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>
                 <b>
                     {departments?.filter(x => x.deptId == value)[0]?.descriptionLong || "-"}
                 </b>
@@ -183,40 +183,40 @@ const Item8iService = () => {
 
         {
             id: "centSecScheme",
-            Header: () => <div style={{ textAlign: "center" }}>Name of the Central Sector Scheme</div>,
+            Header: () => <div style={{ textAlign: "left" }}>Name of the Central Sector Scheme</div>,
             accessor: (originalRow, index) => originalRow?.centralSectorScheme,
-            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value}</div>)
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
         },
         {
             id: "briefDescOfScheme",
-            Header: () => <div style={{ textAlign: "center" }}>Brief description of Scheme</div>,
+            Header: () => <div style={{ textAlign: "left" }}>Brief description of Scheme</div>,
             accessor: (originalRow, index) => originalRow?.briefDescriptionOfScheme,
-            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value}</div>)
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
         },
         {
             id: "centSchemeCode",
-            Header: () => <div style={{ textAlign: "center" }}>Central Scheme Code</div>,
+            Header: () => <div style={{ textAlign: "left" }}>Central Scheme Code</div>,
             accessor: (originalRow, index) => originalRow?.centralSchemeCode,
-            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value}</div>)
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
         },
 
         {
             id: "stateLinkSchemeCode",
-            Header: () => <div style={{ textAlign: "center" }}>State Linked Scheme Code</div>,
+            Header: () => <div style={{ textAlign: "left" }}>State Linked Scheme Code</div>,
             accessor: (originalRow, index) => originalRow?.stateLinkedSchemeCode,
-            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value}</div>)
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
         },
         {
             id: "stateLinkSchemeName",
-            Header: () => <div style={{ textAlign: "center" }}>Name of the State Linked Scheme</div>,
+            Header: () => <div style={{ textAlign: "left" }}>Name of the State Linked Scheme</div>,
             accessor: (originalRow, index) => originalRow?.stateLinkedSchemeName,
-            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value}</div>)
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
         },
         {
             id: "status",
-            Header: () => <div style={{ textAlign: "center" }}>Present Status of Work</div>,
+            Header: () => <div style={{ textAlign: "left" }}>Present Status of Work</div>,
             accessor: (originalRow, index) => originalRow?.status,
-            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value == 1 ? "Stalled" : "Restarted"}</div>)
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value == 1 ? "Stalled" : "Restarted"}</div>)
         },
         {
             Header: 'Last Update On',
