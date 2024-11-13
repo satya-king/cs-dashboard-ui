@@ -36,8 +36,8 @@ const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
         <>
             {
                 IsforgotPassword ?
-                    // <ForgetPassword />
-                    <p>ForgetPassword</p>
+                    <ForgetPassword />
+                    // <p>ForgetPassword</p>
                     :
                     <div>
                         <Formik

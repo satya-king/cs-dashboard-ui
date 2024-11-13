@@ -1567,7 +1567,8 @@ export function isValidAlphaNumeric(value) {
 }
 export function isValidPassword(value) {
     if (value != "") {
-        var pattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/
+        // var pattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/
+        var pattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&^#])[A-Za-z\d@$!%*?&^#]{8,15}$/
         return pattern.test(value)
     } else {
         return true;
@@ -1606,6 +1607,21 @@ export function isValidIfscNo(value) {
     } else {
         return true;
     }
+}
+
+export const checkFileSize = (event) => {
+    var _size = event.currentTarget.files[0].size;
+    let result = '';
+    var exactSize = (Math.round(_size / 1024));
+    if (exactSize > 1000) 
+        {
+        result = true;
+    }
+    else
+     {
+        result = false;
+    }
+    return result
 }
 
 export function changeDateFormatForUpdatedOn(dateString) {

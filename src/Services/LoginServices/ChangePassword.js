@@ -176,7 +176,9 @@ const ChangePassword = () => {
 
                                         <Row>
                                              <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                           <h6 style={{color : 'red'}}><b>Note : </b> Allowed Special Characters are [ @$!%*?& ]</h6>
+                                           <h6 style={{color : 'red'}}><b>Note : </b> Allowed Special Characters are [ @$!%*?&^# ]<br/><br/>
+                                           Password Length Must be  Min 8 and Max 15 Characters
+                                           </h6>
                                         </Col> 
                                         </Row>
 
