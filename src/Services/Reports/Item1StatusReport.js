@@ -7,7 +7,7 @@ import { PDF_ICON } from '../CommonServices/commonFunctions';
 import masterService from '../CommonServices/masterService';
 import { numberToLetter } from './ItemReportsHelper';
 
-const Item1StatusReport = () => {
+const Item1StatusReport = ({ isModal }) => {
 
     const [data, setData] = useState({});
     const [modalData, setModalData] = useState({});
@@ -80,18 +80,25 @@ const Item1StatusReport = () => {
 
     return (
         <>
-            <FormHeader />
-            <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
-                <Row className='mb-4'>
-                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
-                        <div className="inner-herbpage-service-title-menu m-0">
-                            <h1 className=''>{title}</h1>
-                        </div>
-                    </Col>
-                </Row>
-            </Container>
-            <Container className="outer-page-content-container-big-large">
-                <StickyRowTopStrip />
+            {
+                isModal ? <></> : <>
+                    <FormHeader />
+                    <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
+                        <Row className='mb-4'>
+                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
+                                <div className="inner-herbpage-service-title-menu m-0">
+                                    <h1 className=''>{title}</h1>
+                                </div>
+                            </Col>
+                        </Row>
+                    </Container>
+                </>
+            }
+
+            <Container className={isModal ? "" : "outer-page-content-container-big-large"}>
+                {
+                    isModal ? <></> : <StickyRowTopStrip />
+                }
                 <Row className='mb-2'>
                     <Col xs={12} sm={12} md={10} lg={10} xl={10} xxl={10}> </Col>
                     <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1}>
