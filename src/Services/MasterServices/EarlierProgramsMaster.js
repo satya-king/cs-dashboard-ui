@@ -180,15 +180,15 @@ const EarlierProgramsMaster = (props) => {
                     {value}</div>
             ),
         },
-        {
-            Header: 'Department',
-            accessor: 'deptId',
-            Cell: ({ cell: { value } }) => (< div className="">
-                <b>
-                    {departments?.filter(x => x.deptId == value)[0]?.descriptionLong || "-"}
-                </b>
-            </div>),
-        },
+        // {
+        //     Header: 'Department',
+        //     accessor: 'deptId',
+        //     Cell: ({ cell: { value } }) => (< div className="">
+        //         <b>
+        //             {departments?.filter(x => x.deptId == value)[0]?.descriptionLong || "-"}
+        //         </b>
+        //     </div>),
+        // },
         {
             id: "Name of the Program",
             Header: () => <div style={
@@ -537,7 +537,7 @@ const EarlierProgramsMaster = (props) => {
 
     return (
         <>
-            <FormHeader formHeading=""></FormHeader>
+            <FormHeader />
             <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
                 <Row className='mb-4'>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
@@ -547,105 +547,82 @@ const EarlierProgramsMaster = (props) => {
                     </Col>
                 </Row>
             </Container>
-            <Container className="outer-page-content-container-big-large ">
+
+            <Container className="outer-page-content-container-big-large">
                 <StickyRowTopStrip />
-                {/* for select boxes */}
-                <Row className="m-2 mb-2">
-                    <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6}
-                    >
-                        <Col xs={12} sm={12} md={10} lg={10}
-                            xl={10} xxl={10}>
-                            <label class="fw-bold" htmlFor="filter2"> Department:
 
-                            </label>
-                            <select
-                                className="form-control"
-                                name='filter2'
-                                onChange={e => {
-                                    sortData(e.target.value, statusVar)
-                                    setDept(e.target.value);
-                                    setStatusVar('all')
-                                }
-                                }
-                                disabled={departments.length == 1
-
-                                }
-                            >
-                                {departments.length == 1 ? <><option value='all'>
-                                    {departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option></> : <><option value='all'>ALL</option></>}
-                                {
-                                    departments.filter(x => deptFilters.includes(x?.deptId)).map(x => <>
-                                        <option value={x?.deptId}>{x?.descriptionLong}
-
-                                        </option>
-                                    </>)
-                                }
-                            </select> </Col>
+                <Row className="mb-3">
+                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                        <label class="fw-bold" htmlFor="filter2"> Department: </label>
+                        <select
+                            className="form-control"
+                            name='filter2'
+                            onChange={e => {
+                                sortData(e.target.value, statusVar)
+                                setDept(e.target.value);
+                                setStatusVar('all')
+                            }}
+                            disabled={departments.length == 1}
+                        >
+                            {departments.length == 1 ? <><option value='all'>
+                                {departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option></> : <><option value='all'>ALL</option></>
+                            }
+                            {departments.filter(x => deptFilters.includes(x?.deptId)).map(x => <>
+                                <option value={x?.deptId}>{x?.descriptionLong} </option> </>)
+                            }
+                        </select>
                     </Col>
-                    <Col xs={12} sm={12} md={4} lg={3} xl={3} xxl={3} style={{ textAlign: 'left', marginTop: '1.5em' }} >
+                    <Col xs={12} sm={12} md={12} lg={2} xl={2} xxl={2}> </Col>
 
-                    </Col>
+                    <Col xxs={12} sm={12} md={6} lg={6} xl={6} xxl={6} className='mt-4 d-flex justify-content-end'>
+                        <label className='mt-2 fw-6'><FiFilter size={18} />&nbsp;Status:</label>
+                        <div className='mx-2'>
+                            <select className={"form-control"} value={statusVar}
+                                onChange={
+                                    (e) => {
+                                        sortData(dept, e.target.value)
+                                        setStatusVar(e.target.value)
+                                    }
+                                }>
+                                {/* <option value="">--Select--</option> */}
+                                <option value="all">All</option>
+                                <option value="0">Not Started</option>
+                                <option value="1">Work in progress</option>
+                                <option value="9">Completed</option>
+                            </select >
+                        </div>
 
-
-                    <Row>
-                        <Col xs={5} sm={5} md={5} lg={12} xl={12} xxl={12} className="mb-2 d-flex justify-content-end">
-                            <label className='mt-2'>
-                                <b> <FiFilter size={18} />&nbsp;&nbsp;Status: </b>
-                            </label>
-                            <div className='mx-2'>
-                                <select className={"form-control"} value={statusVar}
-                                    onChange={
-                                        (e) => {
-                                            sortData(dept, e.target.value)
-                                            setStatusVar(e.target.value)
-                                        }
-                                    }>
-                                    {/* <option value="">--Select--</option> */}
-                                    <option value="all">All</option>
-                                    <option value="0">Not Started</option>
-                                    <option value="1">Work in progress</option>
-                                    <option value="9">Completed</option>
-                                </select >
-                            </div>
-                        </Col>
-                    </Row>
-
-
-
-                </Row>
-                <Row>
-                    <Col xs={12} sm={12} md={4} lg={9} xl={9} xxl={9}  >
-
-                    </Col>
-                    <Col xs={12} sm={12} md={12} lg={3} xl={3} xxl={3} className='d-flex justify-content-end'>
                         {
                             (deptCode == 0) && <>
-                                <button onClick={() => { onAddClick() }} className='btn btn-warning'>
-                                    <BsFillPlusCircleFill className='me-2 fs-6' />Add Program
-                                </button>
-                                {/* <Button size='sm' variant="primary" onClick={() => {
-                                onAddClick()
-                                }}> <BsFillPlusCircleFill className='me-2 fs-6' />&nbsp;Add Program</Button>&nbsp; */}
+                                <Button variant='warning' onClick={() => { onAddClick() }} >
+                                    <BsFillPlusCircleFill className='fs-6' />Add Program
+                                </Button>
                             </>
                         }
                     </Col>
                 </Row>
 
+                <Row className="mt-2 ">
+                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='daitable'>
+                        {
+                            (filteredData.length == 0) ? <>
+                                <Row>
+                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                        <h1 className='text-danger p-5' style={{ textAlign: "center" }
+                                        }>No Data Found</h1>
+                                    </Col>
+                                </Row>
+                            </> : <>
 
-
-                {/* table data */}
-                <Row className="mt-2">
-                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                        <REGTable
-                            columns={columns}
-                            data={filteredData}
-                        //pagination={true}
-                        //paginationPerPage="10"
-                        //persistTableHead={true}
-                        />
+                                <REGTable
+                                    columns={columns}
+                                    data={filteredData}
+                                />
+                            </>
+                        }
                     </Col>
                 </Row>
-                {/* Model for onclcik add */}
+
                 <Modal
                     size="xl"
                     aria-labelledby="contained-modal-title-vcenter"
@@ -796,13 +773,15 @@ const EarlierProgramsMaster = (props) => {
 
                                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                                 <label class="fw-bold" htmlFor="operationalCost">
-                                                Program Name:{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.programeName)}
+                                                    Program Name:{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.programeName)}
                                                 </label>
-                                                <Form.Control as="textarea" rows={3}
+                                                <Form.Control
+                                                    as="textarea"
+                                                    rows={3}
                                                     name="programeName"
                                                     value={values?.programeName}
                                                     className="form-control"
-                                                     maxLength={DETAILS_OF_WORK_LENGTH}
+                                                    maxLength={DETAILS_OF_WORK_LENGTH}
                                                     onChange={(e) => {
                                                         handleChange(e);
                                                     }}
@@ -835,13 +814,13 @@ const EarlierProgramsMaster = (props) => {
                                             </Col> */}
                                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                                 <label class="fw-bold" htmlFor="operationalCost">
-                                                Operational Cost:{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.operationalCost)}
+                                                    Operational Cost:{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.operationalCost)}
                                                 </label>
                                                 <Form.Control as="textarea" rows={3}
                                                     name="operationalCost"
                                                     value={values?.operationalCost}
                                                     className="form-control"
-                                                     maxLength={DETAILS_OF_WORK_LENGTH}
+                                                    maxLength={DETAILS_OF_WORK_LENGTH}
                                                     onChange={(e) => {
                                                         setFieldValue("operationalCost", e.target.value);
                                                     }}
@@ -1115,7 +1094,7 @@ const EarlierProgramsMaster = (props) => {
 
                 </Modal>
 
-            </Container>
+            </Container >
             <ConfirmationModal show={show}
                 message="Are you sure want to proceed?" cancel={() =>
                     setShow(false)}

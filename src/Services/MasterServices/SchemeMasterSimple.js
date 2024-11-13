@@ -71,8 +71,6 @@ const SchemeMasterSimple = (props) => {
         {
             id: "S.No",
             Header: () => <div style={{ textAlign: "center" }}>S.No</div>,
-
-            Footer: "",
             accessor: (originalRow, index) => index + 1,
             Cell: ({ cell: { value } }) => (
                 <div style={{ textAlign: "center" }}>{value}</div>
@@ -86,14 +84,14 @@ const SchemeMasterSimple = (props) => {
             Header: 'Item',
             accessor: 'itemId'
         },
-        {
-            Header: 'Sub-Item',
-            accessor: 'subItemId'
-        },
-        {
-            Header: 'Sub-Item Additional',
-            accessor: 'subItemIdAdd'
-        },
+        // {
+        //     Header: 'Sub-Item',
+        //     accessor: 'subItemId'
+        // },
+        // {
+        //     Header: 'Sub-Item Additional',
+        //     accessor: 'subItemIdAdd'
+        // },
 
         {
             Header: 'Priority Subject',
@@ -163,7 +161,6 @@ const SchemeMasterSimple = (props) => {
         }, {
 
             Header: 'Status of the Action Taken',
-
             accessor: 'actionTaken',
             width: 180,
             Cell: ({ cell: { value } }) => {
@@ -204,7 +201,6 @@ const SchemeMasterSimple = (props) => {
 
         {
             Header: 'Department',
-
             accessor: 'deptId',
             Cell: ({ cell: { value } }) => (< div className="">
                 <b>
@@ -216,7 +212,6 @@ const SchemeMasterSimple = (props) => {
         },
         {
             Header: 'Remarks',
-
             accessor: 'remarks',
             width: 180,
             Cell: ({ cell: { value } }) => {
@@ -229,15 +224,9 @@ const SchemeMasterSimple = (props) => {
 
                 return (
                     <OverlayTrigger
-
                         placement="right"
                         width='10rem'
-                        overlay={
-                            <Tooltip
-                                id={`tooltip-${value}`}>
-                                {value}</Tooltip>}
-
-
+                        overlay={<Tooltip id={`tooltip-${value}`}> {value}</Tooltip>}
                     >
                         <div
                             className="d-flex align-items-center">
@@ -246,30 +235,23 @@ const SchemeMasterSimple = (props) => {
                         </div>
                     </OverlayTrigger>);
             },
-
-
         },
-        {
-            Header: 'Last Update On',
-            accessor: 'updatedOn',
-            Cell: ({ cell: { value } }) => (< div className="">
-                {changeDateFormatForUpdatedOn(value)}
-            </div>),
-        },
+        // {
+        //     Header: 'Last Update On',
+        //     accessor: 'updatedOn',
+        //     Cell: ({ cell: { value } }) => (< div className="">
+        //         {changeDateFormatForUpdatedOn(value)}
+        //     </div>),
+        // },
         {
             id: "Action",
-            Header: () => <div
-                style={{ textAlign: "center" }
-                }>Action     </div>,
-
-
+            Header: () => <div style={{ textAlign: "center" }}>Action</div>,
             accessor: (originalRow, index) => (
                 <div style={{
                     textAlign: "center"
                 }}>
                     <EDIT_ICON
                         size="20"
-
                         className="text-success"
                         onClick={() => {
                             onClickEditData(originalRow);
