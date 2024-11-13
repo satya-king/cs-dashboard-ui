@@ -228,13 +228,13 @@ const SchemeThreeFourCoreModal = ({ modalTable, show, setShow, data, heading }) 
                     </Col>
                     <Col xs={12} sm={12} md={2} lg={2} xl={2} 
                     xxl={2}>
-                        <div 
+                        {/* <div 
                         className='d-flex justify-content-end align-items-center'>
                             <Button 
                             className='me-3' variant='outline-danger' 
                             onClick={() => { handlePrint() }}> <PDF_ICON /> 
                             </Button>
-                        </div>
+                        </div> */}
                     </Col>
                 </Row>  <Container>
               

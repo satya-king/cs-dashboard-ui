@@ -83,9 +83,8 @@ const WhitePapersMst = (props) => {
 
                 );
             },
-        }, {
-
-
+        },
+        {
             Header: 'Status',
             accessor: 'remarks',
             width: 180,
@@ -106,10 +105,8 @@ const WhitePapersMst = (props) => {
                             </Tooltip>
                         }  >
 
-                        <div
-                            className="d-flex align-items-center">
-                            {displayDescription ||
-                                '-'}
+                        <div className="d-flex align-items-center">
+                            {displayDescription || '-'}
                         </div>
                     </OverlayTrigger>);
 
@@ -138,12 +135,10 @@ const WhitePapersMst = (props) => {
             deptId: "",
             annexure: '',
             actionableItem: '',
-
             refWpPgno: '',
             gistActionTaken: '',
             status: '',
             actionTaken: '',
-
             remarks: '',
             isEdit: false,
         }
@@ -290,19 +285,16 @@ const WhitePapersMst = (props) => {
                 View</div>,
 
             accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }
-                }>
-                    <VIEW_ICON size="20"
-
+                <div style={{ textAlign: "center" }}>
+                    <VIEW_ICON
+                        size="20"
                         className="text-primary"
                         onClick={() => {
                             getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
-
                             setUpdateHistoryModal(true);
-                        }
-                        }
-                    /> </div>
-
+                        }}
+                    />
+                </div>
             ),
             button: true,
         },]
@@ -472,80 +464,49 @@ const WhitePapersMst = (props) => {
 
     return (
         <>
-            <FormHeader
-                formHeading=""></FormHeader>
-            <Container fluid
-                className='outer-page-content-container-big-large-withoutstyle'>
-                <Row
-                    className='mb-4'>
-                    <Col xs={12} sm={12} md={12}
-                        lg={12} xl={12} xxl={12}
-                        className="page-titlespacing mb-0 ">
+            <FormHeader />
+            <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
+                <Row className='mb-4'>
+                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
                         <div className="inner-herbpage-service-title-menu m-0">
-                            <h1 className=''>White Papers
-
-                            </h1>
-                        </div> </Col>
-
+                            <h1 className=''>White Papers </h1>
+                        </div>
+                    </Col>
                 </Row>
             </Container>
-            <Container
-                className="outer-page-content-container-big-large ">
+
+            <Container className="outer-page-content-container-big-large ">
                 <StickyRowTopStrip />
-                {/* for select boxes */}
-                <Row className="m-2  mb-2">
-                    <Col xs={12} sm={12} md={4}
-                        lg={6} xl={6} xxl={6}>
-                        <Col xs={12} sm={12} md={10} lg={10} xl={10} xxl={10}>
-                            <label class="fw-bold" htmlFor="filter2">
-                                Department:
-                            </label>
-                            <select
-                                className="form-control"
-                                name='filter2'
-                                onChange={e => {
-                                    sortData(e.target.value, status)
 
-                                    setDept(e.target.value);
-                                    setStatus('all')
-                                }
-                                }
-                                disabled={departments.length == 1}
-                            >
-                                {departments.length == 1 ? <>
-                                    <option value='all'>{departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option>
-                                </> : <><option value='all'>ALL</option>
-                                </>}
-                                {
-                                    departments.filter(x => deptFilters.includes(x?.deptId)).map(x => <>
-                                        <option value={x?.deptId}>{x?.descriptionLong}
-
-                                        </option>
-                                    </>)
-                                }
-                            </select>  </Col>
-
+                <Row className="mb-2">
+                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                        <label class="fw-bold" htmlFor="filter2"> Department: </label>
+                        <select
+                            className="form-control"
+                            name='filter2'
+                            onChange={e => {
+                                sortData(e.target.value, status)
+                                setDept(e.target.value);
+                                setStatus('all')
+                            }
+                            }
+                            disabled={departments.length == 1}
+                        >
+                            {departments.length == 1 ? <>
+                                <option value='all'>{departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option>
+                            </> : <><option value='all'>ALL</option>
+                            </>}
+                            {
+                                departments.filter(x => deptFilters.includes(x?.deptId)).map(x => <>
+                                    <option value={x?.deptId}>{x?.descriptionLong} </option> </>)
+                            }
+                        </select>
                     </Col>
-                    <Col xs={12} sm={12} md={4}
-                        lg={6} xl={6} xxl={6} style={{ textAlign: 'right' }}
-                    >
-                        {
-                            (deptCode == 0) && <>
-                                <Button size='sm' variant="primary"
-                                    onClick={() => {
-                                        onAddClick()
-                                    }}> <BiPlusCircle />
-                                    Add Annexure</Button>&nbsp;
-                            </>
-                        }
-                    </Col>
-                </Row>
 
-                <Row>
-                    <Col xs={5} sm={5} md={5} lg={12} xl={12} xxl={12} className="mb-2 d-flex justify-content-end">
-                        <label className='mt-2'>
-                            <b> <FiFilter size={18} />&nbsp;&nbsp;Status: </b>
-                        </label>
+                    <Col xs={12} sm={12} md={12} lg={2} xl={2} xxl={2}> </Col>
+
+                    <Col xxs={12} sm={12} md={6} lg={6} xl={6} xxl={6} className='mt-4 d-flex justify-content-end'>
+                        <label className='mt-2 fw-6'><FiFilter size={18} />&nbsp;&nbsp;Status:</label>
                         <div className='mx-2'>
                             <select className={"form-control"} value={status}
                                 onChange={
@@ -560,29 +521,35 @@ const WhitePapersMst = (props) => {
                                 <option value="9">Completed</option>
                             </select >
                         </div>
+                        {
+                            (deptCode == 0) &&
+                            <>
+                                <Button
+                                    variant="warning"
+                                    onClick={() => {
+                                        onAddClick()
+                                    }}> <BiPlusCircle /> Add Annexure
+                                </Button>&nbsp;
+                            </>
+                        }
                     </Col>
                 </Row>
 
 
                 {/* table data */}
                 <Row className="mt-2">
-                    <Col xs={12} sm={12} md={12}
-                        lg={12} xl={12} xxl={12}>
+                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                         {
                             (filteredData.length == 0) ? <>
                                 <Row>
-                                    <Col xs={12} sm={12} md={12} lg={12}
-                                        xl={12} xxl={12}>
-                                        <h1 className='text-danger p-5'
-                                            style={{ textAlign: "center" }}>No Data Found</h1>
+                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                        <h1 className='text-danger p-5' style={{ textAlign: "center" }}>No Data Found</h1>
                                     </Col>
                                 </Row>
                             </> :
                                 <>
-                                    <REGTable
-                                        columns={columns}
-                                        data={filteredData}
-                                    /> </>
+                                    <REGTable columns={columns} data={filteredData} />
+                                </>
 
                         }
                     </Col>
