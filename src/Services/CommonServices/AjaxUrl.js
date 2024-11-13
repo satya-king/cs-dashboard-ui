@@ -296,3 +296,4 @@ export const GET_ITEM_13_REPORT_PDF_GEN = API_URL + "/getItem13ReportPdfGenerati
 export const GET_TEMPLATE_BY_SENDER = API_URL + "/smsTemplateBySenderType"
 
 export const SEND_SMS = API_URL + "/sendSms"
+export const GET_ALL_ITEM_SEC_SUMMARY_PDF = API_URL + "/getItemSummarySecWise"
