@@ -9,6 +9,7 @@ import FormHeader from '../../Components/Header/FormHeader';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 import REGTable from '../Tables/RegularTable';
 import { useHistory } from 'react-router-dom';
+import { MdClose } from 'react-icons/md';
 
 
 
@@ -17,6 +18,9 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
     const [schemeMasterData, setSchemeMasterData] = useState([]);
     const [cancelIndex, setCancelIndex] = useState('')
     const [row, setRow] = useState('')
+    const [showPdfModal, setShowPdfModal] = useState(false)
+    const [modalTitle, setModalTitle] = useState('')
+    const [pdfUrl, setPdfUrl] = useState('')
     const [schemMaxId, setSchemMaxId] = useState();
     const history = useHistory();
 
@@ -59,20 +63,20 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                 </span>
             </div>),
         },
-        {
-            id: "Item Id",
-            Header: () => <div style={{ textAlign: "center" }}>Item Id
-            </div>,
+        // {
+        //     id: "Item Id",
+        //     Header: () => <div style={{ textAlign: "center" }}>Item Id
+        //     </div>,
 
-            Footer: "",
-            accessor: (originalRow, index) => originalRow?.itemId,
-            Cell: ({ cell: { value } }) => (
-                <div style={{
-                    textAlign: "center"
+        //     Footer: "",
+        //     accessor: (originalRow, index) => originalRow?.itemId,
+        //     Cell: ({ cell: { value } }) => (
+        //         <div style={{
+        //             textAlign: "center"
 
-                }}>{value}</div>
-            ),
-        },
+        //         }}>{value}</div>
+        //     ),
+        // },
 
 
         {
@@ -100,6 +104,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                     {[1, 2, 3, 4, 5, 6, 7].includes(originalRow?.itemId) ?
                         <Button size='sm' data-tip="View" variant="primary"
                             onClick={() => {
+                                setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - View')
                                 if (originalRow?.itemId === 1) {
                                     history.push("/ItemOneStatusReport");
                                 }
@@ -162,10 +167,11 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
                     {
-                        ['1', '2A','2B','2C', '3', '4', '5', '6A', '6B', '7A','7B', '8(ii)', '13'].includes(originalRow?.itemName) ?
+                        ['1', '2A', '2B', '2C', '3', '4', '5', '6A', '6B', '7A', '7B', '8(ii)', '13'].includes(originalRow?.itemName) ?
 
                             <Button size='sm' data-tip="View" variant="danger"
                                 onClick={() => {
+                                    setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - Summary')
                                     if (originalRow?.itemId === 1) {
                                         getSummary1Pdf();
                                     }
@@ -214,6 +220,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                     {[1, 2, 3, 4, 5, 6, 7, 9, 10].includes(originalRow?.itemId) ?
                         <Button size='sm' data-tip="View" variant="danger"
                             onClick={() => {
+                                setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - Details')
                                 if (originalRow?.itemId === 1) {
                                     getItem1Pdf();
                                 }
@@ -270,14 +277,19 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
     }, []);
 
 
+    const showPdf = (pdfData) => {
+        const url = window.URL.createObjectURL(new Blob([pdfData], { type: "application/pdf" }));
+        setPdfUrl(url)
+        // let tab = window.open();
+        // tab.location.href = url;
+        setShowPdfModal(true);
+    }
 
 
     const getSummaryPdf = (key) => {
         masterService.viewSchemeSummary4and5Pdf(key).then(res => {
             if (res.data) {
-                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
-                let tab = window.open();
-                tab.location.href = url;
+                showPdf(res.data)
             }
         });
     };
@@ -285,9 +297,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
     const getSummary2Pdf = (key) => {
         masterService.viewSchemeSummaryPdf(key).then(res => {
             if (res.data) {
-                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
-                let tab = window.open();
-                tab.location.href = url;
+                showPdf(res.data)
             }
         });
     };
@@ -295,9 +305,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
     const getSummary1Pdf = () => {
         masterService.viewItemOneSummaryPdf().then(res => {
             if (res.data) {
-                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
-                let tab = window.open();
-                tab.location.href = url;
+                showPdf(res.data)
             }
         });
     };
@@ -305,27 +313,21 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
     const getSummary7Pdf = (key) => {
         masterService.viewItemSevenSummaryPdf(key).then(res => {
             if (res.data) {
-                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
-                let tab = window.open();
-                tab.location.href = url;
+                showPdf(res.data)
             }
         });
     };
     const getSummary8Pdf = () => {
         masterService.getItem8ReportPdfGeneration().then(res => {
             if (res.data) {
-                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
-                let tab = window.open();
-                tab.location.href = url;
+                showPdf(res.data)
             }
         });
     };
     const getSummary13Pdf = () => {
         masterService.getItem13ReportPdfGeneration().then(res => {
             if (res.data) {
-                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
-                let tab = window.open();
-                tab.location.href = url;
+                showPdf(res.data)
             }
         });
     };
@@ -356,18 +358,14 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
     const getItem2Pdf = (url) => {
         masterService.downloandSchemePdf(url).then(res => {
             if (res.data) {
-                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
-                let tab = window.open();
-                tab.location.href = url;
+                showPdf(res.data)
             }
         });
     };
     const getItem1Pdf = () => {
         masterService.viewItemOneDetailsPdf().then(res => {
             if (res.data) {
-                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
-                let tab = window.open();
-                tab.location.href = url;
+                showPdf(res.data)
             }
         });
     };
@@ -375,18 +373,14 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
     const getItem7Pdf = (key) => {
         masterService.viewItemSevenDetailsPdf(key).then(res => {
             if (res.data) {
-                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
-                let tab = window.open();
-                tab.location.href = url;
+                showPdf(res.data)
             }
         });
     };
     const getItem6Pdf = (key) => {
         masterService.viewItem6DetailsPdf(key).then(res => {
             if (res.data) {
-                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
-                let tab = window.open();
-                tab.location.href = url;
+                showPdf(res.data)
             }
         });
     };
@@ -405,9 +399,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
     const getSummary10Pdf = () => {
         masterService.getItem10Pdf().then(res => {
             if (res.data) {
-                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
-                let tab = window.open();
-                tab.location.href = url;
+                showPdf(res.data)
             }
         });
     };
@@ -423,19 +415,21 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                 <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
                     <Row className='mb-4'>
                         <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
-                            <div className='d-flex justify-content-between'>
+                            {/* <div className='d-flex justify-content-between'>
                                 <div className="inner-herbpage-service-title-menu m-0">
                                     <h1 className=''>Context Of Items Report</h1>
                                 </div>
 
-                            </div>
+                            </div> */}
                         </Col>
                     </Row>
                 </Container>
 
                 <Container fluid
                     className='outer-page-content-container-big-large'>
-                    <StickyRowTopStrip />
+                    <StickyRowTopStrip
+                        title={"Context Of Items Report"}
+                    />
                     <Row className="mb-2">
                         <Col xs={12} sm={12}
                             md={12} lg={9} xl={9} xxl={9}>
@@ -457,10 +451,49 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                             pagination={true}
                             paginationPerPage="10"
                             persistTableHead={true}
+                            hideExcel={true}
                         />
                     </Col>
 
-                </Container> </div>
+                </Container>
+
+                <Modal
+                    size="xl"
+                    aria-labelledby="contained-modal-title-vcenter"
+                    centered
+                    show={showPdfModal}
+                >
+                    <Modal.Header>
+                        <Col xs={12} sm={12} md={11} lg={11}
+                            xl={11} xxl={11}>
+                            <Modal.Title>
+                                {modalTitle || "Document"}
+                            </Modal.Title>
+                        </Col>
+                        <Col xs={12} sm={12} md={1} lg={1}
+                            xl={1} xxl={1} className='text-end'>
+                            <Button
+                                type="button"
+                                variant="danger"
+                                onClick={() => {
+                                    setShowPdfModal(false);
+                                }}
+                            >
+                                {/* <MdClose /> */}
+                                Close
+                            </Button>
+                        </Col>
+                    </Modal.Header>
+                    <Modal.Body style={{ width: "100vw", height: "85vh" }}>
+                        <div>
+                            <iframe src={pdfUrl} title="Example Website" style={{ width: "100%", height: "80vh" }}></iframe>
+                        </div>
+                    </Modal.Body>
+                </Modal>
+
+
+
+            </div>
 
 
 
