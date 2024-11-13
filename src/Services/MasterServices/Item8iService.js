@@ -267,7 +267,7 @@ const Item8iService = () => {
                 </div>
             ),
             button: true,
-        },    
+        },
     ]
 
     useEffect(() => {
@@ -289,12 +289,10 @@ const Item8iService = () => {
 
     return (
         <>
-            <FormHeader formHeading="" className=""></FormHeader>
+            <FormHeader />
             <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
                 <Row className='mb-4'>
-                    <Col xs={12} sm={12} md={12} lg={12}
-                        xl={12} xxl={12}
-                        className="page-titlespacing mb-0 ">
+                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
                         <div className="inner-herbpage-service-title-menu m-0">
                             <h1 className=''>{title}</h1>
                         </div>
@@ -305,47 +303,37 @@ const Item8iService = () => {
             <Container className="outer-page-content-container-big-large ">
                 <StickyRowTopStrip />
 
-                <Row className="m-2 mb-2">
-
-                    <Col xs={12} sm={12} md={4} lg={12}
-                        xl={12} xxl={12} style={{ textAlign: 'right' }} >
-
-                        <button onClick={() => {
+                <Row className="mb-2">
+                    <Col xs={12} sm={12} md={4} lg={12} xl={12} xxl={12} className='d-flex justify-content-end'>
+                        <Button onClick={() => {
                             setTxnCode({})
                             get8iFields()
                             onAddClick()
-                        }} className='btn btn-warning'>
-                            <BsFillPlusCircleFill className='me-2 fs-6' />Add
-                        </button>
+                        }} variant='warning'>
+                            <BsFillPlusCircleFill className='fs-6' />Add
+                        </Button>
                     </Col>
                 </Row>
 
                 <Row>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                        <REGTable
-                            columns={columns}
-                            data={data}
-                        />
+                        <REGTable columns={columns} data={data} />
                     </Col>
                 </Row>
 
 
                 <Modal size="lg"
-
                     aria-labelledby="contained-modal-title-vcenter"
                     centered
                     show={showModal}
                 >
                     <Modal.Header>
-                        <Col xs={12} sm={12} md={11}
-                            lg={11} xl={11} xxl={11}
-                        >
+                        <Col xs={12} sm={12} md={11} lg={11} xl={11} xxl={11} >
                             <Modal.Title>
                                 {initialValues?.isEdit ? 'Update' : 'Add'} {title}
                             </Modal.Title>
                         </Col>
-                        <Col xs={12} sm={12} md={1} lg={1} xl={1}
-                            xxl={1} className='text-end'>
+                        <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} className='text-end'>
                             <Button
                                 type="button"
                                 variant="secondary"
