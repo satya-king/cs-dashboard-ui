@@ -1609,6 +1609,21 @@ export function isValidIfscNo(value) {
     }
 }
 
+export const checkFileSize = (event) => {
+    var _size = event.currentTarget.files[0].size;
+    let result = '';
+    var exactSize = (Math.round(_size / 1024));
+    if (exactSize > 1000) 
+        {
+        result = true;
+    }
+    else
+     {
+        result = false;
+    }
+    return result
+}
+
 export function changeDateFormatForUpdatedOn(dateString) {
     const date = new Date(dateString);
     const formattedDate = date.toLocaleString("en-GB", {

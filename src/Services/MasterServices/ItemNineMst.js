@@ -569,20 +569,7 @@ function ItemNineMst() {
 
             <Container className="outer-page-content-container-big-large ">
                 <StickyRowTopStrip />
-                <Row className='mb-2'>
-                    <Col xs={12} sm={12} md={11} lg={11} 
-                    xl={11} xxl={11}></Col>
-                    <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1}>
-                        <div className='d-flex justify-content-end align-items-center'
-                        >
-                            <Button
-                                variant="warning" size='sm'
-                                onClick={() => { getItemNinePdf() }}><PDF_ICON /> 
-                                &nbsp; Detailed
-                            </Button>
-                        </div>
-                    </Col>
-                </Row>
+
                 <Row className="mb-2">
                     <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
                         <label class="fw-bold" htmlFor="filter"> Item: </label>
@@ -603,6 +590,7 @@ function ItemNineMst() {
                             ))}
                         </select>
                     </Col>
+
                     <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
                         <label class="fw-bold" htmlFor="filter2"> Department: </label>
                         <select
@@ -630,10 +618,19 @@ function ItemNineMst() {
                             }
                         </select>
                     </Col>
+
                     <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} style={{ textAlign: 'left', marginTop: '1.5em' }} >
                         <Button variant="success" onClick={() => { getItemNineTotalData() }}>Get</Button>
                     </Col>
+
                     <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className='mt-4 d-flex justify-content-end'>
+
+                        <Button className='me-2'
+                            variant="warning"
+                            onClick={() => { getItemNinePdf() }}><PDF_ICON />
+                            &nbsp; Detailed
+                        </Button>
+
                         <Button
                             variant='warning'
                             disabled={dept == 'all' || dept == 0 || itemIdData == 0}

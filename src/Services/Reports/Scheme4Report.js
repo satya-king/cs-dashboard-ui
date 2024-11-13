@@ -4,7 +4,7 @@ import { showNotification } from '../CommonServices/commonFunctions';
 import { getItem_4_GrandTotalsColumns, getItem_4_ModalTable, getItem_4_TotalColumns, getItem_4_ValueColumns } from './ItemReportsHelper';
 import SchemeThreeFourCoreReport from './SchemeThreeFourCoreReport';
 
-const Scheme4Report = () => {
+const Scheme4Report = ({ isModal }) => {
     const [data, setData] = useState({});
     const [modalData, setModalData] = useState({});
     const [showModal, setShowModal] = useState(false);
@@ -68,6 +68,7 @@ const Scheme4Report = () => {
             setShowModal={setShowModal}
             modalData={modalData}
             modalTable={getItem_4_ModalTable}
+            isModal={isModal}
         />
     </>)
 
