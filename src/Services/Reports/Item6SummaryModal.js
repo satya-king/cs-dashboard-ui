@@ -84,41 +84,45 @@ const Item6SummaryModal = ({ show, setShow, code, heading, isNotModal, isModal }
                         {
                             isModal ? <></> : <StickyRowTopStrip />
                         }
-                        <>
-                            <Row className='mb-2'>
-                                <Col xs={12} sm={12}
-                                    md={10} lg={10} xl={10} xxl={10}
-                                >
-                                </Col>
+                        {
+                            isModal ? <></> : <>
+                                <>
+                                    <Row className='mb-2'>
+                                        <Col xs={12} sm={12}
+                                            md={10} lg={10} xl={10} xxl={10}
+                                        >
+                                        </Col>
 
-                                <Col xs={12} sm={12}
-                                    md={1} lg={1} xl={1} xxl={1}>
-                                    <div
-                                        className='d-flex justify-content-end align-items-center'>
-                                        <Button
-                                            variant="warning" size='sm'
-                                            onClick={() => {
-                                                getSummaryPdf(code)
-                                            }}
-                                        >
-                                            <PDF_ICON /> &nbsp;
-                                            Summary
-                                        </Button>
-                                    </div>
-                                </Col>
-                                <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1}>
-                                    <div className='d-flex justify-content-end align-items-center'>
-                                        <Button
-                                            variant="warning" size='sm'
-                                            onClick={() => { getDetailsPdf(code) }}
-                                        >
-                                            <PDF_ICON /> &nbsp;
-                                            Detailed
-                                        </Button>
-                                    </div>
-                                </Col>
-                            </Row>
-                        </>
+                                        <Col xs={12} sm={12}
+                                            md={1} lg={1} xl={1} xxl={1}>
+                                            <div
+                                                className='d-flex justify-content-end align-items-center'>
+                                                <Button
+                                                    variant="warning" size='sm'
+                                                    onClick={() => {
+                                                        getSummaryPdf(code)
+                                                    }}
+                                                >
+                                                    <PDF_ICON /> &nbsp;
+                                                    Summary
+                                                </Button>
+                                            </div>
+                                        </Col>
+                                        <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1}>
+                                            <div className='d-flex justify-content-end align-items-center'>
+                                                <Button
+                                                    variant="warning" size='sm'
+                                                    onClick={() => { getDetailsPdf(code) }}
+                                                >
+                                                    <PDF_ICON /> &nbsp;
+                                                    Detailed
+                                                </Button>
+                                            </div>
+                                        </Col>
+                                    </Row>
+                                </>
+                            </>
+                        }
                         <Item6SummaryContent
                             code={code}
                             heading={title}
@@ -218,6 +222,9 @@ const Item6SummaryContent = ({ code, heading, data }) => {
                         (data.names && data.collect) && <table
                             className="table table-bordered table-hover" size="xl">
                             <thead>
+                                <tr>
+                                    <th colSpan={6}>{heading}</th>
+                                </tr>
                                 <th className='p-3'>S.No.</th>
                                 <th className='p-3'>Department</th>
 

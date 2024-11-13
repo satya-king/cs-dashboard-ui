@@ -12,14 +12,19 @@ const Item1StatusReport = ({ isModal }) => {
     const [data, setData] = useState({});
     const [modalData, setModalData] = useState({});
     const [showModal, setShowModal] = useState(false);
-    const title = "DEPARTMENT WISE Summary on VISION DOCUMENT & GSDP Sensitization STATUS 								";
-    const heading = "DEPARTMENT WISE Summary on VISION DOCUMENT & GSDP Sensitization STATUS 								";
+    const [title, setTitle] = useState("TwoLevelReport");
+    const getItemNameBySchemeName = (code) => {
+        masterService.getItemNameBySchemeName(code).then(res => {
+            setTitle(res.data)
+        })
+    }
 
     useEffect(() => {
         masterService.getItem1Summary('1A').then(res => {
             console.log('xyz', res.data);
             setData(res.data)
         })
+        getItemNameBySchemeName("1")
     }, [])
 
     const getDetailsData4 = ({ cmo, status, deptId }) => {
@@ -35,7 +40,7 @@ const Item1StatusReport = ({ isModal }) => {
 
     const handlePrint = useReactToPrint({
         content: () => componentRef?.current,
-        documentTitle: heading,
+        documentTitle: title,
         pageStyle: { size: 'A4' }
     });
 
@@ -99,38 +104,47 @@ const Item1StatusReport = ({ isModal }) => {
                 {
                     isModal ? <></> : <StickyRowTopStrip />
                 }
-                <Row className='mb-2'>
-                    <Col xs={12} sm={12} md={10} lg={10} xl={10} xxl={10}> </Col>
-                    <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1}>
-                        <div className='d-flex justify-content-end align-items-center'>
-                            <Button
-                                variant="warning"
-                                size='sm'
-                                onClick={() => {
-                                    getSummaryPdf()
-                                }}
-                            >
-                                <PDF_ICON /> &nbsp;Summary
-                            </Button>
-                        </div>
+                {
+                    isModal ? <></> : <>
+                        <Row className='mb-2'>
+                            <Col xs={12} sm={12} md={10} lg={10} xl={10} xxl={10}> </Col>
+                            <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1}>
+                                <div className='d-flex justify-content-end align-items-center'>
+                                    <Button
+                                        variant="warning"
+                                        size='sm'
+                                        onClick={() => {
+                                            getSummaryPdf()
+                                        }}
+                                    >
+                                        <PDF_ICON /> &nbsp;Summary
+                                    </Button>
+                                </div>
 
-                    </Col>
-                    <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1}>
-                        <div className='d-flex justify-content-end align-items-center'>
-                            <Button
-                                variant="warning" size='sm'
-                                onClick={() => { getItemPdf() }}
-                            >
-                                <PDF_ICON /> &nbsp;Detailed
-                            </Button>
-                        </div>
-                    </Col>
-                </Row>
+                            </Col>
+                            <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1}>
+                                <div className='d-flex justify-content-end align-items-center'>
+                                    <Button
+                                        variant="warning" size='sm'
+                                        onClick={() => { getItemPdf() }}
+                                    >
+                                        <PDF_ICON /> &nbsp;Detailed
+                                    </Button>
+                                </div>
+                            </Col>
+                        </Row>
+                    </>
+                }
+
 
                 <div className="daitable" ref={componentRef}>
                     {
                         (data.names && data.collect) && <table className="table table-bordered table-hover" size="xl">
                             <thead>
+                                <tr>
+                                    <th colSpan={9}>{title}</th>
+                                </tr>
+
                                 <tr>
                                     <th className='p-3' rowSpan={2}>S.No.</th>
                                     <th className='p-3' rowSpan={2}>Name of the GoAP Department</th>
