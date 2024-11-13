@@ -19,6 +19,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
     const [cancelIndex, setCancelIndex] = useState('')
     const [row, setRow] = useState('')
     const [showPdfModal, setShowPdfModal] = useState(false)
+    const [modalTitle, setModalTitle] = useState('')
     const [pdfUrl, setPdfUrl] = useState('')
     const [schemMaxId, setSchemMaxId] = useState();
     const history = useHistory();
@@ -103,6 +104,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                     {[1, 2, 3, 4, 5, 6, 7].includes(originalRow?.itemId) ?
                         <Button size='sm' data-tip="View" variant="primary"
                             onClick={() => {
+                                setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - View')
                                 if (originalRow?.itemId === 1) {
                                     history.push("/ItemOneStatusReport");
                                 }
@@ -169,6 +171,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
 
                             <Button size='sm' data-tip="View" variant="danger"
                                 onClick={() => {
+                                    setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - Summary')
                                     if (originalRow?.itemId === 1) {
                                         getSummary1Pdf();
                                     }
@@ -217,6 +220,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                     {[1, 2, 3, 4, 5, 6, 7, 9, 10].includes(originalRow?.itemId) ?
                         <Button size='sm' data-tip="View" variant="danger"
                             onClick={() => {
+                                setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - Details')
                                 if (originalRow?.itemId === 1) {
                                     getItem1Pdf();
                                 }
@@ -463,19 +467,21 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                         <Col xs={12} sm={12} md={11} lg={11}
                             xl={11} xxl={11}>
                             <Modal.Title>
-                                Document
+                                {modalTitle || "Document"}
                             </Modal.Title>
                         </Col>
                         <Col xs={12} sm={12} md={1} lg={1}
                             xl={1} xxl={1} className='text-end'>
                             <Button
                                 type="button"
-                                variant="secondary"
+                                variant="danger"
                                 onClick={() => {
                                     setShowPdfModal(false);
                                 }}
                             >
-                                <MdClose />  </Button>
+                                {/* <MdClose /> */}
+                                Close
+                            </Button>
                         </Col>
                     </Modal.Header>
                     <Modal.Body style={{ width: "100vw", height: "85vh" }}>
