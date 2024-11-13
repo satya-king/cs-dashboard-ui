@@ -146,7 +146,7 @@ const SchemeThreeFourCoreReport = ({
                     (data.names && data.collect) && <table className="table table-bordered table-hover" size="xl">
                         <thead>
                             <tr>
-                                <th colSpan={item == 3 ? 9 : item == 4 ? 6 : 6}>{title}</th>
+                                <th colSpan={item == 3 ? 9 : 6}>{title}</th>
                             </tr>
                             {
                                 (item == 3 || item == 4) ? <>

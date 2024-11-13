@@ -189,7 +189,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
         },
         {
             id: "Summary",
-            Header: () => <div style={{ textAlign: "center" }}>Summary</div>,
+            Header: () => <div style={{ textAlign: "center" }}>CMO Summary</div>,
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
                     {
@@ -197,7 +197,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
 
                             <Button size='sm' data-tip="View" variant="danger"
                                 onClick={() => {
-                                    setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - Summary')
+                                    setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - CMO Wise Summary')
                                     if (originalRow?.itemId === 1) {
                                         getSummary1Pdf();
                                     }
@@ -233,6 +233,29 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                 {[1, 2, 3, 4, 5, 6, 7, 8, 13].includes(originalRow?.itemId) && <PDF_ICON />}
                             </Button>
 
+                            : '-'}
+                </div>
+            ),
+            button: true,
+        },
+        {
+            id: "Secretariat Summary",
+            Header: () => <div style={{ textAlign: "center" }}>Secretariat wise Summary</div>,
+            accessor: (originalRow) => (
+                <div style={{ textAlign: "center" }}>
+                    {
+                        ['3'].includes(originalRow?.itemName) ?
+
+                            <Button size='sm' data-tip="View" variant="danger"
+                                onClick={() => {
+                                    setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - Secretariat Wise Summary')
+                                    if (originalRow?.itemId === 3) {
+                                        getItemSummarySecWisePdf();
+                                    }
+                                }}
+                            >
+                                {[3].includes(originalRow?.itemId) && <PDF_ICON />}
+                            </Button>
                             : '-'}
                 </div>
             ),
@@ -430,6 +453,14 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
 
 
     const localHistory = window.history;
+
+    const getItemSummarySecWisePdf = (itemName) => {
+        masterService.getItemSummarySecWisePdf(itemName).then(res => {
+            if (res.data) {
+                showPdf(res.data)
+            }
+        });
+    };
 
 
     return (
