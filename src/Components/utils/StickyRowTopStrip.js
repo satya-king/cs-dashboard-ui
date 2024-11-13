@@ -6,7 +6,7 @@ import { BACK_ICON, HOME_ICON } from '../../Services/CommonServices/commonFuncti
 import { LOGIN_DASHBOARD_URL } from './URL/UIURLS'
 
 
-const StickyRowTopStrip = ({ entryType, proEstimateId, changePosition, homeScreen }) => {
+const StickyRowTopStrip = ({ entryType, proEstimateId, changePosition, homeScreen, title }) => {
     const history = useHistory()
 
     return (
@@ -17,7 +17,24 @@ const StickyRowTopStrip = ({ entryType, proEstimateId, changePosition, homeScree
                  
                 </Col> */}
                 {/* <Col className='d-flex justify-content-end' xs={6} sm={6} md={6} lg={6} xl={6} xxl={6}> */}
-                <Col className='d-flex justify-content-end' xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                <Col className='d-flex justify-content-start' xs={6} sm={6} md={6} lg={6} xl={6} xxl={6}>
+                    {/* <h1> Hello </h1> */}
+                    {
+                        title ? <>
+                            <div
+                                className="inner-herbpage-service-title-menu m-0">
+                                <h1 className='p-0 m-0'>
+                                    {title}
+                                </h1>
+                            </div>
+
+                        </> : <>
+
+                        </>
+                    }
+
+                </Col>
+                <Col className='d-flex justify-content-end' xs={6} sm={6} md={6} lg={6} xl={6} xxl={6}>
 
                     {/* <div className=' d-flex justify-content-center align-items-center'>
                         {
