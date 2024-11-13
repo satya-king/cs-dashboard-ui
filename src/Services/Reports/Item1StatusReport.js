@@ -139,8 +139,11 @@ const Item1StatusReport = ({ isModal }) => {
 
                 <div className="daitable" ref={componentRef}>
                     {
-                        (data.names && data.collect) && <table className="table table-bordered table-hover" size="xl">
+                        (data.names && data.collect) &&
+                        <table className="table table-bordered table-hover" size="xl">
                             <thead>
+                        {/* <table className="table table-bordered table-hover" size="xl" style={{ display: 'block', maxHeight: '800px', overflowY: 'auto' }}>
+                             <thead style={{ position: 'sticky', top: 0, backgroundColor: '#f8f9fa', zIndex: 1 }}> */}
                                 <tr>
                                     <th colSpan={9}>{title}</th>
                                 </tr>

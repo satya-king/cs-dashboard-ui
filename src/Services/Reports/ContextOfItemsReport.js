@@ -596,11 +596,11 @@ const AllItemModal = ({ show, setShow, modalTitle, itemId }) => {
                     </Col>
                 </Modal.Header>
                 <Modal.Body>
-                    <div style={{ height: "85vh", width: "90vw", overflow: "scroll" }}>
+                    {/* <div style={{ height: "85vh", width: "90vw", overflow: "scroll" }}> */}
                         {
                             getItemComponent(itemId)
                         }
-                    </div>
+                    {/* </div> */}
                 </Modal.Body>
             </Modal>
 

@@ -2027,22 +2027,58 @@ a {
   display: block;
 }
  
-.daitable table thead tr th {
-  background: #603913;
+
+
+  /* .daitable table thead tr th {
+    background: #603913; 
+    color: #fff;        
+    font-weight: 600;             
+  }
+  
+  .daitable .table thead th {
+    background: #603913; 
+    color: #ffffff;     
+    font-weight: 600;        
+  }
+   */
+
+
+ .daitable {
+  max-height: 800px; 
+  overflow-y: auto; 
+  display: block;
+}
+
+.daitable table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.daitable table th,
+.daitable table td {
+  padding: 12px;
+  border: 1px solid #ddd;
+}
+
+.daitable table th {
+  background: #603913; 
   color: #fff;
   font-weight: 600;
+  position: sticky; 
+  top: 0;
+  z-index: 2; 
 }
- 
-.daitable .table thead th {
-  background: #603913;
-  color: #ffffff;
-  font-weight: 600;
+
+.daitable thead {
+  position: sticky;
+  top: 0; 
+  background-color: #603913; 
+  color: #ffffff; 
+  font-weight: 600; 
+  z-index: 2; 
 }
- 
-.secondPopup.modal-backdrop {
-  z-index: 9999 !important;
-}
- 
+
 .secondPopup.modal {
   z-index: 9999 !important;
   --bs-backdrop-zindex: 1050;

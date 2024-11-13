@@ -119,8 +119,11 @@ function REGTable({ children, sectionId, columns, data, skipReset, hiddenColumns
 
             <Row className="mb-3">
                 <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="daitable">
+                    {/* <table className="table table-bordered table-hover" size="xl" {...getTableProps()} >
+                        <thead style={{ position: "sticky", top: "64px", zIndex: "1" }}> */}
+
                     <table className="table table-bordered table-hover" size="xl" {...getTableProps()} >
-                        <thead style={{ position: "sticky", top: "64px", zIndex: "1" }}>
+                        <thead>
                             {headerGroups.map((headerGroup) => (
                                 <tr {...headerGroup.getHeaderGroupProps()} key={headerGroup.id}>
                                     {headerGroup.headers.map((column) => (
