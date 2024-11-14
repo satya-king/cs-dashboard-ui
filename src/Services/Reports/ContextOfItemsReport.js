@@ -252,7 +252,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
                     {
-                        ['1', '2A', '2B', '2C', '3', '4', '5', '6A', '6B', '7A', '7B', '8(ii)', '12A', '12B', '12C', '12D', '12E'].includes(originalRow?.itemName) ?
+                        ['1', '2A', '2B', '2C', '3', '4', '5', '6A', '6B', '7A', '7B', '8(ii)', '12A', '12B', '12C', '12D', '12E','13'].includes(originalRow?.itemName) ?
 
                             <Button size='sm' data-tip="View" variant="danger"
                                 onClick={() => {
@@ -272,9 +272,12 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                     else if (originalRow?.itemId == "12") {
                                         Item12Files(originalRow?.itemName)
                                     }
+                                    else if (originalRow?.itemId == "13") {
+                                        get13SecWiseSummaryPdf(originalRow?.itemName)
+                                    }
                                 }}
                             >
-                                {[1, 2, 3, 4, 5, 6, 7, 8, 12].includes(originalRow?.itemId) && <PDF_ICON />}
+                                {[1, 2, 3, 4, 5, 6, 7, 8, 12,13].includes(originalRow?.itemId) && <PDF_ICON />}
                             </Button>
                             : '-'}
                 </div>
@@ -489,6 +492,13 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
 
     const get2SecWiseSummaryPdf = (scheme) => {
         masterService.get2SecWiseSummaryPdf(scheme).then(res => {
+            if (res.data) {
+                showPdf(res.data)
+            }
+        });
+    };
+    const get13SecWiseSummaryPdf = (scheme) => {
+        masterService.get13SecWiseSummaryPdf(scheme).then(res => {
             if (res.data) {
                 showPdf(res.data)
             }
