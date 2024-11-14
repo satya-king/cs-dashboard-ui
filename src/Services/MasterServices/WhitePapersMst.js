@@ -158,6 +158,17 @@ const WhitePapersMst = (props) => {
             ),
         },
         {
+            id: "Name of the White Paper",
+            Header: () => <div
+                style={{ textAlign: "center" }}>Name of the White Paper</div>,
+            Footer: "",
+            accessor: (originalRow, index) => originalRow?.wpName,
+            Cell: ({ cell: { value } }) => (
+                <div style={{ textAlign: "left" }}>{value}
+                </div>
+            ),
+        },
+        {
             Header: 'Department',
             accessor: 'deptId',
             Cell: ({ cell: { value } }) => (< div
@@ -169,17 +180,7 @@ const WhitePapersMst = (props) => {
             </div>),
         },
 
-        {
-            id: "Name of the White Paper",
-            Header: () => <div
-                style={{ textAlign: "center" }}>Name of the White Paper</div>,
-            Footer: "",
-            accessor: (originalRow, index) => originalRow?.annexureName,
-            Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "left" }}>{value}
-                </div>
-            ),
-        },
+     
         // {
         //     id: "Actionable Item",
         //     Header: () => <div style={{ textAlign: "center" }
@@ -346,13 +347,13 @@ const WhitePapersMst = (props) => {
 
 
         },
-        {
-            Header: 'Last Update On',
-            accessor: 'updatedOn',
-            Cell: ({ cell: { value } }) => (< div className="">
-                {changeDateFormatForUpdatedOn(value)}
-            </div>),
-        },
+        // {
+        //     Header: 'Last Update On',
+        //     accessor: 'updatedOn',
+        //     Cell: ({ cell: { value } }) => (< div className="">
+        //         {changeDateFormatForUpdatedOn(value)}
+        //     </div>),
+        // },
         {
 
 
