@@ -198,7 +198,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
                     {
-                        ['1', '2A', '2B', '2C', '3', '4', '5', '6A', '6B', '7A', '7B', '8(ii)', '13', '12A','12B','12C','12D','12E'].includes(originalRow?.itemName) ?
+                        ['1', '2A', '2B', '2C', '3', '4', '5', '6A', '6B', '7A', '7B', '8(ii)', '13', '12A', '12B', '12C', '12D', '12E'].includes(originalRow?.itemName) ?
 
                             <Button size='sm' data-tip="View" variant="danger"
                                 onClick={() => {
@@ -252,7 +252,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
                     {
-                        ['1','2A', '2B', '2C', '3', '4', '5', '6A', '6B', '7A', '7B', '8(ii)','12A','12B','12C','12D','12E'].includes(originalRow?.itemName) ?
+                        ['1', '2A', '2B', '2C', '3', '4', '5', '6A', '6B', '7A', '7B', '8(ii)', '12A', '12B', '12C', '12D', '12E'].includes(originalRow?.itemName) ?
 
                             <Button size='sm' data-tip="View" variant="danger"
                                 onClick={() => {
@@ -330,24 +330,24 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
 
     const Item12Files = (itemName) => {
         let url = ""
-        if (itemName == "12A"){
+        if (itemName == "12A") {
             url = TwelveApdf
         }
-        if (itemName == "12B"){
+        if (itemName == "12B") {
             url = TwelveBpdf
         }
-        if (itemName == "12C"){
+        if (itemName == "12C") {
             url = TwelveCpdf
         }
-        if (itemName == "12D"){
+        if (itemName == "12D") {
             url = TwelveDpdf
         }
-        if (itemName == "12E"){
+        if (itemName == "12E") {
             url = TwelveEpdf
-        } 
+        }
         setPdfUrl(url)
         setShowPdfModal(true);
-            
+
     };
 
     const getSchemeMst = () => {
@@ -425,10 +425,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
     const getSummary6Pdf = (key) => {
         masterService.viewItem6SummaryPdf(key).then(res => {
             if (res.data) {
-                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" })
-                );
-                let tab = window.open();
-                tab.location.href = url;
+                showPdf(res.data)
             }
         });
 
@@ -437,10 +434,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
     const getItemPdf = (key) => {
         masterService.viewSchemeItem4and5Pdf(key).then(res => {
             if (res.data) {
-                const url = window.URL.createObjectURL(new Blob([res.data],
-                    { type: "application/pdf" }));
-                let tab = window.open();
-                tab.location.href = url;
+                showPdf(res.data)
             }
         });
     };
