@@ -244,20 +244,20 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
                     {
-                        ['3', '4', '5', '7A', '7B'].includes(originalRow?.itemName) ?
+                        ['1', '3', '4', '5', '7A', '7B', '8(ii)'].includes(originalRow?.itemName) ?
 
                             <Button size='sm' data-tip="View" variant="danger"
                                 onClick={() => {
                                     setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - Secretariat Wise Summary')
-                                    if ((originalRow?.itemId === 3) || (originalRow?.itemId === 4) || (originalRow?.itemId === 5)) {
-                                        getItemSummarySecWisePdf(originalRow?.itemId);
+                                    if ((originalRow?.itemId === 3) || (originalRow?.itemId === 4) || (originalRow?.itemId === 5) || (originalRow?.itemId === 1) || (originalRow?.itemId === 8)) {
+                                        getItemSummarySecWisePdf(originalRow?.itemName);
                                     }
                                     else if (originalRow?.itemId === 7) {
                                         getSummary7Pdf(originalRow?.itemName)
                                     }
                                 }}
                             >
-                                {[3, 4, 5, 7].includes(originalRow?.itemId) && <PDF_ICON />}
+                                {[1, 3, 4, 5, 7, 8].includes(originalRow?.itemId) && <PDF_ICON />}
                             </Button>
                             : '-'}
                 </div>
