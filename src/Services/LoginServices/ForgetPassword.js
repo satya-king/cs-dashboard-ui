@@ -45,11 +45,10 @@ export default function ForgetPassword() {
         //     { "username": values.userId, "mobileNo": values.mobileNo, "email": values.email }
         console.log("valuyes---", values)
         const formData = {
-            username: values?.userId,
-            mobileNo: values?.userId,
+            userId: values?.userId,
             smsText: "",
             templateId: "",
-            smsChannel: "STRIKER",
+            smsChannel: "CDAC",
             smsHitFrom: "",
         }
         if (otpflag === false) {
@@ -111,9 +110,12 @@ export default function ForgetPassword() {
                 if (res?.data?.SCODE === "01") {
                     setForgotPasswordInitialValues({ ...forgotPasswordInitialValues, userId: e.target.value, name: res?.data?.name, mobileNo: res?.data?.mobileNo, email: res?.data?.email })
                     if (parseInt(res?.data?.mobileNo) === 0) {
+                        console.log("in if === of forgotpassworddetailsverification ");
                         setNonZeroCkeck({ ...zeroCheck, mobileNo: false })
                     }
                     else {
+                        console.log("in else of forgotpassworddetailsverification ", disabledFlags.save, zeroCheck.mobileNo);
+
                         setNonZeroCkeck({ ...zeroCheck, mobileNo: true })
                     }
                 }
@@ -158,7 +160,7 @@ export default function ForgetPassword() {
 
             <Container fluid className="total-body">
                 <div className='dispatch mt-5'>
-                    <p>Forgot Password</p>
+                    <h1>Forgot Password</h1>
                 </div>
             </Container>
             <Container fluid className="p-3 p-md-4 p-lg-5  form-container">
@@ -266,13 +268,16 @@ export default function ForgetPassword() {
                                         </HERBUI.Row>
 
                                         <Field type="hidden" value="userId" />
+                                        <HERBUI.Row className=" mb-5"></HERBUI.Row>
                                         <>
-                                            {disabledFlags.save === true &&
+                                            {
+                                                disabledFlags.save === true &&
                                                 <HERBUI.Row className=" mb-3">
-                                                    <HERBUI.Col xs={12} sm={12} md={12} lg={8} xl={8} xxl={8}>
+                                                    {/* <HERBUI.Col xs={12} sm={12} md={12} lg={8} xl={8} xxl={8}>
                                                         &nbsp;
-                                                    </HERBUI.Col>
-                                                    {zeroCheck.mobileNo === true &&
+                                                    </HERBUI.Col> */}
+                                                    {
+                                                        zeroCheck.mobileNo === true &&
                                                         <HERBUI.Col xs={12} sm={12} md={12} lg={4} xl={4} xxl={4}>
                                                             <div className="d-grid gap-2">
                                                                 <button type="submit" className="btn btn-success">{name}</button>
@@ -280,7 +285,8 @@ export default function ForgetPassword() {
                                                         </HERBUI.Col>
 
                                                     }
-                                                    {parseInt(forgotPasswordInitialValues.mobileNo) === 0 &&
+                                                    {
+                                                        parseInt(forgotPasswordInitialValues.mobileNo) === 0 &&
                                                         <HERBUI.Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                                             <div className="alert alert-success2">
                                                                 <p><strong>Please Update Mobile Number &amp; Email Id <br />
@@ -291,6 +297,7 @@ export default function ForgetPassword() {
                                                     }
                                                 </HERBUI.Row>}
                                         </>
+
                                     </form>
                                 </div>
                             );

@@ -191,28 +191,28 @@ const Item8iService = () => {
         },
         {
             id: "centSchemeCode",
-            Header: () => <div style={{ textAlign: "center" }}>Central Scheme Code</div>,
+            Header: () => <div style={{ textAlign: "left" }}>Central Scheme Code</div>,
             accessor: (originalRow, index) => originalRow?.centralSchemeCode,
-            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value}</div>)
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
         },
 
         {
             id: "stateLinkSchemeCode",
-            Header: () => <div style={{ textAlign: "center" }}>State Linked Scheme Code</div>,
+            Header: () => <div style={{ textAlign: "left" }}>State Linked Scheme Code</div>,
             accessor: (originalRow, index) => originalRow?.stateLinkedSchemeCode,
-            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value}</div>)
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
         },
         {
             id: "stateLinkSchemeName",
-            Header: () => <div style={{ textAlign: "center" }}>Name of the State Linked Scheme</div>,
+            Header: () => <div style={{ textAlign: "left" }}>Name of the State Linked Scheme</div>,
             accessor: (originalRow, index) => originalRow?.stateLinkedSchemeName,
             Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
         },
         {
             id: "status",
-            Header: () => <div style={{ textAlign: "center" }}>Present Status of Work</div>,
+            Header: () => <div style={{ textAlign: "left" }}>Present Status of Work</div>,
             accessor: (originalRow, index) => originalRow?.status,
-            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value == 1 ? "Stalled" : "Restarted"}</div>)
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value == 1 ? "Stalled" : "Restarted"}</div>)
         },
         // {
         //     Header: 'Last Update On',
