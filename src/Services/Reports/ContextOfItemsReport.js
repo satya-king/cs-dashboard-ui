@@ -233,7 +233,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                         getSummary13Pdf()
                                     }
                                     else if (originalRow?.itemId == "12") {
-                                        Item13Files(originalRow?.itemName)
+                                        Item12Files(originalRow?.itemName)
                                     }
                                 }}
                             >
@@ -270,7 +270,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                         get2SecWiseSummaryPdf(originalRow?.itemName)
                                     }
                                     else if (originalRow?.itemId == "12") {
-                                        Item13Files(originalRow?.itemName)
+                                        Item12Files(originalRow?.itemName)
                                     }
                                 }}
                             >
@@ -328,7 +328,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
         }
     ];
 
-    const Item13Files = (itemName) => {
+    const Item12Files = (itemName) => {
         let url = ""
         if (itemName == "12A"){
             url = TwelveApdf
