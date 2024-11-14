@@ -297,3 +297,6 @@ export const GET_TEMPLATE_BY_SENDER = API_URL + "/smsTemplateBySenderType"
 
 export const SEND_SMS = API_URL + "/sendSms"
 export const GET_ALL_ITEM_SEC_SUMMARY_PDF = API_URL + "/getItemSummarySecWise"
+
+
+export const GET_ITEM2_SEC_WISE_SUMMARY_PDF = API_URL + "/get2SecWiseSummaryPdf"
