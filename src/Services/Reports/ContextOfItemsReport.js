@@ -22,6 +22,7 @@ import TwelveBpdf from '../../Assets/docs/12Summary/12B.pdf';
 import TwelveCpdf from '../../Assets/docs/12Summary/12C.pdf';
 import TwelveDpdf from '../../Assets/docs/12Summary/12D.pdf';
 import TwelveEpdf from '../../Assets/docs/12Summary/12E.pdf';
+import Item8iService from '../MasterServices/Item8iService';
 
 
 
@@ -66,13 +67,13 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
         {
 
             Header: 'Sl.No',
-         
+
             accessor: (originalRow, i) => <>
                 {i + 1}</>,
             Cell: ({ cell: { value } }) => (<div>
                 <span style={{
                     testAlign: "center",
-                  
+
                 }}>
                     {value}
                 </span>
@@ -102,7 +103,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             ),
             width: 300,
         },
-        
+
 
         {
             id: "Action",
@@ -166,7 +167,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                         >
                             {[1, 2, 3, 4, 5, 6, 7].includes(originalRow?.itemId) && <VIEW_ICON />}
                         </Button>
-                        : ([12].includes(originalRow?.itemId) && (["12A", "12B", "12C"].includes(originalRow?.itemName))) ?
+                        : ([8, 12].includes(originalRow?.itemId) && (["8(i)", "12A", "12B", "12C"].includes(originalRow?.itemName))) ?
                             <Button size='sm' data-tip="View" variant="primary"
                                 onClick={() => {
                                     if (originalRow?.itemId === 12) {
@@ -179,10 +180,15 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                         // window.location.href = url;
                                         window.open(url, '_blank');
                                     }
+                                    else if(originalRow?.itemId === 8) {
+                                        setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - View')
+                                        setItemIdForModal(originalRow?.itemName)
+                                        setShowItemModal(true)        
+                                    }
 
                                 }}
                             >
-                                {[12].includes(originalRow?.itemId) && <VIEW_ICON />}
+                                {[8, 12].includes(originalRow?.itemId) && <VIEW_ICON />}
                             </Button>
                             : '-'}
                 </div>
@@ -249,7 +255,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
                     {
-                        ['1', '2A', '2B', '2C', '3', '4', '5', '6A', '6B', '7A', '7B', '8(ii)', '12A', '12B', '12C', '12D', '12E','13'].includes(originalRow?.itemName) ?
+                        ['1', '2A', '2B', '2C', '3', '4', '5', '6A', '6B', '7A', '7B', '8(ii)', '12A', '12B', '12C', '12D', '12E', '13'].includes(originalRow?.itemName) ?
 
                             <Button size='sm' data-tip="View" variant="danger"
                                 onClick={() => {
@@ -277,7 +283,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                     }
                                 }}
                             >
-                                {[1, 2, 3, 4, 5, 6, 7, 8, 12,13].includes(originalRow?.itemId) && <PDF_ICON />}
+                                {[1, 2, 3, 4, 5, 6, 7, 8, 12, 13].includes(originalRow?.itemId) && <PDF_ICON />}
                             </Button>
                             : '-'}
                 </div>
@@ -652,8 +658,12 @@ const AllItemModal = ({ show, setShow, modalTitle, itemId }) => {
             case "6B":
                 component = <Item6SummaryModal code={itemId} heading={"TEST"} isNotModal={true} isModal={true} />;
                 break;
-            default:
+            case "7A":
+            case "7B":
                 component = <Item7SummaryModal code={itemId} heading={"TEST"} isNotModal={true} isModal={true} />;
+                break;
+            default:
+                component = <Item8iService isModal={true} />;
         }
 
         return component

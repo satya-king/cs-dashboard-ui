@@ -9,7 +9,7 @@ import REGTable from '../Tables/RegularTable';
 import masterService from '../CommonServices/masterService';
 import { changeDateFormatForUpdatedOn, EDIT_ICON, VIEW_ICON } from '../CommonServices/commonFunctions';
 
-const Item8iService = () => {
+const Item8iService = ({ isModal }) => {
 
     const [title, setTitle] = useState("Review of Financial Position along with FPS");
     const [showModal, setShowModal] = useState(false);
@@ -226,17 +226,23 @@ const Item8iService = () => {
             Header: () => <div style={{ textAlign: "center" }}>Action</div>,
             accessor: (originalRow, index) => (
                 <>
-                    <Button className='me-2' size='sm' variant='warning'>
-                        <EDIT_ICON
-                            onClick={() => {
-                                // console.log('xyz', originalRow);
-                                setTxnCode(originalRow)
-                                setShowModal(true);
-                                // getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
-                                // setUpdateHistoryModal(true);
-                            }}
-                        />
-                    </Button>
+                    {
+                        isModal ? <>
+
+                        </> : <>
+                            <Button className='me-2' size='sm' variant='warning'>
+                                <EDIT_ICON
+                                    onClick={() => {
+                                        // console.log('xyz', originalRow);
+                                        setTxnCode(originalRow)
+                                        setShowModal(true);
+                                        // getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
+                                        // setUpdateHistoryModal(true);
+                                    }}
+                                />
+                            </Button>
+                        </>
+                    }
                     <Button size='sm'>
                         <VIEW_ICON
                             onClick={() => {
@@ -294,31 +300,44 @@ const Item8iService = () => {
 
     return (
         <>
-            <FormHeader />
-            <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
-                <Row className='mb-4'>
-                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
-                        <div className="inner-herbpage-service-title-menu m-0">
-                            <h1 className=''>{title}</h1>
-                        </div>
-                    </Col>
-                </Row>
-            </Container>
+            {
+                isModal ? <>
 
-            <Container className="outer-page-content-container-big-large ">
-                <StickyRowTopStrip />
+                </> : <>
+                    <FormHeader />
+                    <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
+                        <Row className='mb-4'>
+                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
+                                <div className="inner-herbpage-service-title-menu m-0">
+                                    <h1 className=''>{title}</h1>
+                                </div>
+                            </Col>
+                        </Row>
+                    </Container>
+                </>
+            }
 
-                <Row className="mb-2">
-                    <Col xs={12} sm={12} md={4} lg={12} xl={12} xxl={12} className='d-flex justify-content-end'>
-                        <Button onClick={() => {
-                            setTxnCode({})
-                            get8iFields()
-                            onAddClick()
-                        }} variant='warning'>
-                            <BsFillPlusCircleFill className='fs-6' />&nbsp;Add
-                        </Button>
-                    </Col>
-                </Row>
+            <Container className={isModal ? "" : "outer-page-content-container-big-large "}>
+                {
+                    isModal ? <>
+
+                    </> : <>
+
+                        <StickyRowTopStrip />
+
+                        <Row className="mb-2">
+                            <Col xs={12} sm={12} md={4} lg={12} xl={12} xxl={12} className='d-flex justify-content-end'>
+                                <Button onClick={() => {
+                                    setTxnCode({})
+                                    get8iFields()
+                                    onAddClick()
+                                }} variant='warning'>
+                                    <BsFillPlusCircleFill className='fs-6' />&nbsp;Add
+                                </Button>
+                            </Col>
+                        </Row>
+                    </>
+                }
 
                 <Row>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
