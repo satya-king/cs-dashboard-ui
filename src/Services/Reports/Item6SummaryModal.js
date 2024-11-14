@@ -1,17 +1,13 @@
-import { Field, Formik } from 'formik';
 import React, { useEffect, useRef, useState } from 'react';
-import { Button, Col, Container, Form, Modal, Row, Table } from "react-bootstrap";
-import * as Yup from 'yup';
-import FormHeader from '../../Components/Header/FormHeader';
-import { PDF_ICON, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
-import masterService from '../CommonServices/masterService';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
-import RTableCustom from '../Tables/RTableCustom';
-import { useReactToPrint } from 'react-to-print'
+import { PDF_ICON, showNotification } from '../CommonServices/commonFunctions';
+import masterService from '../CommonServices/masterService';
+import { Button, Col, Container, Modal, Row } from "react-bootstrap";
 import { MdClose } from 'react-icons/md';
-import REGTable from '../Tables/RegularTable';
+import { useReactToPrint } from 'react-to-print';
+import FormHeader from '../../Components/Header/FormHeader';
 
-import { schemesColumns } from './COlumns';
+
 import { numberToLetter } from './ItemReportsHelper';
 
 
@@ -19,6 +15,7 @@ const Item6SummaryModal = ({ show, setShow, code, heading, isNotModal, isModal }
 
     const [data, setData] = useState({});
     const [title, setTitle] = useState("Item7SummaryModal");
+    
     const getItemNameBySchemeName = (code) => {
         masterService.getItemNameBySchemeName(code).then(res => {
             setTitle(res.data)
@@ -37,15 +34,7 @@ const Item6SummaryModal = ({ show, setShow, code, heading, isNotModal, isModal }
         getItemNameBySchemeName(code)
     }, [code])
 
-    const getSummaryPdf = (key) => {
-        masterService.viewItem6SummaryPdf(key).then(res => {
-            if (res.data) {
-                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
-                let tab = window.open();
-                tab.location.href = url;
-            }
-        });
-    };
+ 
     const getDetailsPdf = (key) => {
         masterService.viewItem6DetailsPdf(key).then(res => {
             if (res.data) {
@@ -55,7 +44,15 @@ const Item6SummaryModal = ({ show, setShow, code, heading, isNotModal, isModal }
             }
         });
     };
-
+    const getSummaryPdf = (key) => {
+        masterService.viewItem6SummaryPdf(key).then(res => {
+            if (res.data) {
+                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
+                let tab = window.open();
+                tab.location.href = url;
+            }
+        });
+    };
     return (
         <>
             {
