@@ -738,15 +738,17 @@ function ItemFivePostsVisitsOfHcm() {
                                                             }}
                                                         >
                                                             <option value="">--Select--</option>
-                                                            <option value="0">Not Started
+                                                            {/* <option value="0">Not Started */}
 
-                                                            </option>
+                                                            {/* </option> */}
                                                             <option value="1">Work in progress
 
                                                             </option>
-                                                            <option value="9">Completed
+                                                            <option value="3">Completed
 
                                                             </option>
+
+
 
                                                         </Form.Select>)}
 

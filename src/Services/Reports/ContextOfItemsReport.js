@@ -66,46 +66,43 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
         {
 
             Header: 'Sl.No',
+         
             accessor: (originalRow, i) => <>
                 {i + 1}</>,
             Cell: ({ cell: { value } }) => (<div>
                 <span style={{
-                    testAlign: "center"
-
+                    testAlign: "center",
+                  
                 }}>
                     {value}
                 </span>
             </div>),
         },
+
+
         // {
-        //     id: "Item Id",
-        //     Header: () => <div style={{ textAlign: "center" }}>Item Id
+        //     id: "Item",
+        //     Header: () => <div style={{ textAlign: "left" }}>Item ( Name + Description )
         //     </div>,
 
         //     Footer: "",
-        //     accessor: (originalRow, index) => originalRow?.itemId,
+        //     accessor: (originalRow, index) => originalRow?.itemName + ' - ' + originalRow?.itemDescription,
         //     Cell: ({ cell: { value } }) => (
-        //         <div style={{
-        //             textAlign: "center"
-
-        //         }}>{value}</div>
+        //         <div style={{ textAlign: "left" }}>{value}
+        //         </div>
         //     ),
         // },
-
-
         {
             id: "Item",
-            Header: () => <div style={{ textAlign: "left" }}>Item ( Name + Description )
-            </div>,
-
+            Header: () => <div style={{ textAlign: "left" }}>Item ( Name + Description )</div>,
             Footer: "",
-            accessor: (originalRow, index) => originalRow?.itemName + ' - ' + originalRow?.itemDescription,
+            accessor: (originalRow) => originalRow?.itemName + ' - ' + originalRow?.itemDescription,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "left" }}>{value}
-                </div>
+                <div style={{ textAlign: "left" }}>{value}</div>
             ),
+            width: 300,
         },
-
+        
 
         {
             id: "Action",
@@ -192,63 +189,63 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             ),
             button: true,
         },
-        {
-            id: "Summary",
-            Header: () => <div style={{ textAlign: "center" }}>CMO Summary</div>,
-            accessor: (originalRow) => (
-                <div style={{ textAlign: "center" }}>
-                    {
-                        ['1', '2A', '2B', '2C', '3', '4', '5', '6A', '6B', '7A', '7B', '8(ii)', '13', '12A', '12B', '12C', '12D', '12E'].includes(originalRow?.itemName) ?
+        // {
+        //     id: "Summary",
+        //     Header: () => <div style={{ textAlign: "center" }}>CMO Summary</div>,
+        //     accessor: (originalRow) => (
+        //         <div style={{ textAlign: "center" }}>
+        //             {
+        //                 ['1', '2A', '2B', '2C', '3', '4', '5', '6A', '6B', '7A', '7B', '8(ii)', '13', '12A', '12B', '12C', '12D', '12E'].includes(originalRow?.itemName) ?
 
-                            <Button size='sm' data-tip="View" variant="danger"
-                                onClick={() => {
-                                    setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - CMO Wise Summary')
-                                    if (originalRow?.itemId === 1) {
-                                        getSummary1Pdf();
-                                    }
-                                    else if (originalRow?.itemId === 2) {
-                                        getSummary2Pdf(originalRow?.itemName)
-                                    }
-                                    else if (originalRow?.itemId === 3) {
-                                        getSummaryPdf(3)
-                                    }
-                                    else if (originalRow?.itemId === 4) {
-                                        getSummaryPdf(4)
-                                    }
-                                    else if (originalRow?.itemId === 5) {
-                                        getSummaryPdf(5)
-                                    }
-                                    else if (originalRow?.itemId === 6) {
-                                        getSummary6Pdf(originalRow?.itemName)
-                                    }
-                                    else if (originalRow?.itemId === 7) {
-                                        getSummary7Pdf(originalRow?.itemName)
-                                    }
+        //                     <Button size='sm' data-tip="View" variant="danger"
+        //                         onClick={() => {
+        //                             setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - CMO Wise Summary')
+        //                             if (originalRow?.itemId === 1) {
+        //                                 getSummary1Pdf();
+        //                             }
+        //                             else if (originalRow?.itemId === 2) {
+        //                                 getSummary2Pdf(originalRow?.itemName)
+        //                             }
+        //                             else if (originalRow?.itemId === 3) {
+        //                                 getSummaryPdf(3)
+        //                             }
+        //                             else if (originalRow?.itemId === 4) {
+        //                                 getSummaryPdf(4)
+        //                             }
+        //                             else if (originalRow?.itemId === 5) {
+        //                                 getSummaryPdf(5)
+        //                             }
+        //                             else if (originalRow?.itemId === 6) {
+        //                                 getSummary6Pdf(originalRow?.itemName)
+        //                             }
+        //                             else if (originalRow?.itemId === 7) {
+        //                                 getSummary7Pdf(originalRow?.itemName)
+        //                             }
 
-                                    else if (originalRow?.itemName === "8(ii)") {
+        //                             else if (originalRow?.itemName === "8(ii)") {
 
-                                        getSummary8Pdf()
-                                    }
-                                    else if (originalRow?.itemId == "13") {
-                                        getSummary13Pdf()
-                                    }
-                                    else if (originalRow?.itemId == "12") {
-                                        Item12Files(originalRow?.itemName)
-                                    }
-                                }}
-                            >
+        //                                 getSummary8Pdf()
+        //                             }
+        //                             else if (originalRow?.itemId == "13") {
+        //                                 getSummary13Pdf()
+        //                             }
+        //                             else if (originalRow?.itemId == "12") {
+        //                                 Item12Files(originalRow?.itemName)
+        //                             }
+        //                         }}
+        //                     >
 
-                                {[1, 2, 3, 4, 5, 6, 7, 8, 13, 12].includes(originalRow?.itemId) && <PDF_ICON />}
-                            </Button>
+        //                         {[1, 2, 3, 4, 5, 6, 7, 8, 13, 12].includes(originalRow?.itemId) && <PDF_ICON />}
+        //                     </Button>
 
-                            : '-'}
-                </div>
-            ),
-            button: true,
-        },
+        //                     : '-'}
+        //         </div>
+        //     ),
+        //     button: true,
+        // },
         {
             id: "Secretariat Summary",
-            Header: () => <div style={{ textAlign: "center" }}>Secretariat wise Summary</div>,
+            Header: () => <div style={{ textAlign: "center" }}> Summary</div>,
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
                     {
