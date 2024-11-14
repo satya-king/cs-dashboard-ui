@@ -733,8 +733,8 @@ viewItemNinePdf() {
   getItemSummarySecWisePdf(itemName) {
     return axiosLoaderServices.get(GET_ALL_ITEM_SEC_SUMMARY_PDF + `?itemName=${itemName}`, { responseType: 'blob' });
   }
-  getItem6SummarySecWisePdf(itemName) {
-    return axiosLoaderServices.get(GET_ITEM_6_SUMMARY_SEC_WISE_PDF + `?itemName=${itemName}`, { responseType: 'blob' });
+  getItem6SummarySecWisePdf(scheme) {
+    return axiosLoaderServices.get(GET_ITEM_6_SUMMARY_SEC_WISE_PDF + `?scheme=${scheme}`, { responseType: 'blob' });
   }
 }
 export default new masterService();
