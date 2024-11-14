@@ -254,8 +254,11 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                             <Button size='sm' data-tip="View" variant="danger"
                                 onClick={() => {
                                     setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - Secretariat Wise Summary')
-                                    if ((originalRow?.itemId === 3) || (originalRow?.itemId === 4) || (originalRow?.itemId === 5) || (originalRow?.itemId === 1) || (originalRow?.itemId === 8)) {
+                                    if ((originalRow?.itemId === 3) || (originalRow?.itemId === 5) || (originalRow?.itemId === 1) || (originalRow?.itemId === 8)) {
                                         getItemSummarySecWisePdf(originalRow?.itemName);
+                                    }
+                                    else if (originalRow?.itemId === 4) {
+                                        getSummaryPdf(4)
                                     }
                                     else if (originalRow?.itemId === 7) {
                                         getSummary7Pdf(originalRow?.itemName)
