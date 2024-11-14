@@ -244,17 +244,20 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
                     {
-                        ['3'].includes(originalRow?.itemName) ?
+                        ['3', '4', '5', '7A', '7B'].includes(originalRow?.itemName) ?
 
                             <Button size='sm' data-tip="View" variant="danger"
                                 onClick={() => {
                                     setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - Secretariat Wise Summary')
-                                    if (originalRow?.itemId === 3) {
-                                        getItemSummarySecWisePdf();
+                                    if ((originalRow?.itemId === 3) || (originalRow?.itemId === 4) || (originalRow?.itemId === 5)) {
+                                        getItemSummarySecWisePdf(originalRow?.itemId);
+                                    }
+                                    else if (originalRow?.itemId === 7) {
+                                        getSummary7Pdf(originalRow?.itemName)
                                     }
                                 }}
                             >
-                                {[3].includes(originalRow?.itemId) && <PDF_ICON />}
+                                {[3, 4, 5, 7].includes(originalRow?.itemId) && <PDF_ICON />}
                             </Button>
                             : '-'}
                 </div>
@@ -628,9 +631,9 @@ const AllItemModal = ({ show, setShow, modalTitle, itemId }) => {
                 </Modal.Header>
                 <Modal.Body>
                     {/* <div style={{ height: "85vh", width: "90vw", overflow: "scroll" }}> */}
-                        {
-                            getItemComponent(itemId)
-                        }
+                    {
+                        getItemComponent(itemId)
+                    }
                     {/* </div> */}
                 </Modal.Body>
             </Modal>
