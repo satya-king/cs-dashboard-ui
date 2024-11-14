@@ -244,7 +244,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
                     {
-                        ['2A','2B','2C','3', '4', '5', '7A', '7B'].includes(originalRow?.itemName) ?
+                        ['2A', '2B', '2C', '3', '4', '5', '7A', '7B', '6A', '6B'].includes(originalRow?.itemName) ?
 
                             <Button size='sm' data-tip="View" variant="danger"
                                 onClick={() => {
@@ -255,12 +255,15 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                     else if (originalRow?.itemId === 7) {
                                         getSummary7Pdf(originalRow?.itemName)
                                     }
+                                    else if (originalRow?.itemId === 6) {
+                                        getItem6SummarySecWisePdf(originalRow?.itemName)
+                                    }
                                     else if (originalRow?.itemId === 2) {
                                         get2SecWiseSummaryPdf(originalRow?.itemName)
                                     }
                                 }}
                             >
-                                {[2,3, 4, 5, 7].includes(originalRow?.itemId) && <PDF_ICON />}
+                                {[2, 3, 4, 5, 6, 7].includes(originalRow?.itemId) && <PDF_ICON />}
                             </Button>
                             : '-'}
                 </div>
@@ -470,6 +473,13 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
 
     const getItemSummarySecWisePdf = (itemName) => {
         masterService.getItemSummarySecWisePdf(itemName).then(res => {
+            if (res.data) {
+                showPdf(res.data)
+            }
+        });
+    };
+    const getItem6SummarySecWisePdf = (itemName) => {
+        masterService.getItem6SummarySecWisePdf(itemName).then(res => {
             if (res.data) {
                 showPdf(res.data)
             }

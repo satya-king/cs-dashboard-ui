@@ -300,3 +300,4 @@ export const GET_ALL_ITEM_SEC_SUMMARY_PDF = API_URL + "/getItemSummarySecWise"
 
 
 export const GET_ITEM2_SEC_WISE_SUMMARY_PDF = API_URL + "/get2SecWiseSummaryPdf"
+export const GET_ITEM_6_SUMMARY_SEC_WISE_PDF = API_URL + "/getItem6SecWiseSummaryPdf"
