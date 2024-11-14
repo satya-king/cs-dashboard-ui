@@ -334,12 +334,12 @@ function ItemNineMst() {
             Header: () => <div
                 style={{ textAlign: "center" }}>S.No</div>,
 
-            Footer: "",
             accessor: (originalRow, index) => index + 1,
             Cell: ({ cell: { value } }) => (
                 <div style={{ textAlign: "center" }}>
                     {value}</div>
             ),
+            Footer: "",
         },
         {
             Header: 'Updated On',
