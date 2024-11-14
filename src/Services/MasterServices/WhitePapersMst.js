@@ -4,7 +4,7 @@ import { Button, Col, Container, Modal, Form, Row, OverlayTrigger, Tooltip } fro
 import StickyRowTopStrip from "../../Components/utils/StickyRowTopStrip";
 import { useEffect, useState } from "react";
 import masterService from "../CommonServices/masterService";
-import { changeDateFormatForUpdatedOn, dateFormatStringWithoutTimeStamp, DETAILS_OF_WORK_LENGTH, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, REMOVE_ICON, showNotification, VIEW_ICON } from "../CommonServices/commonFunctions";
+import { changeDateFormatForUpdatedOn, dateFormatStringWithoutTimeStamp, DELETE_ICON, DeleteConfirmationPopupWithIcon, DETAILS_OF_WORK_LENGTH, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, REMOVE_ICON, showNotification, VIEW_ICON } from "../CommonServices/commonFunctions";
 import { BiPlusCircle } from "react-icons/bi";
 import REGTable from "../Tables/RegularTable";
 import * as Yup from 'yup';
@@ -180,23 +180,55 @@ const WhitePapersMst = (props) => {
                 </div>
             ),
         },
+        // {
+        //     id: "Actionable Item",
+        //     Header: () => <div style={{ textAlign: "center" }
+        //     }>Actionable Item</div>,
+        //     accessor: row => row?.actionableItem,
+        //     Cell: ({ row, value }) => {
+        //         let temp = ''
+        //         temp = value
+        //         return <div style={{ textAlign: 'left', minWidth: "190px" }}>
+
+        //             {value?.split(',').map(item => (<div>
+        //                 {item},</div>)
+        //             )}
+        //         </div>
+        //     }
+        // },
         {
-            id: "Actionable Item",
-            Header: () => <div style={{ textAlign: "center" }
-            }>Actionable Item</div>,
-            accessor: row => row?.actionableItem,
-            Cell: ({ row, value }) => {
-                let temp = ''
-                temp = value
-                return <div style={{ textAlign: 'left', minWidth: "190px" }}>
+            Header: 'Actionable Item',
+            accessor: 'actionableItem',
+            width: 180,
+            Cell: ({ cell: { value } }) => {
+                const words = value ? value?.split(' ') : [];
 
-                    {value?.split(',').map(item => (<div>
-                        {item},</div>)
-                    )}
-                </div>
-            }
+                const shortDescription = words?.slice(0, 2).join(' ');
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+
+                return (
+                    <OverlayTrigger
+                        placement="right"
+
+                        width='10rem'
+                        overlay={
+                            <Tooltip
+                                id={`tooltip-${value}`
+                                }>
+                                {value} </Tooltip>
+
+                        }
+                    >
+                        <div
+                            className="d-flex align-items-center">
+                            {displayDescription || '-'}  </div>
+
+                    </OverlayTrigger>
+                );
+            },
+
+
         },
-
         {
             Header: 'Reference Page No.',
             accessor: 'refWpPgno',
@@ -204,25 +236,57 @@ const WhitePapersMst = (props) => {
                 { textAlign: 'center' }}>{value === "" ? "-" :
                     value}</div>
         },
-        {
-            id: "Gist Action Taken",
-            Header: () => <div style={{ textAlign: "center" }}>
-                Gist Action Taken</div>,
-            accessor: row => row?.gistActionTaken,
-            Cell: ({ row, value }) => {
-                let temp = ''
-                temp = value
-                return <div style={{
-                    textAlign: 'left',
-                    minWidth: "190px"
-                }}>
+        // {
+        //     id: "Gist Action Taken",
+        //     Header: () => <div style={{ textAlign: "center" }}>
+        //         Gist Action Taken</div>,
+        //     accessor: row => row?.gistActionTaken,
+        //     Cell: ({ row, value }) => {
+        //         let temp = ''
+        //         temp = value
+        //         return <div style={{
+        //             textAlign: 'left',
+        //             minWidth: "190px"
+        //         }}>
 
-                    {value?.split(',').map(item => (<div>{item},</div>)
-                    )}
-                </div>
-            }
+        //             {value?.split(',').map(item => (<div>{item},</div>)
+        //             )}
+        //         </div>
+        //     }
+        // },
+        {
+            Header: 'Gist Action Taken',
+            accessor: 'gistActionTaken',
+            width: 180,
+            Cell: ({ cell: { value } }) => {
+                const words = value ? value?.split(' ') : [];
+
+                const shortDescription = words?.slice(0, 2).join(' ');
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+
+                return (
+                    <OverlayTrigger
+                        placement="right"
+
+                        width='10rem'
+                        overlay={
+                            <Tooltip
+                                id={`tooltip-${value}`
+                                }>
+                                {value} </Tooltip>
+
+                        }
+                    >
+                        <div
+                            className="d-flex align-items-center">
+                            {displayDescription || '-'}  </div>
+
+                    </OverlayTrigger>
+                );
+            },
+
+
         },
-        ,
         {
             Header: 'Status',
             accessor: 'status',
@@ -231,22 +295,56 @@ const WhitePapersMst = (props) => {
                     value == 9 ? "Completed" : value}
             </div>),
         },
-        {
-            id: "Action Taken",
-            Header: () => <div style={{ textAlign: "center" }}>Action Taken
-            </div>,
-            accessor: row => row?.actionTaken,
-            Cell: ({ row, value }) => {
-                let temp = ''
-                temp = value
-                return <div style={{
-                    textAlign: 'left', minWidth: "190px"
-                }}>
+        // {
+        //     id: "Action Taken",
+        //     Header: () => <div style={{ textAlign: "center" }}>Action Taken
+        //     </div>,
+        //     accessor: row => row?.actionTaken,
+        //     Cell: ({ row, value }) => {
+        //         let temp = ''
+        //         temp = value
+        //         return <div style={{
+        //             textAlign: 'left', minWidth: "190px"
+        //         }}>
 
-                    {value?.split(',').map(item => (
-                        <div>{item},</div>))}
-                </div>
-            }
+        //             {value?.split(',').map(item => (
+        //                 <div>{item},</div>))}
+        //         </div>
+        //     }
+        // },
+
+        {
+            Header: 'Action Taken',
+            accessor: 'actionTaken',
+            width: 180,
+            Cell: ({ cell: { value } }) => {
+                const words = value ? value?.split(' ') : [];
+
+                const shortDescription = words?.slice(0, 4).join(' ');
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+
+                return (
+                    <OverlayTrigger
+                        placement="right"
+
+                        width='10rem'
+                        overlay={
+                            <Tooltip
+                                id={`tooltip-${value}`
+                                }>
+                                {value} </Tooltip>
+
+                        }
+                    >
+                        <div
+                            className="d-flex align-items-center">
+                            {displayDescription || '-'}  </div>
+
+                    </OverlayTrigger>
+                );
+            },
+
+
         },
         {
             Header: 'Last Update On',
@@ -274,6 +372,11 @@ const WhitePapersMst = (props) => {
                         }}
 
                     />
+                      <DeleteConfirmationPopupWithIcon component={<>
+                    <DELETE_ICON size="20" className="text-danger" /></>}
+                    confirm={() => {
+                        onClickDeleteData(originalRow?.csTxnId)
+                    }} />
 
                 </div>),
 
@@ -448,19 +551,18 @@ const WhitePapersMst = (props) => {
         setshowModal(true);
     };
 
-    // const onClickDeleteData = () => {
-    //     setShow(false)
-    //     let array = [...annexureMstData]
-    //     masterService.DeleteAnnexureMaster(row?.csTxnId).then(res => {
-    //         if (res?.data?.status === 'success') {
-    //             showNotification("success", res.data.message)
-    //             getAnnexMstData()
-    //         }
-    //         else {
-    //             showNotification("error", res.data.message)
-    //         }
-    //     })
-    // }
+    const onClickDeleteData = (csTxnId) => {
+        setShow(false)
+        masterService.DeleteAnnexureMaster(csTxnId).then(res => {
+            if (res?.data?.status === 'success') {
+                showNotification("success", res.data.message)
+                getAnnexMstData()
+            }
+            else {
+                showNotification("error", res.data.message)
+            }
+        })
+    }
 
     return (
         <>
