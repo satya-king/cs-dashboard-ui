@@ -17,6 +17,11 @@ import Scheme4Report from './Scheme4Report';
 import Scheme5Report from './Scheme5Report';
 import Item6SummaryModal from './Item6SummaryModal';
 import Item7SummaryModal from './Item7SummaryModal';
+import TwelveApdf from '../../Assets/docs/12Summary/12A.pdf';
+import TwelveBpdf from '../../Assets/docs/12Summary/12B.pdf';
+import TwelveCpdf from '../../Assets/docs/12Summary/12C.pdf';
+import TwelveDpdf from '../../Assets/docs/12Summary/12D.pdf';
+import TwelveEpdf from '../../Assets/docs/12Summary/12E.pdf';
 
 
 
@@ -193,7 +198,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
                     {
-                        ['1', '2A', '2B', '2C', '3', '4', '5', '6A', '6B', '7A', '7B', '8(ii)', '13'].includes(originalRow?.itemName) ?
+                        ['1', '2A', '2B', '2C', '3', '4', '5', '6A', '6B', '7A', '7B', '8(ii)', '13', '12A','12B','12C','12D','12E'].includes(originalRow?.itemName) ?
 
                             <Button size='sm' data-tip="View" variant="danger"
                                 onClick={() => {
@@ -227,10 +232,13 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                     else if (originalRow?.itemId == "13") {
                                         getSummary13Pdf()
                                     }
+                                    else if (originalRow?.itemId == "12") {
+                                        Item12Files(originalRow?.itemName)
+                                    }
                                 }}
                             >
 
-                                {[1, 2, 3, 4, 5, 6, 7, 8, 13].includes(originalRow?.itemId) && <PDF_ICON />}
+                                {[1, 2, 3, 4, 5, 6, 7, 8, 13, 12].includes(originalRow?.itemId) && <PDF_ICON />}
                             </Button>
 
                             : '-'}
@@ -244,7 +252,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
                     {
-                        ['1','2A', '2B', '2C', '3', '4', '5', '6A', '6B', '7A', '7B', '8(ii)'].includes(originalRow?.itemName) ?
+                        ['1','2A', '2B', '2C', '3', '4', '5', '6A', '6B', '7A', '7B', '8(ii)','12A','12B','12C','12D','12E'].includes(originalRow?.itemName) ?
 
                             <Button size='sm' data-tip="View" variant="danger"
                                 onClick={() => {
@@ -261,9 +269,12 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                     else if (originalRow?.itemId === 2) {
                                         get2SecWiseSummaryPdf(originalRow?.itemName)
                                     }
+                                    else if (originalRow?.itemId == "12") {
+                                        Item12Files(originalRow?.itemName)
+                                    }
                                 }}
                             >
-                                {[1, 2, 3, 4, 5, 6, 7, 8].includes(originalRow?.itemId) && <PDF_ICON />}
+                                {[1, 2, 3, 4, 5, 6, 7, 8, 12].includes(originalRow?.itemId) && <PDF_ICON />}
                             </Button>
                             : '-'}
                 </div>
@@ -316,6 +327,28 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             button: true,
         }
     ];
+
+    const Item12Files = (itemName) => {
+        let url = ""
+        if (itemName == "12A"){
+            url = TwelveApdf
+        }
+        if (itemName == "12B"){
+            url = TwelveBpdf
+        }
+        if (itemName == "12C"){
+            url = TwelveCpdf
+        }
+        if (itemName == "12D"){
+            url = TwelveDpdf
+        }
+        if (itemName == "12E"){
+            url = TwelveEpdf
+        } 
+        setPdfUrl(url)
+        setShowPdfModal(true);
+            
+    };
 
     const getSchemeMst = () => {
         masterService.getSchemeItemMst().then((res) => {
