@@ -18,7 +18,7 @@ const Item1StatusReport = ({ isModal }) => {
             setTitle(res.data)
         })
     }
-
+    let serialNumber = 1;
     useEffect(() => {
         masterService.getItem1Summary('1A').then(res => {
             console.log('xyz', res.data);
@@ -172,7 +172,7 @@ const Item1StatusReport = ({ isModal }) => {
                             <tbody>
                                 {
                                     data?.names.map((x, index) => <>
-                                        <tr>
+                                        {/* <tr>
                                             <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>{numberToLetter(index + 1)}</td>
                                             <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "left" }}><span
                                             >{x}</span></td>
@@ -186,11 +186,12 @@ const Item1StatusReport = ({ isModal }) => {
                                             <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>{getCmoTotal(data.collect[x], `q6status`)}</td>
                                             <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>{getCmoTotal(data.collect[x], `q7status`)}</td>
 
-                                        </tr>
+                                        </tr> */}
                                         {
                                             data.collect[x].map((y, id) => <>
                                                 <tr>
-                                                    <td style={{ textAlign: "center" }}>{id + 1}</td>
+                                                    {/* <td style={{ textAlign: "center" }}>{id + 1}</td> */}
+                                                    <td style={{ textAlign: "center" }}>{serialNumber++}</td>
                                                     <td>{y?.descriptionLong}</td>
 
                                                     <td style={{ textAlign: "center" }}>{y?.q1status}</td>
