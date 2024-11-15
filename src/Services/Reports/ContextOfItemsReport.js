@@ -621,6 +621,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                             paginationPerPage="10"
                             persistTableHead={true}
                             hideExcel={true}
+                            hideSearch={true}
                         />
                     </Col>
 
