@@ -77,9 +77,9 @@ function ItemNineMst() {
         () => [
             {
                 id: "S.No",
+                width:"3%",
                 Header: () => <div style={
                     { textAlign: "center" }}>S.No</div>,
-
                 Footer: "",
                 accessor: (originalRow, index) => index + 1,
                 Cell: ({ cell: { value } }) => (
@@ -90,13 +90,14 @@ function ItemNineMst() {
 
             {
                 id: "ItemId",
-                Header: () => <div style={{ textAlign: "center" }}>Item Name</div>,
+                width:"5%",
+                Header: () => <div style={{ textAlign: "left" }}>Item Name</div>,
 
                 Footer: "",
                 accessor: (originalRow, index) => originalRow?.itemId,
                 Cell: ({ cell: { value } }) => (
                     <div style={{
-                        textAlign: "center"
+                        textAlign: "left"
 
                     }}>
                         {getItemNameById(value)}</div>
@@ -104,6 +105,7 @@ function ItemNineMst() {
             },
             {
                 id: "Project Type",
+                width:"5%",
                 Header: () => <div style={{ textAlign: "center" }}>Project Type</div>,
 
                 Footer: "",
@@ -118,6 +120,7 @@ function ItemNineMst() {
             },
             {
                 Header: 'Department',
+                width:"10%",
                 accessor: 'deptId',
                 Cell: ({ cell: { value } }) => (< div
                     className="">
@@ -126,11 +129,11 @@ function ItemNineMst() {
                             "-"}
                     </b>
                 </div>),
-                width: '50px',
             },
 
             {
                 id: "Project Name",
+                width:"10%",
                 Header: () => <div style={
                     { textAlign: "center" }}>Project Name</div>,
                 Footer: "",
@@ -143,6 +146,7 @@ function ItemNineMst() {
 
             {
                 id: "PPP Type",
+                width:"5%",
                 Header: () => <div style={
                     { textAlign: "center" }}>PPP Type</div>,
                 Footer: "",
@@ -154,6 +158,7 @@ function ItemNineMst() {
             },
             {
                 id: "Project Location",
+                width:"5%",
                 Header: () => <div style={
                     { textAlign: "center" }}>Project Location</div>,
                 Footer: "",
@@ -165,6 +170,7 @@ function ItemNineMst() {
             },
             {
                 id: "Sector",
+                width:"5%",
                 Header: () => <div style={
                     { textAlign: "center" }}>Sector</div>,
                 Footer: "",
@@ -176,6 +182,7 @@ function ItemNineMst() {
             },
             {
                 id: "Implementing Agency",
+                width:"5%",
                 Header: () => <div style={
                     { textAlign: "center" }}>Implementing Agency</div>,
                 Footer: "",
@@ -187,6 +194,7 @@ function ItemNineMst() {
             },
             {
                 id: "Project Cost (In Crs.)",
+                width:"5%",
                 Header: () => <div style={
                     { textAlign: "center" }}>Project Cost (In Crs.)</div>,
                 Footer: "",
@@ -198,6 +206,7 @@ function ItemNineMst() {
             },
             {
                 id: "Completion Date",
+                width:"5%",
                 Header: () => <div style={
                     { textAlign: "center" }}>Completion Date</div>,
                 Footer: "",
@@ -209,6 +218,7 @@ function ItemNineMst() {
             },
             {
                 id: "Agreement Signing",
+                width:"5%",
                 Header: () => <div style={
                     { textAlign: "center" }}>Agreement Signing</div>,
                 Footer: "",
@@ -220,6 +230,7 @@ function ItemNineMst() {
             },
             {
                 id: "Project Completion (%)",
+                width:"5%",
                 Header: () => <div style={
                     { textAlign: "center" }}>Project Completion (%)</div>,
                 Footer: "",
@@ -231,6 +242,7 @@ function ItemNineMst() {
             },
             {
                 id: "Scheduled Completion Date",
+                width:"5%",
                 Header: () => <div style={
                     { textAlign: "center" }}>Scheduled Completion Date</div>,
                 Footer: "",
@@ -242,6 +254,7 @@ function ItemNineMst() {
             },
             {
                 id: "Targetted Bidding Completion Date",
+                width:"5%",
                 Header: () => <div style={
                     { textAlign: "center" }}>Targetted Bidding Completion Date</div>,
                 Footer: "",
@@ -253,6 +266,7 @@ function ItemNineMst() {
             },
             {
                 id: "Proposed Project Timeline",
+                width:"5%",
                 Header: () => <div style={
                     { textAlign: "center" }}>Proposed Project Timeline</div>,
                 Footer: "",
@@ -265,6 +279,7 @@ function ItemNineMst() {
 
             {
                 Header: 'Whether Action is Completed',
+                width:"5%",
                 accessor: 'status',
                 Cell: ({ cell: { value } }) => (< div className="">
                     <b>
@@ -283,6 +298,7 @@ function ItemNineMst() {
             // },
             {
                 id: "Action",
+                width:"3%",
                 Header: () => <div style={
                     { textAlign: "center" }}>Action</div>,
 
@@ -304,6 +320,7 @@ function ItemNineMst() {
             },
             {
                 id: "View",
+                width:"3%",
                 Header: () => <div style={{ textAlign: "center" }
                 }>View</div>,
 
