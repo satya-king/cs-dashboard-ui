@@ -40,56 +40,45 @@ function ItemFivePostsVisitsOfHcm() {
         })
     }
 
-
     const updateHistoryColumns = [
         {
             id: "S.No",
             Header: () => <div
                 style={{ textAlign: "center" }}>S.No</div>,
-
             Footer: "",
             accessor: (originalRow, index) => index + 1,
             Cell: ({ cell: { value } }) => (
                 <div style={{
                     textAlign: "center"
-
                 }}>
                     {value}</div>
             ),
         },
-
         {
             Header: 'Updated On',
             accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) || "-",
             Cell: ({ cell: { value } }) => (
                 < div className="text-center">{value}</div>),
         }, {
-
             Header: 'Status of the Action Taken',
-
             accessor: 'actionTaken',
             width: 180,
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') :
                     [];
-
                 const shortDescription = words?.slice(0, 2).join(' ');
-
-
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` :
                     shortDescription;
-
                 return (
                     <OverlayTrigger
                         placement="right"
-
                         width='10rem'
                         overlay={
                             <Tooltip
                                 id={`tooltip-${value}`}>
-                                {value} </Tooltip>}
-
-
+                                {value}
+                            </Tooltip>
+                        }
                     >
                         <div
                             className="d-flex align-items-center">
@@ -98,7 +87,6 @@ function ItemFivePostsVisitsOfHcm() {
                     </OverlayTrigger>
                 );
             },
-
         },
         {
             Header: 'Remarks',
@@ -106,30 +94,25 @@ function ItemFivePostsVisitsOfHcm() {
             width: 180,
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
-
                 const shortDescription = words?.slice(0, 2).join(' ');
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
-
                 return (
                     <OverlayTrigger
                         placement="right"
                         width='10rem'
                         overlay={
-                            <Tooltip id={`tooltip-${value}`}
-                            > {value}
-
+                            <Tooltip id={`tooltip-${value}`}>
+                                {value}
                             </Tooltip>
                         }
                     >
-                        <div
-                            className="d-flex align-items-center">
+                        <div className="d-flex align-items-center">
                             {displayDescription || '-'}
-                        </div>  </OverlayTrigger>
-
+                        </div>
+                    </OverlayTrigger>
                 );
             },
         },
-
         {
             Header: 'Whether Action is Completed',
             accessor: 'status',
@@ -141,14 +124,13 @@ function ItemFivePostsVisitsOfHcm() {
                     </b>
                 </div>),
         },
-
-
     ];
 
     const deptCode = localStorage.getItem("deptCode")
     const columns = [
         {
             id: "S.No",
+            width: "5%",
             Header: () => <div style={{ textAlign: "center" }}>S.No</div>,
 
             Footer: "",
@@ -159,12 +141,14 @@ function ItemFivePostsVisitsOfHcm() {
         },
         {
             Header: 'Item',
+            width: "5%",
             accessor: 'itemId'
         },
 
 
         {
             id: "Actionable Item",
+            width: "20%",
             Header: () => <div style={{ textAlign: "center" }}>Actionable Item</div>,
 
             Footer: "",
@@ -175,6 +159,7 @@ function ItemFivePostsVisitsOfHcm() {
         },
         {
             id: "Letter reference Date",
+            width: "15%",
             Header: () => <div style={{ textAlign: "center" }}>Letter reference Date</div>,
 
             Footer: "",
@@ -186,6 +171,7 @@ function ItemFivePostsVisitsOfHcm() {
 
         {
             id: "GOI Dept",
+            width: "10%",
             Header: () => <div style={{
                 textAlign: "center"
             }}>GOI Dept</div>,
@@ -201,12 +187,12 @@ function ItemFivePostsVisitsOfHcm() {
 
         {
             Header: 'Status Note',
+            width: "15%",
             accessor: 'statusNote',
-            width: 180,
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
 
-                const shortDescription = words?.slice(0, 2).join(' ');
+                const shortDescription = words?.slice(0, 4).join(' ');
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
 
                 return (
@@ -235,7 +221,7 @@ function ItemFivePostsVisitsOfHcm() {
         {
             Header: 'Remarks',
             accessor: 'remarks',
-            width: 180,
+            width: "10%",
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
                 const shortDescription = words?.slice(0, 2).join(' ');
@@ -266,6 +252,7 @@ function ItemFivePostsVisitsOfHcm() {
         },
         {
             Header: 'Status',
+            width: "10%",
             accessor: 'status',
             Cell: ({ cell: { value } }) => (
                 < div className="">
@@ -282,6 +269,7 @@ function ItemFivePostsVisitsOfHcm() {
         },
         {
             id: "Action",
+            width: "5%",
             Header: () => <div style={
                 { textAlign: "center" }}>Action</div>,
 
@@ -303,6 +291,7 @@ function ItemFivePostsVisitsOfHcm() {
         },
         {
             id: "View",
+            width: "5%",
             Header: () => <div style={
                 { textAlign: "center" }}>View</div>,
 

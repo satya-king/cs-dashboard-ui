@@ -287,6 +287,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
     const columns = [
         {
             id: "S.No",
+            width:"5%",
             Header: () => <div
                 style={{ textAlign: "center" }}>S.No</div>,
             Footer: '',
@@ -298,6 +299,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
         },
         {
             id: "Department",
+            width:"10%",
             Header: () => <div style={{ textAlign: "center" }}>Department</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.deptId,
@@ -306,14 +308,16 @@ const ItemSixBileteralIssuesMaster = (props) => {
         },
         {
             id: "Item Id",
+            width:"5%",
             Header: () => <div style={{ textAlign: "center" }}>Item Name</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.itemId,
             Cell: ({ cell: { value } }) => (< div style={
-                { textAlign: "left" }}>{value}</div>)
+                { textAlign: "center" }}>{value}</div>)
         },
         {
             id: "Issue",
+            width:"15%",
             Header: () => <div style={{ textAlign: "center" }}>Issue</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.issue,
@@ -322,6 +326,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
         },
         {
             id: "Summary",
+            width:"25%",
             Header: () => <div style={{ textAlign: "left" }}>Summary</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.summary,
@@ -331,6 +336,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
 
         {
             id: "Next Steps",
+            width:"10%",
             Header: () => <div style={{ textAlign: "left" }}>Next Steps</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.nextSteps,
@@ -340,6 +346,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
         },
         {
             Header: 'Status',
+            width:"10%",
             accessor: 'status',
             Cell: ({ cell: { value } }) => (< div className="">
                 {value == 0 ? "Not Started" : value == 1 ? "Work in progress" :
@@ -348,6 +355,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
         },
         {
             Header: 'Last Update On',
+            width:"10%",
             accessor: 'updatedOn',
             Cell: ({ cell: { value } }) => (< div className="">
                 {changeDateFormatForUpdatedOn(value)}
@@ -355,6 +363,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
         },
         {
             id: 'Action',
+            width:"5%",
             Header: () => (<div style={{ textAlign: "center" }}>Action</div>),
             accessor: (originalRow, index) =>
                 <div style={{ textAlign: "center" }}>
@@ -374,6 +383,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
         },
         {
             id: "View",
+            width:"5%",
             Header: () => <div style={{ textAlign: "center" }}>
                 View</div>,
 

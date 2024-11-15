@@ -36,31 +36,52 @@ const WhitePapersMst = (props) => {
         )
     }
 
+
     const updateHistoryColumns = [
+
         {
+
             id: "S.No",
+
             Header: () => <div
+
                 style={{ textAlign: "center" }}>S.No</div>,
 
             Footer: "",
+
             accessor: (originalRow, index) => index + 1,
+
             Cell: ({ cell: { value } }) => (
                 <div style={{ textAlign: "center" }}>
+
                     {value}</div>
+
             ),
+
         },
+
         {
+
             Header: 'Updated On',
+
             accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) || "-",
+
             Cell: ({ cell: { value } }) => (< div className="text-center">
+
                 {value}</div>),
+
         }, {
 
             Header: 'Status of the Action Taken',
+
             accessor: 'actionTaken',
+
             width: 180,
+
             Cell: ({ cell: { value } }) => {
+
                 const words = value ? value?.split(' ') : [];
+
                 const shortDescription = words?.slice(0, 2).join(' ');
 
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
@@ -69,63 +90,93 @@ const WhitePapersMst = (props) => {
                     <OverlayTrigger placement="right"
 
                         width='10rem'
+
                         overlay={
                             <Tooltip id={`tooltip-${value}`}
                             >
+
                                 {value}
                             </Tooltip>
-                        }  >
 
-                        <div
-                            className="d-flex align-items-center">
+                        }
+                    >
+
+                        <div className="d-flex align-items-center">
+
                             {displayDescription || '-'}
-                        </div> </OverlayTrigger>
+                        </div>
+                    </OverlayTrigger>
 
                 );
+
             },
+
         },
+
         {
+
             Header: 'Status',
+
             accessor: 'remarks',
+
             width: 180,
+
             Cell: ({ cell: { value } }) => {
 
                 const words = value ? value?.split(' ') : [];
+
                 const shortDescription = words?.slice(0, 2).join(' ');
+
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
 
                 return (
                     <OverlayTrigger width='10rem'
+
                         placement="right"
 
                         overlay={
                             <Tooltip
+
                                 id={`tooltip-${value}`}>
+
                                 {value}
                             </Tooltip>
+
                         }  >
 
                         <div className="d-flex align-items-center">
+
                             {displayDescription || '-'}
                         </div>
                     </OverlayTrigger>);
 
             },
+
         },
+
         {
+
             Header: 'Whether Action is Completed',
+
             accessor: 'status',
+
             Cell: ({ cell: { value } }) => (
                 < div className="">
                     <b>
+
                         {value == 0 ? "Not Started" :
+
                             value == 1 ? "Work in progress" : value == 9 ?
+
                                 "Completed" : value}
                     </b>
                 </div>),
+
         },
 
     ];
+
+
 
     const deptCode = localStorage.getItem("deptCode")
 
@@ -147,6 +198,7 @@ const WhitePapersMst = (props) => {
     const columns = [
         {
             id: "S.No",
+            width: "5%",
             Header: () => <div style={
                 { textAlign: "center" }}>S.No</div>,
 
@@ -159,6 +211,7 @@ const WhitePapersMst = (props) => {
         },
         {
             id: "Name of the White Paper",
+            width: "15%",
             Header: () => <div
                 style={{ textAlign: "center" }}>Name of the White Paper</div>,
             Footer: "",
@@ -170,6 +223,7 @@ const WhitePapersMst = (props) => {
         },
         {
             Header: 'Department',
+            width: "15%",
             accessor: 'deptId',
             Cell: ({ cell: { value } }) => (< div
                 className="">
@@ -180,7 +234,7 @@ const WhitePapersMst = (props) => {
             </div>),
         },
 
-     
+
         // {
         //     id: "Actionable Item",
         //     Header: () => <div style={{ textAlign: "center" }
@@ -199,12 +253,12 @@ const WhitePapersMst = (props) => {
         // },
         {
             Header: 'Actionable Item',
+            width: "15%",
             accessor: 'actionableItem',
-            width: 180,
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
 
-                const shortDescription = words?.slice(0, 2).join(' ');
+                const shortDescription = words?.slice(0, 4).join(' ');
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
 
                 return (
@@ -232,6 +286,7 @@ const WhitePapersMst = (props) => {
         },
         {
             Header: 'Reference Page No.',
+            width: "5%",
             accessor: 'refWpPgno',
             Cell: ({ value }) => <div style={
                 { textAlign: 'center' }}>{value === "" ? "-" :
@@ -258,11 +313,11 @@ const WhitePapersMst = (props) => {
         {
             Header: 'Gist Action Taken',
             accessor: 'gistActionTaken',
-            width: 180,
+            width: "15%",
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
 
-                const shortDescription = words?.slice(0, 2).join(' ');
+                const shortDescription = words?.slice(0, 4).join(' ');
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
 
                 return (
@@ -290,6 +345,7 @@ const WhitePapersMst = (props) => {
         },
         {
             Header: 'Status',
+            width: "10%",
             accessor: 'status',
             Cell: ({ cell: { value } }) => (< div className="">
                 {value == 0 ? "Not Started" : value == 1 ? "Work in progress" :
@@ -317,7 +373,7 @@ const WhitePapersMst = (props) => {
         {
             Header: 'Action Taken',
             accessor: 'actionTaken',
-            width: 180,
+            width: "10%",
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
 
@@ -358,6 +414,7 @@ const WhitePapersMst = (props) => {
 
 
             id: "Action",
+            width: "5%",
             Header: () => <div style={{ textAlign: "center" }
             }>Action</div>,
 
@@ -372,12 +429,12 @@ const WhitePapersMst = (props) => {
                             onClickEditData(originalRow);
                         }}
 
-                    />
-                      <DeleteConfirmationPopupWithIcon component={<>
-                    <DELETE_ICON size="20" className="text-danger" /></>}
-                    confirm={() => {
-                        onClickDeleteData(originalRow?.csTxnId)
-                    }} />
+                    /> &nbsp; &nbsp;
+                    <DeleteConfirmationPopupWithIcon component={<>
+                        <DELETE_ICON size="20" className="text-danger" /></>}
+                        confirm={() => {
+                            onClickDeleteData(originalRow?.csTxnId)
+                        }} />
 
                 </div>),
 
@@ -385,6 +442,7 @@ const WhitePapersMst = (props) => {
         },
         {
             id: "View",
+            width: "5%",
             Header: () => <div style={{ textAlign: "center" }}>
                 View</div>,
 
