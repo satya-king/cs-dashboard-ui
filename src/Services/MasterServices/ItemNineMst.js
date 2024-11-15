@@ -77,9 +77,9 @@ function ItemNineMst() {
         () => [
             {
                 id: "S.No",
+                width:"3%",
                 Header: () => <div style={
                     { textAlign: "center" }}>S.No</div>,
-
                 Footer: "",
                 accessor: (originalRow, index) => index + 1,
                 Cell: ({ cell: { value } }) => (
@@ -90,13 +90,14 @@ function ItemNineMst() {
 
             {
                 id: "ItemId",
-                Header: () => <div style={{ textAlign: "center" }}>Item Name</div>,
+                width:"5%",
+                Header: () => <div style={{ textAlign: "left" }}>Item Name</div>,
 
                 Footer: "",
                 accessor: (originalRow, index) => originalRow?.itemId,
                 Cell: ({ cell: { value } }) => (
                     <div style={{
-                        textAlign: "center"
+                        textAlign: "left"
 
                     }}>
                         {getItemNameById(value)}</div>
@@ -104,6 +105,7 @@ function ItemNineMst() {
             },
             {
                 id: "Project Type",
+                width:"5%",
                 Header: () => <div style={{ textAlign: "center" }}>Project Type</div>,
 
                 Footer: "",
@@ -118,6 +120,7 @@ function ItemNineMst() {
             },
             {
                 Header: 'Department',
+                width:"10%",
                 accessor: 'deptId',
                 Cell: ({ cell: { value } }) => (< div
                     className="">
@@ -126,11 +129,11 @@ function ItemNineMst() {
                             "-"}
                     </b>
                 </div>),
-                width: '50px',
             },
 
             {
                 id: "Project Name",
+                width:"10%",
                 Header: () => <div style={
                     { textAlign: "center" }}>Project Name</div>,
                 Footer: "",
@@ -143,6 +146,7 @@ function ItemNineMst() {
 
             {
                 id: "PPP Type",
+                width:"5%",
                 Header: () => <div style={
                     { textAlign: "center" }}>PPP Type</div>,
                 Footer: "",
@@ -154,6 +158,7 @@ function ItemNineMst() {
             },
             {
                 id: "Project Location",
+                width:"5%",
                 Header: () => <div style={
                     { textAlign: "center" }}>Project Location</div>,
                 Footer: "",
@@ -165,6 +170,7 @@ function ItemNineMst() {
             },
             {
                 id: "Sector",
+                width:"5%",
                 Header: () => <div style={
                     { textAlign: "center" }}>Sector</div>,
                 Footer: "",
@@ -176,6 +182,7 @@ function ItemNineMst() {
             },
             {
                 id: "Implementing Agency",
+                width:"5%",
                 Header: () => <div style={
                     { textAlign: "center" }}>Implementing Agency</div>,
                 Footer: "",
@@ -187,6 +194,7 @@ function ItemNineMst() {
             },
             {
                 id: "Project Cost (In Crs.)",
+                width:"5%",
                 Header: () => <div style={
                     { textAlign: "center" }}>Project Cost (In Crs.)</div>,
                 Footer: "",
@@ -198,6 +206,7 @@ function ItemNineMst() {
             },
             {
                 id: "Completion Date",
+                width:"5%",
                 Header: () => <div style={
                     { textAlign: "center" }}>Completion Date</div>,
                 Footer: "",
@@ -209,6 +218,7 @@ function ItemNineMst() {
             },
             {
                 id: "Agreement Signing",
+                width:"5%",
                 Header: () => <div style={
                     { textAlign: "center" }}>Agreement Signing</div>,
                 Footer: "",
@@ -220,6 +230,7 @@ function ItemNineMst() {
             },
             {
                 id: "Project Completion (%)",
+                width:"5%",
                 Header: () => <div style={
                     { textAlign: "center" }}>Project Completion (%)</div>,
                 Footer: "",
@@ -231,6 +242,7 @@ function ItemNineMst() {
             },
             {
                 id: "Scheduled Completion Date",
+                width:"5%",
                 Header: () => <div style={
                     { textAlign: "center" }}>Scheduled Completion Date</div>,
                 Footer: "",
@@ -242,6 +254,7 @@ function ItemNineMst() {
             },
             {
                 id: "Targetted Bidding Completion Date",
+                width:"5%",
                 Header: () => <div style={
                     { textAlign: "center" }}>Targetted Bidding Completion Date</div>,
                 Footer: "",
@@ -253,6 +266,7 @@ function ItemNineMst() {
             },
             {
                 id: "Proposed Project Timeline",
+                width:"5%",
                 Header: () => <div style={
                     { textAlign: "center" }}>Proposed Project Timeline</div>,
                 Footer: "",
@@ -265,6 +279,7 @@ function ItemNineMst() {
 
             {
                 Header: 'Whether Action is Completed',
+                width:"5%",
                 accessor: 'status',
                 Cell: ({ cell: { value } }) => (< div className="">
                     <b>
@@ -283,6 +298,7 @@ function ItemNineMst() {
             // },
             {
                 id: "Action",
+                width:"3%",
                 Header: () => <div style={
                     { textAlign: "center" }}>Action</div>,
 
@@ -304,6 +320,7 @@ function ItemNineMst() {
             },
             {
                 id: "View",
+                width:"3%",
                 Header: () => <div style={{ textAlign: "center" }
                 }>View</div>,
 
@@ -334,12 +351,12 @@ function ItemNineMst() {
             Header: () => <div
                 style={{ textAlign: "center" }}>S.No</div>,
 
-            Footer: "",
             accessor: (originalRow, index) => index + 1,
             Cell: ({ cell: { value } }) => (
                 <div style={{ textAlign: "center" }}>
                     {value}</div>
             ),
+            Footer: "",
         },
         {
             Header: 'Updated On',
@@ -572,7 +589,7 @@ function ItemNineMst() {
 
                 <Row className="mb-2">
                     <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
-                        <label class="fw-bold" htmlFor="filter"> Item: </label>
+                        <label class="fw-bold" htmlFor="filter"> Status: </label>
                         <select
                             className="form-control"
                             name='filter'
@@ -698,7 +715,7 @@ function ItemNineMst() {
                                 enableReinitialize={true}
                                 validationSchema={Yup.object().shape({
 
-                                    // itemId: Yup.string().nullable().required("Required"),
+                                    itemId: Yup.string().nullable().required("Required"),
                                     projectTypeId: Yup.string().nullable().required("Required"),
                                     // deptId: Yup.string().nullable().required("Required"),
                                     // subItemId: Yup.string().nullable().required("Required"),
@@ -708,6 +725,7 @@ function ItemNineMst() {
                                     sector: Yup.string().nullable().required("Required"),
                                     implementingAgency: Yup.string().nullable().required("Required"),
                                     projectCostInCrs: Yup.string().nullable().required("Required"),
+
                                     // completionDate: Yup.string().when("itemId", {
                                     //     is: (val) => val === "9A",
                                     //     then: Yup.string().required("Required")
@@ -732,7 +750,7 @@ function ItemNineMst() {
                                     //     is: (val) => val === "9C",
                                     //     then: Yup.string().required("Required")
                                     // }),
-                                    status: Yup.string().nullable().required("Required"),
+                                    // status: Yup.string().nullable().required("Required"),
 
                                 })}
                                 onSubmit={(values, { resetForm }) => {
@@ -753,13 +771,14 @@ function ItemNineMst() {
                                         <div>
                                             <Row className="m-3">
                                                 <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                    <label htmlFor="itemId">Item: <span className="text-danger">*</span></label>
+                                                    <label htmlFor="itemId">Status: <span className="text-danger">*</span></label>
                                                     <Field name="itemId">
                                                         {({ field, form }) => (
                                                             <Form.Select
                                                                 {...field}
                                                                 onChange={(e) => {
                                                                     setFieldValue("itemId", e.target.value)
+                                                                    setItemIdData(e.target.value)
                                                                     getNineProjectTypes()
                                                                     console.log("itemId-----------------", e.target.value)
                                                                     if (values?.isEdit === false) {
@@ -770,7 +789,7 @@ function ItemNineMst() {
                                                                     }
                                                                 }}
                                                                 value={values?.isEdit ? values.itemId : itemIdData}
-                                                                disabled
+                                                            // disabled
                                                             >
                                                                 <option value="">--Select--</option>
                                                                 {nineItemTableTypes?.map((option, i) => (
@@ -972,28 +991,26 @@ function ItemNineMst() {
                                                             </small>
                                                         )}
                                                     </Col>
-                                                    {(itemIdData == '9A') &&
-                                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
-                                                            <label class="fw-bold" htmlFor="completionDate">
-                                                                Completion Date :<span className="text-danger">*</span>
-                                                            </label>
-                                                            <Field
-                                                                type="text"
-                                                                name="completionDate"
-                                                                value={values?.completionDate}
-                                                                className="form-control"
-                                                                // maxLength={10}
-                                                                onChange={(e) => {
-                                                                    handleChange(e);
-                                                                }}
-                                                            />
-                                                            {touched.completionDate && errors.completionDate && (
-                                                                <small className="text-danger form-text">
-                                                                    {errors.completionDate}
-                                                                </small>
-                                                            )}
-                                                        </Col>
-                                                    }
+                                                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
+                                                        <label class="fw-bold" htmlFor="completionDate">
+                                                            Completion Date :<span className="text-danger">*</span>
+                                                        </label>
+                                                        <Field
+                                                            type="text"
+                                                            name="completionDate"
+                                                            value={values?.completionDate}
+                                                            className="form-control"
+                                                            // maxLength={10}
+                                                            onChange={(e) => {
+                                                                handleChange(e);
+                                                            }}
+                                                        />
+                                                        {touched.completionDate && errors.completionDate && (
+                                                            <small className="text-danger form-text">
+                                                                {errors.completionDate}
+                                                            </small>
+                                                        )}
+                                                    </Col>
                                                     {(itemIdData == '9B') &&
                                                         <>
                                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
@@ -1104,7 +1121,7 @@ function ItemNineMst() {
                                                     }
 
 
-                                                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
+                                                    {/* <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
                                                         <label class="fw-bold" htmlFor='status'>whether Action is Completed :<span className="text-danger">*</span></label>
                                                         <Field name="status">
                                                             {({ field, form }) => (
@@ -1123,7 +1140,7 @@ function ItemNineMst() {
                                                             )}
                                                         </Field>
                                                         {touched.status && errors.status && <small className="text-danger form-text">{errors.status}</small>}
-                                                    </Col>
+                                                    </Col> */}
                                                 </Row>
                                             }
 

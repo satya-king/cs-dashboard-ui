@@ -17,6 +17,12 @@ import Scheme4Report from './Scheme4Report';
 import Scheme5Report from './Scheme5Report';
 import Item6SummaryModal from './Item6SummaryModal';
 import Item7SummaryModal from './Item7SummaryModal';
+import TwelveApdf from '../../Assets/docs/12Summary/12A.pdf';
+import TwelveBpdf from '../../Assets/docs/12Summary/12B.pdf';
+import TwelveCpdf from '../../Assets/docs/12Summary/12C.pdf';
+import TwelveDpdf from '../../Assets/docs/12Summary/12D.pdf';
+import TwelveEpdf from '../../Assets/docs/12Summary/12E.pdf';
+import Item8iService from '../MasterServices/Item8iService';
 
 
 
@@ -61,49 +67,49 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
         {
 
             Header: 'Sl.No',
+            width: "5%",
             accessor: (originalRow, i) => <>
                 {i + 1}</>,
-            Cell: ({ cell: { value } }) => (<div>
+            Cell: ({ cell: { value } }) => (
+            <div  style={{
+                textAlign: "center",
+            }}>
                 <span style={{
-                    testAlign: "center"
-
+                    alignItems: "center",
                 }}>
                     {value}
                 </span>
             </div>),
         },
+
+
         // {
-        //     id: "Item Id",
-        //     Header: () => <div style={{ textAlign: "center" }}>Item Id
+        //     id: "Item",
+        //     Header: () => <div style={{ textAlign: "left" }}>Item ( Name + Description )
         //     </div>,
 
         //     Footer: "",
-        //     accessor: (originalRow, index) => originalRow?.itemId,
+        //     accessor: (originalRow, index) => originalRow?.itemName + ' - ' + originalRow?.itemDescription,
         //     Cell: ({ cell: { value } }) => (
-        //         <div style={{
-        //             textAlign: "center"
-
-        //         }}>{value}</div>
+        //         <div style={{ textAlign: "left" }}>{value}
+        //         </div>
         //     ),
         // },
-
-
         {
             id: "Item",
-            Header: () => <div style={{ textAlign: "left" }}>Item ( Name + Description )
-            </div>,
-
+            width: '70%',
+            Header: () => <div style={{ textAlign: "left" }}>Item ( Name + Description )</div>,
             Footer: "",
-            accessor: (originalRow, index) => originalRow?.itemName + ' - ' + originalRow?.itemDescription,
+            accessor: (originalRow) => originalRow?.itemName + ' - ' + originalRow?.itemDescription,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "left" }}>{value}
-                </div>
+                <div style={{ textAlign: "left" }}>{value}</div>
             ),
         },
 
 
         {
             id: "Action",
+            width: '10%',
             Header: () => <div style={{ textAlign: "center" }
             }>View
             </div>,
@@ -164,7 +170,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                         >
                             {[1, 2, 3, 4, 5, 6, 7].includes(originalRow?.itemId) && <VIEW_ICON />}
                         </Button>
-                        : ([12].includes(originalRow?.itemId) && (["12A", "12B", "12C"].includes(originalRow?.itemName))) ?
+                        : ([8, 12].includes(originalRow?.itemId) && (["8(i)", "12A", "12B", "12C"].includes(originalRow?.itemName))) ?
                             <Button size='sm' data-tip="View" variant="primary"
                                 onClick={() => {
                                     if (originalRow?.itemId === 12) {
@@ -177,84 +183,111 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                         // window.location.href = url;
                                         window.open(url, '_blank');
                                     }
+                                    else if (originalRow?.itemId === 8) {
+                                        setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - View')
+                                        setItemIdForModal(originalRow?.itemName)
+                                        setShowItemModal(true)
+                                    }
 
                                 }}
                             >
-                                {[12].includes(originalRow?.itemId) && <VIEW_ICON />}
+                                {[8, 12].includes(originalRow?.itemId) && <VIEW_ICON />}
                             </Button>
                             : '-'}
                 </div>
             ),
             button: true,
         },
-        {
-            id: "Summary",
-            Header: () => <div style={{ textAlign: "center" }}>CMO Summary</div>,
-            accessor: (originalRow) => (
-                <div style={{ textAlign: "center" }}>
-                    {
-                        ['1', '2A', '2B', '2C', '3', '4', '5', '6A', '6B', '7A', '7B', '8(ii)', '13'].includes(originalRow?.itemName) ?
+        // {
+        //     id: "Summary",
+        //     Header: () => <div style={{ textAlign: "center" }}>CMO Summary</div>,
+        //     accessor: (originalRow) => (
+        //         <div style={{ textAlign: "center" }}>
+        //             {
+        //                 ['1', '2A', '2B', '2C', '3', '4', '5', '6A', '6B', '7A', '7B', '8(ii)', '13', '12A', '12B', '12C', '12D', '12E'].includes(originalRow?.itemName) ?
 
-                            <Button size='sm' data-tip="View" variant="danger"
-                                onClick={() => {
-                                    setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - CMO Wise Summary')
-                                    if (originalRow?.itemId === 1) {
-                                        getSummary1Pdf();
-                                    }
-                                    else if (originalRow?.itemId === 2) {
-                                        getSummary2Pdf(originalRow?.itemName)
-                                    }
-                                    else if (originalRow?.itemId === 3) {
-                                        getSummaryPdf(3)
-                                    }
-                                    else if (originalRow?.itemId === 4) {
-                                        getSummaryPdf(4)
-                                    }
-                                    else if (originalRow?.itemId === 5) {
-                                        getSummaryPdf(5)
-                                    }
-                                    else if (originalRow?.itemId === 6) {
-                                        getSummary6Pdf(originalRow?.itemName)
-                                    }
-                                    else if (originalRow?.itemId === 7) {
-                                        getSummary7Pdf(originalRow?.itemName)
-                                    }
+        //                     <Button size='sm' data-tip="View" variant="danger"
+        //                         onClick={() => {
+        //                             setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - CMO Wise Summary')
+        //                             if (originalRow?.itemId === 1) {
+        //                                 getSummary1Pdf();
+        //                             }
+        //                             else if (originalRow?.itemId === 2) {
+        //                                 getSummary2Pdf(originalRow?.itemName)
+        //                             }
+        //                             else if (originalRow?.itemId === 3) {
+        //                                 getSummaryPdf(3)
+        //                             }
+        //                             else if (originalRow?.itemId === 4) {
+        //                                 getSummaryPdf(4)
+        //                             }
+        //                             else if (originalRow?.itemId === 5) {
+        //                                 getSummaryPdf(5)
+        //                             }
+        //                             else if (originalRow?.itemId === 6) {
+        //                                 getSummary6Pdf(originalRow?.itemName)
+        //                             }
+        //                             else if (originalRow?.itemId === 7) {
+        //                                 getSummary7Pdf(originalRow?.itemName)
+        //                             }
 
-                                    else if (originalRow?.itemName === "8(ii)") {
+        //                             else if (originalRow?.itemName === "8(ii)") {
 
-                                        getSummary8Pdf()
-                                    }
-                                    else if (originalRow?.itemId == "13") {
-                                        getSummary13Pdf()
-                                    }
-                                }}
-                            >
+        //                                 getSummary8Pdf()
+        //                             }
+        //                             else if (originalRow?.itemId == "13") {
+        //                                 getSummary13Pdf()
+        //                             }
+        //                             else if (originalRow?.itemId == "12") {
+        //                                 Item12Files(originalRow?.itemName)
+        //                             }
+        //                         }}
+        //                     >
 
-                                {[1, 2, 3, 4, 5, 6, 7, 8, 13].includes(originalRow?.itemId) && <PDF_ICON />}
-                            </Button>
+        //                         {[1, 2, 3, 4, 5, 6, 7, 8, 13, 12].includes(originalRow?.itemId) && <PDF_ICON />}
+        //                     </Button>
 
-                            : '-'}
-                </div>
-            ),
-            button: true,
-        },
+        //                     : '-'}
+        //         </div>
+        //     ),
+        //     button: true,
+        // },
         {
             id: "Secretariat Summary",
-            Header: () => <div style={{ textAlign: "center" }}>Secretariat wise Summary</div>,
+            width: '10%',
+            Header: () => <div style={{ textAlign: "center" }}> Summary</div>,
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
                     {
-                        ['3'].includes(originalRow?.itemName) ?
+                        ['1', '2A', '2B', '2C', '3', '4', '5', '6A', '6B', '7A', '7B', '8(ii)', '12A', '12B', '12C', '12D', '12E', '13'].includes(originalRow?.itemName) ?
 
                             <Button size='sm' data-tip="View" variant="danger"
                                 onClick={() => {
                                     setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - Secretariat Wise Summary')
-                                    if (originalRow?.itemId === 3) {
-                                        getItemSummarySecWisePdf();
+                                    if ((originalRow?.itemId === 3) || (originalRow?.itemId === 5) || (originalRow?.itemId === 1) || (originalRow?.itemId === 8)) {
+                                        getItemSummarySecWisePdf(originalRow?.itemName);
+                                    }
+                                    else if (originalRow?.itemId === 4) {
+                                        getSummaryPdf(4)
+                                    }
+                                    else if (originalRow?.itemId === 7) {
+                                        getSummary7Pdf(originalRow?.itemName)
+                                    }
+                                    else if (originalRow?.itemId === 6) {
+                                        getItem6SummarySecWisePdf(originalRow?.itemName)
+                                    }
+                                    else if (originalRow?.itemId === 2) {
+                                        get2SecWiseSummaryPdf(originalRow?.itemName)
+                                    }
+                                    else if (originalRow?.itemId == "12") {
+                                        Item12Files(originalRow?.itemName)
+                                    }
+                                    else if (originalRow?.itemId == "13") {
+                                        get13SecWiseSummaryPdf(originalRow?.itemName)
                                     }
                                 }}
                             >
-                                {[3].includes(originalRow?.itemId) && <PDF_ICON />}
+                                {[1, 2, 3, 4, 5, 6, 7, 8, 12, 13].includes(originalRow?.itemId) && <PDF_ICON />}
                             </Button>
                             : '-'}
                 </div>
@@ -263,7 +296,8 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
         },
         {
             id: "details",
-            Header: () => <div style={{ textAlign: "center" }}>Details</div>,
+            width: '10%',
+            Header: () => <div style={{ textAlign: "center" }}>Details</div>,            
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
                     {[1, 2, 3, 4, 5, 6, 7, 9, 10].includes(originalRow?.itemId) ?
@@ -307,6 +341,28 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             button: true,
         }
     ];
+
+    const Item12Files = (itemName) => {
+        let url = ""
+        if (itemName == "12A") {
+            url = TwelveApdf
+        }
+        if (itemName == "12B") {
+            url = TwelveBpdf
+        }
+        if (itemName == "12C") {
+            url = TwelveCpdf
+        }
+        if (itemName == "12D") {
+            url = TwelveDpdf
+        }
+        if (itemName == "12E") {
+            url = TwelveEpdf
+        }
+        setPdfUrl(url)
+        setShowPdfModal(true);
+
+    };
 
     const getSchemeMst = () => {
         masterService.getSchemeItemMst().then((res) => {
@@ -383,10 +439,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
     const getSummary6Pdf = (key) => {
         masterService.viewItem6SummaryPdf(key).then(res => {
             if (res.data) {
-                const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" })
-                );
-                let tab = window.open();
-                tab.location.href = url;
+                showPdf(res.data)
             }
         });
 
@@ -395,10 +448,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
     const getItemPdf = (key) => {
         masterService.viewSchemeItem4and5Pdf(key).then(res => {
             if (res.data) {
-                const url = window.URL.createObjectURL(new Blob([res.data],
-                    { type: "application/pdf" }));
-                let tab = window.open();
-                tab.location.href = url;
+                showPdf(res.data)
             }
         });
     };
@@ -451,11 +501,33 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
         });
     };
 
+    const get2SecWiseSummaryPdf = (scheme) => {
+        masterService.get2SecWiseSummaryPdf(scheme).then(res => {
+            if (res.data) {
+                showPdf(res.data)
+            }
+        });
+    };
+    const get13SecWiseSummaryPdf = (scheme) => {
+        masterService.get13SecWiseSummaryPdf(scheme).then(res => {
+            if (res.data) {
+                showPdf(res.data)
+            }
+        });
+    };
+
 
     const localHistory = window.history;
 
     const getItemSummarySecWisePdf = (itemName) => {
         masterService.getItemSummarySecWisePdf(itemName).then(res => {
+            if (res.data) {
+                showPdf(res.data)
+            }
+        });
+    };
+    const getItem6SummarySecWisePdf = (itemName) => {
+        masterService.getItem6SummarySecWisePdf(itemName).then(res => {
             if (res.data) {
                 showPdf(res.data)
             }
@@ -497,7 +569,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
 
 
                     <Col xs={12} sm={12} md={12} lg={12} xl={12}
-                        xxl={12} className="mt-2 daitable"
+                        xxl={12} className=""
                     >
                         <REGTable
                             columns={columns}
@@ -591,8 +663,12 @@ const AllItemModal = ({ show, setShow, modalTitle, itemId }) => {
             case "6B":
                 component = <Item6SummaryModal code={itemId} heading={"TEST"} isNotModal={true} isModal={true} />;
                 break;
-            default:
+            case "7A":
+            case "7B":
                 component = <Item7SummaryModal code={itemId} heading={"TEST"} isNotModal={true} isModal={true} />;
+                break;
+            default:
+                component = <Item8iService isModal={true} />;
         }
 
         return component
@@ -628,9 +704,9 @@ const AllItemModal = ({ show, setShow, modalTitle, itemId }) => {
                 </Modal.Header>
                 <Modal.Body>
                     {/* <div style={{ height: "85vh", width: "90vw", overflow: "scroll" }}> */}
-                        {
-                            getItemComponent(itemId)
-                        }
+                    {
+                        getItemComponent(itemId)
+                    }
                     {/* </div> */}
                 </Modal.Body>
             </Modal>

@@ -1,18 +1,12 @@
-import { Field, Formik } from 'formik';
 import React, { useEffect, useRef, useState } from 'react';
-import { Button, Col, Container, Form, Modal, Row, Table } from "react-bootstrap";
-import { PDF_ICON, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
-import RTableCustom from '../Tables/RTableCustom';
-import * as Yup from 'yup';
-import FormHeader from '../../Components/Header/FormHeader';
-import { useReactToPrint } from 'react-to-print'
+import { Button, Col, Container, Modal, Row } from "react-bootstrap";
 import { MdClose } from 'react-icons/md';
-import masterService from '../CommonServices/masterService';
+import { useReactToPrint } from 'react-to-print';
+import FormHeader from '../../Components/Header/FormHeader';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
-import REGTable from '../Tables/RegularTable';
+import { PDF_ICON, showNotification } from '../CommonServices/commonFunctions';
+import masterService from '../CommonServices/masterService';
 
-import { schemesColumns } from './COlumns';
-import { numberToLetter } from './ItemReportsHelper';
 
 
 
@@ -21,7 +15,7 @@ const Item7SummaryModal = ({ show, setShow, code, heading, isNotModal, isModal }
 
     );
 
-    const [title, setTitle] = useState("Item7SummaryModal");
+    const [title1, setTitle] = useState("Item7SummaryModal");
     const getItemNameBySchemeName = (code) => {
         masterService.getItemNameBySchemeName(code).then(res => {
             setTitle(res.data)
@@ -77,7 +71,7 @@ const Item7SummaryModal = ({ show, setShow, code, heading, isNotModal, isModal }
                                         xl={12} xxl={12}
                                         className="page-titlespacing mb-0 ">
                                         <div className="inner-herbpage-service-title-menu m-0">
-                                            <h1 className=''>{title}
+                                            <h1 className=''>{title1}
                                             </h1>
                                         </div>
                                     </Col>
@@ -132,7 +126,7 @@ const Item7SummaryModal = ({ show, setShow, code, heading, isNotModal, isModal }
 
                         <Item7SummaryContent
                             code={code}
-                            heading={title}
+                            heading={title1}
                             data={data}
                         />
                     </Container>
@@ -156,7 +150,7 @@ const Item7SummaryModal = ({ show, setShow, code, heading, isNotModal, isModal }
                         <Modal.Body>
                             <Item7SummaryContent
                                 code={code}
-                                heading={title}
+                                heading={title1}
                                 data={data}
                             />
                         </Modal.Body>
@@ -197,7 +191,7 @@ const Item7SummaryContent = ({ code, heading, data }) => {
         })
         setShowModal(true)
     }
-
+    let serialNumber = 1;
     return (
         <>
             <Row className='mb-2'>
@@ -254,7 +248,7 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                         {
                                             data.map((x, index) => <>
                                                 <tr>
-                                                    <td style={{ textAlign: "center" }}>{index + 1}</td>
+                                                    <td style={{ textAlign: "center" }}>{serialNumber++}</td>
                                                     <td>{`${x.institute}`}</td>
                                                     <td style={{ textAlign: "center" }}>
                                                         <span
@@ -318,7 +312,8 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                         {
                                             data.map((x, index) => <>
                                                 <tr>
-                                                    <td style={{ textAlign: "center" }}>{index + 1}</td>
+                                                    {/* <td style={{ textAlign: "center" }}>{index + 1}</td> */}
+                                                    <td style={{ textAlign: "center" }}>{serialNumber++}</td>
                                                     <td>{`${x.project}`}</td>
                                                     <td style={{ textAlign: "center" }}>
                                                         <span

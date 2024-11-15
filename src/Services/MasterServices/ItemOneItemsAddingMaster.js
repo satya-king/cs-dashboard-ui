@@ -31,6 +31,7 @@ const ItemOneItemAddingMaster = (props) => {
     const columns = [
         {
             id: "S.No",
+            width:"7%",
             Header: () => <div style={{ textAlign: "center" }}>S.No</div>,
             Footer: '',
             accessor: (originalRow, index) => index + 1,
@@ -38,6 +39,7 @@ const ItemOneItemAddingMaster = (props) => {
         },
         {
             id: "ItemNo",
+            width:"8%",
             Header: () => <div style={{ textAlign: "center" }}>ItemNo</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.itemNo,
@@ -45,6 +47,7 @@ const ItemOneItemAddingMaster = (props) => {
         },
         {
             id: "ItemId",
+            width:"10%",
             Header: () => <div style={{ textAlign: "center" }}>ItemId</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.itemId,
@@ -52,6 +55,7 @@ const ItemOneItemAddingMaster = (props) => {
         },
         {
             id: "Item Name",
+            width:"15%",
             Header: () => <div style={{ textAlign: "left" }}>Item Name</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.itemName,
@@ -60,6 +64,7 @@ const ItemOneItemAddingMaster = (props) => {
 
         {
             id: "Item Decription",
+            width:"40%",
             Header: () => <div style={{ textAlign: "left" }}>Item Description</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.itemDesc,
@@ -68,6 +73,7 @@ const ItemOneItemAddingMaster = (props) => {
 
         {
             id: 'Action',
+            width:"10%",
             Header: () => (<div style={{ textAlign: "center" }}>Action</div>),
             accessor: (originalRow, index) =>
                 <div style={{ textAlign: "center" }}>

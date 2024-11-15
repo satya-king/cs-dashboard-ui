@@ -146,10 +146,11 @@ const SchemeThreeFourCoreReport = ({
                     (data.names && data.collect) && <table className="table table-bordered table-hover" size="xl">
                         <thead>
                             <tr>
-                                <th colSpan={item == 3 ? 9 : 6}>{title}</th>
+                                <th colSpan={item == 3 ? 9 : item == 4 ? 6 : 5}>{title}</th>
                             </tr>
                             {
                                 (item == 3 || item == 4) ? <>
+                               
                                     <th className='p-3'>S.No.</th>
                                     <th className='p-3'>Name</th>
                                     <th className='p-3'>Total</th>
@@ -171,7 +172,7 @@ const SchemeThreeFourCoreReport = ({
                                     <th className='p-3'>Name of the GoAP Department</th>
                                     <th className='p-3'>Total Issues</th>
                                     <th className='p-3'>Active Issues</th>
-                                    <th className='p-3'>Issues on Hold</th>
+                                    {/* <th className='p-3'>Issues on Hold</th> */}
                                     <th className='p-3'>Closed Issues</th>
                                 </> : <></>
                             }
@@ -179,15 +180,17 @@ const SchemeThreeFourCoreReport = ({
                         <tbody>
                             {
                                 data?.names.map((x, index) => <>
-                                    <tr>
-                                        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>{numberToLetter(index + 1)}</td>
-                                        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "left" }}><span
-                                        >{x}</span></td>
-                                        {
-                                            getTotals(data.collect[x], data.collect[x][0].cmo)
-                                        }
+                                    {item == 4 &&
+                                        <tr>
+                                            <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>{numberToLetter(index + 1)}</td>
+                                            <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "left" }}><span
+                                            >{x}</span></td>
+                                            {
+                                                getTotals(data.collect[x], data.collect[x][0].cmo)
+                                            }
 
-                                    </tr>
+                                        </tr>
+                                    }
                                     {
                                         getValuesFunc(data.collect[x], getDetailsData)
                                     }
@@ -211,7 +214,7 @@ const SchemeThreeFourCoreReport = ({
 
             <SchemeThreeFourCoreModal
                 show={showModal}
-                setShow={setShowModal}
+                setShow={() => { setShowModal(false) }}
                 data={modalData}
                 heading={title}
                 modalTable={modalTable}
