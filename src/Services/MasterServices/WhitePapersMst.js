@@ -73,11 +73,8 @@ const WhitePapersMst = (props) => {
         }, {
 
             Header: 'Status of the Action Taken',
-
             accessor: 'actionTaken',
-
             width: 180,
-
             Cell: ({ cell: { value } }) => {
 
                 const words = value ? value?.split(' ') : [];
@@ -257,15 +254,14 @@ const WhitePapersMst = (props) => {
             accessor: 'actionableItem',
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
-
-                const shortDescription = words?.slice(0, 4).join(' ');
+                const shortDescription = words?.slice(0, 3).join(' ');
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
 
                 return (
                     <OverlayTrigger
                         placement="right"
 
-                        width='10rem'
+                        width='12rem'
                         overlay={
                             <Tooltip
                                 id={`tooltip-${value}`
@@ -324,7 +320,7 @@ const WhitePapersMst = (props) => {
                     <OverlayTrigger
                         placement="right"
 
-                        width='10rem'
+                      
                         overlay={
                             <Tooltip
                                 id={`tooltip-${value}`
@@ -332,6 +328,7 @@ const WhitePapersMst = (props) => {
                                 {value} </Tooltip>
 
                         }
+                          width='11rem'
                     >
                         <div
                             className="d-flex align-items-center">
@@ -382,10 +379,11 @@ const WhitePapersMst = (props) => {
 
                 return (
                     <OverlayTrigger
+                     width='14rem'
                         placement="right"
 
-                        width='10rem'
-                        overlay={
+                       
+                  overlay={
                             <Tooltip
                                 id={`tooltip-${value}`
                                 }>

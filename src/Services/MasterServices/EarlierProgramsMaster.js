@@ -324,11 +324,12 @@ const EarlierProgramsMaster = (props) => {
             accessor: (originalRow, index) => (
                 <div style={{ textAlign: "center" }}>
                     <EDIT_ICON
-                        size="20"
-                        className="text-primary"
+                        
                         onClick={() => {
                             onClickEditData(originalRow);
                         }}
+                         size="20"
+                         className="text-primary"
                     />
                     {/* <REMOVE_ICON size="20" className="text-danger" onClick={() => {
                         setRow(originalRow)
@@ -346,13 +347,12 @@ const EarlierProgramsMaster = (props) => {
 
             accessor: (originalRow, index) => (
                 <div style={{ textAlign: "center" }}>
-                    <VIEW_ICON
-                        size="20"
-                        className="text-primary"
+                    <VIEW_ICON size="20"
                         onClick={() => {
                             getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
                             setUpdateHistoryModal(true);
                         }}
+                          className="text-primary"
                     />
                 </div>
             ),

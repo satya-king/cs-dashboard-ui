@@ -137,13 +137,14 @@ const ItemSixBileteralIssuesMaster = (props) => {
             width: 180,
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
-                const shortDescription = words?.slice(0, 2).join(' ');
+                const shortDescription = words?.slice(0, 3).join(' ');
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
                 return (
                     <OverlayTrigger
-                        placement="right"
-                        width='10rem'
+
+                        width='15rem'
                         overlay={<Tooltip id={`tooltip-${value}`}> {value}  </Tooltip>}
+                        placement="right"
                     >
                         <div className="d-flex align-items-center">
                             {displayDescription || '-'}
@@ -287,7 +288,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
     const columns = [
         {
             id: "S.No",
-            width:"5%",
+            width: "5%",
             Header: () => <div
                 style={{ textAlign: "center" }}>S.No</div>,
             Footer: '',
@@ -299,7 +300,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
         },
         {
             id: "Department",
-            width:"10%",
+            width: "10%",
             Header: () => <div style={{ textAlign: "center" }}>Department</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.deptId,
@@ -308,7 +309,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
         },
         {
             id: "Item Id",
-            width:"5%",
+            width: "5%",
             Header: () => <div style={{ textAlign: "center" }}>Item Name</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.itemId,
@@ -317,7 +318,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
         },
         {
             id: "Issue",
-            width:"15%",
+            width: "15%",
             Header: () => <div style={{ textAlign: "center" }}>Issue</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.issue,
@@ -326,7 +327,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
         },
         {
             id: "Summary",
-            width:"25%",
+            width: "25%",
             Header: () => <div style={{ textAlign: "left" }}>Summary</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.summary,
@@ -336,7 +337,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
 
         {
             id: "Next Steps",
-            width:"10%",
+            width: "10%",
             Header: () => <div style={{ textAlign: "left" }}>Next Steps</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.nextSteps,
@@ -346,7 +347,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
         },
         {
             Header: 'Status',
-            width:"10%",
+            width: "10%",
             accessor: 'status',
             Cell: ({ cell: { value } }) => (< div className="">
                 {value == 0 ? "Not Started" : value == 1 ? "Work in progress" :
@@ -355,15 +356,13 @@ const ItemSixBileteralIssuesMaster = (props) => {
         },
         {
             Header: 'Last Update On',
-            width:"10%",
+            width: "10%",
             accessor: 'updatedOn',
-            Cell: ({ cell: { value } }) => (< div className="">
-                {changeDateFormatForUpdatedOn(value)}
-            </div>),
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: 'left' }}>{changeDateFormatForUpdatedOn(value)} </div>),
         },
         {
             id: 'Action',
-            width:"5%",
+            width: "5%",
             Header: () => (<div style={{ textAlign: "center" }}>Action</div>),
             accessor: (originalRow, index) =>
                 <div style={{ textAlign: "center" }}>
@@ -383,7 +382,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
         },
         {
             id: "View",
-            width:"5%",
+            width: "5%",
             Header: () => <div style={{ textAlign: "center" }}>
                 View</div>,
 
@@ -561,13 +560,16 @@ const ItemSixBileteralIssuesMaster = (props) => {
                         <Col xxs={12} sm={12} md={6} lg={6} xl={6} xxl={6} className='mt-4 d-flex justify-content-end'>
                             <label className='mt-2 fw-6'><FiFilter size={18} />&nbsp;&nbsp;Status:</label>
                             <div className='mx-2'>
-                                <select className={"form-control"} value={status}
-                                    onChange={
-                                        (e) => {
-                                            sortData(dept, e.target.value)
-                                            setStatus(e.target.value)
+                                <select className={"form-control"}
+                         value={status  
+                            
+                         }
+                                    onChange={(e) => {
+                                        setStatus(e.target.value)
+                                        sortData(dept, e.target.value)
 
-                                        }
+
+                                    }
                                     }>
                                     <option value="all">All</option>
                                     <option value="0">Not Started</option>

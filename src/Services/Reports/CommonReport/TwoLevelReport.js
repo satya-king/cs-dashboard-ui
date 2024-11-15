@@ -192,9 +192,12 @@ const TwoLevelReport = ({ code, isModal }) => {
                 <FormHeader formHeading=""></FormHeader>
                 <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
                     <Row className='mb-4'>
-                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
-                            <div className="inner-herbpage-service-title-menu m-0">
-                                <h1 className=''>{title}</h1>
+                        <Col xs={12} sm={12}
+                         md={12} lg={12} xl={12} xxl={12} 
+                         className="page-titlespacing mb-0 ">
+                            <div
+                             className="inner-herbpage-service-title-menu m-0">
+                                <h1>{title}</h1>
                             </div>
                         </Col>
                     </Row>
@@ -215,15 +218,14 @@ const TwoLevelReport = ({ code, isModal }) => {
                             >
                             </Col>
 
-                            <Col xs={12} sm={12}
-                                md={1} lg={1} xl={1} xxl={1}>
+                            <Col xs={12} sm={12}  md={1} lg={1} xl={1} xxl={1}>
                                 <div
                                     className='d-flex justify-content-end align-items-center'>
-                                    <Button
-                                        variant="warning" size='sm'
+                                    <Button variant="warning" 
                                         onClick={() => {
                                             getSummaryPdf(code)
                                         }}
+                                        size='sm'
                                     >
                                         <PDF_ICON /> &nbsp;
                                         Summary
