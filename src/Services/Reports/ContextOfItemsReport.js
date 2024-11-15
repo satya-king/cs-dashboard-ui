@@ -25,6 +25,7 @@ import TwelveEpdf from '../../Assets/docs/12Summary/12E.pdf';
 import Item8iService from '../MasterServices/Item8iService';
 import ItemEightIISummary from '../../Assets/docs/ItemEightIISummary.pdf';
 import ItemEightIIISummary from '../../Assets/docs/ItemEightIIISummary.pdf';
+import ItemEightIIIDetail from '../../Assets/docs/ItemEightIIIDetail.pdf';
 import ItemNineSummary from '../../Assets/docs/ItemNineSummary.pdf';
 import ItemTenSummary from '../../Assets/docs/ItemTenSummary.pdf';
 import ItemFifteenDetails from '../../Assets/docs/ItemFifteenDetails.pdf';
@@ -309,7 +310,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             Header: () => <div style={{ textAlign: "center" }}>Details</div>,
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
-                    {([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 15].includes(originalRow?.itemId) && (!(['8(i)', '8(iii)'].includes(originalRow?.itemName)))) ?
+                    {([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 15].includes(originalRow?.itemId) && (!(['8(i)'].includes(originalRow?.itemName)))) ?
                         <Button size='sm' data-tip="View" variant="danger"
                             onClick={() => {
                                 setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - Details')
@@ -338,7 +339,11 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                     getItem9Pdf()
                                 }
                                 else if (originalRow?.itemId === 8) {
-                                    getItemSummarySecWisePdf(originalRow?.itemName);
+                                    if(originalRow?.itemName == '8(iii)'){
+                                        Item12Files(originalRow?.itemName)
+                                    } else {
+                                        getItemSummarySecWisePdf(originalRow?.itemName);
+                                    }
                                 }
                                 else if (originalRow?.itemId === 10) {
                                     getSummary10Pdf()
@@ -382,6 +387,9 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
         }
         if (itemName == "15D") {
             url = ItemFifteenDetails
+        }
+        if (itemName == '8(iii)') {
+            url = ItemEightIIIDetail
         }
         setPdfUrl(url)
         setShowPdfModal(true);
