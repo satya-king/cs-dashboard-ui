@@ -206,7 +206,7 @@ export const getItem_3_ValueColumns = (elements, getDetailsData) => {
             elements.map((y, index) => <>
                 <tr>
                     <td style={{ textAlign: "center" }
-                }>{index + 1}</td>
+                }>{y.slNo}</td>
                     <td><span
                     >{y?.deptName}</span></td>
                     <td style={{ textAlign: "center" }
@@ -405,7 +405,7 @@ export const getItem_5_ValueColumns = (elements, getDetailsData) => {
                 <tr>
                     <td style={{ 
                         textAlign: "center" }}>
-                            {index + 1}</td>
+                            {y?.slNo}</td>
                     <td><span
                     >{y?.deptName}</span>
                     </td>

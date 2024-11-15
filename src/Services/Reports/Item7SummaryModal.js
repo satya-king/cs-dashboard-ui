@@ -191,7 +191,7 @@ const Item7SummaryContent = ({ code, heading, data }) => {
         })
         setShowModal(true)
     }
-
+    let serialNumber = 1;
     return (
         <>
             <Row className='mb-2'>
@@ -248,7 +248,7 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                         {
                                             data.map((x, index) => <>
                                                 <tr>
-                                                    <td style={{ textAlign: "center" }}>{index + 1}</td>
+                                                    <td style={{ textAlign: "center" }}>{serialNumber++}</td>
                                                     <td>{`${x.institute}`}</td>
                                                     <td style={{ textAlign: "center" }}>
                                                         <span
@@ -312,7 +312,8 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                         {
                                             data.map((x, index) => <>
                                                 <tr>
-                                                    <td style={{ textAlign: "center" }}>{index + 1}</td>
+                                                    {/* <td style={{ textAlign: "center" }}>{index + 1}</td> */}
+                                                    <td style={{ textAlign: "center" }}>{serialNumber++}</td>
                                                     <td>{`${x.project}`}</td>
                                                     <td style={{ textAlign: "center" }}>
                                                         <span

@@ -34,7 +34,7 @@ const Item6SummaryModal = ({ show, setShow, code, heading, isNotModal, isModal }
         getItemNameBySchemeName(code)
     }, [code])
 
- 
+
     const getDetailsPdf = (key) => {
         masterService.viewItem6DetailsPdf(key).then(res => {
             if (res.data) {
@@ -171,7 +171,7 @@ const Item6SummaryContent = ({ code, heading, data }) => {
         scheme: null,
         deptId: null
     })
-
+    let serialNumber = 1;
     const [showModal, setShowModal] = useState(false);
 
     const getDetailsData = ({ scheme, status, deptId, cmo }) => {
@@ -239,7 +239,7 @@ const Item6SummaryContent = ({ code, heading, data }) => {
 
                                 {
                                     data.names.map((x, id) => <>
-                                        <tr>
+                                        {/* <tr>
                                             <td style={{
                                                 backgroundColor: "rgb(185, 185, 189)",
                                                 fontWeight: "bold", textAlign: "center"
@@ -319,11 +319,12 @@ const Item6SummaryContent = ({ code, heading, data }) => {
                                                     }
                                                 </span>
                                             </td>
-                                        </tr>
+                                        </tr> */}
                                         {
                                             data.collect[x].map((y, index) => <>
                                                 <tr>
-                                                    <td style={{ textAlign: "center" }}>{index + 1}</td>
+                                                    <td style={{ textAlign: "center" }}>{serialNumber++}</td>
+                                                    {/* <td style={{ textAlign: "center" }}>{index + 1}</td> */}
                                                     <td>{`${y.deptName}`}</td>
                                                     <td style={{ textAlign: "center" }}>
                                                         <span
