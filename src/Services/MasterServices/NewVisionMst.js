@@ -84,6 +84,7 @@ function NewVisionMst() {
     const columns = [
         {
             id: "S.No",
+            width:"5%",
             Header: () => <div style={
                 { textAlign: "center" }}>S.No</div>,
 
@@ -96,6 +97,7 @@ function NewVisionMst() {
         },
         {
             id: "ItemNo",
+            width:"5%",
             Header: () => <div style={{ textAlign: "center" }}>Item No</div>,
 
             Footer: "",
@@ -110,6 +112,7 @@ function NewVisionMst() {
         },
         {
             Header: 'Department',
+            width:"30%",
             accessor: 'deptId',
             Cell: ({ cell: { value } }) => (< div
                 className="">
@@ -122,6 +125,7 @@ function NewVisionMst() {
         },
         {
             id: "Item Name",
+            width:"10%",
             Header: () => <div style={
                 { textAlign: "center" }}>Item Name</div>,
             Footer: "",
@@ -134,6 +138,7 @@ function NewVisionMst() {
 
         {
             id: "Question Description",
+            width:"20%",
             Header: () => <div style={{ textAlign: "center" }}>Question Description</div>,
             Footer: "",
             accessor: (originalRow, index) => originalRow?.itemSlNo,
@@ -141,20 +146,20 @@ function NewVisionMst() {
                 <div style={{ textAlign: "left" }}>{getDeptNameById(value)}
                 </div>
             ),
-            width: '120px',
         },
         {
             Header: ' Description Status',
+            width:"10%",
             accessor: 'descStatus',
-            Cell: ({ cell: { value } }) => (< div className="">
+            Cell: ({ cell: { value } }) => (< div className="" style={{ textAlign: "center" }}>
                 {value == true ? "Yes" :
                     "No"}
             </div>),
         },
         {
             Header: 'Remarks',
+            width:"15%",
             accessor: 'annexRemarks',
-            width: 180,
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
                 const shortDescription = words?.slice(0, 2).join(' ');
@@ -185,6 +190,7 @@ function NewVisionMst() {
 
         {
             id: "Action",
+            width:"5%",
             Header: () => <div style={
                 { textAlign: "center" }}>Action</div>,
 
@@ -208,6 +214,7 @@ function NewVisionMst() {
         },
         {
             id: "View",
+            width:"5%",
             Header: () => <div style={
                 { textAlign: "center" }}>View</div>,
             accessor: (originalRow, index) => (

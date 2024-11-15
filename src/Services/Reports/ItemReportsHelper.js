@@ -4,6 +4,25 @@ export const numberToLetter = (num) => {
     return alphabet[target - 1]; // Adjust for zero-based index
 }
 
+export const addSerialNumber = (input, setData) => {
+    let res = {}
+    let index = 1;
+    input.names.map(x => {
+        let tempRes = []
+        input.collect[x].map(y => {
+            tempRes.push({
+                ...y,
+                slNo: index++
+            })
+        })
+        res[x] = tempRes
+    })
+    setData({
+        names: input.names,
+        collect: res,
+    })
+}
+
 export const getItem_4_ValueColumns = (elements, getDetailsData) => {
     return <>
         {
@@ -206,7 +225,7 @@ export const getItem_3_ValueColumns = (elements, getDetailsData) => {
             elements.map((y, index) => <>
                 <tr>
                     <td style={{ textAlign: "center" }
-                }>{index + 1}</td>
+                }>{y.slNo}</td>
                     <td><span
                     >{y?.deptName}</span></td>
                     <td style={{ textAlign: "center" }
@@ -405,7 +424,7 @@ export const getItem_5_ValueColumns = (elements, getDetailsData) => {
                 <tr>
                     <td style={{ 
                         textAlign: "center" }}>
-                            {index + 1}</td>
+                            {y?.slNo}</td>
                     <td><span
                     >{y?.deptName}</span>
                     </td>
@@ -435,7 +454,7 @@ export const getItem_5_ValueColumns = (elements, getDetailsData) => {
                             })
                         }}>{y?.activeIssues}</span>
                         </td>
-                    <td style={{ textAlign: "center" }}>
+                    {/* <td style={{ textAlign: "center" }}>
                         <span className='hover-color text-center'
 
                         onClick={() => {
@@ -444,7 +463,7 @@ export const getItem_5_ValueColumns = (elements, getDetailsData) => {
                                 status: [2],
                                 deptId: y?.deptId
                             })
-                        }}>{y?.issuesOnHold}</span></td>
+                        }}>{y?.issuesOnHold}</span></td> */}
                     <td 
                     style={{ textAlign: "center" }}><span 
                     className='hover-color text-center'
@@ -483,13 +502,13 @@ export const getItem_5_TotalColumns = (elements, cmoId, getDetailsData) => {
                 deptId: null
             })
         }}>{elements.map((y, index) => (y?.activeIssues)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
-        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
+        {/* <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
             getDetailsData({
                 cmo: cmoId,
                 status: [2],
                 deptId: null
             })
-        }}>{elements.map((y, index) => (y?.issuesOnHold)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
+        }}>{elements.map((y, index) => (y?.issuesOnHold)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td> */}
         <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center' onClick={() => {
             getDetailsData({
                 cmo: cmoId,
@@ -530,7 +549,7 @@ export const getItem_5_GrandTotalsColumns = (data, getDetailsData) => {
             })
         }}>{elements.map((y, index) => (y?.activeIssues)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span>
         </td>
-        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span 
+        {/* <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span 
         className='hover-color text-center'
          onClick={() => {
             getDetailsData(
@@ -539,7 +558,7 @@ export const getItem_5_GrandTotalsColumns = (data, getDetailsData) => {
                 status: [2],
                 deptId: null
             })
-        }}>{elements.map((y, index) => (y?.issuesOnHold)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
+        }}>{elements.map((y, index) => (y?.issuesOnHold)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td> */}
         <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
             <span className='hover-color text-center' 
             onClick={() => {

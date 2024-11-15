@@ -22,7 +22,7 @@ const TwoLevelReport = ({ code, isModal }) => {
             setTitle(res.data)
         })
     }
-
+    let serialNumber = 1;
     const getGrandTotal = (data) => {
         let tempData = data.filter(x => x.isCmo)
         let tempGTotal = {}
@@ -263,7 +263,7 @@ const TwoLevelReport = ({ code, isModal }) => {
                                 newData.map((x, id) => <>
                                     {
                                         x?.isCmo ? <>
-                                            <tr>
+                                            {/* <tr>
                                                 <td style={cmoStyle}> {x.slNo} </td>
                                                 <td style={cmoStyleLeft}> {x.name} </td>
                                                 {
@@ -285,10 +285,11 @@ const TwoLevelReport = ({ code, isModal }) => {
                                                         </td>
                                                     </>)
                                                 }
-                                            </tr>
+                                            </tr> */}
                                         </> : <>
                                             <tr>
-                                                <td style={centerStyle}> {x.slNo} </td>
+                                                {/* <td style={centerStyle}> {x.slNo} </td> */}
+                                                <td style={centerStyle}> {serialNumber++} </td>
                                                 <td> {x.name} </td>
                                                 {
                                                     tableKeys.map((_, id) => <>

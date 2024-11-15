@@ -70,6 +70,7 @@ const SchemeMasterSimple = (props) => {
     const columns = [
         {
             id: "S.No",
+            width: "5%",
             Header: () => <div style={{ textAlign: "center" }}>S.No</div>,
             accessor: (originalRow, index) => index + 1,
             Cell: ({ cell: { value } }) => (
@@ -82,6 +83,7 @@ const SchemeMasterSimple = (props) => {
         // },
         {
             Header: 'Item',
+            width: "5%",
             accessor: 'itemId'
         },
         // {
@@ -96,10 +98,10 @@ const SchemeMasterSimple = (props) => {
         {
             Header: 'Priority Subject',
             accessor: 'priorityItemDesc',
-            width: 150,
+            width: "10%",
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
-                const shortDescription = words?.slice(0, 2).join(' ');
+                const shortDescription = words?.slice(0, 3).join(' ');
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
 
                 return (
@@ -122,10 +124,10 @@ const SchemeMasterSimple = (props) => {
         {
             Header: 'Gist of the Proposal',
             accessor: 'gistProposal',
-            width: 150,
+            width: "10%",
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
-                const shortDescription = words?.slice(0, 2).join(' ');
+                const shortDescription = words?.slice(0, 3).join(' ');
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
 
                 return (
@@ -147,10 +149,12 @@ const SchemeMasterSimple = (props) => {
         },
         {
             Header: 'e-File No',
+            width: "10%",
             accessor: 'efileNo'
         },
         {
             Header: 'Whether Action is Completed',
+            width: "10%",
             accessor: 'status',
             Cell: ({ cell: { value } }) => (< div className="">
                 <b>
@@ -162,7 +166,7 @@ const SchemeMasterSimple = (props) => {
 
             Header: 'Status of the Action Taken',
             accessor: 'actionTaken',
-            width: 180,
+            width: "10%",
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') :
                     [];
@@ -201,6 +205,7 @@ const SchemeMasterSimple = (props) => {
 
         {
             Header: 'Department',
+            width: "15%",
             accessor: 'deptId',
             Cell: ({ cell: { value } }) => (< div className="">
                 <b>
@@ -213,7 +218,7 @@ const SchemeMasterSimple = (props) => {
         {
             Header: 'Remarks',
             accessor: 'remarks',
-            width: 180,
+            width: "10%",
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') :
                     [];
@@ -245,6 +250,7 @@ const SchemeMasterSimple = (props) => {
         // },
         {
             id: "Action",
+            width: "5%",
             Header: () => <div style={{ textAlign: "center" }}>Action</div>,
             accessor: (originalRow, index) => (
                 <div style={{
@@ -268,8 +274,8 @@ const SchemeMasterSimple = (props) => {
         },
         {
             id: "View",
+            width: "5%",
             Header: () => <div style={{ textAlign: "center" }}>View</div>,
-
             accessor: (originalRow, index) => (
                 <div style={{ textAlign: "center" }}>
                     <VIEW_ICON
@@ -285,73 +291,104 @@ const SchemeMasterSimple = (props) => {
             button: true,
         },
     ];
+
     const updateHistoryColumns = [
+
         {
+
             id: "S.No",
+
             Header: () => <div style={{ textAlign: "center" }}>S.No</div>,
 
             Footer: "",
+
             accessor: (originalRow, index) => index + 1,
+
             Cell: ({ cell: { value } }) => (
                 <div style={{ textAlign: "center" }}>{value}</div>
+
             ),
+
         }, {
 
             Header: 'Updated On',
+
             accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) ||
+
                 "-",
+
             Cell: ({ cell: { value } }) => (
                 < div className="text-center">
+
                     {value}</div>),
+
         }, {
 
             Header: 'Status of the Action Taken',
 
             accessor: 'actionTaken',
+
             width: 180,
+
             Cell: ({ cell: { value } }) => {
+
                 const words = value ? value?.split(' ') :
+
                     [];
+
                 const shortDescription = words?.slice(0, 2).join(' ');
 
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` :
+
                     shortDescription;
 
                 return (
                     <OverlayTrigger width='10rem'
+
                         placement="right"
 
-
                         overlay={
-
                             <Tooltip
+
                                 id={`tooltip-${value}`}
                             >
+
                                 {value}
                             </Tooltip>
+
                         }
                     >
                         <div
+
                             className="d-flex align-items-center">
-                            {displayDescription ||
-                                '-'}
-                        </div> </OverlayTrigger>);
+
+                            {displayDescription || '-'}
+                        </div>
+                    </OverlayTrigger>);
+
             },
 
 
+        },
 
-        }, {
+        {
 
             Header: 'Remarks',
 
             accessor: 'remarks',
+
             width: 180,
+
             Cell: ({ cell: { value } }) => {
+
                 const words = value ? value?.split(' ') :
+
                     [];
+
                 const shortDescription = words?.slice(0, 2).join(' ');
 
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` :
+
                     shortDescription;
 
                 return (
@@ -360,36 +397,57 @@ const SchemeMasterSimple = (props) => {
 
                         overlay={
                             <Tooltip id={`tooltip-${value}`}>
+
                                 {value}
                             </Tooltip>
+
                         }
                     >
                         <div className="d-flex align-items-center">
+
                             {displayDescription || '-'}
                         </div>
                     </OverlayTrigger>
+
                 );
+
             },
+
         },
 
 
         {
+
             Header: 'Whether Action is Completed',
+
             accessor: 'status',
+
             Cell: ({ cell: { value } }) => (< div className="">
                 <b>
+
                     {value == 0 ? "Not Started" :
+
                         value == 1 ? "Work in progress" :
+
                             value == 9 ? "Completed" : value}
                 </b>
             </div>),
+
         },
+
         {
+
             Header: 'e-File No',
+
             accessor: 'efileNo',
+
             Cell: ({ value }) => <div style={{ textAlign: 'center' }}>{value === "" ? "-" : value}</div>
+
         },
+
     ];
+
+
 
     const getFilters = (data) => {
         let departmentFilters = [];

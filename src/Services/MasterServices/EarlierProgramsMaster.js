@@ -171,6 +171,7 @@ const EarlierProgramsMaster = (props) => {
     const columns = [
         {
             id: "S.No",
+            width:"5%",
             Header: () => <div style={{ textAlign: "center" }}>S.No</div>,
 
             Footer: "",
@@ -191,6 +192,7 @@ const EarlierProgramsMaster = (props) => {
         // },
         {
             id: "Name of the Program",
+            width:"15%",
             Header: () => <div style={
                 { textAlign: "center" }}>Name of the Program
             </div>,
@@ -204,6 +206,7 @@ const EarlierProgramsMaster = (props) => {
         },
         {
             id: "Start Date",
+            width:"10%",
             Header: () => <div style={{ textAlign: "center" }}>
                 Start Date</div>,
 
@@ -217,6 +220,7 @@ const EarlierProgramsMaster = (props) => {
 
         {
             id: "Operational Cost Per Year",
+            width:"10%",
             Header: () => <div
                 style={{ textAlign: "center" }}>Operational Cost Per Year
             </div>,
@@ -231,7 +235,7 @@ const EarlierProgramsMaster = (props) => {
         {
             Header: 'Brief Details of Programme',
             accessor: 'briefDetOfProg',
-            width: 180,
+            width:"10%",
             Footer: "",
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
@@ -283,12 +287,14 @@ const EarlierProgramsMaster = (props) => {
 
         {
             Header: 'e-File No',
+            width:"10%",
             accessor: 'efileNo',
             Cell: ({ value }) => <div style={{ textAlign: 'center' }}>{value === "" ? "-" : value}</div>
         },
 
         {
             Header: 'Whether Review is Completed',
+            width:"10%",
             accessor: 'status',
             Cell: ({ cell: { value } }) => (< div className="">
                 {value == 0 ? "Not Started" : value == 1 ? "Work in progress" : value == 9 ? "Completed" : value}
@@ -296,6 +302,7 @@ const EarlierProgramsMaster = (props) => {
         },
         {
             Header: 'Review Status',
+            width:"10%",
             accessor: 'schemeNamedReviewStatus',
             Cell: ({ cell: { value } }) => (< div className="">
                 {value == "X" ? "scheme Discontinued" : value == "Y" ? "scheme Continued With SameName" : value == "N" ? "continued With Change Of Name" : value}
@@ -303,6 +310,7 @@ const EarlierProgramsMaster = (props) => {
         },
         {
             Header: 'Last Update On',
+            width:"10%",
             accessor: 'updatedOn',
             Cell: ({ cell: { value } }) => (< div className="">
                 {changeDateFormatForUpdatedOn(value)}
@@ -310,6 +318,7 @@ const EarlierProgramsMaster = (props) => {
         },
         {
             id: "Action",
+            width:"5%",
             Header: () => <div style={{ textAlign: "center" }}>Action</div>,
 
             accessor: (originalRow, index) => (
@@ -332,6 +341,7 @@ const EarlierProgramsMaster = (props) => {
         },
         {
             id: "View",
+            width:"5%",
             Header: () => <div style={{ textAlign: "center" }}>View</div>,
 
             accessor: (originalRow, index) => (

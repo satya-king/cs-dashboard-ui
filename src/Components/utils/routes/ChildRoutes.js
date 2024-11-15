@@ -132,6 +132,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/ItemSevenBSummaryModal"><Item7SummaryModal code={"7B"} heading={"TEST"} isNotModal={true} /></Route>
 
             <Route path="/ItemEightIService"><Item8iService /></Route>
+            <Route path="/ItemEightIServiceModal"><Item8iService isModal={true} /></Route>
             <Route path="/CombinedPdfReport"><CombinedPdfReport /></Route>
             <Route path="/SendSms"><SendSms /></Route>
         </>

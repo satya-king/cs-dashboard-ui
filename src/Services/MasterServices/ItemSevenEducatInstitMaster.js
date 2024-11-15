@@ -203,6 +203,7 @@ const ItemSevenEducatInstitMaster = (props) => {
     const columns = [
         {
             id: "S.No",
+            width:"5%",
             Header: () => <div style={{ textAlign: "center" }}>S.No</div>,
             Footer: '',
             accessor: (originalRow, index) => index + 1,
@@ -210,6 +211,7 @@ const ItemSevenEducatInstitMaster = (props) => {
         },
         {
             id: "Department",
+            width:"8%",
             Header: () => <div style={{ textAlign: "center" }}>Department</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.deptId,
@@ -217,6 +219,7 @@ const ItemSevenEducatInstitMaster = (props) => {
         },
         {
             id: "ItemId",
+            width:"5%",
             Header: () => <div style={{ textAlign: "center" }}>ItemId</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.itemId,
@@ -224,6 +227,7 @@ const ItemSevenEducatInstitMaster = (props) => {
         },
         {
             id: "SubItemId",
+            width:"7%",
             Header: () => <div style={{ textAlign: "center" }}>SubItemId</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.subItemId,
@@ -232,6 +236,7 @@ const ItemSevenEducatInstitMaster = (props) => {
 
         {
             id: "SubItemId Add",
+            width:"7%",
             Header: () => <div style={{ textAlign: "center" }}>SubItemId Add</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.subItemAdd,
@@ -239,6 +244,7 @@ const ItemSevenEducatInstitMaster = (props) => {
         },
         {
             id: "SubItemName",
+            width:"8%",
             Header: () => <div style={{ textAlign: "left" }}>SubItem Name</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.subItemName,
@@ -246,6 +252,7 @@ const ItemSevenEducatInstitMaster = (props) => {
         },
         {
             id: "Ap ReOrg Issue",
+            width:"10%",
             Header: () => <div style={{ textAlign: "left" }}>Ap ReOrg Issue</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.apReOrgIssue,
@@ -253,6 +260,7 @@ const ItemSevenEducatInstitMaster = (props) => {
         },
         {
             id: "Current Status",
+            width:"20%",
             Header: () => <div style={{ textAlign: "left" }}>Current Status</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.currentStatus,
@@ -260,6 +268,7 @@ const ItemSevenEducatInstitMaster = (props) => {
         },
         {
             id: "Status",
+            width:"10%",
             Header: () => <div style={{ textAlign: "left" }}>Status</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.statusDesc,
@@ -267,6 +276,7 @@ const ItemSevenEducatInstitMaster = (props) => {
         },
         {
             Header: 'Last Update On',
+            width:"10%",
             accessor: 'updatedOn',
             Cell: ({ cell: { value } }) => (< div className="">
                 {changeDateFormatForUpdatedOn(value)}
@@ -274,6 +284,7 @@ const ItemSevenEducatInstitMaster = (props) => {
         },
         {
             id: 'Action',
+            width:"5%",
             Header: () => (<div style={{ textAlign: "center" }}>Action</div>),
             accessor: (originalRow, index) =>
                 <div style={{ textAlign: "center" }}>
@@ -292,6 +303,7 @@ const ItemSevenEducatInstitMaster = (props) => {
         },
         {
             id: "View",
+            width:"5%",
             Header: () => <div style={{ textAlign: "center" }}>View</div>,
 
             accessor: (originalRow, index) => (
