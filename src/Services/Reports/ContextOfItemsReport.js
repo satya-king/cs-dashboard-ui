@@ -67,13 +67,15 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
         {
 
             Header: 'Sl.No',
-
+            width: "5%",
             accessor: (originalRow, i) => <>
                 {i + 1}</>,
-            Cell: ({ cell: { value } }) => (<div>
+            Cell: ({ cell: { value } }) => (
+            <div  style={{
+                textAlign: "center",
+            }}>
                 <span style={{
-                    testAlign: "center",
-
+                    alignItems: "center",
                 }}>
                     {value}
                 </span>
@@ -95,18 +97,19 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
         // },
         {
             id: "Item",
+            width: '70%',
             Header: () => <div style={{ textAlign: "left" }}>Item ( Name + Description )</div>,
             Footer: "",
             accessor: (originalRow) => originalRow?.itemName + ' - ' + originalRow?.itemDescription,
             Cell: ({ cell: { value } }) => (
                 <div style={{ textAlign: "left" }}>{value}</div>
             ),
-            width: 300,
         },
 
 
         {
             id: "Action",
+            width: '10%',
             Header: () => <div style={{ textAlign: "center" }
             }>View
             </div>,
@@ -180,10 +183,10 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                         // window.location.href = url;
                                         window.open(url, '_blank');
                                     }
-                                    else if(originalRow?.itemId === 8) {
+                                    else if (originalRow?.itemId === 8) {
                                         setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - View')
                                         setItemIdForModal(originalRow?.itemName)
-                                        setShowItemModal(true)        
+                                        setShowItemModal(true)
                                     }
 
                                 }}
@@ -251,6 +254,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
         // },
         {
             id: "Secretariat Summary",
+            width: '10%',
             Header: () => <div style={{ textAlign: "center" }}> Summary</div>,
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
@@ -292,7 +296,8 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
         },
         {
             id: "details",
-            Header: () => <div style={{ textAlign: "center" }}>Details</div>,
+            width: '10%',
+            Header: () => <div style={{ textAlign: "center" }}>Details</div>,            
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
                     {[1, 2, 3, 4, 5, 6, 7, 9, 10].includes(originalRow?.itemId) ?
