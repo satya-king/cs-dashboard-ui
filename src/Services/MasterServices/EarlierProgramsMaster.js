@@ -341,7 +341,9 @@ const EarlierProgramsMaster = (props) => {
             button: true,
         },
         {
-            id: "View",
+            id: "View",  
+
+            
             width:"5%",
             Header: () => <div style={{ textAlign: "center" }}>View</div>,
 
