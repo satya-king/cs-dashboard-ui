@@ -71,15 +71,15 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             accessor: (originalRow, i) => <>
                 {i + 1}</>,
             Cell: ({ cell: { value } }) => (
-            <div  style={{
-                textAlign: "center",
-            }}>
-                <span style={{
-                    alignItems: "center",
+                <div style={{
+                    textAlign: "center",
                 }}>
-                    {value}
-                </span>
-            </div>),
+                    <span style={{
+                        alignItems: "center",
+                    }}>
+                        {value}
+                    </span>
+                </div>),
         },
 
 
@@ -297,10 +297,10 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
         {
             id: "details",
             width: '10%',
-            Header: () => <div style={{ textAlign: "center" }}>Details</div>,            
+            Header: () => <div style={{ textAlign: "center" }}>Details</div>,
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
-                    {[1, 2, 3, 4, 5, 6, 7, 9, 10].includes(originalRow?.itemId) ?
+                    {[1, 2, 3, 4, 5, 6, 7, 9, 10, 13].includes(originalRow?.itemId) ?
                         <Button size='sm' data-tip="View" variant="danger"
                             onClick={() => {
                                 setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - Details')
@@ -331,9 +331,12 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                 else if (originalRow?.itemId === 10) {
                                     getSummary10Pdf()
                                 }
+                                else if (originalRow?.itemId == 13) {
+                                    getSummary13Pdf()
+                                }
                             }}
                         >
-                            {[1, 2, 3, 4, 5, 6, 7, 9, 10].includes(originalRow?.itemId) && <PDF_ICON />}
+                            {[1, 2, 3, 4, 5, 6, 7, 9, 10, 13].includes(originalRow?.itemId) && <PDF_ICON />}
                         </Button>
                         : '-'}
                 </div>

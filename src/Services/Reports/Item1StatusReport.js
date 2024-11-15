@@ -150,7 +150,7 @@ const Item1StatusReport = ({ isModal }) => {
 
                                 <tr>
                                     <th className='p-3' rowSpan={2}>S.No.</th>
-                                    <th className='p-3' rowSpan={2}>Name of the GoAP Department</th>
+                                    <th className='p-3' rowSpan={2}>Department</th>
 
                                     <th className='p-3' colSpan={3}>(A) Vision Document</th>
 
