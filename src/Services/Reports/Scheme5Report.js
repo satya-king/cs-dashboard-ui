@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import masterService from '../CommonServices/masterService';
 import { showNotification } from '../CommonServices/commonFunctions';
-import { getItem_4_GrandTotalsColumns, getItem_4_ModalTable, getItem_4_TotalColumns, getItem_4_ValueColumns, getItem_5_GrandTotalsColumns, getItem_5_ModalTable, getItem_5_TotalColumns, getItem_5_ValueColumns } from './ItemReportsHelper';
+import { addSerialNumber, getItem_4_GrandTotalsColumns, getItem_4_ModalTable, getItem_4_TotalColumns, getItem_4_ValueColumns, getItem_5_GrandTotalsColumns, getItem_5_ModalTable, getItem_5_TotalColumns, getItem_5_ValueColumns } from './ItemReportsHelper';
 import SchemeThreeFourCoreReport from './SchemeThreeFourCoreReport';
 
-const Scheme5Report = () => {
+const Scheme5Report = ({ isModal }) => {
     const [data, setData] = useState({});
     const [modalData, setModalData] = useState({});
     const [showModal, setShowModal] = useState(false);
@@ -50,7 +50,8 @@ const Scheme5Report = () => {
 
     useEffect(() => {
         masterService.get5SchemeSummary().then((res) => {
-            setData(res.data)
+            // setData(res.data)
+            addSerialNumber(res.data, setData)
         })
     }, [])
 
@@ -68,6 +69,7 @@ const Scheme5Report = () => {
             setShowModal={setShowModal}
             modalData={modalData}
             modalTable={getItem_5_ModalTable}
+            isModal={isModal}
         />
     </>)
 

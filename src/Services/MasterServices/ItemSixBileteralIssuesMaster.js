@@ -137,27 +137,16 @@ const ItemSixBileteralIssuesMaster = (props) => {
             width: 180,
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
-
                 const shortDescription = words?.slice(0, 2).join(' ');
-
-                const displayDescription = words?.length > 3 ? `${shortDescription}...` :
-                    shortDescription;
-
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
                 return (
-                    <OverlayTrigger placement="right"
-
+                    <OverlayTrigger
+                        placement="right"
                         width='10rem'
-                        overlay={
-
-                            <Tooltip id={`tooltip-${value}`}>
-                                {value} </Tooltip>
-
-                        }
+                        overlay={<Tooltip id={`tooltip-${value}`}> {value}  </Tooltip>}
                     >
-                        <div
-                            className="d-flex align-items-center">
+                        <div className="d-flex align-items-center">
                             {displayDescription || '-'}
-
                         </div>
                     </OverlayTrigger>
                 );
@@ -167,14 +156,11 @@ const ItemSixBileteralIssuesMaster = (props) => {
 
         {
             Header: 'Next Steps',
-
             accessor: 'nextSteps',
             width: 180,
             Cell: ({ cell: { value } }) => {
-
                 const words = value ? value?.split(' ') : [];
                 const shortDescription = words?.slice(0, 2).join(' ');
-
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` :
                     shortDescription;
 
@@ -183,20 +169,13 @@ const ItemSixBileteralIssuesMaster = (props) => {
                         placement="right"
                         width='10rem'
                         overlay={
-                            <Tooltip
-                                id={`tooltip-${value}`}>
-                                {value}
-
-                            </Tooltip>
+                            <Tooltip id={`tooltip-${value}`}> {value} </Tooltip>
                         }
                     >
-                        <div
-                            className="d-flex align-items-center">
-                            {displayDescription ||
-                                '-'}
+                        <div className="d-flex align-items-center">
+                            {displayDescription || '-'}
                         </div>
                     </OverlayTrigger>);
-
             },
         },
         {
@@ -308,6 +287,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
     const columns = [
         {
             id: "S.No",
+            width:"5%",
             Header: () => <div
                 style={{ textAlign: "center" }}>S.No</div>,
             Footer: '',
@@ -319,6 +299,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
         },
         {
             id: "Department",
+            width:"10%",
             Header: () => <div style={{ textAlign: "center" }}>Department</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.deptId,
@@ -327,14 +308,16 @@ const ItemSixBileteralIssuesMaster = (props) => {
         },
         {
             id: "Item Id",
+            width:"5%",
             Header: () => <div style={{ textAlign: "center" }}>Item Name</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.itemId,
             Cell: ({ cell: { value } }) => (< div style={
-                { textAlign: "left" }}>{value}</div>)
+                { textAlign: "center" }}>{value}</div>)
         },
         {
             id: "Issue",
+            width:"15%",
             Header: () => <div style={{ textAlign: "center" }}>Issue</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.issue,
@@ -343,6 +326,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
         },
         {
             id: "Summary",
+            width:"25%",
             Header: () => <div style={{ textAlign: "left" }}>Summary</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.summary,
@@ -352,6 +336,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
 
         {
             id: "Next Steps",
+            width:"10%",
             Header: () => <div style={{ textAlign: "left" }}>Next Steps</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.nextSteps,
@@ -361,6 +346,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
         },
         {
             Header: 'Status',
+            width:"10%",
             accessor: 'status',
             Cell: ({ cell: { value } }) => (< div className="">
                 {value == 0 ? "Not Started" : value == 1 ? "Work in progress" :
@@ -369,6 +355,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
         },
         {
             Header: 'Last Update On',
+            width:"10%",
             accessor: 'updatedOn',
             Cell: ({ cell: { value } }) => (< div className="">
                 {changeDateFormatForUpdatedOn(value)}
@@ -376,6 +363,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
         },
         {
             id: 'Action',
+            width:"5%",
             Header: () => (<div style={{ textAlign: "center" }}>Action</div>),
             accessor: (originalRow, index) =>
                 <div style={{ textAlign: "center" }}>
@@ -395,6 +383,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
         },
         {
             id: "View",
+            width:"5%",
             Header: () => <div style={{ textAlign: "center" }}>
                 View</div>,
 
@@ -530,77 +519,47 @@ const ItemSixBileteralIssuesMaster = (props) => {
     return (
         <>
             <div>
-                <FormHeader
-                    formHeading=""></FormHeader>
+                <FormHeader />
                 <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
                     <Row className='mb-4'>
-                        <Col xs={12} sm={12} md={12}
-                            lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
+                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
                             <div className="inner-herbpage-service-title-menu m-0">
-                                <h1 className=''>Follow-up action on Bilateral Issues with Telangana Master
-
-                                </h1>
+                                <h1 className=''>Follow-up action on Bilateral Issues with Telangana Master </h1>
                             </div>
                         </Col>
                     </Row>
                 </Container>
-                <Container
-                    className="outer-page-content-container-big-large">
+
+                <Container className="outer-page-content-container-big-large">
                     <StickyRowTopStrip />
-                    <Row className="m-2 mb-2">
-                        <Col xs={12} sm={12} md={4} lg={6}
-                            xl={6} xxl={6}>
-                            <Col xs={12} sm={12} md={10} lg={10} xl={10}
-                                xxl={10}>
-                                <label class="fw-bold" htmlFor="filter2"> Department:
-
-                                </label>
-                                <select
-                                    className="form-control"
-                                    name='filter2'
-                                    onChange={e => {
-                                        sortData(e.target.value, status)
-                                        setDept(e.target.value);
-                                        setStatus('all')
-                                    }}
-                                    disabled={departments.length == 1}
-                                >
-                                    {departments.length == 1 ? <><option value='all'>
-                                        {departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option>
-                                    </> : <><option value='all'>ALL</option></>}
-                                    {
-                                        departments
-                                            .filter(x => deptFilters.includes(x?.deptId))
-                                            .map(x => <>
-                                                <option value={x?.deptId}>{x?.descriptionLong}</option>
-                                            </>)
-                                    }
-                                </select>
-                            </Col>
-                        </Col>
-                        <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6}
-                            style={{ textAlign: 'right' }} >
-                            <Col xs={12} sm={12} md={4} lg={12} xl={12}
-                                xxl={12} style={{ textAlign: 'right' }} >
+                    <Row className="mb-2">
+                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                            <label class="fw-bold" >Department: </label>
+                            <select
+                                className="form-control"
+                                name='filter2'
+                                onChange={e => {
+                                    sortData(e.target.value, status)
+                                    setDept(e.target.value);
+                                    setStatus('all')
+                                }}
+                                disabled={departments.length == 1}
+                            >
+                                {departments.length == 1 ? <><option value='all'>
+                                    {departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option>
+                                </> : <><option value='all'>ALL</option></>}
                                 {
-                                    deptCode == 0 ? <>
-                                        <Button size='sm' variant="primary" onClick={() => {
-                                            onClickAdd()
-                                        }}> <BiPlusCircle />Add
-                                        </Button>&nbsp;
-                                    </> : <>
-                                    </>
+                                    departments
+                                        .filter(x => deptFilters.includes(x?.deptId))
+                                        .map(x => <>
+                                            <option value={x?.deptId}>{x?.descriptionLong}</option>
+                                        </>)
                                 }
-                            </Col>  </Col>
-
-                    </Row>
-
-
-                    <Row>
-                        <Col xs={5} sm={5} md={5} lg={12} xl={12} xxl={12} className="mb-2 d-flex justify-content-end">
-                            <label className='mt-2'>
-                                <b> <FiFilter size={18} />&nbsp;&nbsp;Status: </b>
-                            </label>
+                            </select>
+                        </Col>
+                        <Col xs={12} sm={12} md={12} lg={2} xl={2} xxl={2}> </Col>
+                        <Col xxs={12} sm={12} md={6} lg={6} xl={6} xxl={6} className='mt-4 d-flex justify-content-end'>
+                            <label className='mt-2 fw-6'><FiFilter size={18} />&nbsp;&nbsp;Status:</label>
                             <div className='mx-2'>
                                 <select className={"form-control"} value={status}
                                     onChange={
@@ -616,6 +575,20 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                     <option value="9">Completed</option>
                                 </select >
                             </div>
+
+                            {
+                                deptCode == 0 ?
+                                    <>
+                                        <Button
+                                            variant="warning"
+                                            onClick={() => {
+                                                onClickAdd()
+                                            }}> <BiPlusCircle />Add
+                                        </Button>&nbsp;
+                                    </> : <>
+                                    </>
+                            }
+
                         </Col>
                     </Row>
 

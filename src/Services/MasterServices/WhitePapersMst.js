@@ -4,7 +4,7 @@ import { Button, Col, Container, Modal, Form, Row, OverlayTrigger, Tooltip } fro
 import StickyRowTopStrip from "../../Components/utils/StickyRowTopStrip";
 import { useEffect, useState } from "react";
 import masterService from "../CommonServices/masterService";
-import { changeDateFormatForUpdatedOn, dateFormatStringWithoutTimeStamp, DETAILS_OF_WORK_LENGTH, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, REMOVE_ICON, showNotification, VIEW_ICON } from "../CommonServices/commonFunctions";
+import { changeDateFormatForUpdatedOn, dateFormatStringWithoutTimeStamp, DELETE_ICON, DeleteConfirmationPopupWithIcon, DETAILS_OF_WORK_LENGTH, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, REMOVE_ICON, showNotification, VIEW_ICON } from "../CommonServices/commonFunctions";
 import { BiPlusCircle } from "react-icons/bi";
 import REGTable from "../Tables/RegularTable";
 import * as Yup from 'yup';
@@ -36,31 +36,52 @@ const WhitePapersMst = (props) => {
         )
     }
 
+
     const updateHistoryColumns = [
+
         {
+
             id: "S.No",
+
             Header: () => <div
+
                 style={{ textAlign: "center" }}>S.No</div>,
 
             Footer: "",
+
             accessor: (originalRow, index) => index + 1,
+
             Cell: ({ cell: { value } }) => (
                 <div style={{ textAlign: "center" }}>
+
                     {value}</div>
+
             ),
+
         },
+
         {
+
             Header: 'Updated On',
+
             accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) || "-",
+
             Cell: ({ cell: { value } }) => (< div className="text-center">
+
                 {value}</div>),
+
         }, {
 
             Header: 'Status of the Action Taken',
+
             accessor: 'actionTaken',
+
             width: 180,
+
             Cell: ({ cell: { value } }) => {
+
                 const words = value ? value?.split(' ') : [];
+
                 const shortDescription = words?.slice(0, 2).join(' ');
 
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
@@ -69,66 +90,93 @@ const WhitePapersMst = (props) => {
                     <OverlayTrigger placement="right"
 
                         width='10rem'
+
                         overlay={
                             <Tooltip id={`tooltip-${value}`}
                             >
+
                                 {value}
                             </Tooltip>
-                        }  >
 
-                        <div
-                            className="d-flex align-items-center">
+                        }
+                    >
+
+                        <div className="d-flex align-items-center">
+
                             {displayDescription || '-'}
-                        </div> </OverlayTrigger>
+                        </div>
+                    </OverlayTrigger>
 
                 );
-            },
-        }, {
 
+            },
+
+        },
+
+        {
 
             Header: 'Status',
+
             accessor: 'remarks',
+
             width: 180,
+
             Cell: ({ cell: { value } }) => {
 
                 const words = value ? value?.split(' ') : [];
+
                 const shortDescription = words?.slice(0, 2).join(' ');
+
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
 
                 return (
                     <OverlayTrigger width='10rem'
+
                         placement="right"
 
                         overlay={
                             <Tooltip
+
                                 id={`tooltip-${value}`}>
+
                                 {value}
                             </Tooltip>
+
                         }  >
 
-                        <div
-                            className="d-flex align-items-center">
-                            {displayDescription ||
-                                '-'}
+                        <div className="d-flex align-items-center">
+
+                            {displayDescription || '-'}
                         </div>
                     </OverlayTrigger>);
 
             },
+
         },
+
         {
+
             Header: 'Whether Action is Completed',
+
             accessor: 'status',
+
             Cell: ({ cell: { value } }) => (
                 < div className="">
                     <b>
+
                         {value == 0 ? "Not Started" :
+
                             value == 1 ? "Work in progress" : value == 9 ?
+
                                 "Completed" : value}
                     </b>
                 </div>),
+
         },
 
     ];
+
+
 
     const deptCode = localStorage.getItem("deptCode")
 
@@ -138,12 +186,10 @@ const WhitePapersMst = (props) => {
             deptId: "",
             annexure: '',
             actionableItem: '',
-
             refWpPgno: '',
             gistActionTaken: '',
             status: '',
             actionTaken: '',
-
             remarks: '',
             isEdit: false,
         }
@@ -152,6 +198,7 @@ const WhitePapersMst = (props) => {
     const columns = [
         {
             id: "S.No",
+            width: "5%",
             Header: () => <div style={
                 { textAlign: "center" }}>S.No</div>,
 
@@ -163,7 +210,20 @@ const WhitePapersMst = (props) => {
             ),
         },
         {
+            id: "Name of the White Paper",
+            width: "15%",
+            Header: () => <div
+                style={{ textAlign: "center" }}>Name of the White Paper</div>,
+            Footer: "",
+            accessor: (originalRow, index) => originalRow?.wpName,
+            Cell: ({ cell: { value } }) => (
+                <div style={{ textAlign: "left" }}>{value}
+                </div>
+            ),
+        },
+        {
             Header: 'Department',
+            width: "15%",
             accessor: 'deptId',
             Cell: ({ cell: { value } }) => (< div
                 className="">
@@ -174,96 +234,187 @@ const WhitePapersMst = (props) => {
             </div>),
         },
 
-        {
-            id: "Name of the White Paper",
-            Header: () => <div
-                style={{ textAlign: "center" }}>Name of the White Paper</div>,
-            Footer: "",
-            accessor: (originalRow, index) => originalRow?.annexureName,
-            Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "left" }}>{value}
-                </div>
-            ),
-        },
-        {
-            id: "Actionable Item",
-            Header: () => <div style={{ textAlign: "center" }
-            }>Actionable Item</div>,
-            accessor: row => row?.actionableItem,
-            Cell: ({ row, value }) => {
-                let temp = ''
-                temp = value
-                return <div style={{ textAlign: 'left', minWidth: "190px" }}>
 
-                    {value?.split(',').map(item => (<div>
-                        {item},</div>)
-                    )}
-                </div>
-            }
-        },
+        // {
+        //     id: "Actionable Item",
+        //     Header: () => <div style={{ textAlign: "center" }
+        //     }>Actionable Item</div>,
+        //     accessor: row => row?.actionableItem,
+        //     Cell: ({ row, value }) => {
+        //         let temp = ''
+        //         temp = value
+        //         return <div style={{ textAlign: 'left', minWidth: "190px" }}>
 
+        //             {value?.split(',').map(item => (<div>
+        //                 {item},</div>)
+        //             )}
+        //         </div>
+        //     }
+        // },
+        {
+            Header: 'Actionable Item',
+            width: "15%",
+            accessor: 'actionableItem',
+            Cell: ({ cell: { value } }) => {
+                const words = value ? value?.split(' ') : [];
+
+                const shortDescription = words?.slice(0, 4).join(' ');
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+
+                return (
+                    <OverlayTrigger
+                        placement="right"
+
+                        width='10rem'
+                        overlay={
+                            <Tooltip
+                                id={`tooltip-${value}`
+                                }>
+                                {value} </Tooltip>
+
+                        }
+                    >
+                        <div
+                            className="d-flex align-items-center">
+                            {displayDescription || '-'}  </div>
+
+                    </OverlayTrigger>
+                );
+            },
+
+
+        },
         {
             Header: 'Reference Page No.',
+            width: "5%",
             accessor: 'refWpPgno',
             Cell: ({ value }) => <div style={
                 { textAlign: 'center' }}>{value === "" ? "-" :
                     value}</div>
         },
-        {
-            id: "Gist Action Taken",
-            Header: () => <div style={{ textAlign: "center" }}>
-                Gist Action Taken</div>,
-            accessor: row => row?.gistActionTaken,
-            Cell: ({ row, value }) => {
-                let temp = ''
-                temp = value
-                return <div style={{
-                    textAlign: 'left',
-                    minWidth: "190px"
-                }}>
+        // {
+        //     id: "Gist Action Taken",
+        //     Header: () => <div style={{ textAlign: "center" }}>
+        //         Gist Action Taken</div>,
+        //     accessor: row => row?.gistActionTaken,
+        //     Cell: ({ row, value }) => {
+        //         let temp = ''
+        //         temp = value
+        //         return <div style={{
+        //             textAlign: 'left',
+        //             minWidth: "190px"
+        //         }}>
 
-                    {value?.split(',').map(item => (<div>{item},</div>)
-                    )}
-                </div>
-            }
+        //             {value?.split(',').map(item => (<div>{item},</div>)
+        //             )}
+        //         </div>
+        //     }
+        // },
+        {
+            Header: 'Gist Action Taken',
+            accessor: 'gistActionTaken',
+            width: "15%",
+            Cell: ({ cell: { value } }) => {
+                const words = value ? value?.split(' ') : [];
+
+                const shortDescription = words?.slice(0, 4).join(' ');
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+
+                return (
+                    <OverlayTrigger
+                        placement="right"
+
+                        width='10rem'
+                        overlay={
+                            <Tooltip
+                                id={`tooltip-${value}`
+                                }>
+                                {value} </Tooltip>
+
+                        }
+                    >
+                        <div
+                            className="d-flex align-items-center">
+                            {displayDescription || '-'}  </div>
+
+                    </OverlayTrigger>
+                );
+            },
+
+
         },
-        ,
         {
             Header: 'Status',
+            width: "10%",
             accessor: 'status',
             Cell: ({ cell: { value } }) => (< div className="">
                 {value == 0 ? "Not Started" : value == 1 ? "Work in progress" :
                     value == 9 ? "Completed" : value}
             </div>),
         },
-        {
-            id: "Action Taken",
-            Header: () => <div style={{ textAlign: "center" }}>Action Taken
-            </div>,
-            accessor: row => row?.actionTaken,
-            Cell: ({ row, value }) => {
-                let temp = ''
-                temp = value
-                return <div style={{
-                    textAlign: 'left', minWidth: "190px"
-                }}>
+        // {
+        //     id: "Action Taken",
+        //     Header: () => <div style={{ textAlign: "center" }}>Action Taken
+        //     </div>,
+        //     accessor: row => row?.actionTaken,
+        //     Cell: ({ row, value }) => {
+        //         let temp = ''
+        //         temp = value
+        //         return <div style={{
+        //             textAlign: 'left', minWidth: "190px"
+        //         }}>
 
-                    {value?.split(',').map(item => (
-                        <div>{item},</div>))}
-                </div>
-            }
-        },
+        //             {value?.split(',').map(item => (
+        //                 <div>{item},</div>))}
+        //         </div>
+        //     }
+        // },
+
         {
-            Header: 'Last Update On',
-            accessor: 'updatedOn',
-            Cell: ({ cell: { value } }) => (< div className="">
-                {changeDateFormatForUpdatedOn(value)}
-            </div>),
+            Header: 'Action Taken',
+            accessor: 'actionTaken',
+            width: "10%",
+            Cell: ({ cell: { value } }) => {
+                const words = value ? value?.split(' ') : [];
+
+                const shortDescription = words?.slice(0, 4).join(' ');
+                const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
+
+                return (
+                    <OverlayTrigger
+                        placement="right"
+
+                        width='10rem'
+                        overlay={
+                            <Tooltip
+                                id={`tooltip-${value}`
+                                }>
+                                {value} </Tooltip>
+
+                        }
+                    >
+                        <div
+                            className="d-flex align-items-center">
+                            {displayDescription || '-'}  </div>
+
+                    </OverlayTrigger>
+                );
+            },
+
+
         },
+        // {
+        //     Header: 'Last Update On',
+        //     accessor: 'updatedOn',
+        //     Cell: ({ cell: { value } }) => (< div className="">
+        //         {changeDateFormatForUpdatedOn(value)}
+        //     </div>),
+        // },
         {
 
 
             id: "Action",
+            width: "5%",
             Header: () => <div style={{ textAlign: "center" }
             }>Action</div>,
 
@@ -278,7 +429,12 @@ const WhitePapersMst = (props) => {
                             onClickEditData(originalRow);
                         }}
 
-                    />
+                    /> &nbsp; &nbsp;
+                    <DeleteConfirmationPopupWithIcon component={<>
+                        <DELETE_ICON size="20" className="text-danger" /></>}
+                        confirm={() => {
+                            onClickDeleteData(originalRow?.csTxnId)
+                        }} />
 
                 </div>),
 
@@ -286,23 +442,21 @@ const WhitePapersMst = (props) => {
         },
         {
             id: "View",
+            width: "5%",
             Header: () => <div style={{ textAlign: "center" }}>
                 View</div>,
 
             accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }
-                }>
-                    <VIEW_ICON size="20"
-
+                <div style={{ textAlign: "center" }}>
+                    <VIEW_ICON
+                        size="20"
                         className="text-primary"
                         onClick={() => {
                             getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
-
                             setUpdateHistoryModal(true);
-                        }
-                        }
-                    /> </div>
-
+                        }}
+                    />
+                </div>
             ),
             button: true,
         },]
@@ -456,96 +610,64 @@ const WhitePapersMst = (props) => {
         setshowModal(true);
     };
 
-    // const onClickDeleteData = () => {
-    //     setShow(false)
-    //     let array = [...annexureMstData]
-    //     masterService.DeleteAnnexureMaster(row?.csTxnId).then(res => {
-    //         if (res?.data?.status === 'success') {
-    //             showNotification("success", res.data.message)
-    //             getAnnexMstData()
-    //         }
-    //         else {
-    //             showNotification("error", res.data.message)
-    //         }
-    //     })
-    // }
+    const onClickDeleteData = (csTxnId) => {
+        setShow(false)
+        masterService.DeleteAnnexureMaster(csTxnId).then(res => {
+            if (res?.data?.status === 'success') {
+                showNotification("success", res.data.message)
+                getAnnexMstData()
+            }
+            else {
+                showNotification("error", res.data.message)
+            }
+        })
+    }
 
     return (
         <>
-            <FormHeader
-                formHeading=""></FormHeader>
-            <Container fluid
-                className='outer-page-content-container-big-large-withoutstyle'>
-                <Row
-                    className='mb-4'>
-                    <Col xs={12} sm={12} md={12}
-                        lg={12} xl={12} xxl={12}
-                        className="page-titlespacing mb-0 ">
+            <FormHeader />
+            <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
+                <Row className='mb-4'>
+                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
                         <div className="inner-herbpage-service-title-menu m-0">
-                            <h1 className=''>White Papers
-
-                            </h1>
-                        </div> </Col>
-
+                            <h1 className=''>White Papers </h1>
+                        </div>
+                    </Col>
                 </Row>
             </Container>
-            <Container
-                className="outer-page-content-container-big-large ">
+
+            <Container className="outer-page-content-container-big-large ">
                 <StickyRowTopStrip />
-                {/* for select boxes */}
-                <Row className="m-2  mb-2">
-                    <Col xs={12} sm={12} md={4}
-                        lg={6} xl={6} xxl={6}>
-                        <Col xs={12} sm={12} md={10} lg={10} xl={10} xxl={10}>
-                            <label class="fw-bold" htmlFor="filter2">
-                                Department:
-                            </label>
-                            <select
-                                className="form-control"
-                                name='filter2'
-                                onChange={e => {
-                                    sortData(e.target.value, status)
 
-                                    setDept(e.target.value);
-                                    setStatus('all')
-                                }
-                                }
-                                disabled={departments.length == 1}
-                            >
-                                {departments.length == 1 ? <>
-                                    <option value='all'>{departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option>
-                                </> : <><option value='all'>ALL</option>
-                                </>}
-                                {
-                                    departments.filter(x => deptFilters.includes(x?.deptId)).map(x => <>
-                                        <option value={x?.deptId}>{x?.descriptionLong}
-
-                                        </option>
-                                    </>)
-                                }
-                            </select>  </Col>
-
+                <Row className="mb-2">
+                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                        <label class="fw-bold" htmlFor="filter2"> Department: </label>
+                        <select
+                            className="form-control"
+                            name='filter2'
+                            onChange={e => {
+                                sortData(e.target.value, status)
+                                setDept(e.target.value);
+                                setStatus('all')
+                            }
+                            }
+                            disabled={departments.length == 1}
+                        >
+                            {departments.length == 1 ? <>
+                                <option value='all'>{departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option>
+                            </> : <><option value='all'>ALL</option>
+                            </>}
+                            {
+                                departments.filter(x => deptFilters.includes(x?.deptId)).map(x => <>
+                                    <option value={x?.deptId}>{x?.descriptionLong} </option> </>)
+                            }
+                        </select>
                     </Col>
-                    <Col xs={12} sm={12} md={4}
-                        lg={6} xl={6} xxl={6} style={{ textAlign: 'right' }}
-                    >
-                        {
-                            (deptCode == 0) && <>
-                                <Button size='sm' variant="primary"
-                                    onClick={() => {
-                                        onAddClick()
-                                    }}> <BiPlusCircle />
-                                    Add Annexure</Button>&nbsp;
-                            </>
-                        }
-                    </Col>
-                </Row>
 
-                <Row>
-                    <Col xs={5} sm={5} md={5} lg={12} xl={12} xxl={12} className="mb-2 d-flex justify-content-end">
-                        <label className='mt-2'>
-                            <b> <FiFilter size={18} />&nbsp;&nbsp;Status: </b>
-                        </label>
+                    <Col xs={12} sm={12} md={12} lg={2} xl={2} xxl={2}> </Col>
+
+                    <Col xxs={12} sm={12} md={6} lg={6} xl={6} xxl={6} className='mt-4 d-flex justify-content-end'>
+                        <label className='mt-2 fw-6'><FiFilter size={18} />&nbsp;&nbsp;Status:</label>
                         <div className='mx-2'>
                             <select className={"form-control"} value={status}
                                 onChange={
@@ -560,29 +682,35 @@ const WhitePapersMst = (props) => {
                                 <option value="9">Completed</option>
                             </select >
                         </div>
+                        {
+                            (deptCode == 0) &&
+                            <>
+                                <Button
+                                    variant="warning"
+                                    onClick={() => {
+                                        onAddClick()
+                                    }}> <BiPlusCircle /> Add Annexure
+                                </Button>&nbsp;
+                            </>
+                        }
                     </Col>
                 </Row>
 
 
                 {/* table data */}
                 <Row className="mt-2">
-                    <Col xs={12} sm={12} md={12}
-                        lg={12} xl={12} xxl={12}>
+                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                         {
                             (filteredData.length == 0) ? <>
                                 <Row>
-                                    <Col xs={12} sm={12} md={12} lg={12}
-                                        xl={12} xxl={12}>
-                                        <h1 className='text-danger p-5'
-                                            style={{ textAlign: "center" }}>No Data Found</h1>
+                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                        <h1 className='text-danger p-5' style={{ textAlign: "center" }}>No Data Found</h1>
                                     </Col>
                                 </Row>
                             </> :
                                 <>
-                                    <REGTable
-                                        columns={columns}
-                                        data={filteredData}
-                                    /> </>
+                                    <REGTable columns={columns} data={filteredData} />
+                                </>
 
                         }
                     </Col>

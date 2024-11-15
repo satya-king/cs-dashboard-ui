@@ -49,6 +49,8 @@ import ItemTenMstServiceScreen from '../../../Services/MasterServices/ItemTenMst
 import Item8iService from '../../../Services/MasterServices/Item8iService'
 import CombinedPdfReport from '../../../Services/Reports/CommonReport/CombinedPdfReport'
 import SendSms from '../../../Services/MasterServices/SendSms'
+import Item7SummaryModal from '../../../Services/Reports/Item7SummaryModal'
+import Item6SummaryModal from '../../../Services/Reports/Item6SummaryModal'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -124,7 +126,13 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/ItemTwoBReport"><TwoLevelReport code={"2B"} /></Route>
             <Route path="/ItemTwoCReport"><TwoLevelReport code={"2C"} /></Route>
 
+            <Route path="/ItemSixASummaryModal"><Item6SummaryModal code={"6A"} heading={"TEST"} isNotModal={true} /></Route>
+            <Route path="/ItemSixBSummaryModal"><Item6SummaryModal code={"6B"} heading={"TEST"} isNotModal={true} /></Route>
+            <Route path="/ItemSevenASummaryModal"><Item7SummaryModal code={"7A"} heading={"TEST"} isNotModal={true} /></Route>
+            <Route path="/ItemSevenBSummaryModal"><Item7SummaryModal code={"7B"} heading={"TEST"} isNotModal={true} /></Route>
+
             <Route path="/ItemEightIService"><Item8iService /></Route>
+            <Route path="/ItemEightIServiceModal"><Item8iService isModal={true} /></Route>
             <Route path="/CombinedPdfReport"><CombinedPdfReport /></Route>
             <Route path="/SendSms"><SendSms /></Route>
         </>

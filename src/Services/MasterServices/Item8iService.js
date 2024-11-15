@@ -9,7 +9,7 @@ import REGTable from '../Tables/RegularTable';
 import masterService from '../CommonServices/masterService';
 import { changeDateFormatForUpdatedOn, EDIT_ICON, VIEW_ICON } from '../CommonServices/commonFunctions';
 
-const Item8iService = () => {
+const Item8iService = ({ isModal }) => {
 
     const [title, setTitle] = useState("Review of Financial Position along with FPS");
     const [showModal, setShowModal] = useState(false);
@@ -142,7 +142,7 @@ const Item8iService = () => {
 
     const columns = [
         {
-            id: "S.No",
+            id: "Sl.No.",
             Header: () => <div style={{ textAlign: "center" }}>S.No</div>,
             accessor: (originalRow, index) => index + 1,
             Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value}</div>)
@@ -161,113 +161,124 @@ const Item8iService = () => {
         // },
         {
             id: "secDeptId",
-            Header: () => <div style={{ textAlign: "center" }}>	Name of the Secretariat Department</div>,
+            Header: () => <div style={{ textAlign: "center" }}>	Name of the Secretariat</div>,
             accessor: (originalRow, index) => originalRow?.secDeptId,
-            Cell: ({ cell: { value } }) => (< div className="">
-                <b>
-                    {secDept?.filter(x => x.deptId == value)[0]?.deptName || "-"}
-                </b>
-            </div>),
+            Cell: ({ cell: { value } }) => (<div className='fw-6'> {secDept?.filter(x => x.deptId == value)[0]?.deptName || "-"} </div>),
         },
 
-        {
-            id: 'Department',
-            Header: () => <div style={{ textAlign: "center" }}>Name of the HOD</div>,
-            accessor: 'deptId',
-            Cell: ({ cell: { value } }) => (< div className="">
-                <b>
-                    {departments?.filter(x => x.deptId == value)[0]?.descriptionLong || "-"}
-                </b>
-            </div>),
-        },
+        // {
+        //     id: 'Department',
+        //     Header: () => <div style={{ textAlign: "center" }}>Name of the HOD</div>,
+        //     accessor: 'deptId',
+        //     Cell: ({ cell: { value } }) => (< div className="">
+        //         <b>
+        //             {departments?.filter(x => x.deptId == value)[0]?.descriptionLong || "-"}
+        //         </b>
+        //     </div>),
+        // },
 
         {
             id: "centSecScheme",
-            Header: () => <div style={{ textAlign: "center" }}>Name of the Central Sector Scheme</div>,
+            Header: () => <div style={{ textAlign: "center" }}>Name of the CSS</div>,
             accessor: (originalRow, index) => originalRow?.centralSectorScheme,
-            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value}</div>)
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
         },
         {
             id: "briefDescOfScheme",
-            Header: () => <div style={{ textAlign: "center" }}>Brief description of Scheme</div>,
+            Header: () => <div style={{ textAlign: "center" }}>Brief Description</div>,
             accessor: (originalRow, index) => originalRow?.briefDescriptionOfScheme,
-            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value}</div>)
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "justify" }}>{value}</div>)
         },
         {
             id: "centSchemeCode",
-            Header: () => <div style={{ textAlign: "center" }}>Central Scheme Code</div>,
+            Header: () => <div style={{ textAlign: "left" }}>Central Scheme Code</div>,
             accessor: (originalRow, index) => originalRow?.centralSchemeCode,
-            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value}</div>)
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
         },
 
         {
             id: "stateLinkSchemeCode",
-            Header: () => <div style={{ textAlign: "center" }}>State Linked Scheme Code</div>,
+            Header: () => <div style={{ textAlign: "left" }}>State Linked Scheme Code</div>,
             accessor: (originalRow, index) => originalRow?.stateLinkedSchemeCode,
-            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value}</div>)
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
         },
         {
             id: "stateLinkSchemeName",
-            Header: () => <div style={{ textAlign: "center" }}>Name of the State Linked Scheme</div>,
+            Header: () => <div style={{ textAlign: "left" }}>Name of the State Linked Scheme</div>,
             accessor: (originalRow, index) => originalRow?.stateLinkedSchemeName,
-            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value}</div>)
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
         },
         {
             id: "status",
-            Header: () => <div style={{ textAlign: "center" }}>Present Status of Work</div>,
+            Header: () => <div style={{ textAlign: "left" }}>Present Status of Work</div>,
             accessor: (originalRow, index) => originalRow?.status,
-            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value == 1 ? "Stalled" : "Restarted"}</div>)
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value == 1 ? "Stalled" : "Restarted"}</div>)
         },
-        {
-            Header: 'Last Update On',
-            accessor: 'updatedOn',
-            Cell: ({ cell: { value } }) => (< div className="">
-                {changeDateFormatForUpdatedOn(value)}
-            </div>),
-        },
+        // {
+        //     Header: 'Last Update On',
+        //     accessor: 'updatedOn',
+        //     Cell: ({ cell: { value } }) => (< div className="">
+        //         {changeDateFormatForUpdatedOn(value)}
+        //     </div>),
+        // },
         {
             id: "Edit",
-            Header: () => <div style={{ textAlign: "center" }}>Edit</div>,
-
+            Header: () => <div style={{ textAlign: "center" }}>Action</div>,
             accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }}>
-                    <EDIT_ICON
-                        size="20"
-                        className="text-success"
-                        onClick={() => {
-                            // console.log('xyz', originalRow);
-                            setTxnCode(originalRow)
-                            setShowModal(true);
-                            // getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
-                            // setUpdateHistoryModal(true);
-                        }}
-                    />
-                </div>
+                <>
+                    {
+                        isModal ? <>
+
+                        </> : <>
+                            <Button className='me-2' size='sm' variant='warning'>
+                                <EDIT_ICON
+                                    onClick={() => {
+                                        // console.log('xyz', originalRow);
+                                        setTxnCode(originalRow)
+                                        setShowModal(true);
+                                        // getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
+                                        // setUpdateHistoryModal(true);
+                                    }}
+                                />
+                            </Button>
+                        </>
+                    }
+                    <Button size='sm'>
+                        <VIEW_ICON
+                            onClick={() => {
+                                // console.log('xyz', originalRow);
+                                setReadOnlyMode(true)
+                                setTxnCode(originalRow)
+                                setShowModal(true);
+                                // getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
+                                // setUpdateHistoryModal(true);
+                            }}
+                        />
+                    </Button>
+                </>
             ),
-            button: true,
         },
-        {
-            id: "View",
-            Header: () => <div style={{ textAlign: "center" }}>View</div>,
-
-            accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }}>
-                    <VIEW_ICON
-                        size="20"
-                        className="text-primary"
-                        onClick={() => {
-                            // console.log('xyz', originalRow);
-                            setReadOnlyMode(true)
-                            setTxnCode(originalRow)
-                            setShowModal(true);
-                            // getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
-                            // setUpdateHistoryModal(true);
-                        }}
-                    />
-                </div>
-            ),
-            button: true,
-        },    
+        // {
+        //     id: "View",
+        //     Header: () => <div style={{ textAlign: "center" }}>View</div>,
+        //     accessor: (originalRow, index) => (
+        //         <div style={{ textAlign: "center" }}>
+        //             <VIEW_ICON
+        //                 size="20"
+        //                 className="text-primary"
+        //                 onClick={() => {
+        //                     // console.log('xyz', originalRow);
+        //                     setReadOnlyMode(true)
+        //                     setTxnCode(originalRow)
+        //                     setShowModal(true);
+        //                     // getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
+        //                     // setUpdateHistoryModal(true);
+        //                 }}
+        //             />
+        //         </div>
+        //     ),
+        //     button: true,
+        // },
     ]
 
     useEffect(() => {
@@ -289,63 +300,64 @@ const Item8iService = () => {
 
     return (
         <>
-            <FormHeader formHeading="" className=""></FormHeader>
-            <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
-                <Row className='mb-4'>
-                    <Col xs={12} sm={12} md={12} lg={12}
-                        xl={12} xxl={12}
-                        className="page-titlespacing mb-0 ">
-                        <div className="inner-herbpage-service-title-menu m-0">
-                            <h1 className=''>{title}</h1>
-                        </div>
-                    </Col>
-                </Row>
-            </Container>
+            {
+                isModal ? <>
 
-            <Container className="outer-page-content-container-big-large ">
-                <StickyRowTopStrip />
+                </> : <>
+                    <FormHeader />
+                    <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
+                        <Row className='mb-4'>
+                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
+                                <div className="inner-herbpage-service-title-menu m-0">
+                                    <h1 className=''>{title}</h1>
+                                </div>
+                            </Col>
+                        </Row>
+                    </Container>
+                </>
+            }
 
-                <Row className="m-2 mb-2">
+            <Container className={isModal ? "" : "outer-page-content-container-big-large "}>
+                {
+                    isModal ? <>
 
-                    <Col xs={12} sm={12} md={4} lg={12}
-                        xl={12} xxl={12} style={{ textAlign: 'right' }} >
+                    </> : <>
 
-                        <button onClick={() => {
-                            setTxnCode({})
-                            get8iFields()
-                            onAddClick()
-                        }} className='btn btn-warning'>
-                            <BsFillPlusCircleFill className='me-2 fs-6' />Add
-                        </button>
-                    </Col>
-                </Row>
+                        <StickyRowTopStrip />
+
+                        <Row className="mb-2">
+                            <Col xs={12} sm={12} md={4} lg={12} xl={12} xxl={12} className='d-flex justify-content-end'>
+                                <Button onClick={() => {
+                                    setTxnCode({})
+                                    get8iFields()
+                                    onAddClick()
+                                }} variant='warning'>
+                                    <BsFillPlusCircleFill className='fs-6' />&nbsp;Add
+                                </Button>
+                            </Col>
+                        </Row>
+                    </>
+                }
 
                 <Row>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                        <REGTable
-                            columns={columns}
-                            data={data}
-                        />
+                        <REGTable columns={columns} data={data} />
                     </Col>
                 </Row>
 
 
                 <Modal size="lg"
-
                     aria-labelledby="contained-modal-title-vcenter"
                     centered
                     show={showModal}
                 >
                     <Modal.Header>
-                        <Col xs={12} sm={12} md={11}
-                            lg={11} xl={11} xxl={11}
-                        >
+                        <Col xs={12} sm={12} md={11} lg={11} xl={11} xxl={11} >
                             <Modal.Title>
                                 {initialValues?.isEdit ? 'Update' : 'Add'} {title}
                             </Modal.Title>
                         </Col>
-                        <Col xs={12} sm={12} md={1} lg={1} xl={1}
-                            xxl={1} className='text-end'>
+                        <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} className='text-end'>
                             <Button
                                 type="button"
                                 variant="secondary"
