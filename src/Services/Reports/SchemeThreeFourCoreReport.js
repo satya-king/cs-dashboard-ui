@@ -169,7 +169,7 @@ const SchemeThreeFourCoreReport = ({
                             {
                                 (item == 5) ? <>
                                     <th className='p-3'>S.No.</th>
-                                    <th className='p-3'>Name of the GoAP Department</th>
+                                    <th className='p-3'>Department</th>
                                     <th className='p-3'>Total Issues</th>
                                     <th className='p-3'>Active Issues</th>
                                     {/* <th className='p-3'>Issues on Hold</th> */}
