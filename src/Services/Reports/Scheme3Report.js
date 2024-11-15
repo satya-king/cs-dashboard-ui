@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import masterService from '../CommonServices/masterService';
 import { showNotification } from '../CommonServices/commonFunctions';
-import { getItem_3_GrandTotalsColumns, getItem_3_ModalTable, getItem_3_TotalColumns, getItem_3_ValueColumns, numberToLetter } from './ItemReportsHelper';
+import { addSerialNumber, getItem_3_GrandTotalsColumns, getItem_3_ModalTable, getItem_3_TotalColumns, getItem_3_ValueColumns, numberToLetter } from './ItemReportsHelper';
 import SchemeThreeFourCoreReport from './SchemeThreeFourCoreReport';
 
 const Scheme3Report = ({ isModal }) => {
@@ -81,7 +81,8 @@ const Scheme3Report = ({ isModal }) => {
     }
     useEffect(() => {
         masterService.get3SchemeSummary().then((res) => {
-            setData(res.data)
+            // setData(res.data)
+            addSerialNumber(res.data, setData)
         })
     }, [])
 

@@ -4,6 +4,25 @@ export const numberToLetter = (num) => {
     return alphabet[target - 1]; // Adjust for zero-based index
 }
 
+export const addSerialNumber = (input, setData) => {
+    let res = {}
+    let index = 1;
+    input.names.map(x => {
+        let tempRes = []
+        input.collect[x].map(y => {
+            tempRes.push({
+                ...y,
+                slNo: index++
+            })
+        })
+        res[x] = tempRes
+    })
+    setData({
+        names: input.names,
+        collect: res,
+    })
+}
+
 export const getItem_4_ValueColumns = (elements, getDetailsData) => {
     return <>
         {
