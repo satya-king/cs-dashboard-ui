@@ -268,7 +268,7 @@ function ItemFivePostsVisitsOfHcm() {
         },
         {
             id: "Action",
-            width: "5%",
+            width: "8%",
             Header: () => <div style={
                 { textAlign: "center" }}>Action</div>,
 
@@ -282,7 +282,7 @@ function ItemFivePostsVisitsOfHcm() {
                             onClickEditData(originalRow);
                         }
                         }
-                    /> &nbsp; &nbsp;
+                    />
                     <DeleteConfirmationPopupWithIcon component={<>
                         <DELETE_ICON size="20" className="text-danger" /></>}
                         confirm={() => {

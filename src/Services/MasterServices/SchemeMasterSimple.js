@@ -261,7 +261,7 @@ const SchemeMasterSimple = (props) => {
                         onClick={() => {
                             onClickEditData(originalRow);
                         }}
-                    /> &nbsp; &nbsp;
+                    />
                     <DeleteConfirmationPopupWithIcon component={<>
                         <DELETE_ICON size="20" className="text-danger" /></>}
                         confirm={() => {
