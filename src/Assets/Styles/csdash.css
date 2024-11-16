@@ -2051,6 +2051,8 @@ a {
 
  .daitable {
   max-height: 800px; 
+  overflow-y: auto; 
+  display: block;
 }
 
 .daitable table {

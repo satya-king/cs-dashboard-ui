@@ -203,10 +203,12 @@ function NewVisionMst() {
                             onClickEditData(originalRow);
                         }
                         }
-                    />
-                    {/* <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON size="20" className="text-danger" /></>} confirm={() => {
-                        onClickDeleteData(originalRow?.csTxnId,originalRow)
-                    }} />  */}
+                    />&nbsp; &nbsp;
+                    <DeleteConfirmationPopupWithIcon component={<>
+                        <DELETE_ICON size="20" className="text-danger" /></>}
+                        confirm={() => {
+                            onClickDeleteData(originalRow?.csTxnId)
+                        }} />
                 </div>
             ), button: true,
 
@@ -227,6 +229,7 @@ function NewVisionMst() {
                             getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
                             setUpdateHistoryModal(true);
                         }} />
+                       
                 </div>
             ),
             button: true,
@@ -490,14 +493,14 @@ function NewVisionMst() {
 
 
 
-    const onClickDeleteData = (csTxId, row) => {
+    const onClickDeleteData = (csTxId) => {
         masterService.deleteItemOneVisionMaster(csTxId).then(res => {
             if (res?.data?.status === 'success') {
                 showNotification("success", res.data.message)
-                getVisionDataMst(row?.deptId);
-                getValidationCheckDeptIdItemIds(row?.deptId)
-                getItemNameDropDown(row?.deptId)
-                getVisionMasterData(row?.deptId)
+                getVisionDataMst(dept);
+                getValidationCheckDeptIdItemIds(dept)
+                getItemNameDropDown(dept)
+                getVisionMasterData(dept)
             }
             else {
                 showNotification("error", res.data.message)
