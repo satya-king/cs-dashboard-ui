@@ -180,8 +180,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
             },
         },
         {
-            Header: 'Whether Action is Completed',
-            accessor: 'status',
+                Header: "Whether Action is Completed",            accessor: 'status',
             Cell: ({ cell: { value } }) => (
                 < div
                     className="">
@@ -373,10 +372,14 @@ const ItemSixBileteralIssuesMaster = (props) => {
 
                     }}
                     />
+                    <DeleteConfirmationPopupWithIcon component={<>
+                        <DELETE_ICON size="20" className="text-danger" /></>}
+                        confirm={() => {
+                            onClickDeleteData(originalRow?.csTxnId)
+                        }} />
                     {/* <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON size="20" className="text-danger" /></>} confirm={() => {
                         onClickDeleteData(originalRow?.csTxnId)
                     }} /> */}
-
                 </div>,
             button: true,
         },
