@@ -165,7 +165,7 @@ const Item1StatusReport = ({ isModal }) => {
                                     <th className='p-3'>GSDP calculation done</th>
                                     <th className='p-3'>Identified any Economic Indicators</th>
                                     <th className='p-3'>Identified any Social Indicators</th>
-                                    <th className='p-3'>Department monitorning the progress every quarter with Planning Department</th>
+                                    <th className='p-3'>Department Identified KPIS for the Progress every Quarter</th>
                                 </tr>
 
                             </thead>

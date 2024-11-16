@@ -156,8 +156,7 @@ const WhitePapersMst = (props) => {
 
         {
 
-            Header: 'Whether Action is Completed',
-
+                Header: "Whether Action is Completed",
             accessor: 'status',
 
             Cell: ({ cell: { value } }) => (
