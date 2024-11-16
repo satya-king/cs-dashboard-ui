@@ -8,8 +8,8 @@ import { DOUBLE_DOWN_ICON, DOUBLE_UP_ICON, EXECEL_ICON } from "../CommonServices
 import { RiFileExcel2Fill } from "react-icons/ri";
 
 function REGTable({
-    children, sectionId, columns, data, skipReset, hiddenColumns, 
-    isFooter, fileName, sheetName, tableBorder, backgroundColor, hideExcel 
+    children, sectionId, columns, data, skipReset, hiddenColumns,
+    isFooter, fileName, sheetName, tableBorder, backgroundColor, hideExcel, hideSearch
 }) {
     const {
         getTableProps,
@@ -77,16 +77,18 @@ function REGTable({
         <>
             <Row className="my-2">
                 <Col xs={12} sm={12} md={6} lg={4} xl={4} xxl={4}>
-                    <input
-                        type="text"
-                        className="w-100 customSearchbar form-control"
-                        placeholder="Search your record by keyword..."
-                        value={globalFilter || ""}
-                        onChange={e => setGlobalFilter(e.target.value)}
-                    />
+                    {!hideSearch && (
+                        <input
+                            type="text"
+                            className="w-100 customSearchbar form-control"
+                            placeholder="Search your record by keyword..."
+                            value={globalFilter || ""}
+                            onChange={e => setGlobalFilter(e.target.value)}
+                        />
+                    )}
                 </Col>
                 <Col xs={12} sm={12} md={6} lg={8} xl={8} xxl={8} className="d-flex justify-content-end">
-                    { !hideExcel && (
+                    {!hideExcel && (
                         <button className="btn btn-outline-success mr-1" onClick={() => exportData("xlsx", true)}>
                             <RiFileExcel2Fill size={20} /> &nbsp; Export
                         </button>

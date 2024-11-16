@@ -121,7 +121,6 @@ function NewVisionMst() {
                         "-"}
                 </b>
             </div>),
-            width: '50px',
         },
         {
             id: "Item Name",
