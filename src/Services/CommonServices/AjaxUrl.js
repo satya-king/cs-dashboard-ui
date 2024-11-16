@@ -113,6 +113,7 @@ export const SCHEME_COMBINED_PDF = API_URL + "/getItemPdf"
 
 export const GET_SCHEME_MST = API_URL + '/getNewSchemeMst'
 export const SAVE_SCHEME_MST = API_URL + '/saveNewSchemeMst'
+export const SAVE_CSDA = API_URL + '/saveCsDailyActivities'
 export const SAVE_EARLIER_MST = API_URL + '/saveActivity3Mst'
 export const SAVE_VISION_MST = API_URL + '/saveItemOneVisionMaster'
 export const SAVE_VISION_MST1 = API_URL + '/saveItemOneVisionMaster1'
