@@ -294,7 +294,7 @@ const ItemSevenEducatInstitMaster = (props) => {
                         onEditClick(originalRow)
                         setCsTxnId(originalRow?.cxTxnId)
                         console.log("Alli++++++++++++++++++++===", originalRow?.csTxnId)
-                    }} /> &nbsp; &nbsp;
+                    }} />
                     <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON size="20" className="text-danger" /></>} confirm={() => {
                         onClickDeleteData(originalRow?.cxTxnId)
                     }} />
