@@ -5,7 +5,7 @@ import { Button, Col, Container, Form, Modal, OverlayTrigger, Row, Tooltip } fro
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 import { BsFillPlusCircleFill } from 'react-icons/bs';
 import REGTable from '../Tables/RegularTable';
-import { changeDateFormatForUpdatedOn, dateFormatStringWithoutTimeStamp, DETAILS_OF_WORK_LENGTH, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, REMOVE_ICON, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
+import { changeDateFormatForUpdatedOn, dateFormatStringWithoutTimeStamp, DELETE_ICON, DeleteConfirmationPopupWithIcon, DETAILS_OF_WORK_LENGTH, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, REMOVE_ICON, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
 import { Field, Formik } from 'formik';
 import * as Yup from 'yup';
 import ConfirmationModal from '../CommonServices/ConfirmationDialog';
@@ -114,8 +114,7 @@ function ItemFivePostsVisitsOfHcm() {
             },
         },
         {
-            Header: 'Whether Action is Completed',
-            accessor: 'status',
+                Header: "Whether Action is Completed",            accessor: 'status',
             Cell: ({ cell: { value } }) => (
                 < div className="">
                     <b>
@@ -269,7 +268,7 @@ function ItemFivePostsVisitsOfHcm() {
         },
         {
             id: "Action",
-            width: "5%",
+            width: "8%",
             Header: () => <div style={
                 { textAlign: "center" }}>Action</div>,
 
@@ -284,7 +283,11 @@ function ItemFivePostsVisitsOfHcm() {
                         }
                         }
                     />
-
+                    <DeleteConfirmationPopupWithIcon component={<>
+                        <DELETE_ICON size="20" className="text-danger" /></>}
+                        confirm={() => {
+                            onClickDeleteData(originalRow?.csTxnId)
+                        }} />
                 </div>
             ),
             button: true,
@@ -306,7 +309,6 @@ function ItemFivePostsVisitsOfHcm() {
                                 originalRow?.actionableItem)
                             setUpdateHistoryModal(true);
                         }} />
-
                 </div>
             ),
             button: true,
@@ -444,10 +446,9 @@ function ItemFivePostsVisitsOfHcm() {
         });
         setshowModal(true);
     };
-    const onClickDeleteData = () => {
+    const onClickDeleteData = (csTxnId) => {
         setShow(false)
-        let array = [...itemFiveData]
-        masterService.DeleteItemFiveMaster(row?.csTxnId).then(res => {
+        masterService.DeleteItemFiveMaster(csTxnId).then(res => {
             if (res?.data?.status === 'success') {
                 showNotification("success", res.data.message)
                 getItemFiveData()
@@ -875,7 +876,7 @@ function ItemFivePostsVisitsOfHcm() {
                     message="Are you sure want to proceed?"
                     cancel={() => setShow(false)}
                     confirm={() => {
-                        onClickDeleteData()
+                        // onClickDeleteData()
                     }} />
 
 

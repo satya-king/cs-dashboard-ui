@@ -7,7 +7,7 @@ import { MdClose } from "react-icons/md";
 import Select from "react-select";
 import * as Yup from 'yup';
 import FormHeader from '../../Components/Header/FormHeader';
-import { changeDateFormatForUpdatedOn, dateFormatStringWithoutTimeStamp, DETAILS_OF_WORK_LENGTH, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
+import { changeDateFormatForUpdatedOn, dateFormatStringWithoutTimeStamp, DELETE_ICON, DeleteConfirmationPopupWithIcon, DETAILS_OF_WORK_LENGTH, EDIT_ICON, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
 import ConfirmationModal from '../CommonServices/ConfirmationDialog';
 import masterService from '../CommonServices/masterService';
 import REGTable from '../Tables/RegularTable';
@@ -153,8 +153,7 @@ const SchemeMasterSimple = (props) => {
             accessor: 'efileNo'
         },
         {
-            Header: 'Whether Action is Completed',
-            width: "10%",
+                Header: "Whether Action is Completed",            width: "10%",
             accessor: 'status',
             Cell: ({ cell: { value } }) => (< div className="">
                 <b>
@@ -263,6 +262,11 @@ const SchemeMasterSimple = (props) => {
                             onClickEditData(originalRow);
                         }}
                     />
+                    <DeleteConfirmationPopupWithIcon component={<>
+                        <DELETE_ICON size="20" className="text-danger" /></>}
+                        confirm={() => {
+                            onClickDeleteData(originalRow?.csTxnId)
+                        }} />
                     {/* <REMOVE_ICON size="20" className="text-danger" onClick={() => {
                         setRow(originalRow)
                         setCancelIndex(index)
@@ -418,8 +422,7 @@ const SchemeMasterSimple = (props) => {
 
         {
 
-            Header: 'Whether Action is Completed',
-
+                Header: "Whether Action is Completed",
             accessor: 'status',
 
             Cell: ({ cell: { value } }) => (< div className="">
@@ -581,10 +584,9 @@ const SchemeMasterSimple = (props) => {
 
 
 
-    const onClickDeleteData = () => {
+    const onClickDeleteData = (csTxnId) => {
         setShow(false)
-        let array = [...roleMasterData];
-        masterService.deleteSchemeMaster(row?.csTxnId).then(res => {
+        masterService.deleteSchemeMaster(csTxnId).then(res => {
             if (res?.data?.status === 'success') {
                 showNotification("success", res.data.message)
                 getRoleMst()
@@ -1183,7 +1185,7 @@ const SchemeMasterSimple = (props) => {
             </Container>
             <ConfirmationModal show={show} message="Are you sure want to proceed?" cancel={() => setShow(false)}
                 confirm={() => {
-                    onClickDeleteData()
+                    // onClickDeleteData()
                 }}
             />
 

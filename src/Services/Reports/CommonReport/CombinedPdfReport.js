@@ -36,6 +36,7 @@ function CombinedPdfReport() {
                 <div style={{ textAlign: "center" }}>
                     {value}</div>
             ),
+            width: "5%",
         },
         {
             Header: 'Department',
@@ -46,7 +47,7 @@ function CombinedPdfReport() {
                     {value}
                 </b>
             </div>),
-            width: '50px',
+            width: "80%",
         },
 
         // {
@@ -82,6 +83,7 @@ function CombinedPdfReport() {
                     <PDF_ICON />
                 </Button>
             </div>),
+            width: "15%",
         },
     ];
 
@@ -110,14 +112,16 @@ function CombinedPdfReport() {
             <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
                 <Row className='mb-4'>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
-                        <div className="inner-herbpage-service-title-menu m-0">
+                        {/* <div className="inner-herbpage-service-title-menu m-0">
                             <h1 className=''>Department Summary</h1>
-                        </div>
+                        </div> */}
                     </Col>
                 </Row>
             </Container>
             <Container className="outer-page-content-container-big-large ">
-                <StickyRowTopStrip />
+                <StickyRowTopStrip
+                    title={"Department Summary"}
+                />
                 <Row className="m-2 mb-2">
 
                     <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
