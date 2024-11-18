@@ -343,8 +343,8 @@ const SchemesItemMaster = ({ props, homeScreen }) => {
                                                     value={values?.itemId}
                                                     className="form-control"
                                                     // maxLength={10}
-                                                    // disabled={values?.isEdit}
-                                                    //disabled
+                                                    disabled={values?.isEdit}
+                                                    // disabled
 
                                                     onChange={(e) => {
                                                         if (isValidNumberWithZero(e.target.value)) {

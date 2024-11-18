@@ -186,33 +186,6 @@ function NewVisionMst() {
             },
 
         },
-
-        {
-            id: "Action",
-            width:"5%",
-            Header: () => <div style={
-                { textAlign: "center" }}>Action</div>,
-
-            accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }
-                }>
-                    <EDIT_ICON
-                        size="20"
-                        className="text-primary"
-                        onClick={() => {
-                            onClickEditData(originalRow);
-                        }
-                        }
-                    />&nbsp; &nbsp;
-                    <DeleteConfirmationPopupWithIcon component={<>
-                        <DELETE_ICON size="20" className="text-danger" /></>}
-                        confirm={() => {
-                            onClickDeleteData(originalRow?.csTxnId)
-                        }} />
-                </div>
-            ), button: true,
-
-        },
         {
             id: "View",
             width:"5%",
@@ -233,7 +206,49 @@ function NewVisionMst() {
                 </div>
             ),
             button: true,
-        }
+        },
+        {
+            id: "Edit",
+            width:"5%",
+            Header: () => <div style={
+                { textAlign: "center" }}>Edit</div>,
+
+            accessor: (originalRow, index) => (
+                <div style={{ textAlign: "center" }
+                }>
+                    <EDIT_ICON
+                        size="20"
+                        className="text-primary"
+                        onClick={() => {
+                            onClickEditData(originalRow);
+                        }
+                        }
+                    />
+                
+                </div>
+            ), button: true,
+
+        },
+        {
+            id: "Delete",
+            width:"5%",
+            Header: () => <div style={
+                { textAlign: "center" }}>Delete</div>,
+
+            accessor: (originalRow, index) => (
+                <div style={{ textAlign: "center" }
+                }>
+                        <DeleteConfirmationPopupWithIcon component={<>
+                        <DELETE_ICON size="20" className="text-danger" /></>}
+                        confirm={() => {
+                            onClickDeleteData(originalRow?.csTxnId)
+                        }} />
+                
+                </div>
+            ), button: true,
+
+        },
+       
 
     ]
     const updateHistoryColumns = [

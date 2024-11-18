@@ -221,9 +221,31 @@ const Item8iService = ({ isModal }) => {
         //         {changeDateFormatForUpdatedOn(value)}
         //     </div>),
         // },
+
+        {
+            id: "View",
+            Header: () => <div style={{ textAlign: "center" }}>View</div>,
+            accessor: (originalRow, index) => (
+                <>
+                    <Button size='sm'>
+                        <VIEW_ICON
+                            onClick={() => {
+                                // console.log('xyz', originalRow);
+                                setReadOnlyMode(true)
+                                setTxnCode(originalRow)
+                                setShowModal(true);
+                                // getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
+                                // setUpdateHistoryModal(true);
+                            }}
+                        />
+                    </Button>
+
+                </>
+            ),
+        },
         {
             id: "Edit",
-            Header: () => <div style={{ textAlign: "center" }}>Action</div>,
+            Header: () => <div style={{ textAlign: "center" }}>Edit</div>,
             accessor: (originalRow, index) => (
                 <>
                     {
@@ -243,18 +265,7 @@ const Item8iService = ({ isModal }) => {
                             </Button>
                         </>
                     }
-                    <Button size='sm'>
-                        <VIEW_ICON
-                            onClick={() => {
-                                // console.log('xyz', originalRow);
-                                setReadOnlyMode(true)
-                                setTxnCode(originalRow)
-                                setShowModal(true);
-                                // getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
-                                // setUpdateHistoryModal(true);
-                            }}
-                        />
-                    </Button>
+
                 </>
             ),
         },
