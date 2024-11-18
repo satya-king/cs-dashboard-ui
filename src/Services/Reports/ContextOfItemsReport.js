@@ -269,12 +269,12 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
                     {
-                        ['1', '2A', '2B', '2C', '3', '4', '5', '6A', '6B', '7A', '7B', '8(ii)', '8(iii)', '9', '10', '11D', '11E', '12', '13'].includes(originalRow?.itemName) ?
+                        ['1', '2A', '2B', '2C', '3', '4', '5', '6A', '6B', '7A', '7B', '8(ii)', '8(i)', '8(iii)', '9', '10', '11D', '11E', '12', '13'].includes(originalRow?.itemName) ?
 
                             <Button size='sm' data-tip="View" variant="danger"
                                 onClick={() => {
                                     setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - Secretariat Wise Summary')
-                                    if ((originalRow?.itemId === 3) || (originalRow?.itemId === 5) || (originalRow?.itemId === 1)) {
+                                    if ((originalRow?.itemId === 3) || (originalRow?.itemId === 5) || (originalRow?.itemId === 1) || (originalRow?.itemId === 9) || (originalRow?.itemId === 8 && (originalRow?.itemName === '8(i)'))) {
                                         getItemSummarySecWisePdf(originalRow?.itemName);
                                     }
                                     else if (originalRow?.itemId === 4) {
@@ -289,7 +289,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                     else if (originalRow?.itemId === 2) {
                                         get2SecWiseSummaryPdf(originalRow?.itemName)
                                     }
-                                    else if ((originalRow?.itemId === 8) || (originalRow?.itemId === 9) || (originalRow?.itemId === 10)) {
+                                    else if ((originalRow?.itemId === 8) || (originalRow?.itemId === 10)) {
                                         ItemNewFiles(originalRow?.itemName);
                                     }
                                     else if ((originalRow?.itemId == "11") || originalRow?.itemId == "13") {
