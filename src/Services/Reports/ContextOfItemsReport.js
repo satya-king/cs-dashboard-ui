@@ -30,7 +30,10 @@ import ItemNineSummary from '../../Assets/docs/ItemNineSummary.pdf';
 import ItemTenSummary from '../../Assets/docs/ItemTenSummary.pdf';
 import ItemFifteenDetails from '../../Assets/docs/ItemFifteenDetails.pdf';
 import ItemFifteenSummary from '../../Assets/docs/ItemFifteenSummary.pdf';
-
+import ItemTenISummary from '../../Assets/docs/ItemTenISummary.pdf';
+import ItemTenIISummary from '../../Assets/docs/ItemTenIISummary.pdf';
+import ItemTenIIISummary from '../../Assets/docs/ItemTenIIISummary.pdf';
+import ItemNineReport from '../MasterServices/ItemNineReport';
 
 
 
@@ -126,7 +129,6 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                     {[1, 2, 3, 4, 5, 6, 7].includes(originalRow?.itemId) ?
                         <Button size='sm' data-tip="View" variant="primary"
                             onClick={() => {
-
                                 setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - View')
                                 setItemIdForModal(originalRow?.itemName)
                                 setShowItemModal(true)
@@ -269,12 +271,12 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
                     {
-                        ['1', '2A', '2B', '2C', '3', '4', '5', '6A', '6B', '7A', '7B', '8(ii)', '8(iii)', '9', '10', '11D', '11E', '12', '13'].includes(originalRow?.itemName) ?
+                        ['1', '2A', '2B', '2C', '3', '4', '5', '6A', '6B', '7A', '7B', '8(ii)', '8(i)', '8(iii)', '9', '10(i)', '10(ii)', '10(iii)', '11D', '11E', '12', '13'].includes(originalRow?.itemName) ?
 
                             <Button size='sm' data-tip="View" variant="danger"
                                 onClick={() => {
                                     setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - Secretariat Wise Summary')
-                                    if ((originalRow?.itemId === 3) || (originalRow?.itemId === 5) || (originalRow?.itemId === 1)) {
+                                    if ((originalRow?.itemId === 3) || (originalRow?.itemId === 5) || (originalRow?.itemId === 1) || (originalRow?.itemId === 8 && (originalRow?.itemName === '8(i)'))) {
                                         getItemSummarySecWisePdf(originalRow?.itemName);
                                     }
                                     else if (originalRow?.itemId === 4) {
@@ -289,7 +291,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                     else if (originalRow?.itemId === 2) {
                                         get2SecWiseSummaryPdf(originalRow?.itemName)
                                     }
-                                    else if ((originalRow?.itemId === 8) || (originalRow?.itemId === 9) || (originalRow?.itemId === 10)) {
+                                    else if ((originalRow?.itemId === 8) || (originalRow?.itemId === 10) || (originalRow?.itemId === 9)) {
                                         ItemNewFiles(originalRow?.itemName);
                                     }
                                     else if ((originalRow?.itemId == "11") || originalRow?.itemId == "13") {
@@ -313,7 +315,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             Header: () => <div style={{ textAlign: "center" }}>Details</div>,
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
-                    {([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13].includes(originalRow?.itemId) && (!(['8(i)'].includes(originalRow?.itemName)))) ?
+                    {([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13].includes(originalRow?.itemId) && (!(['8(i)', '10(ii)', '10(iii)'].includes(originalRow?.itemName)))) ?
                         <Button size='sm' data-tip="View" variant="danger"
                             onClick={() => {
                                 setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - Details')
@@ -410,8 +412,14 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
         if (itemName == "9") {
             url = ItemNineSummary
         }
-        if (itemName == "10") {
-            url = ItemTenSummary
+        if (itemName == "10(i)") {
+            url = ItemTenISummary
+        }
+        if (itemName == "10(ii)") {
+            url = ItemTenIISummary
+        }
+        if (itemName == "10(iii)") {
+            url = ItemTenIIISummary
         }
         setPdfUrl(url)
         setShowPdfModal(true);
@@ -720,6 +728,9 @@ const AllItemModal = ({ show, setShow, modalTitle, itemId }) => {
             case "7A":
             case "7B":
                 component = <Item7SummaryModal code={itemId} heading={"TEST"} isNotModal={true} isModal={true} />;
+                break;
+            case "9":
+                component = <ItemNineReport isModal={true} />;
                 break;
             default:
                 component = <Item8iService isModal={true} />;
