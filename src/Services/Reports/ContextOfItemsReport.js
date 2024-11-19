@@ -17,23 +17,23 @@ import Scheme4Report from './Scheme4Report';
 import Scheme5Report from './Scheme5Report';
 import Item6SummaryModal from './Item6SummaryModal';
 import Item7SummaryModal from './Item7SummaryModal';
-import TwelveApdf from '../../Assets/docs/12Summary/12A.pdf';
-import TwelveBpdf from '../../Assets/docs/12Summary/12B.pdf';
-import TwelveCpdf from '../../Assets/docs/12Summary/12C.pdf';
-import TwelveDpdf from '../../Assets/docs/12Summary/12D.pdf';
-import TwelveEpdf from '../../Assets/docs/12Summary/12E.pdf';
 import Item8iService from '../MasterServices/Item8iService';
 import ItemEightIISummary from '../../Assets/docs/ItemEightIISummary.pdf';
 import ItemEightIIISummary from '../../Assets/docs/ItemEightIIISummary.pdf';
 import ItemEightIIIDetail from '../../Assets/docs/ItemEightIIIDetail.pdf';
 import ItemNineSummary from '../../Assets/docs/ItemNineSummary.pdf';
 import ItemTenSummary from '../../Assets/docs/ItemTenSummary.pdf';
-import ItemFifteenDetails from '../../Assets/docs/ItemFifteenDetails.pdf';
-import ItemFifteenSummary from '../../Assets/docs/ItemFifteenSummary.pdf';
+import ItemThirteenDetails from '../../Assets/docs/ItemThirteenDetails.pdf';
+import ItemThirteenSummary from '../../Assets/docs/ItemThirteenSummary.pdf';
 import ItemTenISummary from '../../Assets/docs/ItemTenISummary.pdf';
 import ItemTenIISummary from '../../Assets/docs/ItemTenIISummary.pdf';
 import ItemTenIIISummary from '../../Assets/docs/ItemTenIIISummary.pdf';
 import ItemNineReport from '../MasterServices/ItemNineReport';
+import ElevenApdf from '../../Assets/docs/ElevenApdf.pdf';
+import ElevenBpdf from '../../Assets/docs/ElevenBpdf.pdf';
+import ElevenCpdf from '../../Assets/docs/ElevenCpdf.pdf';
+import ElevenDpdf from '../../Assets/docs/ElevenDpdf.pdf';
+import ElevenEpdf from '../../Assets/docs/ElevenEpdf.pdf';
 
 
 
@@ -373,25 +373,25 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
     const Item12Files = (itemName) => {
         let url = ""
         if (itemName == "11A") {
-            url = TwelveApdf
+            url = ElevenApdf
         }
         if (itemName == "11B") {
-            url = TwelveBpdf
+            url = ElevenBpdf
         }
         if (itemName == "11C") {
-            url = TwelveCpdf
+            url = ElevenCpdf
         }
         if (itemName == "11D") {
-            url = TwelveDpdf
+            url = ElevenDpdf
         }
         if (itemName == "11E") {
-            url = TwelveEpdf
+            url = ElevenEpdf
         }
         if (itemName == "13") {
-            url = ItemFifteenSummary
+            url = ItemThirteenSummary
         }
         if (itemName == "13D") {
-            url = ItemFifteenDetails
+            url = ItemThirteenDetails
         }
         if (itemName == '8(iii)') {
             url = ItemEightIIIDetail
@@ -607,7 +607,6 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                 <div className="inner-herbpage-service-title-menu m-0">
                                     <h1 className=''>Context Of Items Report</h1>
                                 </div>
-
                             </div> */}
                         </Col>
                     </Row>
