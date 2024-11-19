@@ -338,7 +338,8 @@ const TwoLevelReport = ({ code, isModal }) => {
                 tableHeaders={modalHeaders}
                 tableKeys={modalKeys}
                 data={details}
-            />
+                title={title}
+/>
         </Container>
 
     </>)
@@ -346,7 +347,7 @@ const TwoLevelReport = ({ code, isModal }) => {
 }
 export default TwoLevelReport;
 
-const CollectModal = ({ show, setShow, tableHeaders, tableKeys, data }) => {
+const CollectModal = ({ show, setShow, tableHeaders, tableKeys, data, title }) => {
     return (<>
         <Modal size="xl"
 
@@ -357,7 +358,7 @@ const CollectModal = ({ show, setShow, tableHeaders, tableKeys, data }) => {
             <Modal.Header>
                 <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9}>
                     <Modal.Title>
-                        Hello
+                        {title}
                     </Modal.Title>
                 </Col>
                 <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>

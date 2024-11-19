@@ -354,10 +354,10 @@ const Item8iServiceForm = ({ txnCode, secDept, data, initialValues, setInitialVa
                                                     view ? <>
                                                         {values?.briefDescOfScheme}
                                                     </> : <>
-                                                        <span> <b> Remaining characters : </b> {maxMainDataTextLength - (values.briefDescOfScheme.length || 0)} </span>
+                                                        <span> <b> Remaining characters : </b> {1000 - (values.briefDescOfScheme.length || 0)} </span>
                                                         <Form.Control
                                                             as="textarea"
-                                                            maxLength={maxMainDataTextLength}
+                                                            maxLength={1000}
                                                             rows={3}
                                                             name={`briefDescOfScheme`}
                                                             value={values?.briefDescOfScheme}

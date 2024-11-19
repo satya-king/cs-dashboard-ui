@@ -161,11 +161,22 @@ const Item8iService = ({ isModal }) => {
         // },
         {
             id: "secDeptId",
-            Header: () => <div style={{ textAlign: "center" }}>	Name of the Secretariat</div>,
+            Header: () => <div style={{ textAlign: "center" }}>	Secretariat Department</div>,
             accessor: (originalRow, index) => originalRow?.secDeptId,
             Cell: ({ cell: { value } }) => (<div className='fw-6'> {secDept?.filter(x => x.deptId == value)[0]?.deptName || "-"} </div>),
         },
-
+        {
+            id: 'Department',
+            Header: () => <div style={{ textAlign: "center" }}>	Department/HOD</div>,
+            accessor: 'deptId',
+            Cell: ({ cell: { value } }) => (< div
+                className="">
+                <b>
+                    {departments?.filter(x => x.deptId == value)[0]?.descriptionLong ||
+                        "-"}
+                </b>
+            </div>),
+        },
         // {
         //     id: 'Department',
         //     Header: () => <div style={{ textAlign: "center" }}>Name of the HOD</div>,
