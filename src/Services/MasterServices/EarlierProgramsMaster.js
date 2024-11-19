@@ -316,34 +316,6 @@ const EarlierProgramsMaster = (props) => {
             </div>),
         },
         {
-            id: "Action",
-            width: "5%",
-            Header: () => <div style={{ textAlign: "center" }}>Action</div>,
-
-            accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }}>
-                    <EDIT_ICON
-                        size="20"
-                        className="text-primary"
-                        onClick={() => {
-                            onClickEditData(originalRow);
-                        }}
-                    />
-                    <DeleteConfirmationPopupWithIcon component={<>
-                        <DELETE_ICON size="20" className="text-danger" /></>}
-                        confirm={() => {
-                            onClickDeleteData(originalRow?.csTxnId)
-                        }} />
-                    {/* <REMOVE_ICON size="20" className="text-danger" onClick={() => {
-                        setRow(originalRow)
-                        setCancelIndex(index)
-                        setShow(true)
-                    }} /> */}
-                </div>
-            ),
-            button: true,
-        },
-        {
             id: "View",
             width: "5%",
             Header: () => <div style={{ textAlign: "center" }}>View</div>,
@@ -362,6 +334,43 @@ const EarlierProgramsMaster = (props) => {
             ),
             button: true,
         },
+        {
+            id: "Edit",
+            width: "5%",
+            Header: () => <div style={{ textAlign: "center" }}>Edit</div>,
+
+            accessor: (originalRow, index) => (
+                <div style={{ textAlign: "center" }}>
+                    <EDIT_ICON
+                        size="20"
+                        className="text-primary"
+                        onClick={() => {
+                            onClickEditData(originalRow);
+                        }}
+                    />
+                  
+                </div>
+            ),
+            button: true,
+        },
+        {
+            id: "Delete",
+            width: "5%",
+            Header: () => <div style={{ textAlign: "center" }}>Delete</div>,
+
+            accessor: (originalRow, index) => (
+                <div style={{ textAlign: "center" }}>
+                     <DeleteConfirmationPopupWithIcon component={<>
+                        <DELETE_ICON size="20" className="text-danger" /></>}
+                        confirm={() => {
+                            onClickDeleteData(originalRow?.csTxnId)
+                        }} />
+                  
+                </div>
+            ),
+            button: true,
+        },
+     
     ]
 
     const getDeptListMaster = () => {

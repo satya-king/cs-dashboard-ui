@@ -153,26 +153,6 @@ function ItemTenMstServiceScreen() {
                         {value || '-'}</div>
                 ),
             },
-
-            {
-                id: "Action",
-                width: "5%",
-                Header: () => <div style={
-                    { textAlign: "center" }}>Action</div>,
-
-                accessor: (originalRow, index) => (
-                    <div style={{ textAlign: "center" }
-                    }>
-                        <EDIT_ICON
-                            size="20" className="text-primary"
-                            onClick={() => {
-                                onClickEditData(originalRow);
-                                setItemIdData(originalRow?.itemId)
-                            }} />
-                    </div>
-                ),
-                button: true,
-            },
             {
                 id: "View",
                 width: "5%",
@@ -192,7 +172,27 @@ function ItemTenMstServiceScreen() {
                     </div>
                 ),
                 button: true,
-            }
+            },
+            {
+                id: "Edit",
+                width: "5%",
+                Header: () => <div style={
+                    { textAlign: "center" }}>Edit</div>,
+
+                accessor: (originalRow, index) => (
+                    <div style={{ textAlign: "center" }
+                    }>
+                        <EDIT_ICON
+                            size="20" className="text-primary"
+                            onClick={() => {
+                                onClickEditData(originalRow);
+                                setItemIdData(originalRow?.itemId)
+                            }} />
+                    </div>
+                ),
+                button: true,
+            },
+           
         ],
         [hiddenColumns]
     )

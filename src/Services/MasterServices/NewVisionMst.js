@@ -3,7 +3,7 @@ import FormHeader from '../../Components/Header/FormHeader'
 import { Button, Col, Container, Form, Modal, OverlayTrigger, Row, Tooltip, Table } from 'react-bootstrap'
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip'
 import REGTable from '../Tables/RegularTable'
-import { DETAILS_OF_WORK_LENGTH, EDIT_ICON, remaininCharacters, isValidRate, REMOVE_ICON, showNotification, VIEW_ICON, DeleteConfirmationPopupWithIcon, DELETE_ICON, dateFormatStringWithoutTimeStamp } from '../CommonServices/commonFunctions'
+import { DETAILS_OF_WORK_LENGTH, EDIT_ICON, remaininCharacters, isValidRate, REMOVE_ICON, showNotification, VIEW_ICON, DeleteConfirmationPopupWithIcon, DELETE_ICON, dateFormatStringWithoutTimeStamp, MORE_DETAILS_OF_WORK_LENGTH, isValidNumber } from '../CommonServices/commonFunctions'
 import ConfirmationModal from '../CommonServices/ConfirmationDialog'
 import { Field, Formik } from 'formik'
 import * as Yup from 'yup';
@@ -60,8 +60,8 @@ function NewVisionMst() {
         rows: Yup.array().of(
             Yup.object().shape({
                 // itemSlNo: Yup.string().nullable().required("Required"),
-                descStatus: Yup.string().nullable().required("Required"),
-                annexRemarks: Yup.string().nullable().required("Required"),
+                // descStatus: Yup.string().nullable().required("Required"),
+                // annexRemarks: Yup.string().nullable().required("Required"),
             })
         ).min(1, 'At least one row is required')
     });
@@ -84,7 +84,7 @@ function NewVisionMst() {
     const columns = [
         {
             id: "S.No",
-            width:"5%",
+            width: "5%",
             Header: () => <div style={
                 { textAlign: "center" }}>S.No</div>,
 
@@ -97,7 +97,7 @@ function NewVisionMst() {
         },
         {
             id: "ItemNo",
-            width:"5%",
+            width: "5%",
             Header: () => <div style={{ textAlign: "center" }}>Item No</div>,
 
             Footer: "",
@@ -112,7 +112,7 @@ function NewVisionMst() {
         },
         {
             Header: 'Department',
-            width:"30%",
+            width: "30%",
             accessor: 'deptId',
             Cell: ({ cell: { value } }) => (< div
                 className="">
@@ -124,7 +124,7 @@ function NewVisionMst() {
         },
         {
             id: "Item Name",
-            width:"10%",
+            width: "10%",
             Header: () => <div style={
                 { textAlign: "center" }}>Item Name</div>,
             Footer: "",
@@ -137,7 +137,7 @@ function NewVisionMst() {
 
         {
             id: "Question Description",
-            width:"20%",
+            width: "20%",
             Header: () => <div style={{ textAlign: "center" }}>Question Description</div>,
             Footer: "",
             accessor: (originalRow, index) => originalRow?.itemSlNo,
@@ -148,7 +148,7 @@ function NewVisionMst() {
         },
         {
             Header: ' Description Status',
-            width:"10%",
+            width: "10%",
             accessor: 'descStatus',
             Cell: ({ cell: { value } }) => (< div className="" style={{ textAlign: "center" }}>
                 {value == true ? "Yes" :
@@ -157,7 +157,7 @@ function NewVisionMst() {
         },
         {
             Header: 'Remarks',
-            width:"15%",
+            width: "15%",
             accessor: 'annexRemarks',
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
@@ -186,36 +186,9 @@ function NewVisionMst() {
             },
 
         },
-
-        {
-            id: "Action",
-            width:"5%",
-            Header: () => <div style={
-                { textAlign: "center" }}>Action</div>,
-
-            accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }
-                }>
-                    <EDIT_ICON
-                        size="20"
-                        className="text-primary"
-                        onClick={() => {
-                            onClickEditData(originalRow);
-                        }
-                        }
-                    />&nbsp; &nbsp;
-                    <DeleteConfirmationPopupWithIcon component={<>
-                        <DELETE_ICON size="20" className="text-danger" /></>}
-                        confirm={() => {
-                            onClickDeleteData(originalRow?.csTxnId)
-                        }} />
-                </div>
-            ), button: true,
-
-        },
         {
             id: "View",
-            width:"5%",
+            width: "5%",
             Header: () => <div style={
                 { textAlign: "center" }}>View</div>,
             accessor: (originalRow, index) => (
@@ -229,11 +202,53 @@ function NewVisionMst() {
                             getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
                             setUpdateHistoryModal(true);
                         }} />
-                       
+
                 </div>
             ),
             button: true,
-        }
+        },
+        {
+            id: "Edit",
+            width: "5%",
+            Header: () => <div style={
+                { textAlign: "center" }}>Edit</div>,
+
+            accessor: (originalRow, index) => (
+                <div style={{ textAlign: "center" }
+                }>
+                    <EDIT_ICON
+                        size="20"
+                        className="text-primary"
+                        onClick={() => {
+                            onClickEditData(originalRow);
+                        }
+                        }
+                    />
+
+                </div>
+            ), button: true,
+
+        },
+        {
+            id: "Delete",
+            width: "5%",
+            Header: () => <div style={
+                { textAlign: "center" }}>Delete</div>,
+
+            accessor: (originalRow, index) => (
+                <div style={{ textAlign: "center" }
+                }>
+                    <DeleteConfirmationPopupWithIcon component={<>
+                        <DELETE_ICON size="20" className="text-danger" /></>}
+                        confirm={() => {
+                            onClickDeleteData(originalRow?.csTxnId)
+                        }} />
+
+                </div>
+            ), button: true,
+
+        },
+
 
     ]
     const updateHistoryColumns = [
@@ -453,7 +468,15 @@ function NewVisionMst() {
             row['deptId'] = dept
             totalField++;
         });
-        if (visionData?.filter(x => x.itemId == values.itemId).length == values?.rows?.length) {
+
+        if (
+            visionData?.filter(x => x.itemId === values.itemId).length === values?.rows?.length &&
+            values?.rows?.every(row => {
+                const isDescStatusValid = row.descStatus && row.descStatus !== "";
+                const isAnnexRemarksValid = row.annexRemarks && row.annexRemarks !== "false";
+                return isDescStatusValid && isAnnexRemarksValid;
+            })
+        ) {
             masterService.saveVisionMaster1(formData).then((res) => {
                 if (res?.data?.status === "success") {
                     showNotification("success", res?.data?.message);
@@ -472,6 +495,7 @@ function NewVisionMst() {
             showNotification('error', "Please Enter All Fields");
         }
     };
+
     const onClickUpdateData = (values) => {
         let formData = { ...values };
 
@@ -591,11 +615,12 @@ function NewVisionMst() {
                         </Col>
                     </Row>
                 }
+
                 <Modal
-                    size="xl"
                     aria-labelledby="contained-modal-title-vcenter"
                     centered
                     show={showModal}
+
                 >
                     <Modal.Header><Modal.Title>{initialValues?.isEdit === true ? "Edit Questions " : "Add Questions "}
                     </Modal.Title>
@@ -606,7 +631,7 @@ function NewVisionMst() {
                                 enableReinitialize={true}
                                 validationSchema={validationSchema}
                                 onSubmit={(values, { resetForm }) => {
-                                    console.log("Form submitted with values:", values);
+
                                     onClickSaveData(values);
                                 }}
 
@@ -675,9 +700,12 @@ function NewVisionMst() {
                                                         <Table striped bordered hover>
                                                             <thead>
                                                                 <tr>
-                                                                    <th rowSpan={3}>Sl. No.</th>
+                                                                    <th rowSpan={2}>Sl. No.</th>
                                                                     <th rowSpan={3}>Name of Description</th>
                                                                     <th rowSpan={3}>Description Status</th>
+                                                                    {/* {(values?.itemId == "1B") &&
+                                                                        <th rowSpan={1}>Enter No</th>
+                                                                    } */}
                                                                     <th rowSpan={3}>Remarks</th>
                                                                 </tr>
                                                             </thead>
@@ -691,39 +719,14 @@ function NewVisionMst() {
                                                                                 <tr key={index}>
                                                                                     <td>{index + 1}</td>
 
-                                                                                    {/* <Field
-                                        type="hidden"
-                                        name={`rows.${index}.itemSlNo`}
-                                        value={item?.itemSlNo}
-                                    />
-                                    <input type="text" className="form-control" value={item?.itemDesc || ""} readOnly /> */}
-
                                                                                     <td>
-                                                                                        {/* <Form.Select
-                                            name={`rows.${index}.itemNo`}
-                                            value={item?.itemNo}
-                                            disabled // Disable user interaction
-                                        >
-                                            {visionData?.filter(x => x.itemId == values.itemId).map((item, i) => (
-                                                <option key={i} value={item?.itemSlNo}>
-                                                    {item?.itemDesc}
-                                                </option>
-                                            ))}
-                                        </Form.Select> */}
-
                                                                                         <Field
                                                                                             type="text"
                                                                                             className="form-control"
                                                                                             name={`rows.${index}.itemSlNo`}
-                                                                                            // onChange={(e) => {
-                                                                                            //     setFieldValue(`rows.${index}.itemSlNo`, e.target.value); // Update the form value with itemSlNo
-                                                                                            // }}
-                                                                                            onBlur={() => {
-
-                                                                                            }}
                                                                                             value={values.rows[index]?.itemSlNo || item.itemDesc}
-
                                                                                             disabled
+                                                                                            style={{ fontSize: '14px', width: '615px' }}
                                                                                         />
                                                                                     </td>
 
@@ -746,16 +749,35 @@ function NewVisionMst() {
                                                                                             <ErrorMessage name={`rows.${index}.descStatus`} />
                                                                                         </small>
                                                                                     </td>
-
+                                                                                    {/* {(values?.itemId == "1B" && values?.rows?.[index]?.descStatus === "true") && ( */}
+                                                                                        {/* <td>
+                                                                                            <Field
+                                                                                                type="text"
+                                                                                                className="form-control"
+                                                                                                name={`rows.${index}.enterNo`}
+                                                                                                value={values.rows[index]?.enterNo}
+                                                                                                maxLength = {2}
+                                                                                                disabled={values?.itemId == "1B" && values?.rows?.[index]?.descStatus === "false"}
+                                                                                                onChange={(e) => {
+                                                                                                    if (isValidNumber(e.target.value)) { 
+                                                                                                        handleChange(e);
+                                                                                                    }
+                                                                                                }}
+                                                                                                style={{ fontSize: '14px', width: '50px' }}
+                                                                                            />
+                                                                                        </td> */}
+                                                                                    {/* )} */}
                                                                                     <td>
                                                                                         <Form.Control
                                                                                             as="textarea"
                                                                                             rows={3}
                                                                                             name={`rows.${index}.annexRemarks`}
+                                                                                            maxLength={MORE_DETAILS_OF_WORK_LENGTH}
                                                                                             onChange={(e) => {
                                                                                                 handleChange(e);
                                                                                                 setFieldValue(`rows.${index}.annexRemarks`, e.target.value);
                                                                                             }}
+                                                                                            style={{ fontSize: '14px', width: '300px' }}
                                                                                         />
                                                                                         <small className="text-danger form-text">
                                                                                             <ErrorMessage name={`rows.${index}.annexRemarks`} />
@@ -1087,3 +1109,40 @@ export default NewVisionMst
 
                                                                                         disabled
                                                                                     /> */}
+
+{/* <Field
+                                        type="hidden"
+                                        name={`rows.${index}.itemSlNo`}
+                                        value={item?.itemSlNo}
+                                    />
+                                    <input type="text" className="form-control" value={item?.itemDesc || ""} readOnly /> */}
+{/* <Form.Select
+                                            name={`rows.${index}.itemNo`}
+                                            value={item?.itemNo}
+                                            disabled // Disable user interaction
+                                        >
+                                            {visionData?.filter(x => x.itemId == values.itemId).map((item, i) => (
+                                                <option key={i} value={item?.itemSlNo}>
+                                                    {item?.itemDesc}
+                                                </option>
+                                            ))}
+                                        </Form.Select> */}
+
+
+{/* <td>
+                                                                                        <Field
+                                                                                            type="text"
+                                                                                            className="form-control"
+                                                                                            name={`rows.${index}.itemSlNo`}
+                                                                                            // onChange={(e) => {
+                                                                                            //     setFieldValue(`rows.${index}.itemSlNo`, e.target.value); // Update the form value with itemSlNo
+                                                                                            // }}
+                                                                                            onBlur={() => {
+
+                                                                                            }}
+                                                                                            value={values.rows[index]?.itemSlNo || item.itemDesc}
+
+                                                                                            disabled
+                                                                                        />
+                                                                                    </td> */}
+
