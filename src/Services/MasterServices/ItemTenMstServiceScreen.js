@@ -1025,7 +1025,7 @@ function ItemTenMstServiceScreen() {
                             className='text-end'>
                             <Button
                                 type="button"
-                                variant="secondary"
+                                variant="danger"
 
                                 onClick={() => {
                                     setUpdateHistoryModal(false);

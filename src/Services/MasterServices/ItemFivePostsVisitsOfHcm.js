@@ -114,7 +114,7 @@ function ItemFivePostsVisitsOfHcm() {
             },
         },
         {
-                Header: "Whether Action is Completed",            accessor: 'status',
+            Header: "Whether Action is Completed", accessor: 'status',
             Cell: ({ cell: { value } }) => (
                 < div className="">
                     <b>
@@ -304,12 +304,12 @@ function ItemFivePostsVisitsOfHcm() {
                         }
                         }
                     />
-               
+
                 </div>
             ),
             button: true,
         },
-      
+
         {
             id: "Delete",
             width: "5%",
@@ -319,17 +319,17 @@ function ItemFivePostsVisitsOfHcm() {
             accessor: (originalRow, index) => (
                 <div style={{ textAlign: "center" }
                 }>
-                     <DeleteConfirmationPopupWithIcon component={<>
+                    <DeleteConfirmationPopupWithIcon component={<>
                         <DELETE_ICON size="20" className="text-danger" /></>}
                         confirm={() => {
                             onClickDeleteData(originalRow?.csTxnId)
                         }} />
-               
+
                 </div>
             ),
             button: true,
         },
-      
+
     ];
     const [initialValues, setInitialValues] = useState(
         {
@@ -916,7 +916,7 @@ function ItemFivePostsVisitsOfHcm() {
                             xxl={1} className='text-end'>
                             <Button
                                 type="button"
-                                variant="secondary"
+                                variant="danger"
                                 onClick={() => {
                                     setUpdateHistoryModal(false);
                                 }

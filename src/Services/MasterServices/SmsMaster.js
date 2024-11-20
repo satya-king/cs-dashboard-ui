@@ -2,7 +2,7 @@ import { ErrorMessage, Field, Formik } from 'formik';
 import React, { useEffect, useState } from 'react';
 import { Button, Col, Container, Form, Modal, Row } from "react-bootstrap";
 import * as Yup from 'yup';
-import { DETAILS_OF_WORK_LENGTH, EDIT_ICON, isValidNumberWithZero, REMOVE_ICON, showNotification  } from '../CommonServices/commonFunctions';
+import { DETAILS_OF_WORK_LENGTH, EDIT_ICON, isValidNumberWithZero, REMOVE_ICON, showNotification } from '../CommonServices/commonFunctions';
 import { BiPlusCircle } from 'react-icons/bi';
 import FormHeader from '../../Components/Header/FormHeader';
 import masterService from '../CommonServices/masterService';
@@ -81,7 +81,7 @@ const SmsMaster = (props) => {
                 accessor: (originalRow, index) =>
                     <div style={{ textAlign: "center" }}>
                         <EDIT_ICON size="20" className="text-primary" onClick={() => {
-                             onEditClick(originalRow) 
+                            onEditClick(originalRow)
                         }} />
                         <REMOVE_ICON size="20" className="text-danger" onClick={() => {
                             setRow(originalRow)
@@ -114,7 +114,7 @@ const SmsMaster = (props) => {
 
     const onEditClick = (originalRow) => {
         setInitialValues({
-            ...initialValues, isEdit: true, registeredTemplate: originalRow?.registeredTemplate, templateId: originalRow?.templateId, smsChannel: originalRow?.smsChannel, noOfVariable: originalRow?.noOfVariable, displayOrder: originalRow?.displayOrder,smsTemplateId:originalRow?.smsTemplateId
+            ...initialValues, isEdit: true, registeredTemplate: originalRow?.registeredTemplate, templateId: originalRow?.templateId, smsChannel: originalRow?.smsChannel, noOfVariable: originalRow?.noOfVariable, displayOrder: originalRow?.displayOrder, smsTemplateId: originalRow?.smsTemplateId
         })
         setShowModal(true)
     }
@@ -123,7 +123,7 @@ const SmsMaster = (props) => {
     const onClickConfirm = (values) => {
         let userData = { ...values }
         if (values?.isEdit) {
-            masterService.updateSmsMaster(values?.smsTemplateId,userData).then(res => {
+            masterService.updateSmsMaster(values?.smsTemplateId, userData).then(res => {
                 if (res?.data?.status === 'success') {
                     showNotification('success', res?.data?.message)
                     setShowModal(false)
@@ -154,7 +154,7 @@ const SmsMaster = (props) => {
             if (res?.data?.status === 'success') {
                 showNotification("success", res.data.message)
                 getOnClick()
-                setShow(false)  
+                setShow(false)
             }
             else {
                 showNotification("error", res.data.message)
@@ -244,13 +244,13 @@ const SmsMaster = (props) => {
                                                     className="form-control"
                                                     maxLength={DETAILS_OF_WORK_LENGTH}
                                                     onChange={(e) => {
-                                                            handleChange(e)
-                                                        
+                                                        handleChange(e)
+
                                                     }}
                                                 />
                                                 {touched.registeredTemplate && errors.registeredTemplate && <small className="text-danger form-text">{errors.registeredTemplate}</small>}
 
-                                            </Col> 
+                                            </Col>
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                 <label htmlFor='templateId'>template Id:<span className="text-danger">*</span></label>
                                                 <Field
@@ -258,15 +258,15 @@ const SmsMaster = (props) => {
                                                     name="templateId"
                                                     value={values?.templateId}
                                                     className="form-control"
-                                                   
+
                                                     onChange={(e) => {
-                                                            handleChange(e)
+                                                        handleChange(e)
                                                     }}
                                                 />
                                                 {touched.templateId && errors.templateId && <small className="text-danger form-text">{errors.templateId}</small>}
 
                                             </Col>
-                                     </Row>
+                                        </Row>
                                         <Row className='m-3'>
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} >
                                                 <label htmlFor='smsChannel'>SMS Channel:<span className="text-danger">*</span></label>
@@ -325,16 +325,16 @@ const SmsMaster = (props) => {
                                                 {touched.displayOrder && errors.displayOrder && <small className="text-danger form-text">{errors.displayOrder}</small>}
                                             </Col>
                                         </Row>
-                                
+
                                         <Row className='m-3'>
                                             <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9}></Col>
                                             <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1}>
-                                                <Button variant="warning" onClick={() => setShowModal(false)} style={{ marginTop: '22px' }}>Cancel</Button>
+                                                <Button variant="danger" onClick={() => setShowModal(false)} style={{ marginTop: '22px' }}>Cancel</Button>
                                             </Col>
                                             <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1}>
                                                 {values?.isEdit ?
-                                                    <Button type="submit" variant="primary" style={{ marginTop: '22px' }}>Update </Button> :
-                                                    <Button type="submit" variant="primary" style={{ marginTop: '22px' }}>Save </Button>
+                                                    <Button type="submit" variant="warning" style={{ marginTop: '22px' }}>Update </Button> :
+                                                    <Button type="submit" variant="success" style={{ marginTop: '22px' }}>Save </Button>
                                                 }
                                             </Col>
                                         </Row>

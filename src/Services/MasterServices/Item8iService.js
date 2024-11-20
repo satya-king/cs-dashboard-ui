@@ -409,7 +409,7 @@ const Item8iService = ({ isModal }) => {
                         <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} className='text-end'>
                             <Button
                                 type="button"
-                                variant="secondary"
+                                variant="danger"
                                 onClick={() => {
                                     setReadOnlyMode(false)
                                     setShowModal(false);

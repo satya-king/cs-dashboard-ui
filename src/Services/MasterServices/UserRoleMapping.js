@@ -118,7 +118,7 @@ const UserRoleMapping = (props) => {
             }
             else if (res?.data?.status === 'error') {
                 showNotification("error", res?.data?.message)
-                
+
             }
         })
     }
@@ -292,7 +292,7 @@ const UserRoleMapping = (props) => {
                                         <Row className='m-3'>
                                             <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9}></Col>
                                             <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1}>
-                                                <Button variant="warning" onClick={() => {
+                                                <Button variant="danger" onClick={() => {
                                                     setShowModal(false)
 
                                                 }

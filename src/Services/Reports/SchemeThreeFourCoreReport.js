@@ -235,7 +235,7 @@ const SchemeThreeFourCoreModal = ({ modalTable, show, setShow, data, heading }) 
             <Modal.Header >
                 <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9} > <Modal.Title>{heading}</Modal.Title> </Col>
                 <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}  >
-                    <Button variant="warning" style={{ float: 'right' }} onClick={() => setShow(false)}>Cancel</Button>
+                    <Button variant="danger" style={{ float: 'right' }} onClick={() => setShow(false)}>Cancel</Button>
                 </Col>
             </Modal.Header>
             <Modal.Body>
