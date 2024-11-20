@@ -276,7 +276,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                             <Button size='sm' data-tip="View" variant="danger"
                                 onClick={() => {
                                     setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - Secretariat Wise Summary')
-                                    if ((originalRow?.itemId === 3) || (originalRow?.itemId === 9) || (originalRow?.itemId === 5) || (originalRow?.itemId === 1) || (originalRow?.itemId === 8 && (originalRow?.itemName === '8(i)'))) {
+                                    if ((originalRow?.itemId === 3) || (originalRow?.itemId === 5) || (originalRow?.itemId === 1) || (originalRow?.itemId === 8 && (originalRow?.itemName === '8(i)'))) {
                                         getItemSummarySecWisePdf(originalRow?.itemName);
                                     }
                                     else if (originalRow?.itemId === 4) {
@@ -291,7 +291,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                     else if (originalRow?.itemId === 2) {
                                         get2SecWiseSummaryPdf(originalRow?.itemName)
                                     }
-                                    else if ((originalRow?.itemId === 8) || (originalRow?.itemId === 10)) {
+                                    else if ((originalRow?.itemId === 8) || (originalRow?.itemId === 10) || (originalRow?.itemId === 9)) {
                                         ItemNewFiles(originalRow?.itemName);
                                     }
                                     else if ((originalRow?.itemId == "11") || originalRow?.itemId == "13") {
