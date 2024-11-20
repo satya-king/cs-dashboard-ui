@@ -461,25 +461,28 @@ function ItemTenMstServiceScreen() {
                     </Col>
                     <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2}></Col>
                     <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className='mt-4 d-flex justify-content-end'>
-                        <Button
+                        {/* <Button
                             variant="warning"
                             className='me-2'
                             onClick={() => { getSummaryPdf() }}>
                             <PDF_ICON /> &nbsp; Detailed
-                        </Button>
-                        <Button
-                            disabled={itemIdData == 0}
-                            onClick={() => {
-                                // if (validationCheckDeptIdItemIds == true) {
-                                //     showNotification("error", "Data Already Existed")
-                                // }
-                                // else {
-                                onAddClick()
-                                // }
+                        </Button> */}
+                        {
+                            deptCode == 0 &&
+                            <Button
+                                disabled={itemIdData == 0}
+                                onClick={() => {
+                                    // if (validationCheckDeptIdItemIds == true) {
+                                    //     showNotification("error", "Data Already Existed")
+                                    // }
+                                    // else {
+                                    onAddClick()
+                                    // }
 
-                            }} variant='warning'>
-                            <BsFillPlusCircleFill className='me-2 fs-6' />Add
-                        </Button>
+                                }} variant='warning'>
+                                <BsFillPlusCircleFill className='me-2 fs-6' />Add
+                            </Button>
+                        }
                     </Col>
                 </Row>
 

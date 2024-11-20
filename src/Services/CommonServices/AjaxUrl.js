@@ -304,3 +304,9 @@ export const GET_ITEM2_SEC_WISE_SUMMARY_PDF = API_URL + "/get2SecWiseSummaryPdf"
 export const GET_ITEM13_SEC_WISE_SUMMARY_PDF = API_URL + "/getItem13SecWiseSummaryPdf"
 export const GET_ITEM_6_SUMMARY_SEC_WISE_PDF = API_URL + "/getItem6SecWiseSummaryPdf"
 export const GET_ITEM_9_SUMMARY_SEC_WISE = API_URL + "/getItemNineSummarySecWise"
+
+//CS Activities 
+export const GET_CS_ACTIVITIES_DATA = API_URL + "/getCsDailyActivities"
+export const UPDATE_CS_ACTIVITIES_DATA = API_URL + "/updateCsDailyActivities/"
+export const DELETE_CS_ACTIVITIES_DATA = API_URL + "/deleteCsDailyActivities/"
+export const GET_CS_ACTIVITIES_DATA_PRINT = API_URL + "/getCsActivitiesPdf"

@@ -380,6 +380,15 @@ export function dateFormatStringWithoutTimeStamp(date) {
 
 export function dateFormatWithoutTime(date) {
     return date ? moment(date).format("DD-MM-YYYY") : '-';
+}
+
+
+
+export function dateFormatWithoutTime3(date) {
+    return date ? moment(date, "DD-MM-YYYY", true).startOf('day').toDate() : null;
+}
+export function dateFormatWithoutTime2(date) {
+    return date ? moment(date).format("YYYY-MM-DD") : '-';
     //return moment(date).format("DD-MM-yyyy");
 }
 export function dateFormatWithString(date) {
