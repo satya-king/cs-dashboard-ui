@@ -367,6 +367,7 @@ const SchemesItemMaster = ({ props, homeScreen }) => {
                                                     value={values?.itemName}
                                                     className="form-control"
                                                     //maxLength={10}
+                                                    disabled
                                                     onChange={(e) => {
                                                         handleChange(e)
                                                     }}

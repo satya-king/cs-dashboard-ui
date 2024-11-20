@@ -155,44 +155,45 @@ function ItemTenMstServiceScreen() {
             },
             {
                 id: "View",
-                width: "5%",
-                Header: () => <div style={{ textAlign: "center" }
-                }>View</div>,
-
+                width: "8%",
+                Header: () => <div style={{ textAlign: "center" }}>Action</div>,
                 accessor: (originalRow, index) => (
-                    <div style={{
-                        textAlign: "center"
-                    }}>
-                        <VIEW_ICON
-                            size="20" className="text-primary"
-                            onClick={() => {
-                                getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
-                                setUpdateHistoryModal(true);
-                            }} />
+                    <div style={{ textAlign: "center" }}>
+                        <Button size='sm' variant='primary' className='me-2'>
+                            <VIEW_ICON
+                                onClick={() => {
+                                    getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
+                                    setUpdateHistoryModal(true);
+                                }} />
+                        </Button>
+                        <Button size='sm' variant='warning'>
+                            <EDIT_ICON
+                                onClick={() => {
+                                    onClickEditData(originalRow);
+                                    setItemIdData(originalRow?.itemId)
+                                }} />
+                        </Button>
                     </div>
                 ),
                 button: true,
             },
-            {
-                id: "Edit",
-                width: "5%",
-                Header: () => <div style={
-                    { textAlign: "center" }}>Edit</div>,
 
-                accessor: (originalRow, index) => (
-                    <div style={{ textAlign: "center" }
-                    }>
-                        <EDIT_ICON
-                            size="20" className="text-primary"
-                            onClick={() => {
-                                onClickEditData(originalRow);
-                                setItemIdData(originalRow?.itemId)
-                            }} />
-                    </div>
-                ),
-                button: true,
-            },
-           
+            // {
+            //     id: "Edit",
+            //     width: "5%",
+            //     Header: () => <div style={{ textAlign: "center" }}>Edit</div>,
+            //     accessor: (originalRow, index) => (<div style={{ textAlign: "center" }}>
+            //         <EDIT_ICON
+            //             size="20" className="text-primary"
+            //             onClick={() => {
+            //                 onClickEditData(originalRow);
+            //                 setItemIdData(originalRow?.itemId)
+            //             }} />
+            //     </div>
+            //     ),
+            //     button: true,
+            // },
+
         ],
         [hiddenColumns]
     )
@@ -219,7 +220,7 @@ function ItemTenMstServiceScreen() {
             >{value}
             </div>),
         }, {
-                Header: "Whether Action is Completed",            accessor: 'status',
+            Header: "Whether Action is Completed", accessor: 'status',
             Cell: ({ cell: { value } }) => (< div className="">
                 <b>
                     {value == 0 ? "Not Started" :
@@ -460,25 +461,28 @@ function ItemTenMstServiceScreen() {
                     </Col>
                     <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2}></Col>
                     <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className='mt-4 d-flex justify-content-end'>
-                        <Button
+                        {/* <Button
                             variant="warning"
                             className='me-2'
                             onClick={() => { getSummaryPdf() }}>
                             <PDF_ICON /> &nbsp; Detailed
-                        </Button>
-                        <Button
-                            disabled={itemIdData == 0}
-                            onClick={() => {
-                                // if (validationCheckDeptIdItemIds == true) {
-                                //     showNotification("error", "Data Already Existed")
-                                // }
-                                // else {
-                                onAddClick()
-                                // }
+                        </Button> */}
+                        {
+                            deptCode == 0 &&
+                            <Button
+                                disabled={itemIdData == 0}
+                                onClick={() => {
+                                    // if (validationCheckDeptIdItemIds == true) {
+                                    //     showNotification("error", "Data Already Existed")
+                                    // }
+                                    // else {
+                                    onAddClick()
+                                    // }
 
-                            }} variant='warning'>
-                            <BsFillPlusCircleFill className='me-2 fs-6' />Add
-                        </Button>
+                                }} variant='warning'>
+                                <BsFillPlusCircleFill className='me-2 fs-6' />Add
+                            </Button>
+                        }
                     </Col>
                 </Row>
 

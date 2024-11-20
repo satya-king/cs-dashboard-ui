@@ -111,6 +111,7 @@ const SendSms = (props) => {
         .getCorpMobileNoByCatAndDeptName({ categoryNames, departmentNames, })
         .then((res) => setFilter3Map(res?.data));
     }
+   
   }, [categoryNames, departmentNames]);
 
   const uploadExcelFile = (event, setFieldValue) => {

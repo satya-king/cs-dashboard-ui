@@ -210,15 +210,10 @@ const TwoLevelReport = ({ code, isModal }) => {
                 isModal ? <></> : <>
                     <>
                         <Row className='mb-2'>
-                            <Col xs={12} sm={12}
-                                md={10} lg={10} xl={10} xxl={10}
-                            >
-                            </Col>
+                            <Col xs={12} sm={12} md={10} lg={10} xl={10} xxl={10} > </Col>
 
-                            <Col xs={12} sm={12}
-                                md={1} lg={1} xl={1} xxl={1}>
-                                <div
-                                    className='d-flex justify-content-end align-items-center'>
+                            <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1}>
+                                <div className='d-flex justify-content-end align-items-center'>
                                     <Button
                                         variant="warning" size='sm'
                                         onClick={() => {
@@ -338,6 +333,7 @@ const TwoLevelReport = ({ code, isModal }) => {
                 tableHeaders={modalHeaders}
                 tableKeys={modalKeys}
                 data={details}
+                title={title}
             />
         </Container>
 
@@ -347,79 +343,78 @@ const TwoLevelReport = ({ code, isModal }) => {
 export default TwoLevelReport;
 
 const CollectModal = ({ show, setShow, tableHeaders, tableKeys, data }) => {
-    return (<>
-        <Modal size="xl"
+    return (
+        <>
+            <Modal
+                size="xl"
+                aria-labelledby="contained-modal-title-vcenter"
+                centered
+                show={show}
+            >
+                <Modal.Header>
+                    <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9}>
+                        <Modal.Title> </Modal.Title>
+                    </Col>
+                    <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
+                        <Button variant="danger" style={{ float: 'right' }} onClick={() => { setShow(false) }}><MdClose /></Button>
+                    </Col>
 
-            aria-labelledby="contained-modal-title-vcenter"
-            centered
-            show={show}
-        >
-            <Modal.Header>
-                <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9}>
-                    <Modal.Title>
-                        Hello
-                    </Modal.Title>
-                </Col>
-                <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
-                    <Button variant="secondary" style={{ float: 'right' }} onClick={() => { setShow(false) }}><MdClose /></Button>
-                </Col>
+                </Modal.Header>
 
-            </Modal.Header>
+                <Modal.Body>
+                    <Container className='outer-page-content-container-big-large-withoutstyle'>
+                        {
+                            (data.names && data.collect) && <>
+                                {
+                                    data.names.length == 0 ? <>
+                                        <Row>
+                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                                <h1 className='text-danger p-5' style={{ textAlign: "center" }}>No Data Found</h1>
+                                            </Col>
+                                        </Row>
+                                    </> : <>
+                                        <div className='daitable'>
+                                            <table className="table table-bordered table-hover" size="xxl">
+                                                <thead>
+                                                    {
+                                                        tableHeaders.map(x => <>
+                                                            <th className='p-3'>{x}</th>
+                                                        </>)
+                                                    }
+                                                </thead>
+                                                <tbody>
+                                                    {
+                                                        data?.names.map((x, index) => <>
+                                                            <tr>
+                                                                <td colSpan={6} style={cmoStyleLeft}>
+                                                                    <span >
+                                                                        {x}
+                                                                    </span>
+                                                                </td>
+                                                            </tr>
+                                                            {
+                                                                data.collect[x].map((y, index) => <>
+                                                                    <tr>
+                                                                        {
+                                                                            tableKeys.map(z => <>
+                                                                                <td> {y[z] || ""} </td>
+                                                                            </>)
+                                                                        }
+                                                                    </tr>
+                                                                </>)
+                                                            }
+                                                        </>)
+                                                    }
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </>
+                                }
+                            </>
+                        }
+                    </Container>
+                </Modal.Body>
+            </Modal>
 
-            <Modal.Body>
-                <Container className='outer-page-content-container-big-large-withoutstyle'>
-                    {
-                        (data.names && data.collect) && <>
-                            {
-                                data.names.length == 0 ? <>
-                                    <Row>
-                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                            <h1 className='text-danger p-5' style={{ textAlign: "center" }}>No Data Found</h1>
-                                        </Col>
-                                    </Row>
-                                </> : <>
-                                    <div className='daitable'>
-                                        <table className="table table-bordered table-hover" size="xxl">
-                                            <thead>
-                                                {
-                                                    tableHeaders.map(x => <>
-                                                        <th className='p-3'>{x}</th>
-                                                    </>)
-                                                }
-                                            </thead>
-                                            <tbody>
-                                                {
-                                                    data?.names.map((x, index) => <>
-                                                        <tr>
-                                                            <td colSpan={6} style={cmoStyleLeft}>
-                                                                <span >
-                                                                    {x}
-                                                                </span>
-                                                            </td>
-                                                        </tr>
-                                                        {
-                                                            data.collect[x].map((y, index) => <>
-                                                                <tr>
-                                                                    {
-                                                                        tableKeys.map(z => <>
-                                                                            <td> {y[z] || ""} </td>
-                                                                        </>)
-                                                                    }
-                                                                </tr>
-                                                            </>)
-                                                        }
-                                                    </>)
-                                                }
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </>
-                            }
-                        </>
-                    }
-                </Container>
-            </Modal.Body>
-        </Modal>
-
-    </>)
+        </>)
 }

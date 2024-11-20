@@ -17,20 +17,24 @@ import Scheme4Report from './Scheme4Report';
 import Scheme5Report from './Scheme5Report';
 import Item6SummaryModal from './Item6SummaryModal';
 import Item7SummaryModal from './Item7SummaryModal';
-import TwelveApdf from '../../Assets/docs/12Summary/12A.pdf';
-import TwelveBpdf from '../../Assets/docs/12Summary/12B.pdf';
-import TwelveCpdf from '../../Assets/docs/12Summary/12C.pdf';
-import TwelveDpdf from '../../Assets/docs/12Summary/12D.pdf';
-import TwelveEpdf from '../../Assets/docs/12Summary/12E.pdf';
 import Item8iService from '../MasterServices/Item8iService';
 import ItemEightIISummary from '../../Assets/docs/ItemEightIISummary.pdf';
 import ItemEightIIISummary from '../../Assets/docs/ItemEightIIISummary.pdf';
 import ItemEightIIIDetail from '../../Assets/docs/ItemEightIIIDetail.pdf';
 import ItemNineSummary from '../../Assets/docs/ItemNineSummary.pdf';
 import ItemTenSummary from '../../Assets/docs/ItemTenSummary.pdf';
-import ItemFifteenDetails from '../../Assets/docs/ItemFifteenDetails.pdf';
-import ItemFifteenSummary from '../../Assets/docs/ItemFifteenSummary.pdf';
-
+import ItemThirteenDetails from '../../Assets/docs/ItemThirteenDetails.pdf';
+import ItemThirteenSummary from '../../Assets/docs/ItemThirteenSummary.pdf';
+import ItemTenISummary from '../../Assets/docs/ItemTenISummary.pdf';
+import ItemTenIDetail from '../../Assets/docs/ItemTenIDetail.pdf';
+import ItemTenIISummary from '../../Assets/docs/ItemTenIISummary.pdf';
+import ItemTenIIISummary from '../../Assets/docs/ItemTenIIISummary.pdf';
+import ItemNineReport from '../MasterServices/ItemNineReport';
+import ElevenApdf from '../../Assets/docs/ElevenApdf.pdf';
+import ElevenBpdf from '../../Assets/docs/ElevenBpdf.pdf';
+import ElevenCpdf from '../../Assets/docs/ElevenCpdf.pdf';
+import ElevenDpdf from '../../Assets/docs/ElevenDpdf.pdf';
+import ElevenEpdf from '../../Assets/docs/ElevenEpdf.pdf';
 
 
 
@@ -126,7 +130,6 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                     {[1, 2, 3, 4, 5, 6, 7].includes(originalRow?.itemId) ?
                         <Button size='sm' data-tip="View" variant="primary"
                             onClick={() => {
-
                                 setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - View')
                                 setItemIdForModal(originalRow?.itemName)
                                 setShowItemModal(true)
@@ -269,12 +272,12 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
                     {
-                        ['1', '2A', '2B', '2C', '3', '4', '5', '6A', '6B', '7A', '7B', '8(ii)', '8(iii)', '9', '10', '11D', '11E', '12', '13'].includes(originalRow?.itemName) ?
+                        ['1', '2A', '2B', '2C', '3', '4', '5', '6A', '6B', '7A', '7B', '8(ii)', '8(i)', '8(iii)', '9', '10(i)', '10(ii)', '10(iii)', '11D', '11E', '12', '13'].includes(originalRow?.itemName) ?
 
                             <Button size='sm' data-tip="View" variant="danger"
                                 onClick={() => {
                                     setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - Secretariat Wise Summary')
-                                    if ((originalRow?.itemId === 3) || (originalRow?.itemId === 5) || (originalRow?.itemId === 1)) {
+                                    if ((originalRow?.itemId === 3) || (originalRow?.itemId === 5) || (originalRow?.itemId === 1) || (originalRow?.itemId === 8 && (originalRow?.itemName === '8(i)'))) {
                                         getItemSummarySecWisePdf(originalRow?.itemName);
                                     }
                                     else if (originalRow?.itemId === 4) {
@@ -289,7 +292,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                     else if (originalRow?.itemId === 2) {
                                         get2SecWiseSummaryPdf(originalRow?.itemName)
                                     }
-                                    else if ((originalRow?.itemId === 8) || (originalRow?.itemId === 9) || (originalRow?.itemId === 10)) {
+                                    else if ((originalRow?.itemId === 8) || (originalRow?.itemId === 10) || (originalRow?.itemId === 9)) {
                                         ItemNewFiles(originalRow?.itemName);
                                     }
                                     else if ((originalRow?.itemId == "11") || originalRow?.itemId == "13") {
@@ -313,7 +316,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             Header: () => <div style={{ textAlign: "center" }}>Details</div>,
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
-                    {([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13].includes(originalRow?.itemId) && (!(['8(i)'].includes(originalRow?.itemName)))) ?
+                    {([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13].includes(originalRow?.itemId) && (!(['8(i)', '10(ii)', '10(iii)'].includes(originalRow?.itemName)))) ?
                         <Button size='sm' data-tip="View" variant="danger"
                             onClick={() => {
                                 setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - Details')
@@ -349,7 +352,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                     }
                                 }
                                 else if (originalRow?.itemId === 10) {
-                                    getSummary10Pdf()
+                                    ItemNewFiles(originalRow?.itemName+"D")
                                 }
                                 else if (originalRow?.itemId == 12) {
                                     getSummary13Pdf()
@@ -371,25 +374,25 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
     const Item12Files = (itemName) => {
         let url = ""
         if (itemName == "11A") {
-            url = TwelveApdf
+            url = ElevenApdf
         }
         if (itemName == "11B") {
-            url = TwelveBpdf
+            url = ElevenBpdf
         }
         if (itemName == "11C") {
-            url = TwelveCpdf
+            url = ElevenCpdf
         }
         if (itemName == "11D") {
-            url = TwelveDpdf
+            url = ElevenDpdf
         }
         if (itemName == "11E") {
-            url = TwelveEpdf
+            url = ElevenEpdf
         }
         if (itemName == "13") {
-            url = ItemFifteenSummary
+            url = ItemThirteenSummary
         }
         if (itemName == "13D") {
-            url = ItemFifteenDetails
+            url = ItemThirteenDetails
         }
         if (itemName == '8(iii)') {
             url = ItemEightIIIDetail
@@ -410,8 +413,17 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
         if (itemName == "9") {
             url = ItemNineSummary
         }
-        if (itemName == "10") {
-            url = ItemTenSummary
+        if (itemName == "10(i)") {
+            url = ItemTenISummary
+        }
+        if (itemName == "10(i)D") {
+            url = ItemTenIDetail
+        }
+        if (itemName == "10(ii)") {
+            url = ItemTenIISummary
+        }
+        if (itemName == "10(iii)") {
+            url = ItemTenIIISummary
         }
         setPdfUrl(url)
         setShowPdfModal(true);
@@ -591,7 +603,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
     return (
         <>
             <div>
-                <FormHeader formHeading=""></FormHeader>
+                <FormHeader />
                 <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
                     <Row className='mb-4'>
                         <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
@@ -599,34 +611,23 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                 <div className="inner-herbpage-service-title-menu m-0">
                                     <h1 className=''>Context Of Items Report</h1>
                                 </div>
-
                             </div> */}
                         </Col>
                     </Row>
                 </Container>
 
-                <Container fluid
-                    className='outer-page-content-container-big-large'>
-                    <StickyRowTopStrip
-                        title={"Context Of Items Report"}
-                    />
+                <Container fluid className='outer-page-content-container-big-large'>
+                    <StickyRowTopStrip title={"Context Of Items Report"} />
                     <Row className="mb-2">
-                        <Col xs={12} sm={12}
-                            md={12} lg={9} xl={9} xxl={9}>
-                        </Col>
-                        <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}
-                            style={{ textAlign: 'right' }} >
-                        </Col>
+                        <Col xs={12} sm={12} md={12} lg={9} xl={9} xxl={9}> </Col>
+                        <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} style={{ textAlign: 'right' }} > </Col>
                     </Row>
 
 
 
-                    <Col xs={12} sm={12} md={12} lg={12} xl={12}
-                        xxl={12} className=""
-                    >
+                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                         <REGTable
                             columns={columns}
-
                             data={schemeMasterData}
                             pagination={true}
                             paginationPerPage="10"
@@ -720,6 +721,9 @@ const AllItemModal = ({ show, setShow, modalTitle, itemId }) => {
             case "7A":
             case "7B":
                 component = <Item7SummaryModal code={itemId} heading={"TEST"} isNotModal={true} isModal={true} />;
+                break;
+            case "9":
+                component = <ItemNineReport isModal={true} />;
                 break;
             default:
                 component = <Item8iService isModal={true} />;

@@ -110,7 +110,7 @@ function REGTable({
                                         >
                                             <div style={{ display: "flex", alignItems: "center" }}>
                                                 <span>{column.render("Header")}</span>
-                                                &nbsp;&nbsp;&nbsp;&nbsp;
+                                                &nbsp;
                                                 {column.canSort && (
                                                     <span className="text-right">
                                                         {column.isSorted ? (

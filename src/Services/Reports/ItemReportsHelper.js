@@ -198,7 +198,7 @@ export const getItem_4_ModalTable = (data) => {
                     data?.names.map((x, index) => <>
                         <tr>
                             <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "left" }}
-                                colSpan={8}> Annexure {index + 1} - {x} </td>
+                                colSpan={6}> Annexure {index + 1} - {x} </td>
                         </tr >
                         {
                             data.collect[x].map((y, index) => <>
@@ -588,7 +588,7 @@ export const getItem_5_ModalTable = (data) => {
                     data?.names.map((x, index) => <>
                         <tr>
                             <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "left" }}
-                                colSpan={8}>{x} </td>
+                                colSpan={6}>{x} </td>
                         </tr >
                         {
                             data.collect[x].map((y, index) => <>
