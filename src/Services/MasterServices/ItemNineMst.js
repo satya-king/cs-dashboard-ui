@@ -640,26 +640,30 @@ function ItemNineMst() {
                     </Col>
 
                     <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className='mt-4 d-flex justify-content-end'>
-                        <Button className='me-2'
+
+                        {/* <Button className='me-2'
                             variant="warning"
                             onClick={() => { getItemNinePdf() }}><PDF_ICON />
                             &nbsp; Detailed
-                        </Button>
+                        </Button> */}
 
-                        <Button
-                            variant='warning'
-                            disabled={dept == 'all' || dept == 0 || itemIdData == 0}
-                            onClick={() => {
-                                // if (validationCheckDeptIdItemIds == true) {
-                                //     showNotification("error", "Data Already Existed")
-                                // }
-                                // else {
-                                onAddClick()
-                                // }
+                        {
+                            deptCode == 0 &&
+                            <Button
+                                variant='warning'
+                                disabled={dept == 'all' || dept == 0 || itemIdData == 0}
+                                onClick={() => {
+                                    // if (validationCheckDeptIdItemIds == true) {
+                                    //     showNotification("error", "Data Already Existed")
+                                    // }
+                                    // else {
+                                    onAddClick()
+                                    // }
 
-                            }}>
-                            <BsFillPlusCircleFill className='me-2 fs-6' />Add
-                        </Button>
+                                }}>
+                                <BsFillPlusCircleFill className='me-2 fs-6' />Add
+                            </Button>
+                        }
                     </Col>
                 </Row>
 
