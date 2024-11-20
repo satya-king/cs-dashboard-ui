@@ -103,24 +103,24 @@ function ItemNineMst() {
                         {getItemNameById(value)}</div>
                 ),
             },
-            {
-                id: "Project Type",
-                width: "5%",
-                Header: () => <div style={{ textAlign: "center" }}>Project Type</div>,
+            // {
+            //     id: "Project Type",
+            //     width: "5%",
+            //     Header: () => <div style={{ textAlign: "center" }}>Project Type</div>,
 
-                Footer: "",
-                accessor: (originalRow, index) => originalRow?.projectTypeId,
-                Cell: ({ cell: { value } }) => (
-                    <div style={{
-                        textAlign: "center"
+            //     Footer: "",
+            //     accessor: (originalRow, index) => originalRow?.projectTypeId,
+            //     Cell: ({ cell: { value } }) => (
+            //         <div style={{
+            //             textAlign: "center"
 
-                    }}>
-                        {getProjectTypeIdName(value)}</div>
-                ),
-            },
+            //         }}>
+            //             {getProjectTypeIdName(value)}</div>
+            //     ),
+            // },
             {
                 Header: 'Department',
-                width: "10%",
+                width: "9%",
                 accessor: 'deptId',
                 Cell: ({ cell: { value } }) => (< div
                     className="">
@@ -182,7 +182,7 @@ function ItemNineMst() {
             },
             {
                 id: "Implementing Agency",
-                width: "5%",
+                width: "7%",
                 Header: () => <div style={
                     { textAlign: "center" }}>Implementing Agency</div>,
                 Footer: "",
@@ -282,13 +282,12 @@ function ItemNineMst() {
                 Header: () => <div style={{ textAlign: "center" }}>Status</div>,
                 width: "5%",
                 accessor: 'status',
-                Cell: ({ cell: { value } }) => (< div className="">
-                    <b>
+                Cell: ({ cell: { value } }) => (
+                    <div>
                         {value == 0 ? "Not Started" :
                             value == 1 ? "Work in progress" :
                                 value == 9 ? "Completed" : value || '-'}
-                    </b>
-                </div>),
+                    </div>),
             },
             // {
             //     Header: 'Last Update On',
@@ -299,51 +298,50 @@ function ItemNineMst() {
             // },
             {
                 id: "View",
-                width: "3%",
-                Header: () => <div style={{ textAlign: "center" }
-                }>View</div>,
+                width: "6%",
+                Header: () => <div style={{ textAlign: "center" }}>Action</div>,
 
                 accessor: (originalRow, index) => (
-                    <div style={{ textAlign: "center" }
-                    }>
-                        <VIEW_ICON
-                            size="20"
-
-                            className="text-primary"
-                            onClick={() => {
-                                getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
-                                setUpdateHistoryModal(true);
-                            }}
-
-                        /> </div>
-
+                    <div style={{ textAlign: "center" }}>
+                        <Button size='sm' variant='primary' className='me-2'>
+                            <VIEW_ICON
+                                onClick={() => {
+                                    getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
+                                    setUpdateHistoryModal(true);
+                                }}
+                            />
+                        </Button>
+                        <Button size='sm' variant='warning'>
+                            <EDIT_ICON
+                                onClick={() => {
+                                    onClickEditData(originalRow);
+                                    setItemIdData(originalRow?.itemId)
+                                }}
+                            />
+                        </Button>
+                    </div>
                 ),
                 button: true,
             },
 
-            {
-                id: "Edit",
-                width: "3%",
-                Header: () => <div style={
-                    { textAlign: "center" }}>Edit</div>,
-
-                accessor: (originalRow, index) => (
-                    <div style={{ textAlign: "center" }
-                    }>
-
-                        <EDIT_ICON
-                            size="20"
-                            className="text-primary"
-                            onClick={() => {
-                                onClickEditData(originalRow);
-                                setItemIdData(originalRow?.itemId)
-                            }}
-                        />
-                    </div>
-                ), button: true,
-
-            },
-         
+            // {
+            //     id: "Edit",
+            //     width: "3%",
+            //     Header: () => <div style={{ textAlign: "center" }}>Edit</div>,
+            //     accessor: (originalRow, index) => (
+            //         <div style={{ textAlign: "center" }}>
+            //             <EDIT_ICON
+            //                 size="20"
+            //                 className="text-primary"
+            //                 onClick={() => {
+            //                     onClickEditData(originalRow);
+            //                     setItemIdData(originalRow?.itemId)
+            //                 }}
+            //             />
+            //         </div>
+            //     ),
+            //     button: true,
+            // },
         ],
         [hiddenColumns]
     )
@@ -381,7 +379,7 @@ function ItemNineMst() {
             ),
         },
         {
-                Header: "Whether Action is Completed",            accessor: 'status',
+            Header: "Whether Action is Completed", accessor: 'status',
             Cell: ({ cell: { value } }) => (< div className="">
                 <b>
                     {value == 0 ? "Not Started" :
@@ -588,27 +586,7 @@ function ItemNineMst() {
             <Container className="outer-page-content-container-big-large ">
                 <StickyRowTopStrip />
 
-                <Row className="mb-2">
-                    <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
-                        <label class="fw-bold" htmlFor="filter"> Status: </label>
-                        <select
-                            className="form-control"
-                            name='filter'
-                            onChange={e => {
-                                // if (e.target.value != "" && dept != "") {
-                                //     getItemNineTotalData(e.target.value, dept)
-                                // }
-                                setItemIdData(e.target.value);
-
-                            }}
-                        >
-                            <option value='0'>ALL</option>
-                            {nineItemTableTypes?.map((option, i) => (
-                                <option key={i} value={option?.itemId}> {option?.itemName}</option>
-                            ))}
-                        </select>
-                    </Col>
-
+                <Row className="mb-3">
                     <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
                         <label class="fw-bold" htmlFor="filter2"> Department: </label>
                         <select
@@ -637,12 +615,31 @@ function ItemNineMst() {
                         </select>
                     </Col>
 
+                    <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
+                        <label class="fw-bold" htmlFor="filter"> Status: </label>
+                        <select
+                            className="form-control"
+                            name='filter'
+                            onChange={e => {
+                                // if (e.target.value != "" && dept != "") {
+                                //     getItemNineTotalData(e.target.value, dept)
+                                // }
+                                setItemIdData(e.target.value);
+
+                            }}
+                        >
+                            <option value='0'>ALL</option>
+                            {nineItemTableTypes?.map((option, i) => (
+                                <option key={i} value={option?.itemId}> {option?.itemName}</option>
+                            ))}
+                        </select>
+                    </Col>
+
                     <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} style={{ textAlign: 'left', marginTop: '1.5em' }} >
                         <Button variant="success" onClick={() => { getItemNineTotalData() }}>Get</Button>
                     </Col>
 
                     <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className='mt-4 d-flex justify-content-end'>
-
                         <Button className='me-2'
                             variant="warning"
                             onClick={() => { getItemNinePdf() }}><PDF_ICON />
@@ -665,6 +662,7 @@ function ItemNineMst() {
                         </Button>
                     </Col>
                 </Row>
+
                 {/* 
                 <Row>
                     {
@@ -951,7 +949,7 @@ function ItemNineMst() {
 
                                                     <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
                                                         <label class="fw-bold" htmlFor="implementingAgency">
-                                                            Implementing Agency:<span className="text-danger">*</span>
+                                                            Implementing Agency :<span className="text-danger">*</span>
                                                         </label>
                                                         <Field
                                                             type="text"

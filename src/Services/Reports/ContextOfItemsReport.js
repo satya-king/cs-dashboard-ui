@@ -599,7 +599,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
     return (
         <>
             <div>
-                <FormHeader formHeading=""></FormHeader>
+                <FormHeader />
                 <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
                     <Row className='mb-4'>
                         <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
@@ -613,28 +613,18 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                     </Row>
                 </Container>
 
-                <Container fluid
-                    className='outer-page-content-container-big-large'>
-                    <StickyRowTopStrip
-                        title={"Context Of Items Report"}
-                    />
+                <Container fluid className='outer-page-content-container-big-large'>
+                    <StickyRowTopStrip title={"Context Of Items Report"} />
                     <Row className="mb-2">
-                        <Col xs={12} sm={12}
-                            md={12} lg={9} xl={9} xxl={9}>
-                        </Col>
-                        <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}
-                            style={{ textAlign: 'right' }} >
-                        </Col>
+                        <Col xs={12} sm={12} md={12} lg={9} xl={9} xxl={9}> </Col>
+                        <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} style={{ textAlign: 'right' }} > </Col>
                     </Row>
 
 
 
-                    <Col xs={12} sm={12} md={12} lg={12} xl={12}
-                        xxl={12} className=""
-                    >
+                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                         <REGTable
                             columns={columns}
-
                             data={schemeMasterData}
                             pagination={true}
                             paginationPerPage="10"

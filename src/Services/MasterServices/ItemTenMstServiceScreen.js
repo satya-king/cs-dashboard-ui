@@ -155,44 +155,45 @@ function ItemTenMstServiceScreen() {
             },
             {
                 id: "View",
-                width: "5%",
-                Header: () => <div style={{ textAlign: "center" }
-                }>View</div>,
-
+                width: "8%",
+                Header: () => <div style={{ textAlign: "center" }}>Action</div>,
                 accessor: (originalRow, index) => (
-                    <div style={{
-                        textAlign: "center"
-                    }}>
-                        <VIEW_ICON
-                            size="20" className="text-primary"
-                            onClick={() => {
-                                getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
-                                setUpdateHistoryModal(true);
-                            }} />
+                    <div style={{ textAlign: "center" }}>
+                        <Button size='sm' variant='primary' className='me-2'>
+                            <VIEW_ICON
+                                onClick={() => {
+                                    getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
+                                    setUpdateHistoryModal(true);
+                                }} />
+                        </Button>
+                        <Button size='sm' variant='warning'>
+                            <EDIT_ICON
+                                onClick={() => {
+                                    onClickEditData(originalRow);
+                                    setItemIdData(originalRow?.itemId)
+                                }} />
+                        </Button>
                     </div>
                 ),
                 button: true,
             },
-            {
-                id: "Edit",
-                width: "5%",
-                Header: () => <div style={
-                    { textAlign: "center" }}>Edit</div>,
 
-                accessor: (originalRow, index) => (
-                    <div style={{ textAlign: "center" }
-                    }>
-                        <EDIT_ICON
-                            size="20" className="text-primary"
-                            onClick={() => {
-                                onClickEditData(originalRow);
-                                setItemIdData(originalRow?.itemId)
-                            }} />
-                    </div>
-                ),
-                button: true,
-            },
-           
+            // {
+            //     id: "Edit",
+            //     width: "5%",
+            //     Header: () => <div style={{ textAlign: "center" }}>Edit</div>,
+            //     accessor: (originalRow, index) => (<div style={{ textAlign: "center" }}>
+            //         <EDIT_ICON
+            //             size="20" className="text-primary"
+            //             onClick={() => {
+            //                 onClickEditData(originalRow);
+            //                 setItemIdData(originalRow?.itemId)
+            //             }} />
+            //     </div>
+            //     ),
+            //     button: true,
+            // },
+
         ],
         [hiddenColumns]
     )
@@ -219,7 +220,7 @@ function ItemTenMstServiceScreen() {
             >{value}
             </div>),
         }, {
-                Header: "Whether Action is Completed",            accessor: 'status',
+            Header: "Whether Action is Completed", accessor: 'status',
             Cell: ({ cell: { value } }) => (< div className="">
                 <b>
                     {value == 0 ? "Not Started" :

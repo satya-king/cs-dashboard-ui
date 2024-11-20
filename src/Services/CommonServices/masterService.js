@@ -221,9 +221,9 @@ class masterService {
   saveSchemeMaster(formData) {
     return axiosLoaderServices.post(SAVE_SCHEME_MST, formData);
   }
-  saveCSDA(formData) {
-    return axiosLoaderServices.post(SAVE_CSDA, formData);
-  }
+  // saveCSDA(formData) {
+  //   return axiosLoaderServices.post(SAVE_CSDA, formData);
+  // }
   saveEarlierMaster(formData) {
     return axiosLoaderServices.post(SAVE_EARLIER_MST, formData);
   }

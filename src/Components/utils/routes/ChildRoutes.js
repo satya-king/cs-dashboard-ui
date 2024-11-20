@@ -87,7 +87,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/ChangePassword"><ChangePassword /></Route>
             <Route path="/userCreation"><KeyClockUserCreation /></Route>
             <Route path="/forgetPassword"><ForgetPassword /></Route>
-            <Route path="/csa"><CSActivities /></Route>
+            {/* <Route path="/csa"><CSActivities /></Route> */}
 
             {/* Scheme and Items */}
             <Route path="/SchemesItemMaster"><SchemesItemMaster /></Route>
