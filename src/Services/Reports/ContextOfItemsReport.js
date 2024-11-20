@@ -26,6 +26,7 @@ import ItemTenSummary from '../../Assets/docs/ItemTenSummary.pdf';
 import ItemThirteenDetails from '../../Assets/docs/ItemThirteenDetails.pdf';
 import ItemThirteenSummary from '../../Assets/docs/ItemThirteenSummary.pdf';
 import ItemTenISummary from '../../Assets/docs/ItemTenISummary.pdf';
+import ItemTenIDetail from '../../Assets/docs/ItemTenIDetail.pdf';
 import ItemTenIISummary from '../../Assets/docs/ItemTenIISummary.pdf';
 import ItemTenIIISummary from '../../Assets/docs/ItemTenIIISummary.pdf';
 import ItemNineReport from '../MasterServices/ItemNineReport';
@@ -351,7 +352,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                     }
                                 }
                                 else if (originalRow?.itemId === 10) {
-                                    getSummary10Pdf()
+                                    ItemNewFiles(originalRow?.itemName+"D")
                                 }
                                 else if (originalRow?.itemId == 12) {
                                     getSummary13Pdf()
@@ -414,6 +415,9 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
         }
         if (itemName == "10(i)") {
             url = ItemTenISummary
+        }
+        if (itemName == "10(i)D") {
+            url = ItemTenIDetail
         }
         if (itemName == "10(ii)") {
             url = ItemTenIISummary
