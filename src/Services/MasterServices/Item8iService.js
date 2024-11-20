@@ -323,7 +323,7 @@ const Item8iService = ({ isModal }) => {
         getDeptListMaster()
         getSecDept()
         get8iFields()
-        getItemNameBySchemeName("8");
+        getItemNameBySchemeName("8(i)");
         getEightMaxSerialNo()
     }, [])
 
@@ -364,13 +364,16 @@ const Item8iService = ({ isModal }) => {
 
                         <Row className="mb-2">
                             <Col xs={12} sm={12} md={4} lg={12} xl={12} xxl={12} className='d-flex justify-content-end'>
-                                <Button onClick={() => {
-                                    setTxnCode({})
-                                    get8iFields()
-                                    onAddClick()
-                                }} variant='warning'>
-                                    <BsFillPlusCircleFill className='fs-6' />&nbsp;Add
-                                </Button>
+                                {
+                                    deptCode == 0 && <Button onClick={() => {
+                                        setTxnCode({})
+                                        get8iFields()
+                                        onAddClick()
+                                    }} variant='warning'>
+                                        <BsFillPlusCircleFill className='fs-6' />&nbsp;Add
+                                    </Button>
+
+                                }
                             </Col>
                         </Row>
                     </>
