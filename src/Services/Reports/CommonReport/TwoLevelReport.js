@@ -333,6 +333,7 @@ const TwoLevelReport = ({ code, isModal }) => {
                 tableHeaders={modalHeaders}
                 tableKeys={modalKeys}
                 data={details}
+                title={title}
             />
         </Container>
 
