@@ -55,25 +55,31 @@ const CSActivities = () => {
     const columns = [
         {
             Header: "Activity Date",
+            width: "9%",
             accessor: (originalRow, index) => originalRow?.activityDate,
             Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{dateFormatWithoutTime(value)}</div>)
 
         },
         {
             Header: "From Time",
+            width: "9%",
             accessor: "fromTime"
         },
         {
             Header: "To Time",
+            width: "8%",
             accessor: "toTime"
         },
         {
             Header: "Activity Details",
+
             accessor: "activityDetails"
         },
         {
             Header: "Location Details",
-            accessor: "locationDetails"
+            accessor: (originalRow, index) => originalRow?.locationDetails==="Others" ?(originalRow?.locationDetails+"-"+originalRow?.locationDetailsOthers):originalRow?.locationDetails ,
+            //Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
+           
         },
         {
             id: "Action",
@@ -160,6 +166,7 @@ const CSActivities = () => {
             masterService.saveCSDA(formData).then((res) => {
                 if (res?.data?.status === "success") {
                     showNotification("success", res?.data?.message);
+                    getCSaActivityData();
                     setShowModal(false)
                 } else {
                     showNotification("warning", res?.data?.message);
@@ -266,7 +273,7 @@ const CSActivities = () => {
             activityDetails: "",
             locationDetails: "",
             activityOrder: "",
-            activityColor: "",
+            activityColor: 0,
             others: "",
             isEdit: false,
 
@@ -528,8 +535,9 @@ const CSActivities = () => {
                                                         <option value="HCM Conf.. Hall, AP Sectt..">HCM Conf.. Hall, AP Sectt..</option>
                                                         <option value="Assembly Hall, Velagapudi">Assembly Hall, Velagapudi</option>
                                                         <option value="Cabinet Hall, AP Sectt..">Cabinet Hall, AP Sectt..</option>
-                                                        <option value="CS Chambers Hall, AP Sectt..">CS Chambers Hall, AP Sectt..</option>
+                                                        <option value="CS Chambers , AP Sectt..">CS Chambers , AP Sectt..</option>
                                                         <option value="CS Conf.. Hall, AP Sectt..">CS Conf.. Hall, AP Sectt..</option>
+                                                        <option value="CS Camp Office,Vijayawada">CS Camp Office,Vijayawada</option>
                                                         <option value="Others">Others</option>
 
                                                     </Form.Select>
@@ -562,6 +570,8 @@ const CSActivities = () => {
                                                         <option value="0" style={{ color: "black" }}>Black</option>
                                                         <option value="1" style={{ color: "green" }}>Green</option>
                                                         <option value="2" style={{ color: "red" }}>Red</option>
+                                                        <option value="3" style={{ color: "blue" }}>Blue</option>
+                                                        <option value="4" style={{ color: "orange" }}>Orange</option>
 
 
                                                     </Form.Select>
