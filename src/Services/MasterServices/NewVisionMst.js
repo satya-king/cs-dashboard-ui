@@ -1,32 +1,29 @@
+import { Popconfirm } from 'antd'
+import { ErrorMessage, Field, FieldArray, Formik } from 'formik'
 import React, { useEffect, useState } from 'react'
-import FormHeader from '../../Components/Header/FormHeader'
-import { Button, Col, Container, Form, Modal, OverlayTrigger, Row, Tooltip, Table } from 'react-bootstrap'
-import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip'
-import REGTable from '../Tables/RegularTable'
-import { DETAILS_OF_WORK_LENGTH, EDIT_ICON, remaininCharacters, isValidRate, REMOVE_ICON, showNotification, VIEW_ICON, DeleteConfirmationPopupWithIcon, DELETE_ICON, dateFormatStringWithoutTimeStamp, MORE_DETAILS_OF_WORK_LENGTH, isValidNumber } from '../CommonServices/commonFunctions'
-import ConfirmationModal from '../CommonServices/ConfirmationDialog'
-import { Field, Formik } from 'formik'
-import * as Yup from 'yup';
+import { Button, Col, Container, Form, Modal, OverlayTrigger, Row, Table, Tooltip } from 'react-bootstrap'
 import { BsFillPlusCircleFill } from 'react-icons/bs'
-import masterService from '../CommonServices/masterService'
-import { useHistory } from 'react-router-dom'
-import { FieldArray } from 'formik'
-import { ErrorMessage } from 'formik'
-import { Article } from 'glamorous'
 import { MdClose } from 'react-icons/md'
+import { useHistory } from 'react-router-dom'
+import * as Yup from 'yup'
+import FormHeader from '../../Components/Header/FormHeader'
+import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip'
+import { ADD_ICON, dateFormatStringWithoutTimeStamp, DELETE_ICON, DeleteConfirmationPopupWithIcon, DETAILS_OF_WORK_LENGTH, EDIT_ICON, isValidNumber, isValidNumberWithZero, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions'
+import masterService from '../CommonServices/masterService'
+import REGTable from '../Tables/RegularTable'
 
 function NewVisionMst() {
     const [showModal, setshowModal] = useState(false);
+    const [enterNoData, setEnterNo] = useState(0);
+    const [itemSlNoData, setItemSlNoData] = useState("");
+    const [enterNoOfFieldsModal, setEnterNoOfFieldsModal] = useState(false);
     const [showEditModal, setShowEditModal] = useState(false);
-    const [show, setShow] = useState(false);
-    const [cancelIndex, setCancelIndex] = useState('')
-    const [row, setRow] = useState('')
     const [updateHistoryModal, setUpdateHistoryModal] = useState(false);
-
     const [visionData, setVisionData] = useState([]);
     const [itemSlNoDesc, setItemSlNoDesc] = useState([]);
     const [departments, setDepartments] = useState([]);
     const [visionMaxId, setVisionMaxId] = useState([]);
+    const [noOfIndicatorsData, setNoOfIndicatorsData] = useState([]);
     const [visionDataALL, setVisionDataALL] = useState([]);
     const [validationCheckDeptIdItemIds, setValidationCheckDeptIdItemIds] = useState([]);
 
@@ -37,7 +34,7 @@ function NewVisionMst() {
     const [itemNameDropDownForNames, setItemNameDropDownForNames] = useState([]);
 
     const deptCode = localStorage.getItem("deptCode")
-    const history = useHistory()
+    const history = useHistory();
 
     const [initialValues, setInitialValues] = useState({
         itemId: "",
@@ -48,9 +45,27 @@ function NewVisionMst() {
         rows: [{
             itemSlNo: '',
             descStatus: '',
-            annexRemarks: ''
+            annexRemarks: '',
+            enterNo: '',
+
         }]
     });
+    const [editInitialValues, setEditInitialValues] = useState({
+        isEdit: false,
+        itemId: "",
+        itemSlNo: "",
+        descStatus: "",
+        annexRemarks: "",
+    });
+    const [initialValuesForEnterNoOfFields, setInitialValuesForEnterNoOfFields] = useState({
+        itemSlNo: '',
+        noOfIndicators: '',
+        rows: [
+            { noOfFields: [] },
+        ]
+    });
+
+ 
 
 
     // const [rows, setRows] = useState([initialValues]);
@@ -65,6 +80,16 @@ function NewVisionMst() {
             })
         ).min(1, 'At least one row is required')
     });
+
+    const validSchemaForNoOfFields = Yup.object().shape({
+        noOfFields: Yup.array().of(
+            Yup.object().shape({
+                // noOfFields: Yup.string().required('This field is required'),
+            })
+        ).min(1, 'At least one field is required')
+    })
+        ;
+
 
 
     const getDeptNameById = (itemSlNo) => {
@@ -378,11 +403,18 @@ function NewVisionMst() {
     };
     const getVisionMaxIdId = () => {
         masterService.getVisionMaxIdMst().then((res) => {
-
             setVisionMaxId(res?.data);
         }
         );
     };
+    const getNoOfIndicatorsData = (itemSlNo) => {
+        masterService.getNoOfIndicatorsData(itemSlNo).then((res) => {
+            setNoOfIndicatorsData(res?.data);
+        }
+
+        );
+    };
+
 
     const getDeptListMaster = () => {
         if (deptCode == 0) {
@@ -397,15 +429,6 @@ function NewVisionMst() {
 
         }
     }
-    const getFilters = (data) => {
-        let departmentFilters = [];
-        data.map(x => {
-            if (!departmentFilters.includes(x?.deptId))
-
-                departmentFilters.push(x?.deptId)
-        })
-        setDeptFilters(departmentFilters)
-    }
 
     const sortData = (dept) => {
         if (dept == 'all') {
@@ -413,14 +436,6 @@ function NewVisionMst() {
         }
         else {
             setFilteredData(visionDataALL?.filter(x => x.deptId == dept))
-        }
-    }
-
-    const sortDataLoaded = (dept, data) => {
-        if (dept == 'all') {
-            setFilteredData(data)
-        } else {
-            setFilteredData(data?.filter(x => x.deptId == dept))
         }
     }
 
@@ -435,6 +450,7 @@ function NewVisionMst() {
                 annexRemarks: "",
                 descStatus: "",
                 itemSlNo: "",
+                enterNo: "",
                 isEdit: false,
 
             }
@@ -442,8 +458,8 @@ function NewVisionMst() {
         setshowModal(true);
     };
     const onClickEditData = (originalRow) => {
-        setInitialValues({
-            ...initialValues,
+        setEditInitialValues({
+            ...editInitialValues,
             csTxnId: originalRow?.csTxnId,
             itemId: originalRow?.itemId,
             itemNo: originalRow?.itemNo,
@@ -451,9 +467,11 @@ function NewVisionMst() {
             annexRemarks: originalRow?.annexRemarks,
             descStatus: originalRow?.descStatus,
             itemSlNo: originalRow?.itemSlNo,
+            enterNo: originalRow?.enterNo,
             subItemId: originalRow?.subItemId,
             isEdit: true,
         });
+        console.log("itemSlNoAlli---------------------", originalRow?.itemSlNo)
         setShowEditModal(true);
     };
 
@@ -515,8 +533,61 @@ function NewVisionMst() {
 
     };
 
+    const onClickSaveNoOfIndicatorsData = (values) => {
+        console.log("========== ", values?.rows[0]?.noOfFields?.length);
+
+        if (false
+            // values?.noOfIndicators == "" || values?.rows[0]?.noOfFields?.length == 0
+        ) {
+            showNotification("warning", "Enter Indicator Data to Save")
+        } else {
+            const noOfFieldsArray = [];
+            let data = parseInt(values?.noOfIndicators, 10);
+            if (isNaN(data) || data <= 0) {
+                data = 1;
+            }
+            for (let i = 0; i < data; i++) {
+                const fieldName = `noOfFields${i + 1}`;
+                if (values[fieldName]) {
+                    noOfFieldsArray.push(values[fieldName]);
+                }
+            }
+            const payload = {
+                itemSlNo: itemSlNoData,
+                noOfIndicators: values?.noOfIndicators,
+                rows: [{ noOfFields: noOfFieldsArray }]
+            };
+            if (noOfIndicatorsData?.length > 0) {
+                masterService.updateNoOfIndicatorsData(itemSlNoData, payload).then((res) => {
+                    if (res?.data?.status === "success") {
+                        showNotification("success", res?.data?.message);
+                        setEnterNoOfFieldsModal(false);
+                    } else {
+                        showNotification("warning", res?.data?.message);
+                    }
+                });
+            }
+            else {
+                masterService.saveNoOfIndicatorsData(payload).then((res) => {
+                    if (res?.data?.status === "success") {
+                        showNotification("success", res?.data?.message);
+                        setEnterNoOfFieldsModal(false);
+
+                    } else {
+                        showNotification("warning", res?.data?.message);
+                    }
+                });
+            }
+        }
+
+    };
 
 
+
+
+    
+    
+    
     const onClickDeleteData = (csTxId) => {
         masterService.deleteItemOneVisionMaster(csTxId).then(res => {
             if (res?.data?.status === 'success') {
@@ -531,8 +602,118 @@ function NewVisionMst() {
             }
         })
     }
+    const onStatusChange = (itemSlNo) => {
+        masterService.getNoOfIndicatorsData(itemSlNo).then((res) => {
+            const noOfIndicators = res?.data?.noOfIndicators || 0;
+            setNoOfIndicatorsData(res?.data);
+    
+            setInitialValuesForEnterNoOfFields((prevState) => {
+                const updatedState = {
+                    ...prevState,
+                    noOfIndicators,
+                    rows: prevState.rows.map((row) => {
+                        if (row.noOfFields.length === 0) {
+                            const newFields = Array.from({ length: noOfIndicators }, (_, i) => `newField${i + 1}`);
+                            return { ...row, noOfFields: newFields };
+                        }
+                        return row;
+                    })
+                };
+    
+                console.log("Updated state inside setInitialValuesForEnterNoOfFields:", updatedState);
+    
+                return updatedState;
+            });
+        });
+    };
+    
+    
+    
+    useEffect(() => {
+        console.log("State updated:", initialValuesForEnterNoOfFields);
+    }, [initialValuesForEnterNoOfFields.noOfIndicators]);  // React on changes to noOfIndicators
+    
+    
+    
+    // const onStatusChange = (itemSlNo) => {
+    //     masterService.getNoOfIndicatorsData(itemSlNo).then((res) => {
+    //         setNoOfIndicatorsData(res?.data);
+    //         setInitialValuesForEnterNoOfFields(prevState => ({
+    //             ...prevState,
+    //             noOfIndicators: res.data.noOfIndicators,
+    //             rows: prevState.rows.map(row =>
+    //                 row.noOfFields.length === 0
+    //                     ? { ...row, noOfFields: ['newField'] }
+    //                     : row
+    //             )
+    //         }));
+
+    //     })
+    // };
+
+    
+    // const renderInputFields = (values, errors, touched, handleChange) => {
+    //     console.log("Values for rendering fields:", values); // Check values in renderInputFields
+    
+    //     const numberOfFields = values.rows[0]?.noOfFields.length || 0;  // Directly use noOfFields length
+    
+    //     return Array.from({ length: numberOfFields }, (_, index) => {
+    //         const fieldName = `noOfFields${index + 1}`;
+    //         return (
+    //             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} key={index}>
+    //                 <label htmlFor={fieldName}>
+    //                     {index + 1} . Enter Indicator Name :<span className="text-danger">*</span>
+    //                 </label>
+    //                 <Field
+    //                     type="text"
+    //                     name={fieldName}
+    //                     value={values[fieldName] || ""}
+    //                     className="form-control"
+    //                     onChange={handleChange}
+    //                 />
+    //                 {touched[fieldName] && errors[fieldName] && (
+    //                     <small className="text-danger form-text">{errors[fieldName]}</small>
+    //                 )}
+    //             </Col>
+    //         );
+    //     });
+    // };
+    
 
 
+
+    const renderInputFields = (values, errors, touched, handleChange) => {
+        console.log("values---------------------------", values);
+        
+        // Using noOfIndicators from values to dynamically render fields
+        let data = parseInt(values.noOfIndicators, 10);
+        if (isNaN(data) || data <= 0) {
+            data = 1;  // Default to 1 if invalid value
+        }
+        
+        return Array.from({ length: data }, (_, index) => {
+            const fieldName = `noOfFields${index + 1}`;
+    
+            return (
+                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} key={index}>
+                    <label htmlFor={fieldName}>
+                        {index + 1}. Enter Indicator Name: <span className="text-danger">*</span>
+                    </label>
+                    <Field
+                        type="text"
+                        name={fieldName}
+                        value={values[fieldName] || ""}
+                        className="form-control"
+                        onChange={handleChange}
+                    />
+                    {touched[fieldName] && errors[fieldName] && (
+                        <small className="text-danger form-text">{errors[fieldName]}</small>
+                    )}
+                </Col>
+            );
+        });
+    };
+    
     useEffect(() => {
         getVisionDataMst(deptCode)
         // getVisionMasterData();
@@ -541,6 +722,8 @@ function NewVisionMst() {
         getItemNameDropDownForNames()
         getItemSlNoDesc(dept)
     }, []);
+
+
     return (
         <>
             <FormHeader formHeading=""></FormHeader>
@@ -645,7 +828,7 @@ function NewVisionMst() {
                                     handleChange,
                                     setValues,
                                 }) => (
-                                    <form noValidate onSubmit={handleSubmit}>
+                                    <form noValidate onSubmit={handleSubmit} >
                                         <div>
                                             <Row className="m-3">
 
@@ -681,6 +864,8 @@ function NewVisionMst() {
                                                                     setFieldValue("itemId", e.target.value)
                                                                     console.log("itemId-----------------", e.target.value)
                                                                 }}
+
+
                                                                 value={values.itemId}>
                                                                 <option value="">--Select--</option>
                                                                 {itemNameDropDown?.map((option, i) => (<option key={i} value={option?.itemId}> {option?.itemName}</option>
@@ -704,13 +889,12 @@ function NewVisionMst() {
                                                                     <th rowSpan={3}>Name of Description</th>
                                                                     <th rowSpan={3}>Description Status</th>
                                                                     {/* {(values?.itemId == "1B") &&
-                                                                        <th rowSpan={1}>Enter No</th>
+                                                                        <th rowSpan={1}>No. Of Indicators</th>
                                                                     } */}
                                                                     <th rowSpan={3}>Remarks</th>
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
-
                                                                 <FieldArray
                                                                     name='rows'
                                                                     render={arrayHelpers => (
@@ -735,8 +919,19 @@ function NewVisionMst() {
                                                                                             {({ field, form }) => (
                                                                                                 <Form.Select
                                                                                                     {...field}
+                                                                                                    value={values?.rows[index]?.descStatus}
                                                                                                     onChange={(e) => {
-                                                                                                        setFieldValue(`rows.${index}.descStatus`, e.target.value);
+                                                                                                        const selectedValue = e.target.value;
+                                                                                                        setFieldValue(`rows.${index}.descStatus`, selectedValue);
+                                                                                                        if (selectedValue == "false") {
+                                                                                                            setFieldValue(`rows.${index}.enterNo`, "");  // Reset 'enterNo' when 'No' is selected
+                                                                                                        } else {
+                                                                                                            console.log("jsgdcsvdg ===== ", item);
+                                                                                                            setItemSlNoData(item?.itemSlNo)
+                                                                                                            setEnterNoOfFieldsModal(true)
+                                                                                                            onStatusChange(item?.itemSlNo)
+
+                                                                                                        }
                                                                                                     }}
                                                                                                 >
                                                                                                     <option value="">--Select--</option>
@@ -749,24 +944,8 @@ function NewVisionMst() {
                                                                                             <ErrorMessage name={`rows.${index}.descStatus`} />
                                                                                         </small>
                                                                                     </td>
-                                                                                    {/* {(values?.itemId == "1B" && values?.rows?.[index]?.descStatus === "true") && ( */}
-                                                                                        {/* <td>
-                                                                                            <Field
-                                                                                                type="text"
-                                                                                                className="form-control"
-                                                                                                name={`rows.${index}.enterNo`}
-                                                                                                value={values.rows[index]?.enterNo}
-                                                                                                maxLength = {2}
-                                                                                                disabled={values?.itemId == "1B" && values?.rows?.[index]?.descStatus === "false"}
-                                                                                                onChange={(e) => {
-                                                                                                    if (isValidNumber(e.target.value)) { 
-                                                                                                        handleChange(e);
-                                                                                                    }
-                                                                                                }}
-                                                                                                style={{ fontSize: '14px', width: '50px' }}
-                                                                                            />
-                                                                                        </td> */}
-                                                                                    {/* )} */}
+
+
                                                                                     <td>
                                                                                         <Form.Control
                                                                                             as="textarea"
@@ -788,6 +967,7 @@ function NewVisionMst() {
                                                                         </>
                                                                     )}
                                                                 />
+
 
                                                             </tbody>
                                                         </Table>
@@ -853,7 +1033,7 @@ function NewVisionMst() {
                         <Container
                             className='outer-page-content-container-big-large-withoutstyle'>
                             <Formik
-                                initialValues={initialValues} enableReinitialize={true}
+                                initialValues={editInitialValues} enableReinitialize={true}
 
                                 validationSchema={Yup.object().shape({
                                     itemId: Yup.string().nullable().required("Required"),
@@ -973,6 +1153,40 @@ function NewVisionMst() {
                                                     errors.descStatus && <small className="text-danger form-text">{errors.descStatus}
                                                     </small>}
                                             </Col>
+                                            {String(values?.itemId) === "1B" && (String(values?.itemSlNo) === "5" || String(values?.itemSlNo) === "6") && (
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                    <label className="fw-bold" htmlFor="enterNo">
+                                                        No. Of Indicator:<span className="text-danger">*</span>
+                                                    </label>
+                                                    <Field
+                                                        type="text"
+                                                        name="enterNo"
+                                                        value={values?.enterNo}
+                                                        className="form-control"
+                                                        onChange={(e) => {
+                                                            if (isValidNumber(e.target.value)) {
+                                                                handleChange(e);
+                                                                setFieldValue("enterNo", e.target.value);
+                                                            }
+                                                        }}
+                                                    />
+                                                    <ADD_ICON
+                                                        size="20px"
+                                                        onClick={() => {
+                                                            getNoOfIndicatorsData(values?.itemSlNo)
+                                                            setEnterNoOfFieldsModal(true);
+                                                        }}
+                                                        style={{ cursor: "pointer" }}
+                                                    />
+                                                    {touched.enterNo && errors.enterNo && (
+                                                        <small className="text-danger form-text">
+                                                            {errors.enterNo}
+                                                        </small>
+                                                    )}
+                                                </Col>
+
+                                            )}
+
 
                                             {/* {
                                                 values?.descStatus == 'true' && */}
@@ -1025,6 +1239,95 @@ function NewVisionMst() {
 
 
                 </Modal>
+
+                <Modal
+                    size="lg"
+                    aria-labelledby="contained-modal-title-vcenter"
+                    centered
+                    show={enterNoOfFieldsModal}
+                    onHide={() => setEnterNoOfFieldsModal(false)}
+                >
+                    <Modal.Header>
+                        <Modal.Title>Enter Indicator Details</Modal.Title>
+                    </Modal.Header>
+
+                    <Modal.Body>
+                        <Container className="outer-page-content-container-big-large-withoutstyle">
+
+                            <Formik
+                                initialValues={initialValuesForEnterNoOfFields} // Correct initial values
+                                enableReinitialize={true}
+                                validationSchema={validSchemaForNoOfFields}
+                                onSubmit={(values, { resetForm }) => {
+                                    onClickSaveNoOfIndicatorsData(values);
+                                    resetForm();
+                                }}
+                            >
+                                {({
+                                    errors,
+                                    handleSubmit,
+                                    touched,
+                                    values,
+                                    handleChange,
+                                    setValues,
+                                }) => (
+                                    <form noValidate onSubmit={handleSubmit}>
+                                        <>
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                <label htmlFor="noOfIndicators">
+                                                    Enter No Of Indicators :<span className="text-danger">*</span>
+                                                </label>
+                                                <Field
+                                                    type="text"
+                                                    name="noOfIndicators"
+                                                    value={values?.noOfIndicators}
+                                                    className="form-control"
+
+                                                    onChange={(e) => {
+                                                        if (isValidNumberWithZero(e.target.value)) {
+                                                            handleChange(e)
+                                                        }
+                                                    }}
+                                                />
+                                                {touched.noOfIndicators && errors.noOfIndicators && (
+                                                    <small className="text-danger form-text">
+                                                        {errors.noOfIndicators}
+                                                    </small>
+                                                )}
+                                            </Col>
+                                        </>
+                                        {
+                                            values?.noOfIndicators != "" &&
+                                            <div>
+                                                {renderInputFields(values, errors, touched, handleChange)}
+                                            </div>
+                                        }
+
+                                        <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className="m-3">
+                                            <Button type="submit">
+                                                {noOfIndicatorsData?.rows?.[0]?.noOfFields?.length > 0 ? 'Update' : 'Save '}
+                                            </Button>
+                                            &nbsp; &nbsp; &nbsp;
+                                            <Button
+                                                type="button"
+                                                variant="warning"
+                                                onClick={() => {
+                                                    setEnterNoOfFieldsModal(false);
+                                                }}
+                                            >
+                                                Cancel
+                                            </Button>
+                                            &nbsp; &nbsp; &nbsp;
+
+                                        </Col>
+                                    </form>
+                                )}
+                            </Formik>
+                        </Container>
+                    </Modal.Body>
+                </Modal>
+
+
 
 
                 <Modal
@@ -1093,56 +1396,3 @@ function NewVisionMst() {
 }
 
 export default NewVisionMst
-
-
-{/* <Field
-                                                                                        type="text"
-                                                                                        className="form-control"
-                                                                                        name={`rows.${index}.itemSlNo`}
-                                                                                        // onChange={(e) => {
-                                                                                        //     setFieldValue(`rows.${index}.itemSlNo`, e.target.value); // Update the form value with itemSlNo
-                                                                                        // }}
-                                                                                        onBlur={() => {
-
-                                                                                        }}
-                                                                                        value={values.rows[index]?.itemSlNo || item.itemDesc}
-
-                                                                                        disabled
-                                                                                    /> */}
-
-{/* <Field
-                                        type="hidden"
-                                        name={`rows.${index}.itemSlNo`}
-                                        value={item?.itemSlNo}
-                                    />
-                                    <input type="text" className="form-control" value={item?.itemDesc || ""} readOnly /> */}
-{/* <Form.Select
-                                            name={`rows.${index}.itemNo`}
-                                            value={item?.itemNo}
-                                            disabled // Disable user interaction
-                                        >
-                                            {visionData?.filter(x => x.itemId == values.itemId).map((item, i) => (
-                                                <option key={i} value={item?.itemSlNo}>
-                                                    {item?.itemDesc}
-                                                </option>
-                                            ))}
-                                        </Form.Select> */}
-
-
-{/* <td>
-                                                                                        <Field
-                                                                                            type="text"
-                                                                                            className="form-control"
-                                                                                            name={`rows.${index}.itemSlNo`}
-                                                                                            // onChange={(e) => {
-                                                                                            //     setFieldValue(`rows.${index}.itemSlNo`, e.target.value); // Update the form value with itemSlNo
-                                                                                            // }}
-                                                                                            onBlur={() => {
-
-                                                                                            }}
-                                                                                            value={values.rows[index]?.itemSlNo || item.itemDesc}
-
-                                                                                            disabled
-                                                                                        />
-                                                                                    </td> */}
-
