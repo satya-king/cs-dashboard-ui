@@ -98,19 +98,7 @@ const Item8iService = ({ isModal }) => {
     const deptCode = localStorage.getItem("deptCode")
 
     const onAddClick = () => {
-        // setInitialValues({
-        //     ...initialValues,
-        //     slNo: "",
-        //     secDeptId: "",
-        //     deptId: "",
-        //     centSecScheme: "",
-
-        //     briefDescOfScheme: "",
-        //     centSchemeCode: "",
-        //     stateLinkSchemeCode: "",
-        //     stateLinkSchemeName: "",
-        //     status: "",
-        // })
+        makeFormData(fieldData)
         setShowModal(true)
     }
     const getSecDept = () => {
