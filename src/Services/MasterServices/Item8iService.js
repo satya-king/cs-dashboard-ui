@@ -144,6 +144,7 @@ const Item8iService = ({ isModal }) => {
         {
             id: "Sl.No.",
             Header: () => <div style={{ textAlign: "center" }}>S.No</div>,
+            width: "5%",
             accessor: (originalRow, index) => index + 1,
             Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value}</div>)
         },
@@ -162,10 +163,22 @@ const Item8iService = ({ isModal }) => {
         {
             id: "secDeptId",
             Header: () => <div style={{ textAlign: "center" }}>	Name of the Secretariat</div>,
+            width: "9%",
             accessor: (originalRow, index) => originalRow?.secDeptId,
             Cell: ({ cell: { value } }) => (<div className='fw-6'> {secDept?.filter(x => x.deptId == value)[0]?.deptName || "-"} </div>),
         },
-
+        {
+            id: 'Department',
+            Header: () => <div style={{ textAlign: "center" }}>	Department/HOD</div>,
+            accessor: 'deptId',
+            Cell: ({ cell: { value } }) => (< div
+                className="">
+                <b>
+                    {departments?.filter(x => x.deptId == value)[0]?.descriptionLong ||
+                        "-"}
+                </b>
+            </div>),
+        },
         // {
         //     id: 'Department',
         //     Header: () => <div style={{ textAlign: "center" }}>Name of the HOD</div>,
@@ -180,18 +193,21 @@ const Item8iService = ({ isModal }) => {
         {
             id: "centSecScheme",
             Header: () => <div style={{ textAlign: "center" }}>Name of the CSS</div>,
+            width: "9%",
             accessor: (originalRow, index) => originalRow?.centralSectorScheme,
             Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
         },
         {
             id: "briefDescOfScheme",
             Header: () => <div style={{ textAlign: "center" }}>Brief Description</div>,
+            width: "28%",
             accessor: (originalRow, index) => originalRow?.briefDescriptionOfScheme,
             Cell: ({ cell: { value } }) => (< div style={{ textAlign: "justify" }}>{value}</div>)
         },
         {
             id: "centSchemeCode",
             Header: () => <div style={{ textAlign: "left" }}>Central Scheme Code</div>,
+            width: "7%",
             accessor: (originalRow, index) => originalRow?.centralSchemeCode,
             Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
         },
@@ -199,6 +215,7 @@ const Item8iService = ({ isModal }) => {
         {
             id: "stateLinkSchemeCode",
             Header: () => <div style={{ textAlign: "left" }}>State Linked Scheme Code</div>,
+            width: "7%",
             accessor: (originalRow, index) => originalRow?.stateLinkedSchemeCode,
             Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
         },
@@ -211,6 +228,7 @@ const Item8iService = ({ isModal }) => {
         {
             id: "status",
             Header: () => <div style={{ textAlign: "left" }}>Present Status of Work</div>,
+            width: "8%",
             accessor: (originalRow, index) => originalRow?.status,
             Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value == 1 ? "Stalled" : "Restarted"}</div>)
         },
@@ -221,29 +239,14 @@ const Item8iService = ({ isModal }) => {
         //         {changeDateFormatForUpdatedOn(value)}
         //     </div>),
         // },
+
         {
-            id: "Edit",
+            id: "View",
             Header: () => <div style={{ textAlign: "center" }}>Action</div>,
+            width: "8%",
             accessor: (originalRow, index) => (
                 <>
-                    {
-                        isModal ? <>
-
-                        </> : <>
-                            <Button className='me-2' size='sm' variant='warning'>
-                                <EDIT_ICON
-                                    onClick={() => {
-                                        // console.log('xyz', originalRow);
-                                        setTxnCode(originalRow)
-                                        setShowModal(true);
-                                        // getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
-                                        // setUpdateHistoryModal(true);
-                                    }}
-                                />
-                            </Button>
-                        </>
-                    }
-                    <Button size='sm'>
+                    <Button size='sm' variant='primary' className='me-2'>
                         <VIEW_ICON
                             onClick={() => {
                                 // console.log('xyz', originalRow);
@@ -255,9 +258,55 @@ const Item8iService = ({ isModal }) => {
                             }}
                         />
                     </Button>
+                    <Button size='sm' variant='warning'>
+                        <>
+                            {
+                                isModal ? <>
+                                </> : <>
+                                    <EDIT_ICON
+                                        onClick={() => {
+                                            // console.log('xyz', originalRow);
+                                            setTxnCode(originalRow)
+                                            setShowModal(true);
+                                            // getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
+                                            // setUpdateHistoryModal(true);
+                                        }}
+                                    />
+                                </>
+                            }
+
+                        </>
+                    </Button>
                 </>
             ),
         },
+
+        // {
+        //     id: "Edit",
+        //     Header: () => <div style={{ textAlign: "center" }}>Edit</div>,
+        //     accessor: (originalRow, index) => (
+        //         <>
+        //             {
+        //                 isModal ? <>
+        //                 </> : <>
+        //                     <Button className='me-2' size='sm' variant='warning'>
+        //                         <EDIT_ICON
+        //                             onClick={() => {
+        //                                 // console.log('xyz', originalRow);
+        //                                 setTxnCode(originalRow)
+        //                                 setShowModal(true);
+        //                                 // getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
+        //                                 // setUpdateHistoryModal(true);
+        //                             }}
+        //                         />
+        //                     </Button>
+        //                 </>
+        //             }
+
+        //         </>
+        //     ),
+        // },
+
         // {
         //     id: "View",
         //     Header: () => <div style={{ textAlign: "center" }}>View</div>,

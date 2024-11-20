@@ -179,8 +179,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
             },
         },
         {
-            Header: 'Whether Action is Completed',
-            accessor: 'status',
+            Header: "Whether Action is Completed", accessor: 'status',
             Cell: ({ cell: { value } }) => (
                 < div
                     className="">
@@ -287,7 +286,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
     const columns = [
         {
             id: "S.No",
-            width:"5%",
+            width: "5%",
             Header: () => <div
                 style={{ textAlign: "center" }}>S.No</div>,
             Footer: '',
@@ -299,7 +298,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
         },
         {
             id: "Department",
-            width:"10%",
+            width: "10%",
             Header: () => <div style={{ textAlign: "center" }}>Department</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.deptId,
@@ -308,7 +307,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
         },
         {
             id: "Item Id",
-            width:"5%",
+            width: "5%",
             Header: () => <div style={{ textAlign: "center" }}>Item Name</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.itemId,
@@ -317,7 +316,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
         },
         {
             id: "Issue",
-            width:"15%",
+            width: "15%",
             Header: () => <div style={{ textAlign: "center" }}>Issue</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.issue,
@@ -326,7 +325,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
         },
         {
             id: "Summary",
-            width:"25%",
+            width: "25%",
             Header: () => <div style={{ textAlign: "left" }}>Summary</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.summary,
@@ -336,7 +335,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
 
         {
             id: "Next Steps",
-            width:"10%",
+            width: "10%",
             Header: () => <div style={{ textAlign: "left" }}>Next Steps</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.nextSteps,
@@ -346,7 +345,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
         },
         {
             Header: 'Status',
-            width:"10%",
+            width: "10%",
             accessor: 'status',
             Cell: ({ cell: { value } }) => (< div className="">
                 {value == 0 ? "Not Started" : value == 1 ? "Work in progress" :
@@ -355,35 +354,15 @@ const ItemSixBileteralIssuesMaster = (props) => {
         },
         {
             Header: 'Last Update On',
-            width:"10%",
+            width: "10%",
             accessor: 'updatedOn',
             Cell: ({ cell: { value } }) => (< div className="">
                 {changeDateFormatForUpdatedOn(value)}
             </div>),
         },
         {
-            id: 'Action',
-            width:"5%",
-            Header: () => (<div style={{ textAlign: "center" }}>Action</div>),
-            accessor: (originalRow, index) =>
-                <div style={{ textAlign: "center" }}>
-
-                    <EDIT_ICON size="20" className="text-primary" onClick={() => {
-                        onEditClick(originalRow)
-                        setCsTxnId(originalRow?.csTxnId)
-
-                    }}
-                    />
-                    {/* <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON size="20" className="text-danger" /></>} confirm={() => {
-                        onClickDeleteData(originalRow?.csTxnId)
-                    }} /> */}
-
-                </div>,
-            button: true,
-        },
-        {
             id: "View",
-            width:"5%",
+            width: "5%",
             Header: () => <div style={{ textAlign: "center" }}>
                 View</div>,
 
@@ -402,7 +381,45 @@ const ItemSixBileteralIssuesMaster = (props) => {
                 </div>),
 
             button: true,
-        }]
+        },
+        {
+            id: 'Edit',
+            width: "5%",
+            Header: () => (<div style={{ textAlign: "center" }}>Edit</div>),
+            accessor: (originalRow, index) =>
+                <div style={{ textAlign: "center" }}>
+
+                    <EDIT_ICON size="20" className="text-primary" onClick={() => {
+                        onEditClick(originalRow)
+                        setCsTxnId(originalRow?.csTxnId)
+
+                    }}
+                    />
+
+                    {/* <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON size="20" className="text-danger" /></>} confirm={() => {
+                        onClickDeleteData(originalRow?.csTxnId)
+                    }} /> */}
+                </div>,
+            button: true,
+        },
+        {
+            id: 'Delete',
+            width: "5%",
+            Header: () => (<div style={{ textAlign: "center" }}>Delete</div>),
+            accessor: (originalRow, index) =>
+                <div style={{ textAlign: "center" }}>
+
+                    <DeleteConfirmationPopupWithIcon component={<>
+                        <DELETE_ICON size="20" className="text-danger" /></>}
+                        confirm={() => {
+                            onClickDeleteData(originalRow?.csTxnId)
+                        }} />
+
+                
+                </div>,
+            button: true,
+        },
+    ]
 
 
     const getBileteralIssuesList = () => {

@@ -68,7 +68,7 @@ function ItemTenMstServiceScreen() {
         () => [
             {
                 id: "S.No ",
-                width:"5%",
+                width: "5%",
                 Header: () => <div style={{ textAlign: "center" }
                 }>
                     S.No</div>,
@@ -83,7 +83,7 @@ function ItemTenMstServiceScreen() {
 
             {
                 id: "Investor / Company Name",
-                width:"15%",
+                width: "15%",
                 Header: () => <div style={{ textAlign: "left" }}>Investor / Company Name</div>,
 
                 Footer: "",
@@ -99,7 +99,7 @@ function ItemTenMstServiceScreen() {
 
             {
                 id: "Investment Type",
-                width:"10%",
+                width: "10%",
                 Header: () => <div style={{ textAlign: "left" }}>Investment Type</div>,
 
                 Footer: "",
@@ -114,7 +114,7 @@ function ItemTenMstServiceScreen() {
             },
             {
                 id: "Line Of Activity",
-                width:"20%",
+                width: "20%",
                 Header: () => <div style={{ textAlign: "left" }}>Line Of Activity
                 </div>,
                 Footer: "",
@@ -128,8 +128,9 @@ function ItemTenMstServiceScreen() {
                 ),
             },
             {
-                Header: 'Whether Action is Completed',
-                width:"10%",
+                id: "Whether Action is Completed",
+                Header: () => <div style={{ textAlign: "center" }}>Status</div>,
+                width: "10%",
                 accessor: 'status',
                 Cell: ({ cell: { value } }) => (< div className="">
                     <b>                        {value == 0 ? "Not Started" :
@@ -139,7 +140,7 @@ function ItemTenMstServiceScreen() {
             },
             {
                 id: "Status Remarks",
-                width:"15%",
+                width: "15%",
                 Header: () => <div style={{ textAlign: "left" }}>Status Remarks</div>,
 
                 Footer: "",
@@ -152,46 +153,47 @@ function ItemTenMstServiceScreen() {
                         {value || '-'}</div>
                 ),
             },
-
             {
-                id: "Action",
-                width:"5%",
-                Header: () => <div style={
-                    { textAlign: "center" }}>Action</div>,
-
+                id: "View",
+                width: "8%",
+                Header: () => <div style={{ textAlign: "center" }}>Action</div>,
                 accessor: (originalRow, index) => (
-                    <div style={{ textAlign: "center" }
-                    }>
-                        <EDIT_ICON
-                            size="20" className="text-primary"
-                            onClick={() => {
-                                onClickEditData(originalRow);
-                                setItemIdData(originalRow?.itemId)
-                            }} />
+                    <div style={{ textAlign: "center" }}>
+                        <Button size='sm' variant='primary' className='me-2'>
+                            <VIEW_ICON
+                                onClick={() => {
+                                    getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
+                                    setUpdateHistoryModal(true);
+                                }} />
+                        </Button>
+                        <Button size='sm' variant='warning'>
+                            <EDIT_ICON
+                                onClick={() => {
+                                    onClickEditData(originalRow);
+                                    setItemIdData(originalRow?.itemId)
+                                }} />
+                        </Button>
                     </div>
                 ),
                 button: true,
             },
-            {
-                id: "View",
-                width:"5%",
-                Header: () => <div style={{ textAlign: "center" }
-                }>View</div>,
 
-                accessor: (originalRow, index) => (
-                    <div style={{
-                        textAlign: "center"
-                    }}>
-                        <VIEW_ICON
-                            size="20" className="text-primary"
-                            onClick={() => {
-                                getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
-                                setUpdateHistoryModal(true);
-                            }} />
-                    </div>
-                ),
-                button: true,
-            }
+            // {
+            //     id: "Edit",
+            //     width: "5%",
+            //     Header: () => <div style={{ textAlign: "center" }}>Edit</div>,
+            //     accessor: (originalRow, index) => (<div style={{ textAlign: "center" }}>
+            //         <EDIT_ICON
+            //             size="20" className="text-primary"
+            //             onClick={() => {
+            //                 onClickEditData(originalRow);
+            //                 setItemIdData(originalRow?.itemId)
+            //             }} />
+            //     </div>
+            //     ),
+            //     button: true,
+            // },
+
         ],
         [hiddenColumns]
     )
@@ -218,8 +220,7 @@ function ItemTenMstServiceScreen() {
             >{value}
             </div>),
         }, {
-            Header: 'Whether Action is Completed',
-            accessor: 'status',
+            Header: "Whether Action is Completed", accessor: 'status',
             Cell: ({ cell: { value } }) => (< div className="">
                 <b>
                     {value == 0 ? "Not Started" :

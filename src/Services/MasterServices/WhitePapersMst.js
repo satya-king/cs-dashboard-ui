@@ -22,6 +22,8 @@ const WhitePapersMst = (props) => {
     const [annexureList, setAnnexureList] = useState([]);
     const [departments, setDepartments] = useState([]);
     const [deptFilters, setDeptFilters] = useState('')
+    const [currentWhitePaper, setCurrentWhitePaper] = useState('')
+    const [whitePaperFilters, setWhitePaperFilters] = useState([])
     const [filteredData, setFilteredData] = useState([]);
     const [dept, setDept] = useState('all');
     const [status, setStatus] = useState('all');
@@ -156,8 +158,7 @@ const WhitePapersMst = (props) => {
 
         {
 
-            Header: 'Whether Action is Completed',
-
+            Header: "Whether Action is Completed",
             accessor: 'status',
 
             Cell: ({ cell: { value } }) => (
@@ -411,36 +412,6 @@ const WhitePapersMst = (props) => {
         //     </div>),
         // },
         {
-
-
-            id: "Action",
-            width: "5%",
-            Header: () => <div style={{ textAlign: "center" }
-            }>Action</div>,
-
-            accessor: (originalRow, index) => (
-                <div style={{
-                    textAlign: "center"
-                }}>
-                    <EDIT_ICON
-                        size="20"
-                        className="text-primary"
-                        onClick={() => {
-                            onClickEditData(originalRow);
-                        }}
-
-                    /> &nbsp; &nbsp;
-                    <DeleteConfirmationPopupWithIcon component={<>
-                        <DELETE_ICON size="20" className="text-danger" /></>}
-                        confirm={() => {
-                            onClickDeleteData(originalRow?.csTxnId)
-                        }} />
-
-                </div>),
-
-            button: true,
-        },
-        {
             id: "View",
             width: "5%",
             Header: () => <div style={{ textAlign: "center" }}>
@@ -459,7 +430,53 @@ const WhitePapersMst = (props) => {
                 </div>
             ),
             button: true,
-        },]
+        },
+        {
+
+
+            id: "Edit",
+            width: "5%",
+            Header: () => <div style={{ textAlign: "center" }
+            }>Edit</div>,
+
+            accessor: (originalRow, index) => (
+                <div style={{
+                    textAlign: "center"
+                }}>
+                    <EDIT_ICON
+                        size="20"
+                        className="text-primary"
+                        onClick={() => {
+                            onClickEditData(originalRow);
+                        }}
+
+                    />
+                </div>),
+
+            button: true,
+        },
+        {
+
+
+            id: "Del",
+            width: "5%",
+            Header: () => <div style={{ textAlign: "center" }
+            }>Delete</div>,
+
+            accessor: (originalRow, index) => (
+                <div style={{
+                    textAlign: "center"
+                }}>
+                    <DeleteConfirmationPopupWithIcon component={<>
+                        <DELETE_ICON size="20" className="text-danger" /></>}
+                        confirm={() => {
+                            onClickDeleteData(originalRow?.csTxnId)
+                        }} />
+                </div>),
+
+            button: true,
+        },
+        ]
 
 
 
@@ -482,21 +499,39 @@ const WhitePapersMst = (props) => {
                 departmentFilters.push(x?.deptId)
         })
         setDeptFilters(departmentFilters)
+
+        let paperFilters = [];
+        data.map(x => {
+            if (!paperFilters.includes(x?.wpName))
+                paperFilters.push(x?.wpName)
+        })
+        setWhitePaperFilters(paperFilters)
+
     }
 
 
-    const sortData = (dept, statusData) => {
-
-        if (dept == 'all' && statusData == 'all') {
+    const sortData = (dept, statusData, whitePaper) => {
+        if (dept == 'all' && statusData == 'all' && whitePaper == 'all') {
             setFilteredData(annexureMstData)
-        }
-        else if (dept == 'all') {
-            setFilteredData(annexureMstData?.filter(x => x.status == statusData))
-        }
-        else if (statusData == 'all') {
-            setFilteredData(annexureMstData?.filter(x => x.deptId == dept))
         } else {
-            setFilteredData(annexureMstData?.filter(x => x.deptId == dept).filter(x => x.status == statusData))
+            if ((dept == 'all') && (statusData == 'all')) {
+                setFilteredData(annexureMstData?.filter(x => x.wpName == whitePaper))
+            }
+            else if ((statusData == 'all') && (whitePaper == 'all')) {
+                setFilteredData(annexureMstData?.filter(x => x.deptId == dept))
+            }
+            else if ((dept == 'all') && (whitePaper == 'all')) {
+                setFilteredData(annexureMstData?.filter(x => x.status == statusData))
+            }
+            else if (dept == 'all') {
+                setFilteredData(annexureMstData?.filter(x => x.status == statusData).filter(x => x.wpName == whitePaper))
+            }
+            else if (statusData == 'all') {
+                setFilteredData(annexureMstData?.filter(x => x.deptId == dept).filter(x => x.wpName == whitePaper))
+            } else {
+                setFilteredData(annexureMstData?.filter(x => x.deptId == dept).filter(x => x.status == statusData).filter(x => x.wpName == whitePaper))
+            }
+
         }
     }
 
@@ -639,16 +674,35 @@ const WhitePapersMst = (props) => {
             <Container className="outer-page-content-container-big-large ">
                 <StickyRowTopStrip />
 
-                <Row className="mb-2">
+                <Row className="mb-2  d-flex justify-content-end">
                     <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                        <label class="fw-bold" htmlFor="filter2"> White Paper: </label>
+                        <select
+                            className="form-control"
+                            name='filter2'
+                            value={currentWhitePaper}
+                            onChange={e => {
+                                sortData(dept, status, e.target.value)
+                                setCurrentWhitePaper(e.target.value)
+                            }
+                            }
+                        >
+                            <option value='all'>ALL</option>
+                            {
+                                whitePaperFilters.map(x => <>
+                                    <option value={x}>{x} </option> </>)
+                            }
+                        </select>
+                    </Col>
+                    <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2}>
                         <label class="fw-bold" htmlFor="filter2"> Department: </label>
                         <select
                             className="form-control"
                             name='filter2'
+                            value={dept}
                             onChange={e => {
-                                sortData(e.target.value, status)
+                                sortData(e.target.value, status, currentWhitePaper)
                                 setDept(e.target.value);
-                                setStatus('all')
                             }
                             }
                             disabled={departments.length == 1}
@@ -663,25 +717,23 @@ const WhitePapersMst = (props) => {
                             }
                         </select>
                     </Col>
+                    <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2}>
+                        <label className='fw-bold'>Status:</label>
+                        <select className={"form-control"} value={status}
+                            onChange={
+                                (e) => {
+                                    sortData(dept, e.target.value, currentWhitePaper)
+                                    setStatus(e.target.value)
+                                }
+                            }>
+                            <option value="all">All</option>
+                            <option value="0">Not Started</option>
+                            <option value="1">Work in progress</option>
+                            <option value="9">Completed</option>
+                        </select >
+                    </Col>
 
-                    <Col xs={12} sm={12} md={12} lg={2} xl={2} xxl={2}> </Col>
-
-                    <Col xxs={12} sm={12} md={6} lg={6} xl={6} xxl={6} className='mt-4 d-flex justify-content-end'>
-                        <label className='mt-2 fw-6'><FiFilter size={18} />&nbsp;&nbsp;Status:</label>
-                        <div className='mx-2'>
-                            <select className={"form-control"} value={status}
-                                onChange={
-                                    (e) => {
-                                        sortData(dept, e.target.value)
-                                        setStatus(e.target.value)
-                                    }
-                                }>
-                                <option value="all">All</option>
-                                <option value="0">Not Started</option>
-                                <option value="1">Work in progress</option>
-                                <option value="9">Completed</option>
-                            </select >
-                        </div>
+                    <Col xxs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mt-4 d-flex justify-content-end'>
                         {
                             (deptCode == 0) &&
                             <>
