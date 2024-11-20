@@ -7,16 +7,16 @@
 
 
 // dev Urls
-// export const LOGIN_DOMAIN='https://csdashboard.dev.nidhi.apcfss.in/'
-// export const LOGIN_DASHBOARD_URL='https://csdashboard.dev.nidhi.apcfss.in/';
-// export const TOKEN_REMOVER_URL='https://csdashboard.dev.nidhi.apcfss.in/logOut';
-// export const LOGIN_PAGE_URL='https://csdashboard.dev.nidhi.apcfss.in/';
+export const LOGIN_DOMAIN = 'https://csdashboard.dev.nidhi.apcfss.in/'
+export const LOGIN_DASHBOARD_URL = 'https://csdashboard.dev.nidhi.apcfss.in/';
+export const TOKEN_REMOVER_URL = 'https://csdashboard.dev.nidhi.apcfss.in/logOut';
+export const LOGIN_PAGE_URL = 'https://csdashboard.dev.nidhi.apcfss.in/';
 
 // Test Urls
-export const LOGIN_DOMAIN = 'https://csdashboard.test.nidhi.apcfss.in/'
-export const LOGIN_DASHBOARD_URL = 'https://csdashboard.test.nidhi.apcfss.in/';
-export const TOKEN_REMOVER_URL = 'https://csdashboard.test.nidhi.apcfss.in/logOut';
-export const LOGIN_PAGE_URL = 'https://csdashboard.test.nidhi.apcfss.in/';
+// export const LOGIN_DOMAIN = 'https://csdashboard.test.nidhi.apcfss.in/'
+// export const LOGIN_DASHBOARD_URL = 'https://csdashboard.test.nidhi.apcfss.in/';
+// export const TOKEN_REMOVER_URL = 'https://csdashboard.test.nidhi.apcfss.in/logOut';
+// export const LOGIN_PAGE_URL = 'https://csdashboard.test.nidhi.apcfss.in/';
 
 
 // Prd Urls
