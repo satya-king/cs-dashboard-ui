@@ -18,7 +18,8 @@ import REGTable from "../Tables/RegularTable";
 const CSActivities = () => {
     const [annexureMaxId, setAnnexureMaxId] = useState('')
     const [selectedToDate, setSelectedToDate] = useState(null);
-    const [selectedFromDate, setSelectedFromDate] = useState(null);
+    const today = new Date().toISOString().split("T")[0];
+    const [selectedFromDate, setSelectedFromDate] = useState(today);
     const [selectedDate, setSelectedDate] = useState(null);
     const [showModal, setShowModal] = useState(false)
     const [csActivityData, setCsActivityData] = useState([])
@@ -32,7 +33,7 @@ const CSActivities = () => {
             csTxnId: '',
             activityDate: "",
             fromTime: '',
-            toTime: '',
+            //toTime: '',
             activityDetails: '',
             locationDetails: '',
             activityColor: 0,
@@ -55,11 +56,11 @@ const CSActivities = () => {
             width: "3%",
             accessor: "fromTime"
         },
-        {
-            Header: "To Time",
-            width: "3%",
-            accessor: "toTime"
-        },
+        // {
+        //     Header: "To Time",
+        //     width: "3%",
+        //     accessor: "toTime"
+        // },
         {
             Header: "Activity Details",
             width: "18%",
@@ -121,7 +122,7 @@ const CSActivities = () => {
 
         formData.append('activityDate', dateObject)
         formData.append(`fromTime`, values?.fromTime)
-        formData.append(`toTime`, values?.toTime)
+        formData.append(`toTime`, "")
         formData.append(`activityDetails`, values?.activityDetails)
         formData.append(`locationDetails`, values?.locationDetails)
         formData.append(`activityColor`, values?.activityColor)
@@ -172,7 +173,7 @@ const CSActivities = () => {
             csTxnId: originalRow?.csTxnId,
             activityDate: dateObject,
             fromTime: originalRow?.fromTime,
-            toTime: originalRow?.toTime,
+            //toTime: originalRow?.toTime,
             activityDetails: originalRow?.activityDetails,
             locationDetails: originalRow?.locationDetails,
             activityColor: originalRow?.activityColor,
@@ -196,6 +197,7 @@ const CSActivities = () => {
     }
 
     useEffect(() => {
+        getCSaActivityData();
         const today = new Date();
         const formattedDate = dateFormatWithoutTime2(today);
         console.log("formattedDate", formattedDate)
@@ -241,7 +243,7 @@ const CSActivities = () => {
             csTxnId: "",
             activityDate: "",
             fromTime: "",
-            toTime: "",
+            //toTime: "",
             activityDetails: "",
             locationDetails: "",
             activityOrder: "",
@@ -393,7 +395,7 @@ const CSActivities = () => {
                                                 />
                                             </div>
                                         </Col>
-                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                        {/* <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                             <label className='fw-6' htmlFor="toTime">To Time :</label>
                                             <div>
                                                 <TimePicker
@@ -410,7 +412,7 @@ const CSActivities = () => {
                                                     getPopupContainer={(trigger) => trigger.parentNode}
                                                 />
                                             </div>
-                                        </Col>
+                                        </Col> */}
                                     </Row>
 
                                     <Row className="mb-3">

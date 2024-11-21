@@ -18,47 +18,7 @@ const ServiceDeptMapping = (props) => {
 
     })
 
-    const columns = React.useMemo(
-        () => [
-            {
-                Header: "S.No",
-                Footer: "",
-                accessor: (originalRow, index) => index + 1,
-                Cell: ({ cell: { value } }) => (
-                    <div style={{ textAlign: "center" }}>{value}</div>
-                ),
-            },
-
-
-            {
-                id: "boothName",
-                Header: () => <div style={{ textAlign: "left" }}>Polling Station Name</div>,
-                accessor: "boothName",
-                Cell: ({ cell: { value } }) => (
-                    <div style={{ textAlign: "left" }}>{value}</div>
-                ),
-            },
-
-
-            {
-                Header: "Action",
-                accessor: (item, i) => (
-                    <div>
-                        <input type="checkbox" name='status' checked={item?.status}
-                            onChange={(e) => {
-                                handleSect(e, i, item)
-                                setOriginalRowData(item)
-                            }
-                            }
-                        />
-
-                    </div>
-                ),
-                button: true,
-            },
-        ],
-        []
-    );
+  
     useEffect(() => {
         // getSectorPoConfirmationList()
         masterService.getMstServices().then(res => {
@@ -82,16 +42,16 @@ const ServiceDeptMapping = (props) => {
     }
 
     const onClickSave = (values) => {
-        let selectedPS = values?.psCode
+        let serviceId = values?.service
 
         let td = data?.filter(it => it?.status === true)
-        console.log("td data ====> ", values?.psCode);
+        console.log("td data ====> ", values?.service);
         if (td?.length <= 0) {
             showNotification("error", "Please Select Atleast One Field")
             return;
         }
         else {
-            masterService.savePSMappedData(td, selectedPS).then(res => {
+            masterService.saveServiceDeptMappedData(td, serviceId).then(res => {
                 if (res?.data?.status === 'success') {
                     showNotification('success', res?.data?.message)
                     onClickGet(values)

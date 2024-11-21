@@ -314,4 +314,5 @@ export const GET_CS_ACTIVITIES_DATA_PRINT = API_URL + "/getCsActivitiesPdf"
 //Service Dept Mapping
 export const GET_MST_SERVICES = API_URL + "/getServices"
 export const GET_DEPARTMENTS = API_URL + "/getDepartments"
+export const SAVE_SERVICE_DEPT_MAPPED_DATA=API_URL +"/saveServiceDeptMapping"
 
