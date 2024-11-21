@@ -114,7 +114,7 @@ function ItemFivePostsVisitsOfHcm() {
             },
         },
         {
-                Header: "Whether Action is Completed",            accessor: 'status',
+            Header: "Whether Action is Completed", accessor: 'status',
             Cell: ({ cell: { value } }) => (
                 < div className="">
                     <b>
@@ -126,6 +126,9 @@ function ItemFivePostsVisitsOfHcm() {
     ];
 
     const deptCode = localStorage.getItem("deptCode")
+    const isDeptUser = deptCode == 0
+    const [hiddenColumns, setHiddenColumns] = useState(isDeptUser ? [] : ["Delete"])
+
     const columns = [
         {
             id: "S.No",
@@ -267,32 +270,6 @@ function ItemFivePostsVisitsOfHcm() {
             </div>),
         },
         {
-            id: "Action",
-            width: "8%",
-            Header: () => <div style={
-                { textAlign: "center" }}>Action</div>,
-
-            accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }
-                }>
-                    <EDIT_ICON
-                        size="20"
-                        className="text-success"
-                        onClick={() => {
-                            onClickEditData(originalRow);
-                        }
-                        }
-                    />
-                    <DeleteConfirmationPopupWithIcon component={<>
-                        <DELETE_ICON size="20" className="text-danger" /></>}
-                        confirm={() => {
-                            onClickDeleteData(originalRow?.csTxnId)
-                        }} />
-                </div>
-            ),
-            button: true,
-        },
-        {
             id: "View",
             width: "5%",
             Header: () => <div style={
@@ -309,6 +286,48 @@ function ItemFivePostsVisitsOfHcm() {
                                 originalRow?.actionableItem)
                             setUpdateHistoryModal(true);
                         }} />
+                </div>
+            ),
+            button: true,
+        },
+        {
+            id: "Edit",
+            width: "5%",
+            Header: () => <div style={
+                { textAlign: "center" }}>Edit</div>,
+
+            accessor: (originalRow, index) => (
+                <div style={{ textAlign: "center" }
+                }>
+                    <EDIT_ICON
+                        size="20"
+                        className="text-success"
+                        onClick={() => {
+                            onClickEditData(originalRow);
+                        }
+                        }
+                    />
+
+
+                </div>
+            ),
+            button: true,
+        },
+        {
+            id: "Delete",
+            width: "5%",
+            Header: () => <div style={
+                { textAlign: "center" }}>Delete</div>,
+
+            accessor: (originalRow, index) => (
+                <div style={{ textAlign: "center" }
+                }>
+                    <DeleteConfirmationPopupWithIcon component={<>
+                        <DELETE_ICON size="20" className="text-danger" /></>}
+                        confirm={() => {
+                            onClickDeleteData(originalRow?.csTxnId)
+                        }} />
+
                 </div>
             ),
             button: true,
@@ -580,14 +599,11 @@ function ItemFivePostsVisitsOfHcm() {
                             </select >
                         </div>
 
-                        {
-                            deptCode == 0 &&
-                            <Button
-                                variant='warning'
-                                onClick={() => { onAddClick() }} >
-                                <BsFillPlusCircleFill className='me-2 fs-6' />Add
-                            </Button>
-                        }
+                        <Button
+                            variant='warning'
+                            onClick={() => { onAddClick() }} >
+                            <BsFillPlusCircleFill className='me-2 fs-6' />Add
+                        </Button>
                     </Col>
                 </Row>
 
@@ -606,7 +622,8 @@ function ItemFivePostsVisitsOfHcm() {
                                 <REGTable
                                     columns={columns}
                                     data={filteredData}
-                                />
+                                    hiddenColumns={hiddenColumns}
+                                    />
                             </>
                         }
                     </Col>
@@ -899,7 +916,7 @@ function ItemFivePostsVisitsOfHcm() {
                             xxl={1} className='text-end'>
                             <Button
                                 type="button"
-                                variant="secondary"
+                                variant="danger"
                                 onClick={() => {
                                     setUpdateHistoryModal(false);
                                 }

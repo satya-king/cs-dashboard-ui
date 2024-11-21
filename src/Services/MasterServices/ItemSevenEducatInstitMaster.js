@@ -26,6 +26,8 @@ const ItemSevenEducatInstitMaster = (props) => {
     const [statusVar, setStatusVar] = useState('all');
     const [stateFilters, setstateFilters] = useState([]);
     const deptCode = localStorage.getItem("deptCode")
+    const isDeptUser = deptCode == 0
+    const [hiddenColumns, setHiddenColumns] = useState(isDeptUser ? [] : ["Delete"])
     const getDeptListMaster = () => {
         if (deptCode == 0) {
             masterService.getDeptListMaster().then(res => {
@@ -173,7 +175,7 @@ const ItemSevenEducatInstitMaster = (props) => {
 
         },
         {
-                Header: "Whether Action is Completed",
+            Header: "Whether Action is Completed",
             accessor: 'status',
             Cell: ({ cell: { value } }) => (
                 < div className="">
@@ -284,25 +286,6 @@ const ItemSevenEducatInstitMaster = (props) => {
             </div>),
         },
         {
-            id: 'Action',
-            width: "5%",
-            Header: () => (<div style={{ textAlign: "center" }}>Action</div>),
-            accessor: (originalRow, index) =>
-                <div style={{ textAlign: "center" }}>
-
-                    <EDIT_ICON size="20" className="text-primary" onClick={() => {
-                        onEditClick(originalRow)
-                        setCsTxnId(originalRow?.cxTxnId)
-                        console.log("Alli++++++++++++++++++++===", originalRow?.csTxnId)
-                    }} />
-                    <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON size="20" className="text-danger" /></>} confirm={() => {
-                        onClickDeleteData(originalRow?.cxTxnId)
-                    }} />
-
-                </div>,
-            button: true,
-        },
-        {
             id: "View",
             width: "5%",
             Header: () => <div style={{ textAlign: "center" }}>View</div>,
@@ -319,6 +302,38 @@ const ItemSevenEducatInstitMaster = (props) => {
                     />
                 </div>
             ),
+            button: true,
+        },
+        {
+            id: 'Edit',
+            width: "5%",
+            Header: () => (<div style={{ textAlign: "center" }}>Edit</div>),
+            accessor: (originalRow, index) =>
+                <div style={{ textAlign: "center" }}>
+
+                    <EDIT_ICON size="20" className="text-primary" onClick={() => {
+                        onEditClick(originalRow)
+                        setCsTxnId(originalRow?.cxTxnId)
+                        console.log("Alli++++++++++++++++++++===", originalRow?.csTxnId)
+                    }} />
+
+
+                </div>,
+            button: true,
+        },
+        {
+            id: 'Delete',
+            width: "5%",
+            Header: () => (<div style={{ textAlign: "center" }}>Delete</div>),
+            accessor: (originalRow, index) =>
+                <div style={{ textAlign: "center" }}>
+
+                    <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON size="20" className="text-danger" /></>} confirm={() => {
+                        onClickDeleteData(originalRow?.cxTxnId)
+                    }} />
+
+
+                </div>,
             button: true,
         },
     ]
@@ -494,16 +509,12 @@ const ItemSevenEducatInstitMaster = (props) => {
                                 </select >
                             </div>
 
-                            {
-                                deptCode == 0 ? <>
-                                    <Button
-                                        variant="warning"
-                                        onClick={() => {
-                                            onClickAdd()
-                                        }}> <BiPlusCircle />Add
-                                    </Button>&nbsp;
-                                </> : <></>
-                            }
+                            <Button
+                                variant="warning"
+                                onClick={() => {
+                                    onClickAdd()
+                                }}> <BiPlusCircle />Add
+                            </Button>&nbsp;
 
                         </Col>
                     </Row>
@@ -529,7 +540,8 @@ const ItemSevenEducatInstitMaster = (props) => {
 
                                         }
                                         enableStickyHeader={true}
-                                    /> </>
+                                        hiddenColumns={hiddenColumns}
+                                        /> </>
 
                             }
                         </div>
@@ -785,7 +797,7 @@ const ItemSevenEducatInstitMaster = (props) => {
                             >
                                 <Button
                                     type="button"
-                                    variant="secondary"
+                                    variant="danger"
                                     onClick={() => {
                                         setUpdateHistoryModal(false);
                                     }

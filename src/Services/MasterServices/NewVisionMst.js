@@ -3,7 +3,7 @@ import FormHeader from '../../Components/Header/FormHeader'
 import { Button, Col, Container, Form, Modal, OverlayTrigger, Row, Tooltip, Table } from 'react-bootstrap'
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip'
 import REGTable from '../Tables/RegularTable'
-import { DETAILS_OF_WORK_LENGTH, EDIT_ICON, remaininCharacters, isValidRate, REMOVE_ICON, showNotification, VIEW_ICON, DeleteConfirmationPopupWithIcon, DELETE_ICON, dateFormatStringWithoutTimeStamp } from '../CommonServices/commonFunctions'
+import { DETAILS_OF_WORK_LENGTH, EDIT_ICON, remaininCharacters, isValidRate, REMOVE_ICON, showNotification, VIEW_ICON, DeleteConfirmationPopupWithIcon, DELETE_ICON, dateFormatStringWithoutTimeStamp, MORE_DETAILS_OF_WORK_LENGTH, isValidNumber } from '../CommonServices/commonFunctions'
 import ConfirmationModal from '../CommonServices/ConfirmationDialog'
 import { Field, Formik } from 'formik'
 import * as Yup from 'yup';
@@ -60,8 +60,8 @@ function NewVisionMst() {
         rows: Yup.array().of(
             Yup.object().shape({
                 // itemSlNo: Yup.string().nullable().required("Required"),
-                descStatus: Yup.string().nullable().required("Required"),
-                annexRemarks: Yup.string().nullable().required("Required"),
+                // descStatus: Yup.string().nullable().required("Required"),
+                // annexRemarks: Yup.string().nullable().required("Required"),
             })
         ).min(1, 'At least one row is required')
     });
@@ -84,10 +84,8 @@ function NewVisionMst() {
     const columns = [
         {
             id: "S.No",
-            width:"5%",
-            Header: () => <div style={
-                { textAlign: "center" }}>S.No</div>,
-
+            width: "5%",
+            Header: () => <div style={{ textAlign: "center" }}>S.No</div>,
             Footer: "",
             accessor: (originalRow, index) => index + 1,
             Cell: ({ cell: { value } }) => (
@@ -95,36 +93,26 @@ function NewVisionMst() {
                     {value}</div>
             ),
         },
-        {
-            id: "ItemNo",
-            width:"5%",
-            Header: () => <div style={{ textAlign: "center" }}>Item No</div>,
-
-            Footer: "",
-            accessor: (originalRow, index) => originalRow?.itemNo,
-            Cell: ({ cell: { value } }) => (
-                <div style={{
-                    textAlign: "center"
-
-                }}>
-                    {value}</div>
-            ),
-        },
+        // {
+        //     id: "ItemNo",
+        //     width: "5%",
+        //     Header: () => <div style={{ textAlign: "center" }}>Item No</div>,
+        //     Footer: "",
+        //     accessor: (originalRow, index) => originalRow?.itemNo,
+        //     Cell: ({ cell: { value } }) => (
+        //         <div style={{ textAlign: "center" }}> {value}</div>
+        //     ),
+        // },
         {
             Header: 'Department',
-            width:"30%",
+            width: "20%",
             accessor: 'deptId',
-            Cell: ({ cell: { value } }) => (< div
-                className="">
-                <b>
-                    {departments?.filter(x => x.deptId == value)[0]?.descriptionLong ||
-                        "-"}
-                </b>
-            </div>),
+            Cell: ({ cell: { value } }) => (
+                <div className="fw-6"> {departments?.filter(x => x.deptId == value)[0]?.descriptionLong || "-"} </div>),
         },
         {
             id: "Item Name",
-            width:"10%",
+            width: "10%",
             Header: () => <div style={
                 { textAlign: "center" }}>Item Name</div>,
             Footer: "",
@@ -137,7 +125,7 @@ function NewVisionMst() {
 
         {
             id: "Question Description",
-            width:"20%",
+            width: "20%",
             Header: () => <div style={{ textAlign: "center" }}>Question Description</div>,
             Footer: "",
             accessor: (originalRow, index) => originalRow?.itemSlNo,
@@ -148,7 +136,7 @@ function NewVisionMst() {
         },
         {
             Header: ' Description Status',
-            width:"10%",
+            width: "10%",
             accessor: 'descStatus',
             Cell: ({ cell: { value } }) => (< div className="" style={{ textAlign: "center" }}>
                 {value == true ? "Yes" :
@@ -157,7 +145,7 @@ function NewVisionMst() {
         },
         {
             Header: 'Remarks',
-            width:"15%",
+            width: "25%",
             accessor: 'annexRemarks',
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
@@ -186,54 +174,81 @@ function NewVisionMst() {
             },
 
         },
-
-        {
-            id: "Action",
-            width:"5%",
-            Header: () => <div style={
-                { textAlign: "center" }}>Action</div>,
-
-            accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }
-                }>
-                    <EDIT_ICON
-                        size="20"
-                        className="text-primary"
-                        onClick={() => {
-                            onClickEditData(originalRow);
-                        }
-                        }
-                    />&nbsp; &nbsp;
-                    <DeleteConfirmationPopupWithIcon component={<>
-                        <DELETE_ICON size="20" className="text-danger" /></>}
-                        confirm={() => {
-                            onClickDeleteData(originalRow?.csTxnId)
-                        }} />
-                </div>
-            ), button: true,
-
-        },
         {
             id: "View",
-            width:"5%",
-            Header: () => <div style={
-                { textAlign: "center" }}>View</div>,
+            width: "12%",
+            Header: () => <div style={{ textAlign: "center" }}>Action</div>,
             accessor: (originalRow, index) => (
-                <div style={{
-                    textAlign: "center"
-
-                }}>
-                    <VIEW_ICON
-                        size="20" className="text-primary"
-                        onClick={() => {
-                            getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
-                            setUpdateHistoryModal(true);
-                        }} />
-                       
+                <div style={{ textAlign: "center" }}>
+                    <Button size='sm' variant='primary' className='me-2'>
+                        <VIEW_ICON
+                            onClick={() => {
+                                getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
+                                setUpdateHistoryModal(true);
+                            }}
+                        />
+                    </Button>
+                    <Button size='sm' variant='warning' className='me-2'>
+                        <EDIT_ICON
+                            onClick={() => {
+                                onClickEditData(originalRow);
+                            }}
+                        />
+                    </Button>
+                    <Button size='sm' variant='danger'>
+                        <DeleteConfirmationPopupWithIcon component={<>
+                            <DELETE_ICON /></>}
+                            confirm={() => {
+                                onClickDeleteData(originalRow?.csTxnId)
+                            }} />
+                    </Button>
                 </div>
             ),
             button: true,
-        }
+        },
+
+        // {
+        //     id: "Edit",
+        //     width: "5%",
+        //     Header: () => <div style={
+        //         { textAlign: "center" }}>Edit</div>,
+
+        //     accessor: (originalRow, index) => (
+        //         <div style={{ textAlign: "center" }
+        //         }>
+        //             <EDIT_ICON
+        //                 size="20"
+        //                 className="text-primary"
+        //                 onClick={() => {
+        //                     onClickEditData(originalRow);
+        //                 }
+        //                 }
+        //             />
+
+        //         </div>
+        //     ), button: true,
+
+        // },
+        // {
+        //     id: "Delete",
+        //     width: "5%",
+        //     Header: () => <div style={
+        //         { textAlign: "center" }}>Delete</div>,
+
+        //     accessor: (originalRow, index) => (
+        //         <div style={{ textAlign: "center" }
+        //         }>
+        //             <DeleteConfirmationPopupWithIcon component={<>
+        //                 <DELETE_ICON size="20" className="text-danger" /></>}
+        //                 confirm={() => {
+        //                     onClickDeleteData(originalRow?.csTxnId)
+        //                 }} />
+
+        //         </div>
+        //     ), button: true,
+
+        // },
+
 
     ]
     const updateHistoryColumns = [
@@ -453,7 +468,15 @@ function NewVisionMst() {
             row['deptId'] = dept
             totalField++;
         });
-        if (visionData?.filter(x => x.itemId == values.itemId).length == values?.rows?.length) {
+
+        if (
+            visionData?.filter(x => x.itemId === values.itemId).length === values?.rows?.length &&
+            values?.rows?.every(row => {
+                const isDescStatusValid = row.descStatus && row.descStatus !== "";
+                const isAnnexRemarksValid = row.annexRemarks && row.annexRemarks !== "false";
+                return isDescStatusValid && isAnnexRemarksValid;
+            })
+        ) {
             masterService.saveVisionMaster1(formData).then((res) => {
                 if (res?.data?.status === "success") {
                     showNotification("success", res?.data?.message);
@@ -472,6 +495,7 @@ function NewVisionMst() {
             showNotification('error', "Please Enter All Fields");
         }
     };
+
     const onClickUpdateData = (values) => {
         let formData = { ...values };
 
@@ -591,22 +615,24 @@ function NewVisionMst() {
                         </Col>
                     </Row>
                 }
+
                 <Modal
-                    size="xl"
                     aria-labelledby="contained-modal-title-vcenter"
                     centered
                     show={showModal}
+
                 >
-                    <Modal.Header><Modal.Title>{initialValues?.isEdit === true ? "Edit Questions " : "Add Questions "}
-                    </Modal.Title>
-                    </Modal.Header> <Modal.Body>
+                    <Modal.Header>
+                        <Modal.Title>{initialValues?.isEdit === true ? "Edit Questions " : "Add Questions "} </Modal.Title>
+                    </Modal.Header>
+                    <Modal.Body>
                         <Container className='outer-page-content-container-big-large-withoutstyle'>
                             <Formik
                                 initialValues={initialValues}
                                 enableReinitialize={true}
                                 validationSchema={validationSchema}
                                 onSubmit={(values, { resetForm }) => {
-                                    console.log("Form submitted with values:", values);
+
                                     onClickSaveData(values);
                                 }}
 
@@ -622,10 +648,9 @@ function NewVisionMst() {
                                 }) => (
                                     <form noValidate onSubmit={handleSubmit}>
                                         <div>
-                                            <Row className="m-3">
-
+                                            <Row className="mb-3">
                                                 <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                    <label className="fw-bold" htmlFor="filter2"> Department: </label>
+                                                    <label className="fw-bold" htmlFor="filter2"> Department : </label>
                                                     <select
                                                         className="form-control"
                                                         name='filter2'
@@ -647,7 +672,7 @@ function NewVisionMst() {
                                                     </select>
                                                 </Col>
                                                 <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                    <label htmlFor="itemId">Type Of Item: <span className="text-danger">*</span></label>
+                                                    <label htmlFor="itemId">Type of Item : <span className="text-danger">*</span></label>
                                                     <Field name="itemId">
                                                         {({ field, form }) => (
                                                             <Form.Select
@@ -669,140 +694,116 @@ function NewVisionMst() {
                                                 </Col>
                                             </Row>
 
-                                            <div className='p-4'>
-                                                <>
-                                                    <Row className='mt-5'>
-                                                        <Table striped bordered hover>
-                                                            <thead>
-                                                                <tr>
-                                                                    <th rowSpan={3}>Sl. No.</th>
-                                                                    <th rowSpan={3}>Name of Description</th>
-                                                                    <th rowSpan={3}>Description Status</th>
-                                                                    <th rowSpan={3}>Remarks</th>
-                                                                </tr>
-                                                            </thead>
-                                                            <tbody>
+                                            <Row className='mb-3'>
+                                                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                                    <Table bordered hover>
+                                                        <thead>
+                                                            <tr>
+                                                                <th rowSpan={2}>Sl.No.</th>
+                                                                <th rowSpan={3}>Name of Description</th>
+                                                                <th rowSpan={3}>Description Status</th>
+                                                                {/* {(values?.itemId == "1B") &&
+                                                                        <th rowSpan={1}>Enter No</th>
+                                                                    } */}
+                                                                <th rowSpan={3}>Remarks</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <FieldArray
+                                                                name='rows'
+                                                                render={arrayHelpers => (
+                                                                    <>
+                                                                        {visionData?.filter(x => x.itemId == values.itemId).map((item, index) => (
+                                                                            <tr key={index}>
+                                                                                <td style={{ textAlign: 'center !important' }}>{index + 1}</td>
 
-                                                                <FieldArray
-                                                                    name='rows'
-                                                                    render={arrayHelpers => (
-                                                                        <>
-                                                                            {visionData?.filter(x => x.itemId == values.itemId).map((item, index) => (
-                                                                                <tr key={index}>
-                                                                                    <td>{index + 1}</td>
+                                                                                <td>
+                                                                                    <Field
+                                                                                        type="text"
+                                                                                        className="form-control"
+                                                                                        name={`rows.${index}.itemSlNo`}
+                                                                                        value={values.rows[index]?.itemSlNo || item.itemDesc}
+                                                                                        disabled
+                                                                                        style={{ fontSize: '14px', width: '615px' }}
+                                                                                    />
+                                                                                </td>
 
-                                                                                    {/* <Field
-                                        type="hidden"
-                                        name={`rows.${index}.itemSlNo`}
-                                        value={item?.itemSlNo}
-                                    />
-                                    <input type="text" className="form-control" value={item?.itemDesc || ""} readOnly /> */}
+                                                                                <td>
+                                                                                    <Field name={`rows.${index}.descStatus`}>
+                                                                                        {({ field, form }) => (
+                                                                                            <Form.Select
+                                                                                                {...field}
+                                                                                                onChange={(e) => {
+                                                                                                    setFieldValue(`rows.${index}.descStatus`, e.target.value);
+                                                                                                }}
+                                                                                            >
+                                                                                                <option value="">--Select--</option>
+                                                                                                <option value="true">Yes</option>
+                                                                                                <option value="false">No</option>
+                                                                                            </Form.Select>
+                                                                                        )}
+                                                                                    </Field>
+                                                                                    <small className="text-danger form-text">
+                                                                                        <ErrorMessage name={`rows.${index}.descStatus`} />
+                                                                                    </small>
+                                                                                </td>
+                                                                                {/* {(values?.itemId == "1B" && values?.rows?.[index]?.descStatus === "true") && ( */}
+                                                                                {/* <td>
+                                                                                            <Field
+                                                                                                type="text"
+                                                                                                className="form-control"
+                                                                                                name={`rows.${index}.enterNo`}
+                                                                                                value={values.rows[index]?.enterNo}
+                                                                                                maxLength = {2}
+                                                                                                disabled={values?.itemId == "1B" && values?.rows?.[index]?.descStatus === "false"}
+                                                                                                onChange={(e) => {
+                                                                                                    if (isValidNumber(e.target.value)) {
+                                                                                                        handleChange(e);
+                                                                                                    }
+                                                                                                }}
+                                                                                                style={{ fontSize: '14px', width: '50px' }}
+                                                                                            />
+                                                                                        </td> */}
+                                                                                {/* )} */}
+                                                                                <td>
+                                                                                    <Form.Control
+                                                                                        as="textarea"
+                                                                                        rows={3}
+                                                                                        name={`rows.${index}.annexRemarks`}
+                                                                                        maxLength={MORE_DETAILS_OF_WORK_LENGTH}
+                                                                                        onChange={(e) => {
+                                                                                            handleChange(e);
+                                                                                            setFieldValue(`rows.${index}.annexRemarks`, e.target.value);
+                                                                                        }}
+                                                                                        style={{ fontSize: '14px', width: '300px' }}
+                                                                                    />
+                                                                                    <small className="text-danger form-text">
+                                                                                        <ErrorMessage name={`rows.${index}.annexRemarks`} />
+                                                                                    </small>
+                                                                                </td>
+                                                                            </tr>
+                                                                        ))}
+                                                                    </>
+                                                                )}
+                                                            />
 
-                                                                                    <td>
-                                                                                        {/* <Form.Select
-                                            name={`rows.${index}.itemNo`}
-                                            value={item?.itemNo}
-                                            disabled // Disable user interaction
-                                        >
-                                            {visionData?.filter(x => x.itemId == values.itemId).map((item, i) => (
-                                                <option key={i} value={item?.itemSlNo}>
-                                                    {item?.itemDesc}
-                                                </option>
-                                            ))}
-                                        </Form.Select> */}
+                                                        </tbody>
+                                                    </Table>
+                                                </Col>
+                                            </Row>
 
-                                                                                        <Field
-                                                                                            type="text"
-                                                                                            className="form-control"
-                                                                                            name={`rows.${index}.itemSlNo`}
-                                                                                            // onChange={(e) => {
-                                                                                            //     setFieldValue(`rows.${index}.itemSlNo`, e.target.value); // Update the form value with itemSlNo
-                                                                                            // }}
-                                                                                            onBlur={() => {
-
-                                                                                            }}
-                                                                                            value={values.rows[index]?.itemSlNo || item.itemDesc}
-
-                                                                                            disabled
-                                                                                        />
-                                                                                    </td>
-
-                                                                                    <td>
-                                                                                        <Field name={`rows.${index}.descStatus`}>
-                                                                                            {({ field, form }) => (
-                                                                                                <Form.Select
-                                                                                                    {...field}
-                                                                                                    onChange={(e) => {
-                                                                                                        setFieldValue(`rows.${index}.descStatus`, e.target.value);
-                                                                                                    }}
-                                                                                                >
-                                                                                                    <option value="">--Select--</option>
-                                                                                                    <option value="true">Yes</option>
-                                                                                                    <option value="false">No</option>
-                                                                                                </Form.Select>
-                                                                                            )}
-                                                                                        </Field>
-                                                                                        <small className="text-danger form-text">
-                                                                                            <ErrorMessage name={`rows.${index}.descStatus`} />
-                                                                                        </small>
-                                                                                    </td>
-
-                                                                                    <td>
-                                                                                        <Form.Control
-                                                                                            as="textarea"
-                                                                                            rows={3}
-                                                                                            name={`rows.${index}.annexRemarks`}
-                                                                                            onChange={(e) => {
-                                                                                                handleChange(e);
-                                                                                                setFieldValue(`rows.${index}.annexRemarks`, e.target.value);
-                                                                                            }}
-                                                                                        />
-                                                                                        <small className="text-danger form-text">
-                                                                                            <ErrorMessage name={`rows.${index}.annexRemarks`} />
-                                                                                        </small>
-                                                                                    </td>
-                                                                                </tr>
-                                                                            ))}
-                                                                        </>
-                                                                    )}
-                                                                />
-
-                                                            </tbody>
-                                                        </Table>
-                                                    </Row>
-                                                    <Row className='mb-3'>
-                                                        <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9}></Col>
-                                                        <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className='mt-4 d-flex justify-content-end'>
-
-                                                            {/* <Button variant='success' className='me-2' type='submit'>
-                            {finOrgTypeTargetPerform?.length > 0 ? "Update" : "Save"} </Button> */}
-
-                                                        </Col>
-                                                    </Row>
-                                                </>
-
-
-
-                                            </div>
-                                            <Col xs={12} sm={12} md={3} lg={3}
-                                                xl={3} xxl={3} className="m-3">
-                                                <Button type="submit">
-                                                    {values?.isEdit ? "Update " : "Save "} </Button>
-
-                                                &nbsp; &nbsp;
-                                                &nbsp;
-                                                <Button
-                                                    type="button"
-
-                                                    variant="warning"
-                                                    onClick={() => {
-                                                        setshowModal(false);
-                                                    }
-                                                    }
-                                                >
-                                                    Cancel
-                                                </Button>
-                                            </Col>
+                                            <Row>
+                                                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='d-flex justify-content-end'>
+                                                    <Button type="submit" className='me-2'>
+                                                        {values?.isEdit ? "Update " : "Save "} </Button>
+                                                    <Button
+                                                        variant="danger"
+                                                        onClick={() => { setshowModal(false); }}
+                                                    >
+                                                        Cancel
+                                                    </Button>
+                                                </Col>
+                                            </Row>
                                         </div>
 
 
@@ -823,15 +824,11 @@ function NewVisionMst() {
                     show={showEditModal} >
 
                     <Modal.Header>
-                        <Modal.Title>
-                            Enter the Status </Modal.Title>
-
+                        <Modal.Title> Enter the Status </Modal.Title>
                     </Modal.Header>
                     <Modal.Body>
-                        <Container
-                            className='outer-page-content-container-big-large-withoutstyle'>
-                            <Formik
-                                initialValues={initialValues} enableReinitialize={true}
+                        <Container className='outer-page-content-container-big-large-withoutstyle'>
+                            <Formik initialValues={initialValues} enableReinitialize={true}
 
                                 validationSchema={Yup.object().shape({
                                     itemId: Yup.string().nullable().required("Required"),
@@ -862,8 +859,7 @@ function NewVisionMst() {
                                                             {...field}
                                                             onChange={(e) => {
                                                                 handleChange(e)
-                                                            }
-                                                            }
+                                                            }}
                                                             disabled
                                                         >
                                                             <option value="">Select</option>
@@ -877,7 +873,7 @@ function NewVisionMst() {
 
                                             </Col>
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label htmlFor="itemId">Type Of Item: <span className="text-danger">*</span></label>
+                                                <label htmlFor="itemId">Type of Item :<span className="text-danger">*</span></label>
                                                 <Field name="itemId">
                                                     {({ field, form }) => (
                                                         <Form.Select
@@ -903,7 +899,7 @@ function NewVisionMst() {
                                             </Col>
 
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label htmlFor="itemSlNo">Item Description: <span className="text-danger">*</span></label>
+                                                <label htmlFor="itemSlNo">Item Description :<span className="text-danger">*</span></label>
                                                 <Field name="itemSlNo">
                                                     {({ field, form }) => (
                                                         <Form.Select
@@ -912,21 +908,18 @@ function NewVisionMst() {
                                                                 handleChange(e)
                                                             }}
                                                         >
-                                                            <option value="">Select</option>
+                                                            <option value=""></option>
                                                             {itemSlNoDesc?.filter(x => x.itemId == values.itemId).map((option, i) => (
-                                                                <option key={i} value={option?.itemSlNo}>{option?.itemNo} - {option?.itemDesc}
-                                                                </option>
+                                                                <option key={i} value={option?.itemSlNo}>{option?.itemNo} - {option?.itemDesc} </option>
                                                             ))}
                                                         </Form.Select>
                                                     )}
                                                 </Field>
-                                                {touched.itemSlNo && errors.itemSlNo &&
-                                                    <small className="text-danger form-text">{errors.itemSlNo}</small>
-                                                }
+                                                {touched.itemSlNo && errors.itemSlNo && <small className="text-danger form-text">{errors.itemSlNo}</small>}
                                             </Col>
                                         </Row>
 
-                                        <Row>
+                                        <Row className='mb-3'>
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                 <label class="fw-bold" htmlFor='descStatus'>Description Status :<span className="text-danger">*</span></label>
                                                 <Field name="descStatus">
@@ -937,26 +930,20 @@ function NewVisionMst() {
                                                                 setFieldValue("descStatus", e.target.value)
                                                             }}
                                                         >
-                                                            <option value="">--Select--
-
-                                                            </option>
+                                                            <option value="">--Select--</option>
                                                             <option value="true">Yes</option>
                                                             <option value="false">No</option>
-
-
                                                         </Form.Select>
                                                     )}
                                                 </Field>
-                                                {touched.descStatus &&
-                                                    errors.descStatus && <small className="text-danger form-text">{errors.descStatus}
-                                                    </small>}
+                                                {touched.descStatus && errors.descStatus && <small className="text-danger form-text">{errors.descStatus}</small>}
                                             </Col>
+                                        </Row>
 
-                                            {/* {
-                                                values?.descStatus == 'true' && */}
+                                        <Row className='mb-3'>
                                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                                 <label class="fw-bold" htmlFor="annexRemarks">
-                                                    Remarks:{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.annexRemarks)}
+                                                    Remarks :{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.annexRemarks)}
                                                 </label>
                                                 <Form.Control
                                                     as="textarea"
@@ -978,22 +965,9 @@ function NewVisionMst() {
 
                                         </Row>
 
-                                        <Col xs={12} sm={12} md={3} lg={3}
-                                            xl={3} xxl={3} className="m-3">
-                                            <Button type="submit">
-                                                {values?.isEdit ? "Update " : "Save "}
-                                            </Button> &nbsp; &nbsp; &nbsp;
-
-                                            <Button
-                                                type="button"
-                                                variant="warning"
-                                                onClick={() => {
-                                                    setShowEditModal(false);
-                                                }
-                                                }
-                                            >
-                                                Cancel
-                                            </Button>
+                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="d-flex justify-content-end">
+                                            <Button type="submit" className='me-2'> {values?.isEdit ? "Update " : "Save "} </Button>
+                                            <Button type="button" variant="danger" onClick={() => { setShowEditModal(false); }} > Cancel</Button>
                                         </Col>
                                     </form>
                                 )}
@@ -1018,7 +992,7 @@ function NewVisionMst() {
                         </Col>
                         <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} className='text-end'>
                             <Button
-                                variant="secondary"
+                                variant="danger"
                                 onClick={() => {
                                     setUpdateHistoryModal(false);
                                 }}
@@ -1087,3 +1061,40 @@ export default NewVisionMst
 
                                                                                         disabled
                                                                                     /> */}
+
+{/* <Field
+                                        type="hidden"
+                                        name={`rows.${index}.itemSlNo`}
+                                        value={item?.itemSlNo}
+                                    />
+                                    <input type="text" className="form-control" value={item?.itemDesc || ""} readOnly /> */}
+{/* <Form.Select
+                                            name={`rows.${index}.itemNo`}
+                                            value={item?.itemNo}
+                                            disabled // Disable user interaction
+                                        >
+                                            {visionData?.filter(x => x.itemId == values.itemId).map((item, i) => (
+                                                <option key={i} value={item?.itemSlNo}>
+                                                    {item?.itemDesc}
+                                                </option>
+                                            ))}
+                                        </Form.Select> */}
+
+
+{/* <td>
+                                                                                        <Field
+                                                                                            type="text"
+                                                                                            className="form-control"
+                                                                                            name={`rows.${index}.itemSlNo`}
+                                                                                            // onChange={(e) => {
+                                                                                            //     setFieldValue(`rows.${index}.itemSlNo`, e.target.value); // Update the form value with itemSlNo
+                                                                                            // }}
+                                                                                            onBlur={() => {
+
+                                                                                            }}
+                                                                                            value={values.rows[index]?.itemSlNo || item.itemDesc}
+
+                                                                                            disabled
+                                                                                        />
+                                                                                    </td> */}
+

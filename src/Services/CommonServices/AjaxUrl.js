@@ -113,6 +113,7 @@ export const SCHEME_COMBINED_PDF = API_URL + "/getItemPdf"
 
 export const GET_SCHEME_MST = API_URL + '/getNewSchemeMst'
 export const SAVE_SCHEME_MST = API_URL + '/saveNewSchemeMst'
+export const SAVE_CSDA = API_URL + '/saveCsDailyActivities'
 export const SAVE_EARLIER_MST = API_URL + '/saveActivity3Mst'
 export const SAVE_VISION_MST = API_URL + '/saveItemOneVisionMaster'
 export const SAVE_VISION_MST1 = API_URL + '/saveItemOneVisionMaster1'
@@ -302,3 +303,15 @@ export const GET_ALL_ITEM_SEC_SUMMARY_PDF = API_URL + "/getItemSummarySecWise"
 export const GET_ITEM2_SEC_WISE_SUMMARY_PDF = API_URL + "/get2SecWiseSummaryPdf"
 export const GET_ITEM13_SEC_WISE_SUMMARY_PDF = API_URL + "/getItem13SecWiseSummaryPdf"
 export const GET_ITEM_6_SUMMARY_SEC_WISE_PDF = API_URL + "/getItem6SecWiseSummaryPdf"
+export const GET_ITEM_9_SUMMARY_SEC_WISE = API_URL + "/getItemNineSummarySecWise"
+
+//CS Activities 
+export const GET_CS_ACTIVITIES_DATA = API_URL + "/getCsDailyActivities"
+export const UPDATE_CS_ACTIVITIES_DATA = API_URL + "/updateCsDailyActivities/"
+export const DELETE_CS_ACTIVITIES_DATA = API_URL + "/deleteCsDailyActivities/"
+export const GET_CS_ACTIVITIES_DATA_PRINT = API_URL + "/getCsActivitiesPdf"
+
+//Service Dept Mapping
+export const GET_MST_SERVICES = API_URL + "/getServices"
+export const GET_DEPARTMENTS = API_URL + "/getDepartments"
+

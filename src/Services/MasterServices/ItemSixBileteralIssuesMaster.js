@@ -23,6 +23,8 @@ const ItemSixBileteralIssuesMaster = (props) => {
     const [statusList, setStatusList] = useState([])
     const [status, setStatus] = useState('all');
     const deptCode = localStorage.getItem("deptCode")
+    const isDeptUser = deptCode == 0
+    const [hiddenColumns, setHiddenColumns] = useState(isDeptUser ? [] : ["Delete"])
     const getDeptListMaster = () => {
         if (deptCode == 0) {
             masterService.getDeptListMaster().then(res => {
@@ -180,7 +182,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
             },
         },
         {
-                Header: "Whether Action is Completed",            accessor: 'status',
+            Header: "Whether Action is Completed", accessor: 'status',
             Cell: ({ cell: { value } }) => (
                 < div
                     className="">
@@ -360,30 +362,6 @@ const ItemSixBileteralIssuesMaster = (props) => {
             Cell: ({ cell: { value } }) => (< div style={{ textAlign: 'left' }}>{changeDateFormatForUpdatedOn(value)} </div>),
         },
         {
-            id: 'Action',
-            width: "5%",
-            Header: () => (<div style={{ textAlign: "center" }}>Action</div>),
-            accessor: (originalRow, index) =>
-                <div style={{ textAlign: "center" }}>
-
-                    <EDIT_ICON size="20" className="text-primary" onClick={() => {
-                        onEditClick(originalRow)
-                        setCsTxnId(originalRow?.csTxnId)
-
-                    }}
-                    />
-                    <DeleteConfirmationPopupWithIcon component={<>
-                        <DELETE_ICON size="20" className="text-danger" /></>}
-                        confirm={() => {
-                            onClickDeleteData(originalRow?.csTxnId)
-                        }} />
-                    {/* <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON size="20" className="text-danger" /></>} confirm={() => {
-                        onClickDeleteData(originalRow?.csTxnId)
-                    }} /> */}
-                </div>,
-            button: true,
-        },
-        {
             id: "View",
             width: "5%",
             Header: () => <div style={{ textAlign: "center" }}>
@@ -404,7 +382,45 @@ const ItemSixBileteralIssuesMaster = (props) => {
                 </div>),
 
             button: true,
-        }]
+        },
+        {
+            id: 'Edit',
+            width: "5%",
+            Header: () => (<div style={{ textAlign: "center" }}>Edit</div>),
+            accessor: (originalRow, index) =>
+                <div style={{ textAlign: "center" }}>
+
+                    <EDIT_ICON size="20" className="text-primary" onClick={() => {
+                        onEditClick(originalRow)
+                        setCsTxnId(originalRow?.csTxnId)
+
+                    }}
+                    />
+
+                    {/* <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON size="20" className="text-danger" /></>} confirm={() => {
+                        onClickDeleteData(originalRow?.csTxnId)
+                    }} /> */}
+                </div>,
+            button: true,
+        },
+         {
+            id: 'Delete',
+            width: "5%",
+            Header: () => (<div style={{ textAlign: "center" }}>Delete</div>),
+            accessor: (originalRow, index) =>
+                <div style={{ textAlign: "center" }}>
+
+                    <DeleteConfirmationPopupWithIcon component={<>
+                        <DELETE_ICON size="20" className="text-danger" /></>}
+                        confirm={() => {
+                            onClickDeleteData(originalRow?.csTxnId)
+                        }} />
+
+
+                </div>,
+            button: true,
+        },
+    ]
 
 
     const getBileteralIssuesList = () => {
@@ -581,18 +597,12 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                 </select >
                             </div>
 
-                            {
-                                deptCode == 0 ?
-                                    <>
-                                        <Button
-                                            variant="warning"
-                                            onClick={() => {
-                                                onClickAdd()
-                                            }}> <BiPlusCircle />Add
-                                        </Button>&nbsp;
-                                    </> : <>
-                                    </>
-                            }
+                            <Button
+                                variant="warning"
+                                onClick={() => {
+                                    onClickAdd()
+                                }}> <BiPlusCircle />Add
+                            </Button>&nbsp;
 
                         </Col>
                     </Row>
@@ -623,7 +633,8 @@ const ItemSixBileteralIssuesMaster = (props) => {
 
                                                 persistTableHead={true}
                                                 enableStickyHeader={true}
-                                            /> </>
+                                                hiddenColumns={hiddenColumns}
+                                                /> </>
 
                                 }
                             </Col> </div>
@@ -799,7 +810,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                                     <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className="d-flex justify-content-end">
                                                         <Button type="submit">{values?.isEdit ? "Update" : "Save"}</Button>
                                                         &nbsp;&nbsp;
-                                                        <Button type="button" variant="warning" onClick={() => setshowModal(false)}>Cancel</Button>
+                                                        <Button type="button" variant="danger" onClick={() => setshowModal(false)}>Cancel</Button>
                                                     </Col>
                                                 </Row>
                                             </div>
@@ -833,7 +844,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                 xxl={1} className='text-end'>
                                 <Button
                                     type="button"
-                                    variant="secondary"
+                                    variant="danger"
                                     onClick={() => {
                                         setUpdateHistoryModal(false);
                                     }}

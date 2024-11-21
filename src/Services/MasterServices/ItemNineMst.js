@@ -24,6 +24,7 @@ function ItemNineMst() {
     const [subItemIdData, setSubItemIdData] = useState('');
     const [title, setTitle] = useState("All PPP projects & initiation of new PPP projects as per the directions of HCM");
     const deptCode = localStorage.getItem("deptCode")
+    const isDeptUser = deptCode == 0
 
 
     const [initialValues, setInitialValues] = useState({
@@ -103,24 +104,24 @@ function ItemNineMst() {
                         {getItemNameById(value)}</div>
                 ),
             },
-            {
-                id: "Project Type",
-                width: "5%",
-                Header: () => <div style={{ textAlign: "center" }}>Project Type</div>,
+            // {
+            //     id: "Project Type",
+            //     width: "5%",
+            //     Header: () => <div style={{ textAlign: "center" }}>Project Type</div>,
 
-                Footer: "",
-                accessor: (originalRow, index) => originalRow?.projectTypeId,
-                Cell: ({ cell: { value } }) => (
-                    <div style={{
-                        textAlign: "center"
+            //     Footer: "",
+            //     accessor: (originalRow, index) => originalRow?.projectTypeId,
+            //     Cell: ({ cell: { value } }) => (
+            //         <div style={{
+            //             textAlign: "center"
 
-                    }}>
-                        {getProjectTypeIdName(value)}</div>
-                ),
-            },
+            //         }}>
+            //             {getProjectTypeIdName(value)}</div>
+            //     ),
+            // },
             {
                 Header: 'Department',
-                width: "10%",
+                width: "9%",
                 accessor: 'deptId',
                 Cell: ({ cell: { value } }) => (< div
                     className="">
@@ -182,7 +183,7 @@ function ItemNineMst() {
             },
             {
                 id: "Implementing Agency",
-                width: "5%",
+                width: "7%",
                 Header: () => <div style={
                     { textAlign: "center" }}>Implementing Agency</div>,
                 Footer: "",
@@ -282,13 +283,12 @@ function ItemNineMst() {
                 Header: () => <div style={{ textAlign: "center" }}>Status</div>,
                 width: "5%",
                 accessor: 'status',
-                Cell: ({ cell: { value } }) => (< div className="">
-                    <b>
+                Cell: ({ cell: { value } }) => (
+                    <div>
                         {value == 0 ? "Not Started" :
                             value == 1 ? "Work in progress" :
                                 value == 9 ? "Completed" : value || '-'}
-                    </b>
-                </div>),
+                    </div>),
             },
             // {
             //     Header: 'Last Update On',
@@ -298,51 +298,51 @@ function ItemNineMst() {
             //     </div>),
             // },
             {
-                id: "Action",
-                width: "3%",
-                Header: () => <div style={
-                    { textAlign: "center" }}>Action</div>,
-
-                accessor: (originalRow, index) => (
-                    <div style={{ textAlign: "center" }
-                    }>
-
-                        <EDIT_ICON
-                            size="20"
-                            className="text-primary"
-                            onClick={() => {
-                                onClickEditData(originalRow);
-                                setItemIdData(originalRow?.itemId)
-                            }}
-                        />
-                    </div>
-                ), button: true,
-
-            },
-            {
                 id: "View",
-                width: "3%",
-                Header: () => <div style={{ textAlign: "center" }
-                }>View</div>,
+                width: "6%",
+                Header: () => <div style={{ textAlign: "center" }}>Action</div>,
 
                 accessor: (originalRow, index) => (
-                    <div style={{ textAlign: "center" }
-                    }>
-                        <VIEW_ICON
-                            size="20"
-
-                            className="text-primary"
-                            onClick={() => {
-                                getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
-                                setUpdateHistoryModal(true);
-                            }}
-
-                        /> </div>
-
+                    <div style={{ textAlign: "center" }}>
+                        <Button size='sm' variant='primary' className='me-2'>
+                            <VIEW_ICON
+                                onClick={() => {
+                                    getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
+                                    setUpdateHistoryModal(true);
+                                }}
+                            />
+                        </Button>
+                        <Button size='sm' variant='warning'>
+                            <EDIT_ICON
+                                onClick={() => {
+                                    onClickEditData(originalRow);
+                                    setItemIdData(originalRow?.itemId)
+                                }}
+                            />
+                        </Button>
+                    </div>
                 ),
                 button: true,
-            }
+            },
 
+            // {
+            //     id: "Edit",
+            //     width: "3%",
+            //     Header: () => <div style={{ textAlign: "center" }}>Edit</div>,
+            //     accessor: (originalRow, index) => (
+            //         <div style={{ textAlign: "center" }}>
+            //             <EDIT_ICON
+            //                 size="20"
+            //                 className="text-primary"
+            //                 onClick={() => {
+            //                     onClickEditData(originalRow);
+            //                     setItemIdData(originalRow?.itemId)
+            //                 }}
+            //             />
+            //         </div>
+            //     ),
+            //     button: true,
+            // },
         ],
         [hiddenColumns]
     )
@@ -380,7 +380,7 @@ function ItemNineMst() {
             ),
         },
         {
-                Header: "Whether Action is Completed",            accessor: 'status',
+            Header: "Whether Action is Completed", accessor: 'status',
             Cell: ({ cell: { value } }) => (< div className="">
                 <b>
                     {value == 0 ? "Not Started" :
@@ -587,27 +587,7 @@ function ItemNineMst() {
             <Container className="outer-page-content-container-big-large ">
                 <StickyRowTopStrip />
 
-                <Row className="mb-2">
-                    <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
-                        <label class="fw-bold" htmlFor="filter"> Status: </label>
-                        <select
-                            className="form-control"
-                            name='filter'
-                            onChange={e => {
-                                // if (e.target.value != "" && dept != "") {
-                                //     getItemNineTotalData(e.target.value, dept)
-                                // }
-                                setItemIdData(e.target.value);
-
-                            }}
-                        >
-                            <option value='0'>ALL</option>
-                            {nineItemTableTypes?.map((option, i) => (
-                                <option key={i} value={option?.itemId}> {option?.itemName}</option>
-                            ))}
-                        </select>
-                    </Col>
-
+                <Row className="mb-3">
                     <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
                         <label class="fw-bold" htmlFor="filter2"> Department: </label>
                         <select
@@ -636,17 +616,37 @@ function ItemNineMst() {
                         </select>
                     </Col>
 
+                    <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
+                        <label class="fw-bold" htmlFor="filter"> Status: </label>
+                        <select
+                            className="form-control"
+                            name='filter'
+                            onChange={e => {
+                                // if (e.target.value != "" && dept != "") {
+                                //     getItemNineTotalData(e.target.value, dept)
+                                // }
+                                setItemIdData(e.target.value);
+
+                            }}
+                        >
+                            <option value='0'>ALL</option>
+                            {nineItemTableTypes?.map((option, i) => (
+                                <option key={i} value={option?.itemId}> {option?.itemName}</option>
+                            ))}
+                        </select>
+                    </Col>
+
                     <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} style={{ textAlign: 'left', marginTop: '1.5em' }} >
                         <Button variant="success" onClick={() => { getItemNineTotalData() }}>Get</Button>
                     </Col>
 
                     <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className='mt-4 d-flex justify-content-end'>
 
-                        <Button className='me-2'
+                        {/* <Button className='me-2'
                             variant="warning"
                             onClick={() => { getItemNinePdf() }}><PDF_ICON />
                             &nbsp; Detailed
-                        </Button>
+                        </Button> */}
 
                         <Button
                             variant='warning'
@@ -664,6 +664,7 @@ function ItemNineMst() {
                         </Button>
                     </Col>
                 </Row>
+
                 {/* 
                 <Row>
                     {
@@ -950,7 +951,7 @@ function ItemNineMst() {
 
                                                     <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
                                                         <label class="fw-bold" htmlFor="implementingAgency">
-                                                            Implementing Agency:<span className="text-danger">*</span>
+                                                            Implementing Agency :<span className="text-danger">*</span>
                                                         </label>
                                                         <Field
                                                             type="text"
@@ -1144,19 +1145,15 @@ function ItemNineMst() {
                                                 </Row>
                                             }
 
-                                            <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className="m-3">
-                                                <Button type="submit">
+                                            <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className="d-flex justify-content-end">
+                                                <Button type="submit" className='me-2'>
                                                     {values?.isEdit ? "Update " : "Save "} </Button>
-                                                &nbsp; &nbsp;
-                                                &nbsp;
                                                 <Button
                                                     type="button"
-
-                                                    variant="warning"
+                                                    variant="danger"
                                                     onClick={() => {
                                                         setshowModal(false);
-                                                    }
-                                                    }
+                                                    }}
                                                 >
                                                     Cancel
                                                 </Button>
@@ -1186,7 +1183,7 @@ function ItemNineMst() {
                         <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} className='text-end'>
                             <Button
                                 type="button"
-                                variant="secondary"
+                                variant="danger"
                                 onClick={() => {
                                     setUpdateHistoryModal(false);
                                 }}  >
@@ -1196,13 +1193,10 @@ function ItemNineMst() {
 
                     </Modal.Header>
                     <Modal.Body>
-                        <Container
-                            className='outer-page-content-container-big-large-withoutstyle'>
+                        <Container className='outer-page-content-container-big-large-withoutstyle'>
                             {
                                 updateHistoryData?.length > 0 ?
-                                    <Col xs={12} sm={12}
-                                        md={12} lg={12} xl={12} xxl={12}
-                                    >
+                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} >
                                         <REGTable
                                             columns={updateHistoryColumns}
                                             data={updateHistoryData}
@@ -1212,16 +1206,13 @@ function ItemNineMst() {
                                         />
                                     </Col>
                                     :
-                                    <Col xs={12} sm={12} md={12} lg={12}
-                                        xl={12} xxl={12}
-                                    >
-                                        <h5 style={{ textAlign: 'center' }
-                                        }>There is No History Available For Vision Documents</h5>
+                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} >
+                                        <h5 style={{ textAlign: 'center' }}>There is No History Available For Vision Documents</h5>
                                     </Col>}
                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="my-3 text-end">
                                 <Button
-                                    type="button" size='sm'
-                                    variant="warning"
+                                    size='sm'
+                                    variant="danger"
                                     onClick={() => {
                                         setUpdateHistoryModal(false);
                                     }}
