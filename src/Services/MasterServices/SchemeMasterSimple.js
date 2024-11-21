@@ -1045,7 +1045,7 @@ const SchemeMasterSimple = (props) => {
                                                 <Button type="submit" size='sm' className='me-2'>
                                                     {values?.isEdit ? "Update " : "Save "}
                                                 </Button>
-                                                <Button size='sm' variant="warning"
+                                                <Button size='sm' variant="danger"
                                                     onClick={() => {
                                                         setshowModal(false);
                                                     }}
@@ -1080,7 +1080,7 @@ const SchemeMasterSimple = (props) => {
                         <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} className='text-end'>
                             <Button
                                 type="button"
-                                variant="secondary"
+                                variant="danger"
                                 onClick={() => {
                                     setUpdateHistoryModal(false);
                                 }}

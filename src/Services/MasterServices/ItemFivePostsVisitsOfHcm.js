@@ -308,6 +308,7 @@ function ItemFivePostsVisitsOfHcm() {
                         }
                     />
 
+
                 </div>
             ),
             button: true,
@@ -915,7 +916,7 @@ function ItemFivePostsVisitsOfHcm() {
                             xxl={1} className='text-end'>
                             <Button
                                 type="button"
-                                variant="secondary"
+                                variant="danger"
                                 onClick={() => {
                                     setUpdateHistoryModal(false);
                                 }

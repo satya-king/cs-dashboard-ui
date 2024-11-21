@@ -15,7 +15,7 @@ const Item6SummaryModal = ({ show, setShow, code, heading, isNotModal, isModal }
 
     const [data, setData] = useState({});
     const [title, setTitle] = useState("Item7SummaryModal");
-    
+
     const getItemNameBySchemeName = (code) => {
         masterService.getItemNameBySchemeName(code).then(res => {
             setTitle(res.data)
@@ -138,7 +138,7 @@ const Item6SummaryModal = ({ show, setShow, code, heading, isNotModal, isModal }
                                 lg={9} xl={9} xxl={9}> <Modal.Title>{heading || ""}</Modal.Title> </Col>
                             <Col xs={12} sm={12} md={3} lg={3} xl={3}
                                 xxl={3}>
-                                <Button variant="secondary" style={{ float: 'right' }}
+                                <Button variant="danger" style={{ float: 'right' }}
                                     onClick={() => { setShow(false) }}><MdClose />
                                 </Button>
                             </Col>
@@ -542,7 +542,7 @@ const DetailsModal = ({ show, setShow, codes, heading }) => {
 
                             xl={9} xxl={9} > <Modal.Title>{heading}</Modal.Title> </Col>
                         <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}  >
-                            <Button variant="secondary" style={{ float: 'right' }
+                            <Button variant="danger" style={{ float: 'right' }
                             } onClick={() => {
                                 setShow(false)
 

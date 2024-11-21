@@ -1145,19 +1145,15 @@ function ItemNineMst() {
                                                 </Row>
                                             }
 
-                                            <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className="m-3">
-                                                <Button type="submit">
+                                            <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className="d-flex justify-content-end">
+                                                <Button type="submit" className='me-2'>
                                                     {values?.isEdit ? "Update " : "Save "} </Button>
-                                                &nbsp; &nbsp;
-                                                &nbsp;
                                                 <Button
                                                     type="button"
-
-                                                    variant="warning"
+                                                    variant="danger"
                                                     onClick={() => {
                                                         setshowModal(false);
-                                                    }
-                                                    }
+                                                    }}
                                                 >
                                                     Cancel
                                                 </Button>
@@ -1187,7 +1183,7 @@ function ItemNineMst() {
                         <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} className='text-end'>
                             <Button
                                 type="button"
-                                variant="secondary"
+                                variant="danger"
                                 onClick={() => {
                                     setUpdateHistoryModal(false);
                                 }}  >
@@ -1197,13 +1193,10 @@ function ItemNineMst() {
 
                     </Modal.Header>
                     <Modal.Body>
-                        <Container
-                            className='outer-page-content-container-big-large-withoutstyle'>
+                        <Container className='outer-page-content-container-big-large-withoutstyle'>
                             {
                                 updateHistoryData?.length > 0 ?
-                                    <Col xs={12} sm={12}
-                                        md={12} lg={12} xl={12} xxl={12}
-                                    >
+                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} >
                                         <REGTable
                                             columns={updateHistoryColumns}
                                             data={updateHistoryData}
@@ -1213,16 +1206,13 @@ function ItemNineMst() {
                                         />
                                     </Col>
                                     :
-                                    <Col xs={12} sm={12} md={12} lg={12}
-                                        xl={12} xxl={12}
-                                    >
-                                        <h5 style={{ textAlign: 'center' }
-                                        }>There is No History Available For Vision Documents</h5>
+                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} >
+                                        <h5 style={{ textAlign: 'center' }}>There is No History Available For Vision Documents</h5>
                                     </Col>}
                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="my-3 text-end">
                                 <Button
-                                    type="button" size='sm'
-                                    variant="warning"
+                                    size='sm'
+                                    variant="danger"
                                     onClick={() => {
                                         setUpdateHistoryModal(false);
                                     }}
