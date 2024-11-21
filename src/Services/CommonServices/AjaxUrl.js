@@ -117,6 +117,9 @@ export const SAVE_CSDA = API_URL + '/saveCsDailyActivities'
 export const SAVE_EARLIER_MST = API_URL + '/saveActivity3Mst'
 export const SAVE_VISION_MST = API_URL + '/saveItemOneVisionMaster'
 export const SAVE_VISION_MST1 = API_URL + '/saveItemOneVisionMaster1'
+export const SAVE_NO_OF_INDICATORS_DATA = API_URL + '/saveNoOfIndicators'
+export const UPDATE_NO_OF_INDICATORS_DATA = API_URL + '/updateNoOfIndicators/'
+export const GET_NO_OF_INDICATORS_DATA = API_URL + '/getNoOfIndicators'
 export const GET_VALIDATION_CHECK_DEPT_ID_ITEM_IDS = API_URL + '/getValidationCheckDeptIdItemIds'
 export const GET_UNIQUE_ITEM_SL_NO_AND_ITEM_ID_DATA = API_URL + '/getUniqueItemSlNoandItemIdDData'
 
@@ -314,4 +317,5 @@ export const GET_CS_ACTIVITIES_DATA_PRINT = API_URL + "/getCsActivitiesPdf"
 //Service Dept Mapping
 export const GET_MST_SERVICES = API_URL + "/getServices"
 export const GET_DEPARTMENTS = API_URL + "/getDepartments"
+export const SAVE_SERVICE_DEPT_MAPPED_DATA=API_URL +"/saveServiceDeptMapping"
 

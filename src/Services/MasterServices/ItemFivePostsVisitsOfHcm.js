@@ -283,9 +283,13 @@ function ItemFivePostsVisitsOfHcm() {
                         className="text-primary"
                         onClick={() => {
                             getUpdatedHistoryDetails(originalRow?.csTxnId,
-                                originalRow?.actionableItem)
+                                originalRow?.actionableItem
+                            
+                            )
                             setUpdateHistoryModal(true);
-                        }} />
+                        }} 
+                        
+                        />
                 </div>
             ),
             button: true,
@@ -301,8 +305,7 @@ function ItemFivePostsVisitsOfHcm() {
                 }>
                     <EDIT_ICON
                         size="20"
-                        className="text-success"
-                        onClick={() => {
+                        className="text-success" onClick={() => {
                             onClickEditData(originalRow);
                         }
                         }
@@ -323,7 +326,8 @@ function ItemFivePostsVisitsOfHcm() {
                 <div style={{ textAlign: "center" }
                 }>
                     <DeleteConfirmationPopupWithIcon component={<>
-                        <DELETE_ICON size="20" className="text-danger" /></>}
+                        <DELETE_ICON size="20" 
+                        className="text-danger" /></>}
                         confirm={() => {
                             onClickDeleteData(originalRow?.csTxnId)
                         }} />
