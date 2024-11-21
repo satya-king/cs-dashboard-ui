@@ -24,6 +24,7 @@ function ItemNineMst() {
     const [subItemIdData, setSubItemIdData] = useState('');
     const [title, setTitle] = useState("All PPP projects & initiation of new PPP projects as per the directions of HCM");
     const deptCode = localStorage.getItem("deptCode")
+    const isDeptUser = deptCode == 0
 
 
     const [initialValues, setInitialValues] = useState({
@@ -647,23 +648,20 @@ function ItemNineMst() {
                             &nbsp; Detailed
                         </Button> */}
 
-                        {
-                            deptCode == 0 &&
-                            <Button
-                                variant='warning'
-                                disabled={dept == 'all' || dept == 0 || itemIdData == 0}
-                                onClick={() => {
-                                    // if (validationCheckDeptIdItemIds == true) {
-                                    //     showNotification("error", "Data Already Existed")
-                                    // }
-                                    // else {
-                                    onAddClick()
-                                    // }
+                        <Button
+                            variant='warning'
+                            disabled={dept == 'all' || dept == 0 || itemIdData == 0}
+                            onClick={() => {
+                                // if (validationCheckDeptIdItemIds == true) {
+                                //     showNotification("error", "Data Already Existed")
+                                // }
+                                // else {
+                                onAddClick()
+                                // }
 
-                                }}>
-                                <BsFillPlusCircleFill className='me-2 fs-6' />Add
-                            </Button>
-                        }
+                            }}>
+                            <BsFillPlusCircleFill className='me-2 fs-6' />Add
+                        </Button>
                     </Col>
                 </Row>
 

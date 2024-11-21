@@ -96,6 +96,7 @@ const Item8iService = ({ isModal }) => {
     }
 
     const deptCode = localStorage.getItem("deptCode")
+    const isDeptUser = deptCode == 0
 
     const onAddClick = () => {
         makeFormData(fieldData)
@@ -364,16 +365,13 @@ const Item8iService = ({ isModal }) => {
 
                         <Row className="mb-2">
                             <Col xs={12} sm={12} md={4} lg={12} xl={12} xxl={12} className='d-flex justify-content-end'>
-                                {
-                                    deptCode == 0 && <Button onClick={() => {
-                                        setTxnCode({})
-                                        get8iFields()
-                                        onAddClick()
-                                    }} variant='warning'>
-                                        <BsFillPlusCircleFill className='fs-6' />&nbsp;Add
-                                    </Button>
-
-                                }
+                                <Button onClick={() => {
+                                    setTxnCode({})
+                                    get8iFields()
+                                    onAddClick()
+                                }} variant='warning'>
+                                    <BsFillPlusCircleFill className='fs-6' />&nbsp;Add
+                                </Button>
                             </Col>
                         </Row>
                     </>

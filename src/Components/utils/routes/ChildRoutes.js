@@ -53,6 +53,7 @@ import Item7SummaryModal from '../../../Services/Reports/Item7SummaryModal'
 import Item6SummaryModal from '../../../Services/Reports/Item6SummaryModal'
 import ItemNineReport from '../../../Services/MasterServices/ItemNineReport'
 import CSActivities from '../../../Services/MasterServices/CSActivities'
+import ServiceDeptMapping from '../../../Services/MasterServices/ServiceDeptMapping'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -139,6 +140,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/CombinedPdfReport"><CombinedPdfReport /></Route>
             <Route path="/SendSms"><SendSms /></Route>
             <Route path="/CSActivities" ><CSActivities /></Route>
+            <Route path="/ServiceDeptMapping"><ServiceDeptMapping /></Route>
         </>
     )
 }

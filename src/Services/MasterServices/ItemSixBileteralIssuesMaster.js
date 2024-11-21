@@ -23,6 +23,8 @@ const ItemSixBileteralIssuesMaster = (props) => {
     const [statusList, setStatusList] = useState([])
     const [status, setStatus] = useState('all');
     const deptCode = localStorage.getItem("deptCode")
+    const isDeptUser = deptCode == 0
+    const [hiddenColumns, setHiddenColumns] = useState(isDeptUser ? [] : ["Delete"])
     const getDeptListMaster = () => {
         if (deptCode == 0) {
             masterService.getDeptListMaster().then(res => {
@@ -402,7 +404,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
                 </div>,
             button: true,
         },
-        {
+         {
             id: 'Delete',
             width: "5%",
             Header: () => (<div style={{ textAlign: "center" }}>Delete</div>),
@@ -593,18 +595,12 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                 </select >
                             </div>
 
-                            {
-                                deptCode == 0 ?
-                                    <>
-                                        <Button
-                                            variant="warning"
-                                            onClick={() => {
-                                                onClickAdd()
-                                            }}> <BiPlusCircle />Add
-                                        </Button>&nbsp;
-                                    </> : <>
-                                    </>
-                            }
+                            <Button
+                                variant="warning"
+                                onClick={() => {
+                                    onClickAdd()
+                                }}> <BiPlusCircle />Add
+                            </Button>&nbsp;
 
                         </Col>
                     </Row>
@@ -635,7 +631,8 @@ const ItemSixBileteralIssuesMaster = (props) => {
 
                                                 persistTableHead={true}
                                                 enableStickyHeader={true}
-                                            /> </>
+                                                hiddenColumns={hiddenColumns}
+                                                /> </>
 
                                 }
                             </Col> </div>

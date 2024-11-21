@@ -27,6 +27,7 @@ function ItemTenMstServiceScreen() {
     const [title, setTitle] = useState("Review of all investments in the state and employment generation");
 
     const deptCode = localStorage.getItem("deptCode")
+    const isDeptUser = deptCode == 0
 
 
     const [initialValues, setInitialValues] = useState({
@@ -467,22 +468,19 @@ function ItemTenMstServiceScreen() {
                             onClick={() => { getSummaryPdf() }}>
                             <PDF_ICON /> &nbsp; Detailed
                         </Button> */}
-                        {
-                            deptCode == 0 &&
-                            <Button
-                                disabled={itemIdData == 0}
-                                onClick={() => {
-                                    // if (validationCheckDeptIdItemIds == true) {
-                                    //     showNotification("error", "Data Already Existed")
-                                    // }
-                                    // else {
-                                    onAddClick()
-                                    // }
+                        <Button
+                            disabled={itemIdData == 0}
+                            onClick={() => {
+                                // if (validationCheckDeptIdItemIds == true) {
+                                //     showNotification("error", "Data Already Existed")
+                                // }
+                                // else {
+                                onAddClick()
+                                // }
 
-                                }} variant='warning'>
-                                <BsFillPlusCircleFill className='me-2 fs-6' />Add
-                            </Button>
-                        }
+                            }} variant='warning'>
+                            <BsFillPlusCircleFill className='me-2 fs-6' />Add
+                        </Button>
                     </Col>
                 </Row>
 
