@@ -290,9 +290,14 @@ const WhitePapersMst = (props) => {
                         size="20"
                         className="text-primary"
                         onClick={() => {
-                            getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
+                            getUpdatedHistoryDetails(originalRow?.csTxnId, 
+                                
+                                originalRow?.priorityItemDesc)
                             setUpdateHistoryModal(true);
-                        }} />
+                        }
+                        
+                        
+                        } />
                 </div>
             ),
             button: true,
@@ -312,10 +317,9 @@ const WhitePapersMst = (props) => {
                         onClick={() => {
                             onClickEditData(originalRow);
                         }
-                        }
-                    />
-
-
+                        
+                    
+                        }/>
                 </div>
             ),
             button: true,
@@ -332,6 +336,8 @@ const WhitePapersMst = (props) => {
                     <DeleteConfirmationPopupWithIcon component={<>
                         <DELETE_ICON size="20" className="text-danger" /></>}
                         confirm={() => {
+                            
+                            
                             onClickDeleteData(originalRow?.csTxnId)
                         }} />
 

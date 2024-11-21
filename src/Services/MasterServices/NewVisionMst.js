@@ -33,6 +33,8 @@ function NewVisionMst() {
     const [itemNameDropDownForNames, setItemNameDropDownForNames] = useState([]);
 
     const deptCode = localStorage.getItem("deptCode")
+    const isDeptUser = deptCode == 0
+    const [hiddenColumns, setHiddenColumns] = useState(isDeptUser ? [] : ["Delete"])
     const history = useHistory();
 
     const [initialValues, setInitialValues] = useState({
@@ -199,36 +201,93 @@ function NewVisionMst() {
         },
         {
             id: "View",
-            width: "12%",
-            Header: () => <div style={{ textAlign: "center" }}>Action</div>,
+            width: "5%",
+            Header: () => <div style={{ textAlign: "center" }}>
+                View</div>,
+
             accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }}>
-                    <Button size='sm' variant='primary' className='me-2'>
-                        <VIEW_ICON
-                            onClick={() => {
-                                getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
-                                setUpdateHistoryModal(true);
-                            }}
-                        />
-                    </Button>
-                    <Button size='sm' variant='warning' className='me-2'>
-                        <EDIT_ICON
-                            onClick={() => {
-                                onClickEditData(originalRow);
-                            }}
-                        />
-                    </Button>
-                    <Button size='sm' variant='danger'>
-                        <DeleteConfirmationPopupWithIcon component={<>
-                            <DELETE_ICON /></>}
-                            confirm={() => {
-                                onClickDeleteData(originalRow?.csTxnId)
-                            }} />
-                    </Button>
-                </div>
-            ),
+                <div style={{ textAlign: "center" }
+                }>
+                    <VIEW_ICON
+                        size="20"
+                        className="text-primary"
+                        onClick={() => {
+                            getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
+                            setUpdateHistoryModal(true);
+                        }
+                        }
+                    />
+                </div>),
+
             button: true,
         },
+        {
+            id: 'Edit',
+            width: "5%",
+            Header: () => (<div style={{ textAlign: "center" }}>Edit</div>),
+            accessor: (originalRow, index) =>
+                <div style={{ textAlign: "center" }}>
+
+                    <EDIT_ICON size="20" className="text-success" onClick={() => {
+                        onClickEditData(originalRow);
+                    }}
+                    />
+
+                    {/* <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON size="20" className="text-danger" /></>} confirm={() => {
+                        onClickDeleteData(originalRow?.csTxnId)
+                    }} /> */}
+                </div>,
+            button: true,
+        },
+        {
+            id: 'Delete',
+            width: "5%",
+            Header: () => (<div style={{ textAlign: "center" }}>Delete</div>),
+            accessor: (originalRow, index) =>
+                <div style={{ textAlign: "center" }}>
+
+                    <DeleteConfirmationPopupWithIcon component={<>
+                        <DELETE_ICON size="20" className="text-danger" /></>}
+                        confirm={() => {
+                            onClickDeleteData(originalRow?.csTxnId)
+                        }} />
+
+
+                </div>,
+            button: true,
+        },
+        // {
+        //     id: "View",
+        //     width: "12%",
+        //     Header: () => <div style={{ textAlign: "center" }}>Action</div>,
+        //     accessor: (originalRow, index) => (
+        //         <div style={{ textAlign: "center" }}>
+        //             <Button size='sm' variant='primary' className='me-2'>
+        //                 <VIEW_ICON
+        //                     onClick={() => {
+        //                         getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
+        //                         setUpdateHistoryModal(true);
+        //                     }}
+        //                 />
+        //             </Button>
+        //             <Button size='sm' variant='warning' className='me-2'>
+        //                 <EDIT_ICON
+        //                     onClick={() => {
+        //                         onClickEditData(originalRow);
+        //                     }}
+        //                 />
+        //             </Button>
+        //             <Button size='sm' variant='danger'>
+        //                 <DeleteConfirmationPopupWithIcon component={<>
+        //                     <DELETE_ICON /></>}
+        //                     confirm={() => {
+        //                         onClickDeleteData(originalRow?.csTxnId)
+        //                     }} />
+        //             </Button>
+        //         </div>
+        //     ),
+        //     button: true,
+        // },
 
         // {
         //     id: "Edit",
@@ -548,8 +607,8 @@ function NewVisionMst() {
                 rows: [{ noOfFields: noOfFieldsArray }]
             };
             payload.rows[0].noOfFields = values.rows[0].noOfFields
-            
-            
+
+
             let list = values.rows[0].noOfFields;
             let isValid = true;
             for (let index = 0; index < list.length; index++) {
@@ -560,7 +619,7 @@ function NewVisionMst() {
                     isValid = false;
                 }
             }
-            if (list.length !== values?.noOfIndicators) {
+            if (list.length != values?.noOfIndicators) {
                 showNotification("error", "Please enter all indicators")
                 isValid = false;
             }
@@ -747,6 +806,7 @@ function NewVisionMst() {
                             <REGTable
                                 columns={columns}
                                 data={filteredData}
+                                hiddenColumns={hiddenColumns}
                             />
                         </Col>
                     </Row>

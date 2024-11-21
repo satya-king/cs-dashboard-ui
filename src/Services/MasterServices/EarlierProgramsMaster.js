@@ -312,9 +312,12 @@ const EarlierProgramsMaster = (props) => {
                         size="20"
                         className="text-primary"
                         onClick={() => {
-                            getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
+                            getUpdatedHistoryDetails(originalRow?.csTxnId, 
+                                originalRow?.priorityItemDesc)
                             setUpdateHistoryModal(true);
-                        }} />
+                        }} 
+                        
+                        />
                 </div>
             ),
             button: true,

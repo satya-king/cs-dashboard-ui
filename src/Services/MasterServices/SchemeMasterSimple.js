@@ -252,7 +252,9 @@ const SchemeMasterSimple = (props) => {
                         size="20"
                         className="text-primary"
                         onClick={() => {
-                            getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
+                            getUpdatedHistoryDetails(originalRow?.csTxnId, 
+                                
+                                originalRow?.priorityItemDesc)
                             setUpdateHistoryModal(true);
                         }} />
                 </div>
@@ -273,8 +275,7 @@ const SchemeMasterSimple = (props) => {
                         className="text-success"
                         onClick={() => {
                             onClickEditData(originalRow);
-                        }
-                        }
+                        }                        }
                     />
 
 
@@ -295,7 +296,11 @@ const SchemeMasterSimple = (props) => {
                         <DELETE_ICON size="20" className="text-danger" /></>}
                         confirm={() => {
                             onClickDeleteData(originalRow?.csTxnId)
-                        }} />
+
+
+}
+} 
+/>
 
                 </div>
             ),
