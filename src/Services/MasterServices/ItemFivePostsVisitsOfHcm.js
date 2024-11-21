@@ -126,6 +126,9 @@ function ItemFivePostsVisitsOfHcm() {
     ];
 
     const deptCode = localStorage.getItem("deptCode")
+    const isDeptUser = deptCode == 0
+    const [hiddenColumns, setHiddenColumns] = useState(isDeptUser ? [] : ["Delete"])
+
     const columns = [
         {
             id: "S.No",
@@ -305,11 +308,11 @@ function ItemFivePostsVisitsOfHcm() {
                         }
                     />
 
+
                 </div>
             ),
             button: true,
         },
-
         {
             id: "Delete",
             width: "5%",
@@ -329,7 +332,6 @@ function ItemFivePostsVisitsOfHcm() {
             ),
             button: true,
         },
-
     ];
     const [initialValues, setInitialValues] = useState(
         {
@@ -597,14 +599,11 @@ function ItemFivePostsVisitsOfHcm() {
                             </select >
                         </div>
 
-                        {
-                            deptCode == 0 &&
-                            <Button
-                                variant='warning'
-                                onClick={() => { onAddClick() }} >
-                                <BsFillPlusCircleFill className='me-2 fs-6' />Add
-                            </Button>
-                        }
+                        <Button
+                            variant='warning'
+                            onClick={() => { onAddClick() }} >
+                            <BsFillPlusCircleFill className='me-2 fs-6' />Add
+                        </Button>
                     </Col>
                 </Row>
 
@@ -623,7 +622,8 @@ function ItemFivePostsVisitsOfHcm() {
                                 <REGTable
                                     columns={columns}
                                     data={filteredData}
-                                />
+                                    hiddenColumns={hiddenColumns}
+                                    />
                             </>
                         }
                     </Col>

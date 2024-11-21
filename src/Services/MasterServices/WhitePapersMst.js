@@ -99,6 +99,8 @@ const WhitePapersMst = (props) => {
 
 
     const deptCode = localStorage.getItem("deptCode")
+    const isDeptUser = deptCode == 0
+    const [hiddenColumns, setHiddenColumns] = useState(isDeptUser ? [] : ["Delete"])
 
     const [initialValues, setInitialValues] = useState(
         {
@@ -133,6 +135,7 @@ const WhitePapersMst = (props) => {
             Cell: ({ cell: { value } }) => (<div style={{ textAlign: "left" }}>{value} </div>),
         },
         {
+            id: 'Department',
             Header: 'Department',
             width: "10%",
             accessor: 'deptId',
@@ -157,6 +160,7 @@ const WhitePapersMst = (props) => {
         //     }
         // },
         {
+            id: 'Actionable Item',
             Header: 'Actionable Item',
             width: "15%",
             accessor: 'actionableItem',
@@ -200,6 +204,7 @@ const WhitePapersMst = (props) => {
         //     }
         // },
         {
+            id: 'Gist Action Taken',
             Header: 'Gist Action Taken',
             accessor: 'gistActionTaken',
             width: "15%",
@@ -219,6 +224,7 @@ const WhitePapersMst = (props) => {
             },
         },
         {
+            id: 'Status',
             Header: 'Status',
             width: "8%",
             accessor: 'status',
@@ -613,7 +619,12 @@ const WhitePapersMst = (props) => {
                                         <h1 className='text-danger p-5' style={{ textAlign: "center" }}>No Data Found</h1>
                                     </Col>
                                 </Row>
-                            </> : <> <REGTable columns={columns} data={filteredData} /> </>
+                            </> :
+                                <>
+                                    <REGTable columns={columns} data={filteredData}
+                                        hiddenColumns={hiddenColumns}
+                                    />
+                                </>
 
                         }
                     </Col>

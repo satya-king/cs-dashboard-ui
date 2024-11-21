@@ -617,7 +617,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                 </Container>
 
                 <Container fluid className='outer-page-content-container-big-large'>
-                    <StickyRowTopStrip title={"Context Of Items Report"} />
+                    <StickyRowTopStrip title={"Consolidated Report"} />
                     <Row className="mb-2">
                         <Col xs={12} sm={12} md={12} lg={9} xl={9} xxl={9}> </Col>
                         <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} style={{ textAlign: 'right' }} > </Col>
