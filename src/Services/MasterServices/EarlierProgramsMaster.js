@@ -147,6 +147,7 @@ const EarlierProgramsMaster = (props) => {
     ];
 
     const deptCode = localStorage.getItem("deptCode")
+    const isDeptUser = deptCode == 0
 
 
     const [initialValues, setInitialValues] = useState({
@@ -317,13 +318,15 @@ const EarlierProgramsMaster = (props) => {
                         }}
                     />
                 </Button>
-                <Button size='sm' variant='danger'>
-                    <DeleteConfirmationPopupWithIcon component={<>
-                        <DELETE_ICON /></>}
-                        confirm={() => {
-                            onClickDeleteData(originalRow?.csTxnId)
-                        }} />
-                </Button>
+                {
+                    isDeptUser && <Button size='sm' variant='danger'>
+                        <DeleteConfirmationPopupWithIcon component={<>
+                            <DELETE_ICON /></>}
+                            confirm={() => {
+                                onClickDeleteData(originalRow?.csTxnId)
+                            }} />
+                    </Button>
+                }
             </div>
             ),
             button: true,
@@ -608,13 +611,9 @@ const EarlierProgramsMaster = (props) => {
                             </select >
                         </div>
 
-                        {
-                            (deptCode == 0) && <>
-                                <Button variant='warning' onClick={() => { onAddClick() }} >
-                                    <BsFillPlusCircleFill className='fs-6' />&nbsp;Add Program
-                                </Button>
-                            </>
-                        }
+                        <Button variant='warning' onClick={() => { onAddClick() }} >
+                            <BsFillPlusCircleFill className='fs-6' />&nbsp;Add Program
+                        </Button>
                     </Col>
                 </Row>
 

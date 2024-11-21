@@ -114,7 +114,7 @@ function ItemFivePostsVisitsOfHcm() {
             },
         },
         {
-                Header: "Whether Action is Completed",            accessor: 'status',
+            Header: "Whether Action is Completed", accessor: 'status',
             Cell: ({ cell: { value } }) => (
                 < div className="">
                     <b>
@@ -126,6 +126,9 @@ function ItemFivePostsVisitsOfHcm() {
     ];
 
     const deptCode = localStorage.getItem("deptCode")
+    const isDeptUser = deptCode == 0
+    const [hiddenColumns, setHiddenColumns] = useState(isDeptUser ? [] : ["Delete"])
+
     const columns = [
         {
             id: "S.No",
@@ -304,12 +307,12 @@ function ItemFivePostsVisitsOfHcm() {
                         }
                         }
                     />
-               
+
+
                 </div>
             ),
             button: true,
         },
-      
         {
             id: "Delete",
             width: "5%",
@@ -319,17 +322,16 @@ function ItemFivePostsVisitsOfHcm() {
             accessor: (originalRow, index) => (
                 <div style={{ textAlign: "center" }
                 }>
-                     <DeleteConfirmationPopupWithIcon component={<>
+                    <DeleteConfirmationPopupWithIcon component={<>
                         <DELETE_ICON size="20" className="text-danger" /></>}
                         confirm={() => {
                             onClickDeleteData(originalRow?.csTxnId)
                         }} />
-               
+
                 </div>
             ),
             button: true,
         },
-      
     ];
     const [initialValues, setInitialValues] = useState(
         {
@@ -597,14 +599,11 @@ function ItemFivePostsVisitsOfHcm() {
                             </select >
                         </div>
 
-                        {
-                            deptCode == 0 &&
-                            <Button
-                                variant='warning'
-                                onClick={() => { onAddClick() }} >
-                                <BsFillPlusCircleFill className='me-2 fs-6' />Add
-                            </Button>
-                        }
+                        <Button
+                            variant='warning'
+                            onClick={() => { onAddClick() }} >
+                            <BsFillPlusCircleFill className='me-2 fs-6' />Add
+                        </Button>
                     </Col>
                 </Row>
 
@@ -623,7 +622,8 @@ function ItemFivePostsVisitsOfHcm() {
                                 <REGTable
                                     columns={columns}
                                     data={filteredData}
-                                />
+                                    hiddenColumns={hiddenColumns}
+                                    />
                             </>
                         }
                     </Col>
@@ -916,7 +916,7 @@ function ItemFivePostsVisitsOfHcm() {
                             xxl={1} className='text-end'>
                             <Button
                                 type="button"
-                                variant="secondary"
+                                variant="danger"
                                 onClick={() => {
                                     setUpdateHistoryModal(false);
                                 }

@@ -36,6 +36,7 @@ const SchemeMasterSimple = (props) => {
     const [statusData, setStatusData] = useState('');
     const [modalHeading, setModalHeading] = useState('');
     const deptCode = localStorage.getItem("deptCode")
+    const isDeptUser = deptCode == 0
 
     const getSchemeItems = () => {
         masterService.getPdfSchemeItems().then(res => {
@@ -258,14 +259,16 @@ const SchemeMasterSimple = (props) => {
                             }}
                         />
                     </Button>
-                    <Button size='sm' variant='danger'>
-                        <DeleteConfirmationPopupWithIcon component={<>
-                            <DELETE_ICON /></>}
-                            confirm={() => {
-                                onClickDeleteData(originalRow?.csTxnId)
-                            }}
-                        />
-                    </Button>
+                    {
+                        isDeptUser && <Button size='sm' variant='danger'>
+                            <DeleteConfirmationPopupWithIcon component={<>
+                                <DELETE_ICON /></>}
+                                confirm={() => {
+                                    onClickDeleteData(originalRow?.csTxnId)
+                                }}
+                            />
+                        </Button>
+                    }
                 </div>
             ),
             button: true,
@@ -664,15 +667,11 @@ const SchemeMasterSimple = (props) => {
                         </div>
                     </Col>
 
-                    {
-                        deptCode == 0 &&
-                        <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2} className='mt-4 d-flex justify-content-end'>
-                            <button onClick={() => { onAddClick() }} className='btn btn-warning'>
-                                <BsFillPlusCircleFill className='me-2 fs-6' />Add Priority Subject
-                            </button>
-                        </Col>
-                    }
-
+                    <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2} className='mt-4 d-flex justify-content-end'>
+                        <button onClick={() => { onAddClick() }} className='btn btn-warning'>
+                            <BsFillPlusCircleFill className='me-2 fs-6' />Add Priority Subject
+                        </button>
+                    </Col>
 
                 </Row>
 
@@ -1046,7 +1045,7 @@ const SchemeMasterSimple = (props) => {
                                                 <Button type="submit" size='sm' className='me-2'>
                                                     {values?.isEdit ? "Update " : "Save "}
                                                 </Button>
-                                                <Button size='sm' variant="warning"
+                                                <Button size='sm' variant="danger"
                                                     onClick={() => {
                                                         setshowModal(false);
                                                     }}
@@ -1081,7 +1080,7 @@ const SchemeMasterSimple = (props) => {
                         <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} className='text-end'>
                             <Button
                                 type="button"
-                                variant="secondary"
+                                variant="danger"
                                 onClick={() => {
                                     setUpdateHistoryModal(false);
                                 }}

@@ -1157,7 +1157,7 @@ function NewVisionMst() {
 
                                         <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="d-flex justify-content-end">
                                             <Button type="submit" className='me-2'> {values?.isEdit ? "Update " : "Save "} </Button>
-                                            <Button type="button" variant="warning" onClick={() => { setShowEditModal(false); }} > Cancel</Button>
+                                            <Button type="button" variant="danger" onClick={() => { setShowEditModal(false); }} > Cancel</Button>
                                         </Col>
                                     </form>
                                 )}
@@ -1272,7 +1272,7 @@ function NewVisionMst() {
                         </Col>
                         <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} className='text-end'>
                             <Button
-                                variant="secondary"
+                                variant="danger"
                                 onClick={() => {
                                     setUpdateHistoryModal(false);
                                 }}

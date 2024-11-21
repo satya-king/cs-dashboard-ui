@@ -117,7 +117,7 @@ function CombinedPdfReport() {
                 </Row>
             </Container>
             <Container className="outer-page-content-container-big-large ">
-                <StickyRowTopStrip title={"Department Summary"} />
+                <StickyRowTopStrip title={"Department Reports"} />
                 <Row className="m-2 mb-2">
                     <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                         <label class="fw-bold" htmlFor="filter2"> Department: </label>

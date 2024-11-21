@@ -1,0 +1,198 @@
+import { Field, Formik } from 'formik';
+import React, { useEffect, useState } from 'react';
+import { Button, Col, Container, Form, Row, Table } from "react-bootstrap";
+import * as Yup from 'yup';
+import FormHeader from '../../Components/Header/FormHeader';
+import { showNotification } from '../CommonServices/commonFunctions';
+import masterService from '../CommonServices/masterService';
+import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
+
+const ServiceDeptMapping = (props) => {
+    const [serviceList, setServiceList] = useState([])
+    const [originalRowData, setOriginalRowData] = useState([])
+    const [data, setData] = useState([])
+    const [show, setShow] = useState(false)
+    const [sectorPoConfirmationList, setSectorPoConfirmationList] = useState([]);
+    const [initialValues, setInitialValues] = useState({
+        service: '',
+
+    })
+
+  
+    useEffect(() => {
+        // getSectorPoConfirmationList()
+        masterService.getMstServices().then(res => {
+            setServiceList(res?.data)
+        })
+    }, [])
+
+    const getSectorPoConfirmationList = () => {
+        let assemblyCode = localStorage?.getItem("assemblyCode")
+        masterService.getSectorPoConfirmation(assemblyCode).then(res =>
+            setSectorPoConfirmationList(res.data)
+        )
+    }
+    const onClickGet = (values) => {
+        let serviceId = values?.service
+        masterService.getDepartments(serviceId).then(res => {
+            setData(res?.data)
+        })
+
+        setShow(true)
+    }
+
+    const onClickSave = (values) => {
+        let serviceId = values?.service
+
+        let td = data?.filter(it => it?.status === true)
+        console.log("td data ====> ", values?.service);
+        if (td?.length <= 0) {
+            showNotification("error", "Please Select Atleast One Field")
+            return;
+        }
+        else {
+            masterService.saveServiceDeptMappedData(td, serviceId).then(res => {
+                if (res?.data?.status === 'success') {
+                    showNotification('success', res?.data?.message)
+                    onClickGet(values)
+                }
+                else if (res?.data?.status === 'error') {
+                    showNotification("error", res?.data?.message)
+                }
+            })
+        }
+    }
+    const handleSect = (e, i, item) => {
+        let array = [...data]
+        console.log("array status----", array[i]["status"])
+        console.log("item----", item)
+        array[i]["status"] = e.target.checked
+        setData(array);
+        console.log("array123---", array)
+    }
+
+    return (
+        <>
+            <FormHeader formHeading="" className=""></FormHeader>
+            <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
+                <Row className='mb-4'>
+                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
+                        <div className="inner-herbpage-service-title-menu m-0">
+                            <h1 className=''>Service Department Mapping</h1>
+                        </div>
+                    </Col>
+                </Row>
+            </Container>
+            <Container className="outer-page-content-container-big-large ">
+                <StickyRowTopStrip />
+                <Formik initialValues={initialValues}
+                    enableReinitialize={true}
+                    validationSchema={Yup.object().shape({
+                        service: Yup.string().nullable().required('Required'),
+                    })}
+
+                    onSubmit={(values, { resetForm }) => {
+                        onClickGet(values)
+                    }}
+                >
+                    {({ errors, handleSubmit, touched, values, setFieldValue, handleChange, setValues }) => (
+
+                        <form noValidate onSubmit={handleSubmit} >
+
+                            <Row className='my-3'>
+                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                    <label htmlFor="service">Select Service: <span className="text-danger">*</span></label>
+                                    <Field name="service">
+                                        {({ field, form }) => (
+                                            <Form.Select
+                                                {...field}
+                                                onChange={(e) => {
+                                                    const { name, value } = e.target
+                                                    setShow(false)
+                                                    handleChange(e)
+                                                }}
+                                            >
+                                                <option value="">Select</option>
+                                                {serviceList?.map((option, i) => (
+                                                    <option key={i} value={option?.serviceId}>{option?.serviceName}</option>
+                                                ))}
+                                            </Form.Select>
+                                        )}
+                                    </Field>
+                                    {touched.service && errors.service && <small className="text-danger form-text">{errors.service}</small>}
+
+                                </Col>
+
+                                <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2}>
+                                    <Button type="submit" className='sub-dis-button' style={{ marginTop: '22px' }}>Get </Button>&nbsp;
+
+                                </Col>
+                            </Row>
+
+
+                            {/* {show && */}
+                            <Row className='my-3'>
+                                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                    {data?.length > 0 &&
+                                        <>
+                                            <div className='notes-scroll daitable'>
+                                                {/* <RTableCustomWithParams columns={columns} data={data} /> */}
+                                                < Table className="table table-striped table-bordered table-hover ">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>S.No</th>
+                                                            <th style={{ textAlign: 'left' }}>Department Name</th>
+                                                            <th>Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        {data?.map((item, i) => (
+
+                                                            <tr key={i}>
+                                                                <td style={{ textAlign: 'center' }}>{i + 1}</td>
+                                                                <td style={{ textAlign: 'left' }}>{item?.deptName}</td>
+                                                                <td style={{ textAlign: 'center' }}><input type="checkbox" name='status' checked={item?.status}
+                                                                    onChange={(e) => {
+                                                                        handleSect(e, i, item)
+                                                                    }
+                                                                    }
+                                                                /></td>
+                                                            </tr>
+                                                        ))}
+                                                    </tbody>
+                                                </Table>
+                                            </div>
+                                        </>
+                                    }
+                                </Col>
+                            </Row>
+                            {/* } */}
+
+
+
+                            {show &&
+                                <Row className='my-3'>
+                                    <div className='d-flex justify-content-end'>
+                                        <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9}></Col>
+                                        <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2} style={{ textAlign: "right" }}>
+                                            <Button type="button" size='sm'
+                                                className='sub-dis-button'
+                                                disabled={sectorPoConfirmationList[0]?.soPoConfirmationStatus === "Y"}
+                                                onClick={() => onClickSave(values)} variant="success" > {(sectorPoConfirmationList[0]?.soPoConfirmationStatus === "N" ? "SAVE" : "Details Confirmed")}
+                                            </Button>
+                                        </Col>
+                                    </div>
+
+                                </Row>}
+
+
+                        </form>
+                    )}
+                </Formik>
+            </Container >
+
+        </>
+    )
+
+}
+export default ServiceDeptMapping;

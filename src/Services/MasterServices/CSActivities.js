@@ -1,30 +1,25 @@
-import { useEffect, useState } from "react";
-import { Field, Formik, useField } from "formik";
-import FormHeader from "../../Components/Header/FormHeader";
-import ReactDatePicker from 'react-datepicker';
-import { Button, Col, Container, Modal, Form, Row, OverlayTrigger, Tooltip } from "react-bootstrap";
-import StickyRowTopStrip from "../../Components/utils/StickyRowTopStrip";
-import { DatePicker, Space, TimePicker } from "antd";
-import masterService from "../CommonServices/masterService";
-import * as Yup from 'yup';
-import { dateFormat, dateFormatWithoutTime, dateFormatWithoutTime2, dateFormatWithoutTime3, DELETE_ICON, DeleteConfirmationPopupWithIcon, EDIT_ICON, PDF_ICON, PRINT_ICON, showNotification } from "../CommonServices/commonFunctions";
-import moment from "moment";
-import { CustomReactDate } from "../../Components/utils/CustomInputs";
-import ConfirmationModal from "../CommonServices/ConfirmationDialog";
-import REGTable from "../Tables/RegularTable";
-import { MdClose } from "react-icons/md";
+import { TimePicker } from "antd";
 import 'antd/dist/reset.css';
-import { Header } from "glamorous";
+import { Field, Formik } from "formik";
+import moment from "moment";
+import { useEffect, useState } from "react";
+import { Button, Col, Container, Form, Modal, Row } from "react-bootstrap";
 import { BsFillPlusCircleFill } from "react-icons/bs";
-
-
+import { MdClose } from "react-icons/md";
+import * as Yup from 'yup';
+import FormHeader from "../../Components/Header/FormHeader";
+import StickyRowTopStrip from "../../Components/utils/StickyRowTopStrip";
+import { dateFormatWithoutTime, dateFormatWithoutTime2, DELETE_ICON, DeleteConfirmationPopupWithIcon, EDIT_ICON, PRINT_ICON, showNotification } from "../CommonServices/commonFunctions";
+import masterService from "../CommonServices/masterService";
+import REGTable from "../Tables/RegularTable";
 
 
 
 const CSActivities = () => {
     const [annexureMaxId, setAnnexureMaxId] = useState('')
     const [selectedToDate, setSelectedToDate] = useState(null);
-    const [selectedFromDate, setSelectedFromDate] = useState(null);
+    const today = new Date().toISOString().split("T")[0];
+    const [selectedFromDate, setSelectedFromDate] = useState(today);
     const [selectedDate, setSelectedDate] = useState(null);
     const [showModal, setShowModal] = useState(false)
     const [csActivityData, setCsActivityData] = useState([])
@@ -38,7 +33,7 @@ const CSActivities = () => {
             csTxnId: '',
             activityDate: "",
             fromTime: '',
-            toTime: '',
+            //toTime: '',
             activityDetails: '',
             locationDetails: '',
             activityColor: 0,
@@ -49,90 +44,71 @@ const CSActivities = () => {
     const tableStyle = {}
     const headerStyle = { textAlign: "center" }
 
-
-
-
     const columns = [
         {
             Header: "Activity Date",
-            width: "9%",
+            width: "3%",
             accessor: (originalRow, index) => originalRow?.activityDate,
             Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{dateFormatWithoutTime(value)}</div>)
-
         },
         {
             Header: "From Time",
-            width: "9%",
+            width: "3%",
             accessor: "fromTime"
         },
-        {
-            Header: "To Time",
-            width: "8%",
-            accessor: "toTime"
-        },
+        // {
+        //     Header: "To Time",
+        //     width: "3%",
+        //     accessor: "toTime"
+        // },
         {
             Header: "Activity Details",
-
+            width: "18%",
             accessor: "activityDetails"
         },
         {
-            Header: "Location Details",
-            accessor: (originalRow, index) => originalRow?.locationDetails==="Others" ?(originalRow?.locationDetails+"-"+originalRow?.locationDetailsOthers):originalRow?.locationDetails ,
+            Header: "Venue Details",
+            width: "6%",
+            accessor: (originalRow, index) => originalRow?.locationDetails === "Others" ? (originalRow?.locationDetails + "-" + originalRow?.locationDetailsOthers) : originalRow?.locationDetails,
             //Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
-           
         },
         {
             id: "Action",
-            width: "5%",
+            width: "3%",
             Header: () => <div style={{ textAlign: "center" }}>Action</div>,
-            accessor: (originalRow, index) => (
-                <div style={{
-                    textAlign: "center"
-                }}>
+            accessor: (originalRow, index) => (<div style={{ textAlign: "center" }}>
+                <Button size="sm" variant="success" className="me-2">
                     <EDIT_ICON
-                        size="20"
-                        className="text-success"
                         onClick={() => {
                             onClickEditData(originalRow);
                         }}
                     />
-              
-
-
-                </div>
+                </Button>
+                <Button size="sm" variant="danger">
+                    <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON /></>}
+                        confirm={() => {
+                            onClickDeleteData(originalRow)
+                        }} />
+                </Button>
+            </div>
             ),
             button: true,
         },
-        {
-            id: "Delete",
-            width: "5%",
-            Header: () => <div style={{ textAlign: "center" }}>Delete</div>,
-            accessor: (originalRow, index) => (
-                <div style={{
-                    textAlign: "center"
-                }}>
-                  
-                    
-                        <DeleteConfirmationPopupWithIcon component={<>
-                            <DELETE_ICON size="18" className="text-danger" /></>}
-                            confirm={() => {
-                                onClickDeleteData(originalRow)
-                            }} />
-                  
-
-                </div>
-            ),
-            button: true,
-        },
-
+        // {
+        //     id: "Delete",
+        //     width: "5%",
+        //     Header: () => <div style={{ textAlign: "center" }}>Delete</div>,
+        //     accessor: (originalRow, index) => (<div style={{ textAlign: "center" }}>
+        //         <DeleteConfirmationPopupWithIcon component={<>
+        //             <DELETE_ICON size="18" className="text-danger" /></>}
+        //             confirm={() => {
+        //                 onClickDeleteData(originalRow)
+        //             }} />
+        //     </div>
+        //     ),
+        //     button: true,
+        // },
     ]
-    // const getAnnexMaxId = () => {
-    //     masterService.getAnnexureMaxIdMst().then((res) => {
-    //         setAnnexureMaxId(res?.data);
-
-    //     });
-    // };
-
 
     const getCSaActivityData = () => {
         masterService.getCSActivitiesData(selectedFromDate, selectedToDate).then(res => {
@@ -143,10 +119,10 @@ const CSActivities = () => {
 
         let formData = new FormData();
         let dateObject = new Date(values?.activityDate);
-        
+
         formData.append('activityDate', dateObject)
         formData.append(`fromTime`, values?.fromTime)
-        formData.append(`toTime`, values?.toTime)
+        formData.append(`toTime`, "")
         formData.append(`activityDetails`, values?.activityDetails)
         formData.append(`locationDetails`, values?.locationDetails)
         formData.append(`activityColor`, values?.activityColor)
@@ -180,8 +156,8 @@ const CSActivities = () => {
         if (originalRow?.locationDetails === 'HCM Conf.. Hall, AP Sectt..' || originalRow?.locationDetails === 'Assembly Hall, Velagapudi' ||
             originalRow?.locationDetails === 'Cabinet Hall, AP Sectt..' || originalRow?.locationDetails === 'CS Chambers Hall, AP Sectt..' ||
             originalRow?.locationDetails === 'CS Conf.. Hall, AP Sectt..') {
-                setMeetingPlace(originalRow?.locationDetails)
-           
+            setMeetingPlace(originalRow?.locationDetails)
+
         }
         else {
             setMeetingPlace("Others")
@@ -190,14 +166,14 @@ const CSActivities = () => {
 
 
         let dateObject = dateFormatWithoutTime2(originalRow?.activityDate)
-        console.log("dateObject",dateObject)
-        console.log("dateObject4455",typeof(dateObject))
+        console.log("dateObject", dateObject)
+        console.log("dateObject4455", typeof (dateObject))
         setInitialValues({
             ...initialValues,
             csTxnId: originalRow?.csTxnId,
             activityDate: dateObject,
             fromTime: originalRow?.fromTime,
-            toTime: originalRow?.toTime,
+            //toTime: originalRow?.toTime,
             activityDetails: originalRow?.activityDetails,
             locationDetails: originalRow?.locationDetails,
             activityColor: originalRow?.activityColor,
@@ -221,10 +197,11 @@ const CSActivities = () => {
     }
 
     useEffect(() => {
+        getCSaActivityData();
         const today = new Date();
         const formattedDate = dateFormatWithoutTime2(today);
-        console.log("formattedDate",formattedDate)
-        console.log("formattedDate1123",typeof(formattedDate))
+        console.log("formattedDate", formattedDate)
+        console.log("formattedDate1123", typeof (formattedDate))
         setMinDate(formattedDate);
     }, [])
 
@@ -241,9 +218,9 @@ const CSActivities = () => {
         console.log("activityDate344", typeof (activityDate), activityDate);
         setSelectedDate(activityDate);
     };
- 
-    const onClickPrint = ()=>{
-        masterService.getCSActivitiesDataPrint(selectedFromDate, selectedToDate).then(res=>{
+
+    const onClickPrint = () => {
+        masterService.getCSActivitiesDataPrint(selectedFromDate, selectedToDate).then(res => {
             if (res.data) {
                 var a = document.createElement("a");
                 document.body.appendChild(a);
@@ -258,9 +235,6 @@ const CSActivities = () => {
         })
     }
 
-
-
-
     const onAddClick = () => {
 
         setSelectedDate('')
@@ -269,7 +243,7 @@ const CSActivities = () => {
             csTxnId: "",
             activityDate: "",
             fromTime: "",
-            toTime: "",
+            //toTime: "",
             activityDetails: "",
             locationDetails: "",
             activityOrder: "",
@@ -292,7 +266,7 @@ const CSActivities = () => {
                 <Row className='mb-4'>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
                         <div className="inner-herbpage-service-title-menu m-0">
-                            <h1>Chief Secretary Work Plan</h1>
+                            <h1>Chief Secretary's Work Plan</h1>
                         </div>
                     </Col>
                 </Row>
@@ -301,110 +275,52 @@ const CSActivities = () => {
             <Container className="outer-page-content-container-big-large ">
                 <StickyRowTopStrip />
 
-                <Row className="mb-5">
-                    <Col xs={12} sm={12} md={4} lg={3} xl={3} xxl={3}>
-                        <label className='fw-6' htmlFor="activityDate"> Activity From Date : </label><br />
+                <Row className="mb-4">
+                    <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
+                        <label className='fw-6' htmlFor="activityDate"> Activity From Date : </label>
                         <input
                             name="activityDate"
-                            style={{ padding: '7px', width: '290px' }}
                             type="date"
                             value={selectedFromDate}
+                            className="form-control"
                             onChange={(e) => { onChangeActivityFromDate(e.target.value) }}
                         />
-
                     </Col>
 
-                    <Col xs={12} sm={12} md={4} lg={3} xl={3} xxl={3} >
-                        <label className='fw-6' htmlFor="activityDate"> Activity To Date : </label><br />
+                    <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} >
+                        <label className='fw-6' htmlFor="activityDate"> Activity To Date : </label>
                         <input
                             name="activityDate"
-                            style={{ padding: '7px', width: '290px' }}
                             type="date"
                             value={selectedToDate}
+                            className="form-control"
                             onChange={(e) => {
                                 onChangeActivityToDate(e.target.value);
                                 setOnChangeToDate(true)
                             }}
                         />
-
                     </Col>
-                    <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} style={{ textAlign: 'left', marginTop: '1.5em' }} >
+
+                    <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2} style={{ textAlign: 'left', marginTop: '1.5em' }} >
                         <Button variant="success" onClick={() => { getCSaActivityData() }}>Get</Button>
                     </Col>
 
+                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className=" mt-4 d-flex justify-content-end">
+                        <Button onClick={() => { onAddClick() }} variant='warning' className='me-2' >
+                            <BsFillPlusCircleFill className='me-2 fs-6' />Add Activity Plan
+                        </Button>
+                        <Button onClick={() => { onClickPrint() }} className='btn btn-primary'>
+                            <PRINT_ICON className='me-2 fs-6' />Print
+                        </Button>
+                    </Col>
                 </Row>
-                <Row className="mb-3">
-                    {/* <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="mt-2 daitable"> */}
-                    {/* <table className="table table-striped table-bordered table-hover" size="xl" style={tableStyle}>
-                            <thead>
-                                <tr>
-                                    <th colSpan={6} style={{ color: 'red', textTransform: 'uppercase', fontSize: '2em', fontWeight: '500' }}>
-                                        Cheif Secretary's Office
-                                    </th>
-                                </tr>
-                                <tr>
-                                    <th colSpan={6} style={{ color: 'white', textTransform: 'uppercase', fontSize: '2em', fontWeight: '500' }}>
-                                        Work Plan
-                                    </th>
-                                </tr>
 
-                            </thead>
-                            
-                          
-                             
-                                    <tbody>
-                                        {csActivityData.length > 0 ? 
-                                        (
-                                            csActivityData?.map((item, i) => {
-                                                return(
-                                                <tr>
-                                                    <td >{dateFormatWithoutTime(item?.activityDate)}</td>
-                                                    <td >{item?.fromTime}-{item?.toTime}</td>
-                                                    <td colspan="2">{item?.activityDetails}</td>
-                                                    <td >{item?.locationDetails}</td>
-                                                    <td>{item?.activityOrder}</td>
-                                                  
-                                                </tr>
-                                             ) })
-
-                                        ) :(
-                                            <tr>
-                                              <td colSpan="6" style={{textAlign:"center"}}>No data available</td>
-                                            </tr>)}
-                                   
-                                    </tbody>
-                              
-
-                        </table> */}
-                    {/* </Col> */}
-                    <Col xs={12} sm={12}md={9} lg={9} xl={9}  xxl={9}>
-                    </Col>
-                    <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} style={{ textAlign: 'right' }} >
-                        <button onClick={() => { onAddClick() }} className='btn btn-warning'>
-                            <BsFillPlusCircleFill className='me-2 fs-6' />Add
-                        </button>&nbsp; &nbsp;
-                        <button onClick={() => { 
-                        onClickPrint() 
-                        }} className='btn btn-primary'><PRINT_ICON className='me-2 fs-6' />Print</button>
-                    </Col>
-                  
-                  
-                    </Row>
-                    <Row className="mb-3">
+                <>
                     <REGTable
                         columns={columns}
                         data={csActivityData}
-                        pagination={true}
-                        paginationPerPage="10"
-                        persistTableHead={true}
                     />
-
-
-                </Row>
-
-
-
-
+                </>
 
             </Container>
 
@@ -413,16 +329,12 @@ const CSActivities = () => {
                 centered
                 show={showModal}>
                 <Modal.Header className='d-flex justify-content-between'>
-                    <Modal.Title>{initialValues?.isEdit === true ? "Edit " : "Add "} </Modal.Title>
-                    <div className=''><Button
-                        type="button"
-                        variant="secondary"
-                        onClick={() => {
-                            setShowModal(false);
-                        }}
-                    >
-                        <MdClose />
-                    </Button></div>
+                    <Modal.Title className="fw-6">{initialValues?.isEdit === true ? "Edit Activity Plan" : "Add Activity Plan"} </Modal.Title>
+                    <div>
+                        <Button variant="danger" onClick={() => { setShowModal(false); }} >
+                            <MdClose />
+                        </Button>
+                    </div>
                 </Modal.Header>
                 <Modal.Body>
                     <Container className='outer-page-content-container-big-large-withoutstyle'>
@@ -446,19 +358,18 @@ const CSActivities = () => {
                                 setValues,
                             }) => (
                                 <form noValidate onSubmit={handleSubmit} className="p-3">
-
                                     <Row className="mb-3">
                                         <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                            <label className='fw-6' htmlFor="activityDate"> Date : </label><br />
+                                            <label className='fw-6' htmlFor="activityDate">Date : </label><br />
                                             <input
                                                 name="activityDate"
-                                                style={{ padding: '7px', width: '300px' }}
+                                                className="form-control"
                                                 type="date"
                                                 min={minDate}
                                                 value={values?.activityDate || ""}
                                                 onChange={(e) => {
-                                                    console.log("e.target.value",e.target.value)
-                                                    console.log("e.target.value45",typeof(e.target.value))
+                                                    console.log("e.target.value", e.target.value)
+                                                    console.log("e.target.value45", typeof (e.target.value))
                                                     setFieldValue("activityDate", e.target.value)
                                                     onChangeActivityDate(e.target.value)
                                                 }}
@@ -466,50 +377,44 @@ const CSActivities = () => {
 
                                         </Col>
                                         <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                            <label className='fw-6' htmlFor="fromTime"> From Time : </label>
+                                            <label className='fw-6' htmlFor="fromTime">From Time : </label>
                                             <div>
                                                 <TimePicker
-                                                    style={{ padding: '7px', width: '300px' }}
+                                                    className="form-control"
                                                     use12Hours
                                                     placeholder="Select Time"
-                                                    format="h:mm a"
-                                                    value={values?.fromTime ? moment(values?.fromTime, 'h:mm a') : null}
+                                                    format="h:mm A"
+                                                    value={values?.fromTime ? moment(values?.fromTime, 'h:mm A') : null}
                                                     onChange={(time, timeString) => {
                                                         const formattedTime = timeString || '';
                                                         setFieldValue('fromTime', formattedTime)
-                                                    }
-
-                                                    }
-                                                    className="form-control"
+                                                    }}
                                                     name="fromTime"
                                                     getPopupContainer={(trigger) => trigger.parentNode}
 
                                                 />
                                             </div>
                                         </Col>
-                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                            <label className='fw-6' htmlFor="toTime"> To Time : </label>
+                                        {/* <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                            <label className='fw-6' htmlFor="toTime">To Time :</label>
                                             <div>
                                                 <TimePicker
-                                                    style={{ padding: '7px', width: '300px' }}
+                                                    className="form-control"
                                                     use12Hours
                                                     placeholder="Select Time"
-                                                    format="h:mm a"
-                                                    value={values?.toTime ? moment(values?.toTime, 'h:mm a') : null}
+                                                    format="h:mm A"
+                                                    value={values?.toTime ? moment(values?.toTime, 'h:mm A') : null}
                                                     onChange={(timee, timeString) => {
                                                         const formattedTime = timeString || '';
                                                         setFieldValue('toTime', formattedTime)
-                                                    }
-
-                                                    }
-                                                    className="form-control"
+                                                    }}
                                                     name="toTime"
                                                     getPopupContainer={(trigger) => trigger.parentNode}
                                                 />
                                             </div>
-                                        </Col>
-
+                                        </Col> */}
                                     </Row>
+
                                     <Row className="mb-3">
                                         <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                                             <label className='fw-6' htmlFor="activityDetails"> Meeting Details : </label>
@@ -520,9 +425,10 @@ const CSActivities = () => {
                                             />
                                         </Col>
                                     </Row>
+
                                     <Row className="mb-3">
                                         <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                            <label className='fw-6' htmlFor="locationDetails"> Meeting Place : </label>
+                                            <label className='fw-6' htmlFor="locationDetails">Meeting Place :</label>
                                             <Field name="locationDetails">
                                                 {({ field, form }) => (
                                                     <Form.Select
@@ -545,20 +451,19 @@ const CSActivities = () => {
                                             </Field>
                                         </Col>
                                         {values?.locationDetails === 'Others' ? (<Col xs={12} sm={12} md={8} lg={8} xl={8} xxl={8}>
-                                            <label className='fw-6' htmlFor="others"> Others : </label>
+                                            <label className='fw-6' htmlFor="others"> Others :</label>
                                             <Field
-                                                as="textarea"
+                                                // as="textarea"
                                                 name="others"
                                                 value={values?.others}
                                                 className="form-control"
                                             />
                                         </Col>) : ''}
-
-
                                     </Row>
+
                                     <Row className="mb-3">
                                         <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                            <label className='fw-6' htmlFor="activityColor"> Colour  : </label>
+                                            <label className='fw-6' htmlFor="activityColor">Colour :</label>
                                             <Field name="activityColor">
                                                 {({ field, form }) => (
                                                     <Form.Select
@@ -572,8 +477,6 @@ const CSActivities = () => {
                                                         <option value="2" style={{ color: "red" }}>Red</option>
                                                         <option value="3" style={{ color: "blue" }}>Blue</option>
                                                         <option value="4" style={{ color: "orange" }}>Orange</option>
-
-
                                                     </Form.Select>
                                                 )}
                                             </Field>
@@ -581,9 +484,9 @@ const CSActivities = () => {
                                     </Row>
 
                                     <Row>
-                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="my-3 text-end">
-                                            <Button type="submit" className="me-2"> {values?.isEdit ? "Update " : "Save "} </Button>
-                                            <Button type="button" variant="warning" onClick={() => { setShowModal(false) }}>  Cancel </Button>
+                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="d-flex justify-content-end">
+                                            <Button type="submit" variant="success" className="me-2"> {values?.isEdit ? "Update " : "Save "} </Button>
+                                            <Button type="button" variant="danger" onClick={() => { setShowModal(false) }}>  Cancel </Button>
                                         </Col>
                                     </Row>
 
@@ -594,12 +497,6 @@ const CSActivities = () => {
                     </Container>
                 </Modal.Body>
             </Modal>
-
-
-
-
-
-
         </>
     )
 }
