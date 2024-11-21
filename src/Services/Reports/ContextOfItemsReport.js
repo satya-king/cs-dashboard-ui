@@ -26,6 +26,7 @@ import ItemTenSummary from '../../Assets/docs/ItemTenSummary.pdf';
 import ItemThirteenDetails from '../../Assets/docs/ItemThirteenDetails.pdf';
 import ItemThirteenSummary from '../../Assets/docs/ItemThirteenSummary.pdf';
 import ItemTenISummary from '../../Assets/docs/ItemTenISummary.pdf';
+import ItemTenIDetail from '../../Assets/docs/ItemTenIDetail.pdf';
 import ItemTenIISummary from '../../Assets/docs/ItemTenIISummary.pdf';
 import ItemTenIIISummary from '../../Assets/docs/ItemTenIIISummary.pdf';
 import ItemNineReport from '../MasterServices/ItemNineReport';
@@ -276,7 +277,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                             <Button size='sm' data-tip="View" variant="danger"
                                 onClick={() => {
                                     setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - Secretariat Wise Summary')
-                                    if ((originalRow?.itemId === 3) || (originalRow?.itemId === 9) || (originalRow?.itemId === 5) || (originalRow?.itemId === 1) || (originalRow?.itemId === 8 && (originalRow?.itemName === '8(i)'))) {
+                                    if ((originalRow?.itemId === 3) || (originalRow?.itemId === 5) || (originalRow?.itemId === 1) || (originalRow?.itemId === 8 && (originalRow?.itemName === '8(i)'))) {
                                         getItemSummarySecWisePdf(originalRow?.itemName);
                                     }
                                     else if (originalRow?.itemId === 4) {
@@ -291,7 +292,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                     else if (originalRow?.itemId === 2) {
                                         get2SecWiseSummaryPdf(originalRow?.itemName)
                                     }
-                                    else if ((originalRow?.itemId === 8) || (originalRow?.itemId === 10)) {
+                                    else if ((originalRow?.itemId === 8) || (originalRow?.itemId === 10) || (originalRow?.itemId === 9)) {
                                         ItemNewFiles(originalRow?.itemName);
                                     }
                                     else if ((originalRow?.itemId == "11") || originalRow?.itemId == "13") {
@@ -351,7 +352,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                     }
                                 }
                                 else if (originalRow?.itemId === 10) {
-                                    getSummary10Pdf()
+                                    ItemNewFiles(originalRow?.itemName+"D")
                                 }
                                 else if (originalRow?.itemId == 12) {
                                     getSummary13Pdf()
@@ -414,6 +415,9 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
         }
         if (itemName == "10(i)") {
             url = ItemTenISummary
+        }
+        if (itemName == "10(i)D") {
+            url = ItemTenIDetail
         }
         if (itemName == "10(ii)") {
             url = ItemTenIISummary

@@ -799,7 +799,7 @@ const ItemSevenEducatInstitMaster = (props) => {
                             >
                                 <Button
                                     type="button"
-                                    variant="secondary"
+                                    variant="danger"
                                     onClick={() => {
                                         setUpdateHistoryModal(false);
                                     }

@@ -150,7 +150,7 @@ class masterService {
     return axiosLoaderServices.get(GET_BILL_YEAR_LIST);
   }
 
-  // Downloading Files 
+  // Downloading Files
   getFileToDownload(value) {
     return axiosLoaderServices.get(FILE_TO_DOWNLOAD + "/" + value, { responseType: 'blob' })
   }
@@ -750,17 +750,17 @@ class masterService {
     return axiosLoaderServices.get(GET_ITEM_9_SUMMARY_SEC_WISE + `?itemName=${itemName}`);
   }
 
-  getCSActivitiesData(activityFromDate,activityToDate){
-    return axiosLoaderServices.get(GET_CS_ACTIVITIES_DATA,{ params: { activityFromDate: activityFromDate,activityToDate:activityToDate === null ? 'null' : activityToDate } })
+  getCSActivitiesData(activityFromDate, activityToDate) {
+    return axiosLoaderServices.get(GET_CS_ACTIVITIES_DATA, { params: { activityFromDate: activityFromDate, activityToDate: activityToDate === null ? 'null' : activityToDate } })
   }
-  updateCSActivitiesData(id,formData){
-    return axiosLoaderServices.put(UPDATE_CS_ACTIVITIES_DATA+id,formData)
+  updateCSActivitiesData(id, formData) {
+    return axiosLoaderServices.put(UPDATE_CS_ACTIVITIES_DATA + id, formData)
   }
-  deleteCSActivitiesData(id){
-    return axiosLoaderServices.delete(DELETE_CS_ACTIVITIES_DATA+id)
+  deleteCSActivitiesData(id) {
+    return axiosLoaderServices.delete(DELETE_CS_ACTIVITIES_DATA + id)
   }
-  getCSActivitiesDataPrint(activityFromDate,activityToDate){
-    return axiosLoaderServices.get(GET_CS_ACTIVITIES_DATA_PRINT+`?activityFromDate=${activityFromDate}&activityToDate=${activityToDate}`,{ responseType: 'blob' })
+  getCSActivitiesDataPrint(activityFromDate, activityToDate) {
+    return axiosLoaderServices.get(GET_CS_ACTIVITIES_DATA_PRINT + `?activityFromDate=${activityFromDate}&activityToDate=${activityToDate}`, { responseType: 'blob' })
   }
   getMstServices(){
     return axiosLoaderServices.get(GET_MST_SERVICES)

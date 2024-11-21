@@ -415,7 +415,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
                             onClickDeleteData(originalRow?.csTxnId)
                         }} />
 
-                
+
                 </div>,
             button: true,
         },
@@ -811,7 +811,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                                     <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className="d-flex justify-content-end">
                                                         <Button type="submit">{values?.isEdit ? "Update" : "Save"}</Button>
                                                         &nbsp;&nbsp;
-                                                        <Button type="button" variant="warning" onClick={() => setshowModal(false)}>Cancel</Button>
+                                                        <Button type="button" variant="danger" onClick={() => setshowModal(false)}>Cancel</Button>
                                                     </Col>
                                                 </Row>
                                             </div>
@@ -845,7 +845,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                 xxl={1} className='text-end'>
                                 <Button
                                     type="button"
-                                    variant="secondary"
+                                    variant="danger"
                                     onClick={() => {
                                         setUpdateHistoryModal(false);
                                     }}

@@ -38,7 +38,7 @@ const SchemesItemMaster = ({ props, homeScreen }) => {
     const columns = [
         {
             id: "Sl.No",
-            width:"10%",
+            width: "10%",
             Header: () => <div style={{ textAlign: "center" }}>S.No</div>,
             Footer: "",
             accessor: (originalRow, index) => index + 1,
@@ -57,7 +57,7 @@ const SchemesItemMaster = ({ props, homeScreen }) => {
         // },
         {
             id: "Item Id",
-            width:"10%",
+            width: "10%",
             Header: () => <div style={{ textAlign: "center" }}>Item Id</div>,
 
             Footer: "",
@@ -79,7 +79,7 @@ const SchemesItemMaster = ({ props, homeScreen }) => {
         // },
         {
             id: "Item",
-            width:"70%",
+            width: "70%",
             Header: () => <div style={{ textAlign: "left" }}>Item ( Name + Description )</div>,
 
             Footer: "",
@@ -92,7 +92,7 @@ const SchemesItemMaster = ({ props, homeScreen }) => {
 
         {
             id: "Action",
-            width:"10%",
+            width: "10%",
             Header: () => <div style={{ textAlign: "center" }}>Action</div>,
 
             accessor: (originalRow, index) => (
@@ -276,7 +276,7 @@ const SchemesItemMaster = ({ props, homeScreen }) => {
                         <Modal.Title>{initialValues?.isEdit === true ? "Edit " : "Add "} Item</Modal.Title>
                         <div className=''><Button
                             type="button"
-                            variant="secondary"
+                            variant="danger"
                             onClick={() => {
                                 setshowModal(false);
                             }}
