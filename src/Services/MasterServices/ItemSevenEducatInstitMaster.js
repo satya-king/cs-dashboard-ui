@@ -311,7 +311,7 @@ const ItemSevenEducatInstitMaster = (props) => {
             accessor: (originalRow, index) =>
                 <div style={{ textAlign: "center" }}>
 
-                    <EDIT_ICON size="20" className="text-primary" onClick={() => {
+                    <EDIT_ICON size="20" className="text-success" onClick={() => {
                         onEditClick(originalRow)
                         setCsTxnId(originalRow?.cxTxnId)
                         console.log("Alli++++++++++++++++++++===", originalRow?.csTxnId)
