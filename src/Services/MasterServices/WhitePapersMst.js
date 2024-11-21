@@ -180,6 +180,8 @@ const WhitePapersMst = (props) => {
 
 
     const deptCode = localStorage.getItem("deptCode")
+    const isDeptUser = deptCode == 0
+    const [hiddenColumns, setHiddenColumns] = useState(isDeptUser ? [] : ["Delete"])
 
     const [initialValues, setInitialValues] = useState(
         {
@@ -223,6 +225,7 @@ const WhitePapersMst = (props) => {
             ),
         },
         {
+            id: 'Department',
             Header: 'Department',
             width: "15%",
             accessor: 'deptId',
@@ -253,6 +256,7 @@ const WhitePapersMst = (props) => {
         //     }
         // },
         {
+            id: 'Actionable Item',
             Header: 'Actionable Item',
             width: "15%",
             accessor: 'actionableItem',
@@ -286,6 +290,7 @@ const WhitePapersMst = (props) => {
 
         },
         {
+            id: 'Reference Page No.',
             Header: 'Reference Page No.',
             width: "5%",
             accessor: 'refWpPgno',
@@ -312,6 +317,7 @@ const WhitePapersMst = (props) => {
         //     }
         // },
         {
+            id: 'Gist Action Taken',
             Header: 'Gist Action Taken',
             accessor: 'gistActionTaken',
             width: "15%",
@@ -345,6 +351,7 @@ const WhitePapersMst = (props) => {
 
         },
         {
+            id: 'Status',
             Header: 'Status',
             width: "10%",
             accessor: 'status',
@@ -372,6 +379,7 @@ const WhitePapersMst = (props) => {
         // },
 
         {
+            id: 'Action Taken',
             Header: 'Action Taken',
             accessor: 'actionTaken',
             width: "10%",
@@ -456,9 +464,7 @@ const WhitePapersMst = (props) => {
             button: true,
         },
         {
-
-
-            id: "Del",
+            id: "Delete",
             width: "5%",
             Header: () => <div style={{ textAlign: "center" }
             }>Delete</div>,
@@ -476,7 +482,8 @@ const WhitePapersMst = (props) => {
 
             button: true,
         },
-        ]
+        // [hiddenColumns]
+    ]
 
 
 
@@ -734,17 +741,12 @@ const WhitePapersMst = (props) => {
                     </Col>
 
                     <Col xxs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mt-4 d-flex justify-content-end'>
-                        {
-                            (deptCode == 0) &&
-                            <>
-                                <Button
-                                    variant="warning"
-                                    onClick={() => {
-                                        onAddClick()
-                                    }}> <BiPlusCircle /> Add Annexure
-                                </Button>&nbsp;
-                            </>
-                        }
+                        <Button
+                            variant="warning"
+                            onClick={() => {
+                                onAddClick()
+                            }}> <BiPlusCircle /> Add Annexure
+                        </Button>&nbsp;
                     </Col>
                 </Row>
 
@@ -761,7 +763,9 @@ const WhitePapersMst = (props) => {
                                 </Row>
                             </> :
                                 <>
-                                    <REGTable columns={columns} data={filteredData} />
+                                    <REGTable columns={columns} data={filteredData}
+                                        hiddenColumns={hiddenColumns}
+                                    />
                                 </>
 
                         }

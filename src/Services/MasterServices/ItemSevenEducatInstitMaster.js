@@ -26,6 +26,8 @@ const ItemSevenEducatInstitMaster = (props) => {
     const [statusVar, setStatusVar] = useState('all');
     const [stateFilters, setstateFilters] = useState([]);
     const deptCode = localStorage.getItem("deptCode")
+    const isDeptUser = deptCode == 0
+    const [hiddenColumns, setHiddenColumns] = useState(isDeptUser ? [] : ["Delete"])
     const getDeptListMaster = () => {
         if (deptCode == 0) {
             masterService.getDeptListMaster().then(res => {
@@ -334,7 +336,6 @@ const ItemSevenEducatInstitMaster = (props) => {
                 </div>,
             button: true,
         },
-
     ]
 
 
@@ -508,16 +509,12 @@ const ItemSevenEducatInstitMaster = (props) => {
                                 </select >
                             </div>
 
-                            {
-                                deptCode == 0 ? <>
-                                    <Button
-                                        variant="warning"
-                                        onClick={() => {
-                                            onClickAdd()
-                                        }}> <BiPlusCircle />Add
-                                    </Button>&nbsp;
-                                </> : <></>
-                            }
+                            <Button
+                                variant="warning"
+                                onClick={() => {
+                                    onClickAdd()
+                                }}> <BiPlusCircle />Add
+                            </Button>&nbsp;
 
                         </Col>
                     </Row>
@@ -543,7 +540,8 @@ const ItemSevenEducatInstitMaster = (props) => {
 
                                         }
                                         enableStickyHeader={true}
-                                    /> </>
+                                        hiddenColumns={hiddenColumns}
+                                        /> </>
 
                             }
                         </div>
