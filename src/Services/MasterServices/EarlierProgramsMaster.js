@@ -148,6 +148,7 @@ const EarlierProgramsMaster = (props) => {
 
     const deptCode = localStorage.getItem("deptCode")
     const isDeptUser = deptCode == 0
+    const [hiddenColumns, setHiddenColumns] = useState(isDeptUser ? [] : ["Delete"])
 
 
     const [initialValues, setInitialValues] = useState({
@@ -300,39 +301,102 @@ const EarlierProgramsMaster = (props) => {
         // },
         {
             id: "View",
-            width: "12%",
-            Header: () => <div style={{ textAlign: "center" }}>Action</div>,
-            accessor: (originalRow, index) => (<div style={{ textAlign: "center" }}>
-                <Button size='sm' variant='primary' className='me-2'>
+            width: "5%",
+            Header: () => <div style={
+                { textAlign: "center" }}>View</div>,
+
+            accessor: (originalRow, index) => (
+                <div style={{ textAlign: "center" }
+                }>
                     <VIEW_ICON
+                        size="20"
+                        className="text-primary"
                         onClick={() => {
-                            getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
+                            getUpdatedHistoryDetails(originalRow?.csTxnId, 
+                                originalRow?.priorityItemDesc)
                             setUpdateHistoryModal(true);
-                        }}
-                    />
-                </Button>
-                <Button size='sm' variant='warning' className='me-2'>
-                    <EDIT_ICON
-                        onClick={() => {
-                            onClickEditData(originalRow);
-                        }}
-                         size="20"
-                         className="text-primary"
-                    />
-                </Button>
-                {
-                    isDeptUser && <Button size='sm' variant='danger'>
-                        <DeleteConfirmationPopupWithIcon component={<>
-                            <DELETE_ICON /></>}
-                            confirm={() => {
-                                onClickDeleteData(originalRow?.csTxnId)
-                            }} />
-                    </Button>
-                }
-            </div>
+                        }} 
+                        
+                        />
+                </div>
             ),
             button: true,
         },
+        {
+            id: "Edit",
+            width: "5%",
+            Header: () => <div style={
+                { textAlign: "center" }}>Edit</div>,
+
+            accessor: (originalRow, index) => (
+                <div style={{ textAlign: "center" }
+                }>
+                    <EDIT_ICON
+                        size="20"
+                        className="text-success"
+                        onClick={() => {
+                            onClickEditData(originalRow);
+                        }
+                        }
+                    />
+
+
+                </div>
+            ),
+            button: true,
+        },
+        {
+            id: "Delete",
+            width: "5%",
+            Header: () => <div style={
+                { textAlign: "center" }}>Delete</div>,
+
+            accessor: (originalRow, index) => (
+                <div style={{ textAlign: "center" }
+                }>
+                    <DeleteConfirmationPopupWithIcon component={<>
+                        <DELETE_ICON size="20" className="text-danger" /></>}
+                        confirm={() => {
+                            onClickDeleteData(originalRow?.csTxnId)
+                        }} />
+
+                </div>
+            ),
+            button: true,
+        },
+        // {
+        //     id: "View",
+        //     width: "12%",
+        //     Header: () => <div style={{ textAlign: "center" }}>Action</div>,
+        //     accessor: (originalRow, index) => (<div style={{ textAlign: "center" }}>
+        //         <Button size='sm' variant='primary' className='me-2'>
+        //             <VIEW_ICON
+        //                 onClick={() => {
+        //                     getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
+        //                     setUpdateHistoryModal(true);
+        //                 }}
+        //             />
+        //         </Button>
+        //         <Button size='sm' variant='warning' className='me-2'>
+        //             <EDIT_ICON
+        //                 onClick={() => {
+        //                     onClickEditData(originalRow);
+        //                 }}
+        //             />
+        //         </Button>
+        //         {
+        //             isDeptUser && <Button size='sm' variant='danger'>
+        //                 <DeleteConfirmationPopupWithIcon component={<>
+        //                     <DELETE_ICON /></>}
+        //                     confirm={() => {
+        //                         onClickDeleteData(originalRow?.csTxnId)
+        //                     }} />
+        //             </Button>
+        //         }
+        //     </div>
+        //     ),
+        //     button: true,
+        // },
 
         // {
         //     id: "Edit",
@@ -634,7 +698,8 @@ const EarlierProgramsMaster = (props) => {
                                 <REGTable
                                     columns={columns}
                                     data={filteredData}
-                                />
+                                    hiddenColumns={hiddenColumns}
+                                    />
                             </>
                         }
                     </Col>

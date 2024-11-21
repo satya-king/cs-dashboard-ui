@@ -296,7 +296,8 @@ const ItemSevenEducatInstitMaster = (props) => {
                         size="20"
                         className="text-primary"
                         onClick={() => {
-                            getUpdatedHistoryDetails(originalRow?.cxTxnId, originalRow?.apReOrgIssue)
+                            getUpdatedHistoryDetails(
+                                originalRow?.cxTxnId, originalRow?.apReOrgIssue)
                             setUpdateHistoryModal(true);
                         }}
                     />
@@ -311,7 +312,9 @@ const ItemSevenEducatInstitMaster = (props) => {
             accessor: (originalRow, index) =>
                 <div style={{ textAlign: "center" }}>
 
-                    <EDIT_ICON size="20" className="text-primary" onClick={() => {
+                    <EDIT_ICON size="20" className="text-success" 
+                    
+                    onClick={() => {
                         onEditClick(originalRow)
                         setCsTxnId(originalRow?.cxTxnId)
                         console.log("Alli++++++++++++++++++++===", originalRow?.csTxnId)
@@ -328,7 +331,10 @@ const ItemSevenEducatInstitMaster = (props) => {
             accessor: (originalRow, index) =>
                 <div style={{ textAlign: "center" }}>
 
-                    <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON size="20" className="text-danger" /></>} confirm={() => {
+                    <DeleteConfirmationPopupWithIcon component={<>
+                        <DELETE_ICON size="20" className="text-danger" /></>} 
+                        
+                        confirm={() => {
                         onClickDeleteData(originalRow?.cxTxnId)
                     }} />
 

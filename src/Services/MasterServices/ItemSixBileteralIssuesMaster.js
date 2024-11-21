@@ -374,11 +374,11 @@ const ItemSixBileteralIssuesMaster = (props) => {
                         size="20"
                         className="text-primary"
                         onClick={() => {
-                            getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
+                            getUpdatedHistoryDetails(
+                                originalRow?.csTxnId, 
+                                originalRow?.priorityItemDesc)
                             setUpdateHistoryModal(true);
-                        }
-                        }
-                    />
+                        }}/>
                 </div>),
 
             button: true,
@@ -390,8 +390,10 @@ const ItemSixBileteralIssuesMaster = (props) => {
             accessor: (originalRow, index) =>
                 <div style={{ textAlign: "center" }}>
 
-                    <EDIT_ICON size="20" className="text-primary" onClick={() => {
+                    <EDIT_ICON size="20" 
+                    className="text-success" onClick={() => {
                         onEditClick(originalRow)
+
                         setCsTxnId(originalRow?.csTxnId)
 
                     }}
@@ -411,7 +413,9 @@ const ItemSixBileteralIssuesMaster = (props) => {
                 <div style={{ textAlign: "center" }}>
 
                     <DeleteConfirmationPopupWithIcon component={<>
-                        <DELETE_ICON size="20" className="text-danger" /></>}
+                        <DELETE_ICON 
+                        size="20" 
+                        className="text-danger" /></>}
                         confirm={() => {
                             onClickDeleteData(originalRow?.csTxnId)
                         }} />
