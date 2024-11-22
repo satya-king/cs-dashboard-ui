@@ -37,6 +37,7 @@ const SchemeMasterSimple = (props) => {
     const [modalHeading, setModalHeading] = useState('');
     const deptCode = localStorage.getItem("deptCode")
     const isDeptUser = deptCode == 0
+    const [hiddenColumns, setHiddenColumns] = useState(isDeptUser ? [] : ["Delete"])
 
     const getSchemeItems = () => {
         masterService.getPdfSchemeItems().then(res => {
@@ -240,39 +241,107 @@ const SchemeMasterSimple = (props) => {
         // },
         {
             id: "View",
-            width: "9%",
-            Header: () => <div style={{ textAlign: "center" }}>Action</div>,
+            width: "5%",
+            Header: () => <div style={
+                { textAlign: "center" }}>View</div>,
+
             accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }}>
-                    <Button className='me-2' size='sm' variant='primary'>
-                        <VIEW_ICON
-                            onClick={() => {
-                                getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
-                                setUpdateHistoryModal(true);
-                            }}
-                        />
-                    </Button>
-                    <Button className='me-2' size='sm' variant='warning'>
-                        <EDIT_ICON
-                            onClick={() => {
-                                onClickEditData(originalRow);
-                            }}
-                        />
-                    </Button>
-                    {
-                        isDeptUser && <Button size='sm' variant='danger'>
-                            <DeleteConfirmationPopupWithIcon component={<>
-                                <DELETE_ICON /></>}
-                                confirm={() => {
-                                    onClickDeleteData(originalRow?.csTxnId)
-                                }}
-                            />
-                        </Button>
-                    }
+                <div style={{ textAlign: "center" }
+                }>
+                    <VIEW_ICON
+                        size="20"
+                        className="text-primary"
+                        onClick={() => {
+                            getUpdatedHistoryDetails(originalRow?.csTxnId, 
+                                
+                                originalRow?.priorityItemDesc)
+                            setUpdateHistoryModal(true);
+                        }} />
                 </div>
             ),
             button: true,
         },
+        {
+            id: "Edit",
+            width: "5%",
+            Header: () => <div style={
+                { textAlign: "center" }}>Edit</div>,
+
+            accessor: (originalRow, index) => (
+                <div style={{ textAlign: "center" }
+                }>
+                    <EDIT_ICON
+                        size="20"
+                        className="text-success"
+                        onClick={() => {
+                            onClickEditData(originalRow);
+                        }                        }
+                    />
+
+
+                </div>
+            ),
+            button: true,
+        },
+        {
+            id: "Delete",
+            width: "5%",
+            Header: () => <div style={
+                { textAlign: "center" }}>Delete</div>,
+
+            accessor: (originalRow, index) => (
+                <div style={{ textAlign: "center" }
+                }>
+                    <DeleteConfirmationPopupWithIcon component={<>
+                        <DELETE_ICON size="20" className="text-danger" /></>}
+                        confirm={() => {
+                            onClickDeleteData(originalRow?.csTxnId)
+
+
+}
+} 
+/>
+
+                </div>
+            ),
+            button: true,
+        },
+
+        // {
+        //     id: "View",
+        //     width: "9%",
+        //     Header: () => <div style={{ textAlign: "center" }}>Action</div>,
+        //     accessor: (originalRow, index) => (
+        //         <div style={{ textAlign: "center" }}>
+        //             <Button className='me-2' size='sm' variant='primary'>
+        //                 <VIEW_ICON
+        //                     onClick={() => {
+        //                         getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
+        //                         setUpdateHistoryModal(true);
+        //                     }}
+        //                 />
+        //             </Button>
+        //             <Button className='me-2' size='sm' variant='warning'>
+        //                 <EDIT_ICON
+        //                     onClick={() => {
+        //                         onClickEditData(originalRow);
+        //                     }}
+        //                 />
+        //             </Button>
+        //             {
+        //                 isDeptUser && <Button size='sm' variant='danger'>
+        //                     <DeleteConfirmationPopupWithIcon component={<>
+        //                         <DELETE_ICON /></>}
+        //                         confirm={() => {
+        //                             onClickDeleteData(originalRow?.csTxnId)
+        //                         }}
+        //                     />
+        //                 </Button>
+        //             }
+        //         </div>
+        //     ),
+        //     button: true,
+        // },
 
         // {
         //     id: "Edit",
@@ -684,7 +753,8 @@ const SchemeMasterSimple = (props) => {
                     <REGTable
                         columns={columns}
                         data={filteredData}
-                    />
+                        hiddenColumns={hiddenColumns}
+                        />
                     //     </Col>
                     // </Row>
                 }
