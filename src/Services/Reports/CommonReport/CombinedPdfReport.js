@@ -86,10 +86,19 @@ function CombinedPdfReport() {
     ];
 
     const getDeptListMaster = () => {
-        masterService.getDeptListMaster().then(res => {
-            setDepartments(res.data)
-            setFilteredData(res?.data)
-        })
+        if (deptCode == 0) {
+            masterService.getDeptListMaster().then(res => {
+                setDepartments(res.data)
+                setFilteredData(res.data)
+            }
+            )
+        }
+        else {
+            masterService.getDeptListMasterByCode(deptCode).then(res => {
+                setDepartments(res.data)
+                setFilteredData(res.data)
+            })
+        }
     }
 
     const sortData = (dept) => {
@@ -98,6 +107,14 @@ function CombinedPdfReport() {
         }
         else {
             setFilteredData(departments?.filter(x => x.deptId == dept))
+        }
+    }
+
+    const sortDataLoaded = (dept, data) => {
+        if (dept == 'all') {
+            setFilteredData(data)
+        } else {
+            setFilteredData(data?.filter(x => x.deptId == dept))
         }
     }
 
