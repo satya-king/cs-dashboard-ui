@@ -252,7 +252,7 @@ export const GET_ITEM_6_DETAILS_BY_DEPT = API_URL + "/getItem6DetailsByStatusAnd
 export const GET_ITEM_6_SUMMARY_PDF = API_URL + "/getItem6SummaryPdf"
 export const GET_ITEM_6_DETAILS_PDF = API_URL + "/getItem6DetailsPdf"
 
-//  Item 9 Mst
+//  Item 9
 export const GET_NINE_ITEM_TABLE_TYPES = API_URL + "/getNineItemTypes"
 export const GET_NINE_PROJECT_TYPES = API_URL + "/getNineProjectTypes"
 export const GET_ITEM_NINE_TOTAL_DATA = API_URL + "/getNineData"
@@ -261,7 +261,7 @@ export const SAVE_NINE_ITEM_SERVICE = API_URL + "/saveItemNine"
 export const UPDATE_NINE_ITEM_SERVICE = API_URL + "/updateItemNine"
 export const VIEW_ITEM_9_PDF = API_URL + "/getItem9DetailsPdf"
 
-//  Item 10 Mst
+//  Item 10 
 export const GET_TEN_ITEM_TYPES = API_URL + "/getTenItemTypes"
 export const GET_ITEM_TEN_TOTAL_DATA = API_URL + "/getItemTenData"
 export const GET_ITEM_TEN_SIZE = API_URL + "/getTenItemSize"
@@ -322,4 +322,14 @@ export const SAVE_SERVICE_DEPT_MAPPED_DATA=API_URL +"/saveServiceDeptMapping"
 //Nodal Officers And Service Mapping
 export const GET_NODAL_OFFICER_AND_SERVICE_MAPPING=API_URL +"/getServicesForNodalOfficers"
 export const SAVE_NODAL_OFFICER_AND_SERVICE_MAPPING=API_URL +"/saveNodalOfficerServiceMapping"
+
+
+// White Papers Item4 Mst Data
+
+//  Role Master
+export const GET_WHITE_PAPER_MST_DATA = API_URL + '/whitePaperMstData'
+export const SAVE_WHITE_PAPER_MST_DATA = API_URL + '/saveWhitePaperMstData'
+export const UPDATE_WHITE_PAPER_MST_DATA = API_URL + '/updateWhitePaperMstData/'
+export const DELETE_WHITE_PAPER_MST_DATA = API_URL + '/deleteNewWhitePaperMstData/'
+export const GET_WHITE_PAPER_MST_MAX_ID = API_URL + '/getMaxWhitePaperMstDataId'
 
