@@ -179,7 +179,7 @@ const NodalOfficersAndServiceMapping = (props) => {
                                         <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2} style={{ textAlign: "right" }}>
                                             <Button type="button"
                                                 className='sub-dis-button'
-                                                onClick={() => onClickSave(values)} variant="primary" style={{ marginTop: '22px' }} >Details Confirmed
+                                                onClick={() => onClickSave(values)} variant="primary" style={{ marginTop: '22px' }} > Update
                                             </Button>
                                         </Col>
                                     </div>

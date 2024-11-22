@@ -178,7 +178,7 @@ const ServiceDeptMapping = (props) => {
                                             <Button type="button" size='sm'
                                                 className='sub-dis-button'
                                                 disabled={sectorPoConfirmationList[0]?.soPoConfirmationStatus === "Y"}
-                                                onClick={() => onClickSave(values)} variant="success" > {(sectorPoConfirmationList[0]?.soPoConfirmationStatus === "N" ? "SAVE" : "Details Confirmed")}
+                                                onClick={() => onClickSave(values)} variant="success" > {(sectorPoConfirmationList[0]?.soPoConfirmationStatus === "N" ? "SAVE" : " Update")}
                                             </Button>
                                         </Col>
                                     </div>
