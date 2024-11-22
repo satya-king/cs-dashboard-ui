@@ -19,6 +19,7 @@ import Item6SummaryModal from './Item6SummaryModal';
 import Item7SummaryModal from './Item7SummaryModal';
 import Item8iService from '../MasterServices/Item8iService';
 import ItemEightIISummary from '../../Assets/docs/ItemEightIISummary.pdf';
+import ItemEightIIDetail from '../../Assets/docs/ItemEightIIDetail.pdf';
 import ItemEightIIISummary from '../../Assets/docs/ItemEightIIISummary.pdf';
 import ItemEightIIIDetail from '../../Assets/docs/ItemEightIIIDetail.pdf';
 import ItemNineSummary from '../../Assets/docs/ItemNineSummary.pdf';
@@ -345,11 +346,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                     getItem9Pdf()
                                 }
                                 else if (originalRow?.itemId === 8) {
-                                    if (originalRow?.itemName == '8(iii)') {
-                                        Item12Files(originalRow?.itemName)
-                                    } else {
-                                        getItemSummarySecWisePdf(originalRow?.itemName);
-                                    }
+                                    Item12Files(originalRow?.itemName)
                                 }
                                 else if (originalRow?.itemId === 10) {
                                     ItemNewFiles(originalRow?.itemName+"D")
@@ -393,6 +390,9 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
         }
         if (itemName == "13D") {
             url = ItemThirteenDetails
+        }
+        if (itemName == '8(ii)') {
+            url = ItemEightIIDetail
         }
         if (itemName == '8(iii)') {
             url = ItemEightIIIDetail
