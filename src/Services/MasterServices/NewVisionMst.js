@@ -674,8 +674,8 @@ function NewVisionMst() {
             }
         })
     }
-    const onStatusChange = (itemSlNo) => {
-        masterService.getNoOfIndicatorsData(itemSlNo,dept).then((res) => {
+    const onStatusChange = (itemSlNo,deptId) => {
+        masterService.getNoOfIndicatorsData(itemSlNo,deptId).then((res) => {
             const noOfIndicators = res?.data?.noOfIndicators || 0;
             setNoOfIndicatorsData(noOfIndicators);
             console.log(" state-----------------:", res?.data?.rows[0]?.noOfFields);
@@ -956,7 +956,7 @@ function NewVisionMst() {
                                                                                                             size="25px"
                                                                                                             onClick={() => {
                                                                                                                 setItemSlNoData(item?.itemSlNo);
-                                                                                                                onStatusChange(item?.itemSlNo);
+                                                                                                                onStatusChange(item?.itemSlNo,values?.deptId);
                                                                                                                 setDept(values?.deptId);
                                                                                                                 setEnterNoOfFieldsModal(true);
                                                                                                             }}
@@ -1172,7 +1172,7 @@ function NewVisionMst() {
                                                                     size="25px"
                                                                     onClick={() => {
                                                                         setItemSlNoData(values?.itemSlNo)
-                                                                        onStatusChange(values?.itemSlNo)
+                                                                        onStatusChange(values?.itemSlNo,values?.deptId)
                                                                         setDept(values?.deptId)
                                                                         setEnterNoOfFieldsModal(true);
                                                                     }}
