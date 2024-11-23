@@ -28,7 +28,7 @@ function NewVisionMst() {
 
     const [deptFilters, setDeptFilters] = useState('')
     const [filteredData, setFilteredData] = useState([]);
-    const [dept, setDept] = useState('all');
+    const [dept, setDept] = useState(0);
     const [itemNameDropDown, setItemNameDropDown] = useState([]);
     const [itemNameDropDownForNames, setItemNameDropDownForNames] = useState([]);
 
@@ -675,7 +675,7 @@ function NewVisionMst() {
         })
     }
     const onStatusChange = (itemSlNo) => {
-        masterService.getNoOfIndicatorsData(itemSlNo).then((res) => {
+        masterService.getNoOfIndicatorsData(itemSlNo,dept).then((res) => {
             const noOfIndicators = res?.data?.noOfIndicators || 0;
             setNoOfIndicatorsData(noOfIndicators);
             console.log(" state-----------------:", res?.data?.rows[0]?.noOfFields);
@@ -1153,7 +1153,7 @@ function NewVisionMst() {
                                                                     onChange={(e) => {
                                                                         setFieldValue("descStatus", e.target.value)
                                                                     }}
-                                                                    disabled
+                                                                    // disabled
                                                                 >
                                                                     <option value="">--Select--</option>
                                                                     <option value="true">Yes</option>
@@ -1166,7 +1166,7 @@ function NewVisionMst() {
                                                     {/* Add the icon next to the select input */}
                                                     {String(values?.itemId) === "1B" &&
                                                         (String(values?.itemSlNo) === "5" || String(values?.itemSlNo) === "6") &&
-                                                        (values?.descStatus == true) && (
+                                                        (values?.descStatus == true || values?.descStatus == "true") && (
                                                             <Col xs={2} sm={2} md={2} lg={2} xl={2} xxl={2} className="d-flex align-items-center">
                                                                 <ADD_ICON
                                                                     size="25px"
