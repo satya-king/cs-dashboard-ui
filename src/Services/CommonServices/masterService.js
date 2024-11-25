@@ -561,8 +561,8 @@ class masterService {
   }
 
 
-  getNoOfIndicatorsData(itemSlNo) {
-    return axiosLoaderServices.get(GET_NO_OF_INDICATORS_DATA, { params: { itemSlNo: itemSlNo } });
+  getNoOfIndicatorsData(itemSlNo,dept) {
+    return axiosLoaderServices.get(GET_NO_OF_INDICATORS_DATA, { params: { itemSlNo: itemSlNo,deptId:dept } });
   }
   saveVisionMaster1(formData) {
     return axiosLoaderServices.post(SAVE_VISION_MST1, formData);
