@@ -314,6 +314,8 @@ export const GET_CS_ACTIVITIES_DATA = API_URL + "/getCsDailyActivities"
 export const UPDATE_CS_ACTIVITIES_DATA = API_URL + "/updateCsDailyActivities/"
 export const DELETE_CS_ACTIVITIES_DATA = API_URL + "/deleteCsDailyActivities/"
 export const GET_CS_ACTIVITIES_DATA_PRINT = API_URL + "/getCsActivitiesPdf"
+export const GET_CS_ACTIVITIES_COLORS = API_URL + "/getCsActivitiesColors"
+export const GET_CS_ACTIVITIES_VENUES = API_URL + "/getCsActivitiesVenues"
 
 //Service Dept Mapping
 export const GET_MST_SERVICES = API_URL + "/getServices"
