@@ -263,6 +263,7 @@ const WhitePapersMst = (props) => {
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
                 return (
                     <OverlayTrigger
+                     width='14rem'
                         placement="right"
                         width='10rem'
                         overlay={<Tooltip id={`tooltip-${value}`}> {value} </Tooltip>}

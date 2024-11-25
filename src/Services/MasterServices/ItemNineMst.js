@@ -650,7 +650,7 @@ function ItemNineMst() {
 
                         <Button
                             variant='warning'
-                            disabled={dept == 'all' || dept == 0 || itemIdData == 0}
+                            disabled={((dept == 'all' || dept == 0 || itemIdData == 0) && (departments.length > 1))}
                             onClick={() => {
                                 // if (validationCheckDeptIdItemIds == true) {
                                 //     showNotification("error", "Data Already Existed")
