@@ -482,7 +482,11 @@ function NewVisionMst() {
     }
 
     const sortData = (dept) => {
-        if (dept == 'all') {
+        console.log('xyz', dept);
+        console.log('xyz', visionDataALL);
+        console.log('xyz', visionDataALL?.filter(x => x.deptId == dept));
+        
+        if (dept == 'all' || dept == 0) {
             setFilteredData(visionDataALL)
         }
         else {
@@ -491,7 +495,7 @@ function NewVisionMst() {
     }
 
     const sortDataLoaded = (dept, allData) => {
-        if (dept == 'all') {
+        if (dept == 'all' || dept == 0) {
             setFilteredData(allData)
         }
         else {
