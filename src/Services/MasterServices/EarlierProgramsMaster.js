@@ -312,12 +312,12 @@ const EarlierProgramsMaster = (props) => {
                         size="20"
                         className="text-primary"
                         onClick={() => {
-                            getUpdatedHistoryDetails(originalRow?.csTxnId, 
+                            getUpdatedHistoryDetails(originalRow?.csTxnId,
                                 originalRow?.priorityItemDesc)
                             setUpdateHistoryModal(true);
-                        }} 
-                        
-                        />
+                        }}
+
+                    />
                 </div>
             ),
             button: true,
@@ -498,10 +498,7 @@ const EarlierProgramsMaster = (props) => {
             setEarlierData(res?.data);
             console.log('getdata', res?.data);
             getFilters(res?.data)
-            if (deptCode == 0)
-                sortDataLoaded(dept, res?.data)
-            else
-                sortDataLoaded(deptCode, res?.data)
+            sortDataLoaded(dept, res?.data)
         });
     };
     const getEarlyMaxIdId = () => {
@@ -684,7 +681,7 @@ const EarlierProgramsMaster = (props) => {
                 </Row>
 
                 <Row className="mt-2 ">
-                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='daitable'>
+                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className=''>
                         {
                             (filteredData.length == 0) ? <>
                                 <Row>
@@ -699,7 +696,7 @@ const EarlierProgramsMaster = (props) => {
                                     columns={columns}
                                     data={filteredData}
                                     hiddenColumns={hiddenColumns}
-                                    />
+                                />
                             </>
                         }
                     </Col>
