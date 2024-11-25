@@ -109,7 +109,7 @@ const ItemFourWhitePapersMstData = (props) => {
         getWhitePaperMaxId();
         setInitialValues({
             ...initialValues,
-            whitePaperMaxId: whitePaperMaxId,
+            whitePaperId: whitePaperMaxId,
             displayOrder: whitePaperMaxId,
             whitePaperName: '',
             orgType: '',
@@ -129,7 +129,7 @@ const ItemFourWhitePapersMstData = (props) => {
         formData["displayOrder"] = values?.displayOrder;
         formData["whitePaperName"] = values?.whitePaperName;
         if (values?.isEdit) {
-            masterService.UpdatewhitePaperMstMasterData(values?.roleId, formData).then((res) => {
+            masterService.UpdatewhitePaperMstMasterData(values?.whitePaperId, formData).then((res) => {
                 if (res?.data?.status === "success") {
                     showNotification("success", res?.data?.message);
                     getwhitePaperMst();
@@ -203,7 +203,7 @@ const ItemFourWhitePapersMstData = (props) => {
 
                 <Row className="m-2  mb-2">
                     <Col xs={12} sm={12} md={6} lg={6} xl={6} xxl={6}>
-                        <p style={{ color: 'red' }}><b>Note :</b> Adding new roles</p>
+                        <p style={{ color: 'red' }}><b>Note :</b> Adding new white papers</p>
                     </Col>
                     <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} style={{ textAlign: 'right' }} >
                         <Button size='sm' variant="primary" onClick={() => {

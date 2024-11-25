@@ -20,6 +20,7 @@ const WhitePapersMst = (props) => {
     const [annexureMaxId, setAnnexureMaxId] = useState('')
     const [row, setRow] = useState('')
     const [annexureList, setAnnexureList] = useState([]);
+    const [whitePapersList, setWhitePapersList] = useState([]);
     const [departments, setDepartments] = useState([]);
     const [deptFilters, setDeptFilters] = useState('')
     const [currentWhitePaper, setCurrentWhitePaper] = useState('')
@@ -106,6 +107,7 @@ const WhitePapersMst = (props) => {
         {
             csTxnId: annexureMaxId,
             deptId: "",
+            whitePaperId:'',
             annexure: '',
             actionableItem: '',
             refWpPgno: '',
@@ -417,6 +419,11 @@ const WhitePapersMst = (props) => {
             setAnnexureList(res.data)
         })
     }
+    const getWhitePapersList = (deptId) => {
+        masterService.getWhitePapersList(deptId).then(res => {
+            setWhitePapersList(res.data)
+        })
+    }
     const getAnnexMaxId = () => {
         masterService.getAnnexureMaxIdMst().then((res) => {
             setAnnexureMaxId(res?.data);
@@ -552,6 +559,7 @@ const WhitePapersMst = (props) => {
             refWpPgno: '',
             gistActionTaken: '',
             status: '',
+            whitePaperId:'',
             actionTaken: '',
             remarks: '',
             isEdit: false,
@@ -561,11 +569,15 @@ const WhitePapersMst = (props) => {
     };
 
     const onClickEditData = (originalRow) => {
+        getWhitePapersList(originalRow?.deptId)
         setInitialValues({
             ...initialValues,
             csTxnId: originalRow?.csTxnId,
             deptId: originalRow?.deptId,
             annexure: originalRow?.annexureNo,
+            whitePaperId:originalRow?.whitePaperId,
+            wpName:originalRow?.wpName,
+            whitePaperOrder:originalRow?.whitePaperOrder,
             actionableItem: originalRow?.actionableItem,
             refWpPgno: originalRow?.refWpPgno,
             gistActionTaken: originalRow?.gistActionTaken,
@@ -708,14 +720,17 @@ const WhitePapersMst = (props) => {
                                 initialValues={initialValues}
                                 enableReinitialize={true}
                                 validationSchema={Yup.object().shape({
-                                    //csTxnId: Yup.mixed().required(`ID is mandatory`),
-                                    // programeName: Yup.string().required(`Programe Name is mandatory`),
-                                    //deptId: Yup.mixed().required(`Department is mandatory`),
-                                    //subItemId: Yup.mixed().required(`Sub-Item is mandatory`),
-                                    // deptRemarks: Yup.string().required(`Description is mandatory`),
-                                    // conseq: Yup.string().required(`Consequence is mandatory`),
-                                    //status: Yup.mixed().required(`Status is mandatory`),
-                                    // schemeNamedReviewStatus: Yup.mixed().required(`Status is mandatory`),
+     
+                                    deptId: Yup.string().nullable().required("Required"),
+                                    whitePaperId: Yup.string().nullable().required("Required"),
+                                    annexure:  Yup.string().nullable().required("Required"),
+                                    actionableItem:  Yup.string().nullable().required("Required"),
+                                    refWpPgno:  Yup.string().nullable().required("Required"),
+                                    gistActionTaken:  Yup.string().nullable().required("Required"),
+                                    status:  Yup.number().nullable().required("Required"),
+                                    actionTaken:  Yup.string().nullable().required("Required"),
+                                    remarks:  Yup.string().nullable().required("Required"),
+       
                                 })}
                                 onSubmit={(values, { resetForm }) => {
                                     onClickSaveData(values)
@@ -756,6 +771,7 @@ const WhitePapersMst = (props) => {
                                                             {...field}
                                                             onChange={(e) => {
                                                                 handleChange(e)
+                                                                getWhitePapersList(e.target.value)
                                                             }}
                                                         >
                                                             <option value="">Select</option>
@@ -766,6 +782,31 @@ const WhitePapersMst = (props) => {
                                                     )}
                                                 </Field>
                                                 {touched.deptId && errors.deptId && <small className="text-danger form-text">{errors.deptId}</small>}
+                                            </Col>
+                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                                <label htmlFor="whitePaperId">White paper :</label>
+                                                <Field name="whitePaperId">
+                                                    {({ field, form }) => (
+                                                        <Form.Select
+                                                            {...field}
+                                                            onChange={(e) => {
+                                                                let filterName = whitePapersList.filter(item => item.whitePaperId == e.target.value);
+                                                                setFieldValue("wpName",filterName[0]?.whitePaperName)
+                                                                setFieldValue("whitePaperOrder",filterName[0]?.displayOrder)
+                                                                handleChange(e)
+                                                            }}
+                                                        >
+                                                            <option value="">--Select--</option>
+                                                            {whitePapersList?.map((option, i) => (
+                                                                <option
+                                                                    key={i}
+                                                                    value={option?.whitePaperId}>{option?.whitePaperName}
+                                                                </option>
+                                                            ))}
+                                                        </Form.Select>
+                                                    )}
+                                                </Field>
+                                                {touched.whitePaperId && errors.whitePaperId && <small className="text-danger form-text">{errors.whitePaperId}</small>}
                                             </Col>
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                 <label htmlFor="annexure">Annexure Name :<span className="text-danger">*</span> </label>
@@ -790,6 +831,10 @@ const WhitePapersMst = (props) => {
                                                 {touched.annexure && errors.annexure && <small className="text-danger form-text">{errors.annexure}</small>}
                                             </Col>
 
+
+                                        </Row>
+
+                                        <Row className="mb-3">
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                 <label className="fw-bold" htmlFor="refWpPgno">Reference page No's :<span className="text-danger">*</span> </label>
                                                 <Field
@@ -804,11 +849,8 @@ const WhitePapersMst = (props) => {
                                                 />
                                                 {touched.refWpPgno && errors.refWpPgno && (<small className="text-danger form-text"> {errors.refWpPgno} </small>)}
                                             </Col>
-                                        </Row>
-
-                                        <Row className="mb-3">
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label className="fw-bold" htmlFor='actionReviewstatus'>Status :<span className="text-danger">*</span> </label>
+                                                <label className="fw-bold" htmlFor='status'>Status :<span className="text-danger">*</span> </label>
                                                 <Field name="status">
                                                     {({ field, form }) => (
                                                         <Form.Select
@@ -824,14 +866,14 @@ const WhitePapersMst = (props) => {
                                                         </Form.Select>
                                                     )}
                                                 </Field>
-                                                {touched.actionReviewstatus && errors.actionReviewstatus && <small className="text-danger form-text">{errors.actionReviewstatus}</small>}
+                                                {touched.status && errors.status && <small className="text-danger form-text">{errors.status}</small>}
                                             </Col>
                                         </Row>
 
                                         <Row className="mb-3">
                                             <Col xs={12} sm={12} md={6} lg={6} xl={6} xxl={6}>
                                                 <label className="fw-bold" htmlFor="actionableItem">
-                                                    Actionable Item :{remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.actionableItem)}
+                                                    Actionable Item :{remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.actionableItem)} <span className="text-danger">*</span>
                                                 </label>
                                                 <Form.Control
                                                     as="textarea"
@@ -847,7 +889,7 @@ const WhitePapersMst = (props) => {
                                             </Col>
                                             <Col xs={12} sm={12} md={6} lg={6} xl={6} xxl={6}>
                                                 <label className="fw-bold" htmlFor="gistActionTaken">
-                                                    Gist Action Taken :{remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.gistActionTaken)}
+                                                    Gist Action Taken :{remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.gistActionTaken)} <span className="text-danger">*</span>
                                                 </label>
                                                 <Form.Control as="textarea" rows={3}
                                                     name="gistActionTaken"
@@ -865,7 +907,7 @@ const WhitePapersMst = (props) => {
                                         <Row className="mb-3">
                                             <Col xs={12} sm={12} md={6} lg={6} xl={6} xxl={6}>
                                                 <label className="fw-bold" htmlFor="actionTaken">
-                                                    Status Action Taken :{remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.actionTaken)}
+                                                    Status Action Taken :{remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.actionTaken)} <span className="text-danger">*</span>
                                                 </label>
                                                 <Form.Control as="textarea" rows={3}
                                                     name="actionTaken"
@@ -881,7 +923,7 @@ const WhitePapersMst = (props) => {
 
                                             <Col xs={12} sm={12} md={6} lg={6} xl={6} xxl={6}>
                                                 <label className="fw-bold" htmlFor="remarks">
-                                                    Remarks:{remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.remarks)}
+                                                    Remarks:{remaininCharacters(MORE_DETAILS_OF_WORK_LENGTH, values?.remarks)} <span className="text-danger">*</span>
                                                 </label>
                                                 <Form.Control as="textarea" rows={3}
                                                     name="remarks"

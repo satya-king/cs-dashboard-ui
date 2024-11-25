@@ -145,6 +145,7 @@ export const GET_VISIONALL_MST_DATA = API_URL + '/getMainItemOneTableVisionMaste
 export const GET_ANNEXURE_MST_DATA = API_URL + '/getActivity4Mst'
 export const GET_DEPTLIST_MST = API_URL + "/deptList";
 export const GET_ANEXLIST_MST = API_URL + "/annexList";
+export const GET_WHITE_PAPERS_LIST = API_URL + "/getWhitePapersList";
 export const GET_DEPTLIST_DEPT_HIERARCHY = API_URL + "/findAllDeptByDeptHierarchy";
 
 // Dept Officer Details Update
