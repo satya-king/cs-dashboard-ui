@@ -55,6 +55,7 @@ import ItemNineReport from '../../../Services/MasterServices/ItemNineReport'
 import CSActivities from '../../../Services/MasterServices/CSActivities'
 import ServiceDeptMapping from '../../../Services/MasterServices/ServiceDeptMapping'
 import NodalOfficersAndServiceMapping from '../../../Services/MasterServices/NodalOfficersAndServiceMapping'
+import ItemFourWhitePapersMstData from '../../../Services/MasterServices/ItemFourWhitePapersMstData'
 import CSActivtiesVenues from '../../../Services/MasterServices/CSActivtiesVenues'
 import CSActivitiesColours from '../../../Services/MasterServices/CSActivitiesColours'
 
@@ -104,6 +105,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/ItemOneMaster"><ItemOneItemAddingMaster /></Route>
             <Route path="/ItemNineMst"><ItemNineMst /></Route>
             <Route path="/ItemTenServiceScreen"><ItemTenMstServiceScreen /></Route>
+            <Route path="/ItemFourWhitePapersMstData"><ItemFourWhitePapersMstData /></Route>
 
             {/* Upload File at Department Login */}
             <Route path="/UploadFileAtDepartmentLogin"><UploadFileAtDepartmentLogin /></Route>

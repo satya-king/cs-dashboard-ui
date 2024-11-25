@@ -28,7 +28,7 @@ function NewVisionMst() {
 
     const [deptFilters, setDeptFilters] = useState('')
     const [filteredData, setFilteredData] = useState([]);
-    const [dept, setDept] = useState('all');
+    const [dept, setDept] = useState(0);
     const [itemNameDropDown, setItemNameDropDown] = useState([]);
     const [itemNameDropDownForNames, setItemNameDropDownForNames] = useState([]);
 
@@ -800,7 +800,7 @@ function NewVisionMst() {
                         <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2} className='mt-4 d-flex justify-content-end'>
                             <Button
                                 variant='success'
-                                disabled={dept == 'all' || dept == 0}
+                                disabled={((dept == 'all' || dept == 0) && (departments.length > 1))}
                                 onClick={() => {
                                     if (validationCheckDeptIdItemIds == true) {
                                         showNotification("error", "Data Already Existed")
