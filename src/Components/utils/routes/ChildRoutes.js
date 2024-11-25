@@ -55,6 +55,8 @@ import ItemNineReport from '../../../Services/MasterServices/ItemNineReport'
 import CSActivities from '../../../Services/MasterServices/CSActivities'
 import ServiceDeptMapping from '../../../Services/MasterServices/ServiceDeptMapping'
 import NodalOfficersAndServiceMapping from '../../../Services/MasterServices/NodalOfficersAndServiceMapping'
+import CSActivtiesVenues from '../../../Services/MasterServices/CSActivtiesVenues'
+import CSActivitiesColours from '../../../Services/MasterServices/CSActivitiesColours'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -142,6 +144,8 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/SendSms"><SendSms /></Route>
             <Route path="/CSActivities" ><CSActivities /></Route>
             <Route path="/ServiceDeptMapping"><ServiceDeptMapping /></Route>
+            <Route path="/CSActivtiesVenues"><CSActivtiesVenues /></Route>
+            <Route path="/CSActivitiesColours"><CSActivitiesColours /></Route>
             <Route path="/NodalOfficersAndServiceMapping"><NodalOfficersAndServiceMapping /></Route>
         </>
     )

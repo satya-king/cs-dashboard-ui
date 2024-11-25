@@ -12,6 +12,18 @@ export const UPDATE_ROLE_MST = API_URL + '/updateRoleMst/'
 export const DELETE_ROLE_MST = API_URL + '/deleteNewRoleMst/'
 export const GET_ROLE_MAX_ID = API_URL + '/getMaxRoleId'
 
+//cs Activity venues
+export const GET_CSACTVITY_MST = API_URL + '/getCsActivitiesVenues'
+export const GET_CS_MAX_ID = API_URL + '/getCsActivitiesVenueMaxId'
+export const SAVE_CSACTIVITY_MST = API_URL + '/saveVenueMst'
+export const UPDATE_CSACTIVITY_MST = API_URL + '/updateVenueMst/'
+export const DELETE_CSACTIVITY_MST = API_URL + '/deleteVenueMst/'
+//  Color Master
+export const GET_COLOR_MST = API_URL + '/getCsActivitiesColors'
+export const GET_COLOR_MAX_ID = API_URL + '/getCsActivitiesColorsMaxId'
+export const SAVE_COLOR_MST = API_URL + '/saveColorMst'
+export const UPDATE_COLOR_MST = API_URL + '/updateColorMst/'
+export const DELETE_COLOR_MST = API_URL + '/deleteColorMst/'
 //Service Master
 export const GET_SERVICE_MST = API_URL + '/getServiceMst'
 export const GET_SERVICE_MAX_ID = API_URL + '/getServiceMaxIdMst'
