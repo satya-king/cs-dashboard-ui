@@ -252,8 +252,8 @@ const SchemeMasterSimple = (props) => {
                         size="20"
                         className="text-primary"
                         onClick={() => {
-                            getUpdatedHistoryDetails(originalRow?.csTxnId, 
-                                
+                            getUpdatedHistoryDetails(originalRow?.csTxnId,
+
                                 originalRow?.priorityItemDesc)
                             setUpdateHistoryModal(true);
                         }} />
@@ -275,7 +275,7 @@ const SchemeMasterSimple = (props) => {
                         className="text-success"
                         onClick={() => {
                             onClickEditData(originalRow);
-                        }                        }
+                        }}
                     />
 
 
@@ -298,9 +298,9 @@ const SchemeMasterSimple = (props) => {
                             onClickDeleteData(originalRow?.csTxnId)
 
 
-}
-} 
-/>
+                        }
+                        }
+                    />
 
                 </div>
             ),
@@ -619,16 +619,25 @@ const SchemeMasterSimple = (props) => {
         })
     }
 
-    const sortData = (task, dept) => {
-        if (task == 'all' && dept == 'all') {
+    const sortData = (task, dept, status) => {
+        if (task == 'all' && dept == 'all' && status == 'all') {
             setFilteredData(roleMasterData)
         } else {
-            if (task == 'all') {
+            if (task == 'all' && dept == 'all') {
+                setFilteredData(roleMasterData?.filter(x => x.status == status))
+            } else if (task == 'all' && status == 'all') {
                 setFilteredData(roleMasterData?.filter(x => x.deptId == dept))
-            } else if (dept == 'all') {
+            } else if (dept == 'all' && status == 'all') {
                 setFilteredData(roleMasterData?.filter(x => x.itemId == task))
-            } else {
+            }
+            else if (task == 'all') {
+                setFilteredData(roleMasterData?.filter(x => x.deptId == dept).filter(x => x.status == status))
+            } else if (dept == 'all') {
+                setFilteredData(roleMasterData?.filter(x => x.itemId == task).filter(x => x.status == status))
+            } else if (status == 'all') {
                 setFilteredData(roleMasterData?.filter(x => x.itemId == task).filter(x => x.deptId == dept))
+            } else {
+                setFilteredData(roleMasterData?.filter(x => x.itemId == task).filter(x => x.deptId == dept).filter(x => x.status == status))
             }
         }
     }
@@ -679,7 +688,8 @@ const SchemeMasterSimple = (props) => {
                             className="form-control"
                             name='filter'
                             onChange={e => {
-                                // sortData(e.target.value, dept)
+                                sortData(e.target.value, dept, status)
+
                                 setTask(e.target.value);
                             }}
                         >
@@ -698,7 +708,8 @@ const SchemeMasterSimple = (props) => {
                             className="form-control"
                             name='filter2'
                             onChange={e => {
-                                // sortData(task, e.target.value)
+                                sortData(task, e.target.value, status)
+
                                 setDept(e.target.value);
                             }}
                             disabled={departments.length == 1}
@@ -712,28 +723,20 @@ const SchemeMasterSimple = (props) => {
                         </select>
                     </Col>
 
-                    <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} style={{ textAlign: 'left', marginTop: '1.5em' }} >
-                        <Button variant="success" onClick={() => { getRoleMst() }}>Get</Button>
-                    </Col>
-
-                    <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className="mt-4 d-flex justify-content-end">
-                        <label className='mt-2'>
-                            <b> <FiFilter size={18} />&nbsp;&nbsp;Status: </b>
-                        </label>
-                        <div className='mx-2'>
-                            <select className={"form-control"} value={status}
-                                onChange={
-                                    (e) => {
-                                        setStatus(e.target.value)
-                                        statusFilter(e.target.value)
-                                    }
-                                }>
-                                <option value="all">All</option>
-                                <option value="0">Not Started</option>
-                                <option value="1">Work in progress</option>
-                                <option value="9">Completed</option>
-                            </select >
-                        </div>
+                    <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className="">
+                        <label className='fw-6'> Status: </label>
+                        <select className={"form-control"} value={status}
+                            onChange={
+                                (e) => {
+                                    setStatus(e.target.value)
+                                    sortData(task, dept, e.target.value)
+                                }
+                            }>
+                            <option value="all">All</option>
+                            <option value="0">Not Started</option>
+                            <option value="1">Work in progress</option>
+                            <option value="9">Completed</option>
+                        </select >
                     </Col>
 
                     <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2} className='mt-4 d-flex justify-content-end'>
@@ -745,18 +748,22 @@ const SchemeMasterSimple = (props) => {
                 </Row>
 
 
-
                 {
-                    filteredData?.length > 0 &&
-                    // <Row className="mt-2 position-relative" style={{ top: '-10px' }}>
-                    //     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='daitable'>
-                    <REGTable
-                        columns={columns}
-                        data={filteredData}
-                        hiddenColumns={hiddenColumns}
+                    (filteredData.length == 0) ? <>
+                        <Row>
+                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                <h1 className='text-danger p-5' style={{ textAlign: "center" }
+                                }>No Data Found</h1>
+                            </Col>
+                        </Row>
+                    </> : <>
+
+                        <REGTable
+                            columns={columns}
+                            data={filteredData}
+                            hiddenColumns={hiddenColumns}
                         />
-                    //     </Col>
-                    // </Row>
+                    </>
                 }
 
                 <Modal

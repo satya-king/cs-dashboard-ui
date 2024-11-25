@@ -313,9 +313,15 @@ export const GET_CS_ACTIVITIES_DATA = API_URL + "/getCsDailyActivities"
 export const UPDATE_CS_ACTIVITIES_DATA = API_URL + "/updateCsDailyActivities/"
 export const DELETE_CS_ACTIVITIES_DATA = API_URL + "/deleteCsDailyActivities/"
 export const GET_CS_ACTIVITIES_DATA_PRINT = API_URL + "/getCsActivitiesPdf"
+export const GET_CS_ACTIVITIES_COLORS = API_URL + "/getCsActivitiesColors"
+export const GET_CS_ACTIVITIES_VENUES = API_URL + "/getCsActivitiesVenues"
 
 //Service Dept Mapping
 export const GET_MST_SERVICES = API_URL + "/getServices"
 export const GET_DEPARTMENTS = API_URL + "/getDepartments"
 export const SAVE_SERVICE_DEPT_MAPPED_DATA=API_URL +"/saveServiceDeptMapping"
+
+//Nodal Officers And Service Mapping
+export const GET_NODAL_OFFICER_AND_SERVICE_MAPPING=API_URL +"/getServicesForNodalOfficers"
+export const SAVE_NODAL_OFFICER_AND_SERVICE_MAPPING=API_URL +"/saveNodalOfficerServiceMapping"
 

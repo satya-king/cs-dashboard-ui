@@ -12,11 +12,14 @@ import StickyRowTopStrip from "../../Components/utils/StickyRowTopStrip";
 import { dateFormatWithoutTime, dateFormatWithoutTime2, DELETE_ICON, DeleteConfirmationPopupWithIcon, EDIT_ICON, PRINT_ICON, showNotification } from "../CommonServices/commonFunctions";
 import masterService from "../CommonServices/masterService";
 import REGTable from "../Tables/RegularTable";
+import Item from "antd/es/list/Item";
 
 
 
 const CSActivities = () => {
     const [annexureMaxId, setAnnexureMaxId] = useState('')
+    const [colors, setColors] = useState([])
+    const [venues,setVenues] = useState([])
     const [selectedToDate, setSelectedToDate] = useState(null);
     const today = new Date().toISOString().split("T")[0];
     const [selectedFromDate, setSelectedFromDate] = useState(today);
@@ -39,6 +42,7 @@ const CSActivities = () => {
             activityColor: 0,
             isEdit: false,
             others: '',
+          
         }
     );
     const tableStyle = {}
@@ -69,7 +73,7 @@ const CSActivities = () => {
         {
             Header: "Venue Details",
             width: "6%",
-            accessor: (originalRow, index) => originalRow?.locationDetails === "Others" ? (originalRow?.locationDetails + "-" + originalRow?.locationDetailsOthers) : originalRow?.locationDetails,
+            accessor: (originalRow, index) => originalRow?.venueId ==999 ? (originalRow?.locationDetails + "-" + originalRow?.locationDetailsOthers) : originalRow?.locationDetails,
             //Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
         },
         {
@@ -153,18 +157,6 @@ const CSActivities = () => {
 
     const onClickEditData = (originalRow) => {
         console.log(" originalRow?.locationDetails", originalRow?.locationDetails)
-        if (originalRow?.locationDetails === 'HCM Conf.. Hall, AP Sectt..' || originalRow?.locationDetails === 'Assembly Hall, Velagapudi' ||
-            originalRow?.locationDetails === 'Cabinet Hall, AP Sectt..' || originalRow?.locationDetails === 'CS Chambers Hall, AP Sectt..' ||
-            originalRow?.locationDetails === 'CS Conf.. Hall, AP Sectt..') {
-            setMeetingPlace(originalRow?.locationDetails)
-
-        }
-        else {
-            setMeetingPlace("Others")
-        }
-
-
-
         let dateObject = dateFormatWithoutTime2(originalRow?.activityDate)
         console.log("dateObject", dateObject)
         console.log("dateObject4455", typeof (dateObject))
@@ -175,7 +167,7 @@ const CSActivities = () => {
             fromTime: originalRow?.fromTime,
             //toTime: originalRow?.toTime,
             activityDetails: originalRow?.activityDetails,
-            locationDetails: originalRow?.locationDetails,
+            locationDetails: originalRow?.venueId,
             activityColor: originalRow?.activityColor,
             others: originalRow?.locationDetailsOthers,
             isEdit: true,
@@ -203,6 +195,13 @@ const CSActivities = () => {
         console.log("formattedDate", formattedDate)
         console.log("formattedDate1123", typeof (formattedDate))
         setMinDate(formattedDate);
+
+        masterService.getCSActivitiesColors().then(res => {
+            setColors(res?.data)
+        })
+        masterService.getCSActivitiesVenues().then(res=>{
+            setVenues(res?.data)
+        })
     }, [])
 
     const onChangeActivityFromDate = (activityDate) => {
@@ -438,19 +437,15 @@ const CSActivities = () => {
                                                         }}
                                                     >
                                                         <option value="">--Select--</option>
-                                                        <option value="HCM Conf.. Hall, AP Sectt..">HCM Conf.. Hall, AP Sectt..</option>
-                                                        <option value="Assembly Hall, Velagapudi">Assembly Hall, Velagapudi</option>
-                                                        <option value="Cabinet Hall, AP Sectt..">Cabinet Hall, AP Sectt..</option>
-                                                        <option value="CS Chambers , AP Sectt..">CS Chambers , AP Sectt..</option>
-                                                        <option value="CS Conf.. Hall, AP Sectt..">CS Conf.. Hall, AP Sectt..</option>
-                                                        <option value="CS Camp Office,Vijayawada">CS Camp Office,Vijayawada</option>
-                                                        <option value="Others">Others</option>
-
+                                                        {venues?.map((option, i) => (
+                                                            <option key={i} value={option?.venueId}>{option?.venueName}</option>
+                                                        ))}
                                                     </Form.Select>
                                                 )}
                                             </Field>
                                         </Col>
-                                        {values?.locationDetails === 'Others' ? (<Col xs={12} sm={12} md={8} lg={8} xl={8} xxl={8}>
+                                       
+                                        {values?.locationDetails == 999 ? (<Col xs={12} sm={12} md={8} lg={8} xl={8} xxl={8}>
                                             <label className='fw-6' htmlFor="others"> Others :</label>
                                             <Field
                                                 // as="textarea"
@@ -472,11 +467,10 @@ const CSActivities = () => {
                                                             setFieldValue("activityColor", e.target.value)
                                                         }}
                                                     >
-                                                        <option value="0" style={{ color: "black" }}>Black</option>
-                                                        <option value="1" style={{ color: "green" }}>Green</option>
-                                                        <option value="2" style={{ color: "red" }}>Red</option>
-                                                        <option value="3" style={{ color: "blue" }}>Blue</option>
-                                                        <option value="4" style={{ color: "orange" }}>Orange</option>
+                                                        {colors?.map((option, i) => (
+                                                            <option key={i} value={option?.colourId}>{option?.colourName}</option>
+                                                        ))}
+
                                                     </Form.Select>
                                                 )}
                                             </Field>
