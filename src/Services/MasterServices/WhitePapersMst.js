@@ -290,13 +290,13 @@ const WhitePapersMst = (props) => {
                         size="20"
                         className="text-primary"
                         onClick={() => {
-                            getUpdatedHistoryDetails(originalRow?.csTxnId, 
-                                
+                            getUpdatedHistoryDetails(originalRow?.csTxnId,
+
                                 originalRow?.priorityItemDesc)
                             setUpdateHistoryModal(true);
                         }
-                        
-                        
+
+
                         } />
                 </div>
             ),
@@ -317,9 +317,9 @@ const WhitePapersMst = (props) => {
                         onClick={() => {
                             onClickEditData(originalRow);
                         }
-                        
-                    
-                        }/>
+
+
+                        } />
                 </div>
             ),
             button: true,
@@ -336,8 +336,8 @@ const WhitePapersMst = (props) => {
                     <DeleteConfirmationPopupWithIcon component={<>
                         <DELETE_ICON size="20" className="text-danger" /></>}
                         confirm={() => {
-                            
-                            
+
+
                             onClickDeleteData(originalRow?.csTxnId)
                         }} />
 
@@ -662,17 +662,12 @@ const WhitePapersMst = (props) => {
                     </Col>
 
                     <Col xxs={12} sm={12} md={2} lg={2} xl={2} xxl={2} className='mt-4 d-flex justify-content-end'>
-                        {
-                            (deptCode == 0) &&
-                            <>
-                                <Button
-                                    variant="warning"
-                                    onClick={() => {
-                                        onAddClick()
-                                    }}> <BiPlusCircle /> Add Annexure
-                                </Button>&nbsp;
-                            </>
-                        }
+                        <Button
+                            variant="warning"
+                            onClick={() => {
+                                onAddClick()
+                            }}> <BiPlusCircle /> Add Annexure
+                        </Button>&nbsp;
                     </Col>
                 </Row>
 

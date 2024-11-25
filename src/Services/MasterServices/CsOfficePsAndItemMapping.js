@@ -115,7 +115,7 @@ const CsOfficePsAndItemsMapping = (props) => {
 
                             <Row className='m-3'>
                                 <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                    <label htmlFor="userSerialNo">Select CS Officer: <span className="text-danger">*</span></label>
+                                    <label htmlFor="userSerialNo">Select Nodal Officer: <span className="text-danger">*</span></label>
                                     <Field name="userSerialNo">
                                         {({ field, form }) => (
                                             <Form.Select
@@ -186,7 +186,7 @@ const CsOfficePsAndItemsMapping = (props) => {
                                         <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2} style={{ textAlign: "right" }}>
                                             <Button type="button"
                                                 className='sub-dis-button'
-                                                onClick={() => onClickSave(values)} variant="primary" style={{ marginTop: '22px' }} >Details Confirmed
+                                                onClick={() => onClickSave(values)} variant="primary" style={{ marginTop: '22px' }} > Update
                                             </Button>
                                         </Col>
                                     </div>

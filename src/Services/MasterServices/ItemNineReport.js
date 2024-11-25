@@ -19,80 +19,127 @@ const ItemNineReport = ({ isModal }) => {
 
     const columns = [
         {
-            id: "S.No",
-            width: "5%",
-            Header: () => <div style={{ textAlign: "center" }}>S.No</div>,
-            Footer: "",
-            accessor: (originalRow, index) => index + 1,
-            Cell: ({ cell: { value } }) => (<div style={{ textAlign: "center" }}>{value}</div>),
+            id: 'INITZ',
+            Header: () => <div style={{ textAlign: "center" }}></div>,
+            columns: [
+                {
+                    id: "S.No",
+                    width: "5%",
+                    Header: () => <div style={{ textAlign: "center" }}>S.No</div>,
+                    Footer: "",
+                    accessor: (originalRow, index) => index + 1,
+                    Cell: ({ cell: { value } }) => (<div style={{ textAlign: "center" }}>{value}</div>),
+                },
+                {
+                    id: "Secretariat Department",
+                    width: "20%",
+                    Header: () => <div style={{ textAlign: "center" }}>Secretariat Department</div>,
+                    Footer: "",
+                    accessor: (originalRow, index) => originalRow?.secDeptName,
+                    Cell: ({ cell: { value } }) => (<div style={{ textAlign: "left" }}>{value}</div>),
+                },
+                {
+                    id: "Department/HOD",
+                    width: "20%",
+                    Header: () => <div style={{ textAlign: "center" }}>Department/HOD</div>,
+                    Footer: () => <div style={{ textAlign: "center", fontWeight: 'bold' }}>Grand Total</div>,
+                    accessor: (originalRow, index) => originalRow?.deptName,
+                    Cell: ({ cell: { value } }) => (<div style={{ textAlign: "left" }}>{value}</div>),
+                },
+            ],
+            Footer: '',
         },
         {
-            id: "Secretariat Department",
-            width: "20%",
-            Header: () => <div style={{ textAlign: "center" }}>Secretariat Department</div>,
-            Footer: "",
-            accessor: (originalRow, index) => originalRow?.secDeptName,
-            Cell: ({ cell: { value } }) => (<div style={{ textAlign: "left" }}>{value}</div>),
+            id: 'Project A',
+            Header: () => <div style={{ textAlign: "center" }}>Completed/Under Operation</div>,
+            columns: [
+                {
+                    id: "A Project Name",
+                    width: "10%",
+                    Header: () => <div style={{ textAlign: "center" }}>Project Name</div>,
+                    Footer: "",
+                    accessor: (originalRow, index) => originalRow?.aprojectName,
+                    Cell: ({ cell: { value } }) => (<div style={{ textAlign: "left" }}>{value}</div>),
+                },
+                {
+                    id: "A Project Cost",
+                    width: "10%",
+                    Header: () => <div style={{ textAlign: "center" }}>Project Cost</div>,
+                    Footer: info => {
+                        if (info?.data?.length > 0) {
+                            let value = (info?.data?.filter(i => i.acost != ' ').map(i => i.acost).reduce((i, j) => parseFloat(i) + parseFloat(j)))
+                            return <div style={{ textAlign: 'center', fontWeight: 'bold' }}><span>{value.toFixed(2)}</span></div>
+                        } else {
+                            return null
+                        }
+                    },
+                    accessor: (originalRow, index) => originalRow?.acost,
+                    Cell: ({ cell: { value } }) => (<div style={{ textAlign: "right" }}>{value}</div>),
+                },
+            ],
+            Footer: ''
         },
         {
-            id: "Department/HOD",
-            width: "20%",
-            Header: () => <div style={{ textAlign: "center" }}>Department/HOD</div>,
-            Footer: "",
-            accessor: (originalRow, index) => originalRow?.deptName,
-            Cell: ({ cell: { value } }) => (<div style={{ textAlign: "left" }}>{value}</div>),
+            id: 'Project B',
+            Header: () => <div style={{ textAlign: "center" }}>Under Construction</div>,
+            columns: [
+                {
+                    id: "B Project Name",
+                    width: "10%",
+                    Header: () => <div style={{ textAlign: "center" }}>Project Name</div>,
+                    Footer: "",
+                    accessor: (originalRow, index) => originalRow?.bprojectName,
+                    Cell: ({ cell: { value } }) => (<div style={{ textAlign: "left" }}>{value}</div>),
+                },
+                {
+                    id: "B Project Cost",
+                    width: "10%",
+                    Header: () => <div style={{ textAlign: "center" }}>Project Cost</div>,
+                    Footer: info => {
+                        if (info?.data?.length > 0) {
+                            let value = (info?.data?.filter(i => i.bcost != ' ').map(i => i.bcost).reduce((i, j) => parseFloat(i) + parseFloat(j)))
+                            return <div style={{ textAlign: 'center', fontWeight: 'bold' }}><span>{value.toFixed(2)}</span></div>
+                        } else {
+                            return null
+                        }
+                    },
+                    accessor: (originalRow, index) => originalRow?.bcost,
+                    Cell: ({ cell: { value } }) => (<div style={{ textAlign: "right" }}>{value}</div>),
+                },
+            ],
+            Footer: ''
         },
+        {
+            id: 'Project C',
+            Header: () => <div style={{ textAlign: "center" }}>Initiation and Bidding Stage</div>,
+            columns: [
+                {
+                    id: "C Project Name",
+                    width: "10%",
+                    Header: () => <div style={{ textAlign: "center" }}>Project Name</div>,
+                    Footer: "",
+                    accessor: (originalRow, index) => originalRow?.cprojectName,
+                    Cell: ({ cell: { value } }) => (<div style={{ textAlign: "left" }}>{value}</div>),
+                },
+                {
+                    id: "C Project Cost",
+                    width: "10%",
+                    Header: () => <div style={{ textAlign: "center" }}>Project Cost</div>,
+                    Footer: info => {
+                        if (info?.data?.length > 0) {
+                            let value = (info?.data?.filter(i => i.ccost != ' ').map(i => i.ccost).reduce((i, j) => parseFloat(i) + parseFloat(j)))
+                            return <div style={{ textAlign: 'center', fontWeight: 'bold' }}><span>{value.toFixed(2)}</span></div>
+                        } else {
+                            return null
+                        }
+                    },
+                    accessor: (originalRow, index) => originalRow?.ccost,
+                    Cell: ({ cell: { value } }) => (<div style={{ textAlign: "right" }}>{value}</div>),
+                },
+            ],
+            Footer: ''
+        }
 
-        {
-            id: "A Project Name",
-            width: "10%",
-            Header: () => <div style={{ textAlign: "center" }}>Project Name</div>,
-            Footer: "",
-            accessor: (originalRow, index) => originalRow?.aprojectName,
-            Cell: ({ cell: { value } }) => (<div style={{ textAlign: "left" }}>{value}</div>),
-        },
-        {
-            id: "A Project Cost",
-            width: "10%",
-            Header: () => <div style={{ textAlign: "center" }}>Project Cost</div>,
-            Footer: "",
-            accessor: (originalRow, index) => originalRow?.acost,
-            Cell: ({ cell: { value } }) => (<div style={{ textAlign: "center" }}>{value}</div>),
-        },
-
-        {
-            id: "B Project Name",
-            width: "10%",
-            Header: () => <div style={{ textAlign: "center" }}>Project Name</div>,
-            Footer: "",
-            accessor: (originalRow, index) => originalRow?.bprojectName,
-            Cell: ({ cell: { value } }) => (<div style={{ textAlign: "left" }}>{value}</div>),
-        },
-        {
-            id: "B Project Cost",
-            width: "10%",
-            Header: () => <div style={{ textAlign: "center" }}>Project Cost</div>,
-            Footer: "",
-            accessor: (originalRow, index) => originalRow?.bcost,
-            Cell: ({ cell: { value } }) => (<div style={{ textAlign: "center" }}>{value}</div>),
-        },
-
-        {
-            id: "C Project Name",
-            width: "10%",
-            Header: () => <div style={{ textAlign: "center" }}>Project Name</div>,
-            Footer: "",
-            accessor: (originalRow, index) => originalRow?.cprojectName,
-            Cell: ({ cell: { value } }) => (<div style={{ textAlign: "left" }}>{value}</div>),
-        },
-        {
-            id: "C Project Cost",
-            width: "10%",
-            Header: () => <div style={{ textAlign: "center" }}>Project Cost</div>,
-            Footer: "",
-            accessor: (originalRow, index) => originalRow?.ccost,
-            Cell: ({ cell: { value } }) => (<div style={{ textAlign: "center" }}>{value}</div>),
-        },
 
     ]
 
@@ -166,6 +213,7 @@ const ItemNineReport = ({ isModal }) => {
                         <REGTable
                             columns={columns || []}
                             data={data}
+                            isFooter={true}
                         />
                     </Col>
                 </Row>

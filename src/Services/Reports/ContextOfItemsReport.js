@@ -128,7 +128,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }
                 }>
-                    {[1, 2, 3, 4, 5, 6, 7].includes(originalRow?.itemId) ?
+                    {[1, 2, 3, 4, 5, 6, 7, 9].includes(originalRow?.itemId) ?
                         <Button size='sm' data-tip="View" variant="primary"
                             onClick={() => {
                                 setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - View')
@@ -182,7 +182,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                 // }
                             }}
                         >
-                            {[1, 2, 3, 4, 5, 6, 7].includes(originalRow?.itemId) && <VIEW_ICON />}
+                            {[1, 2, 3, 4, 5, 6, 7, 9].includes(originalRow?.itemId) && <VIEW_ICON />}
                         </Button>
                         : ([8, 11].includes(originalRow?.itemId) && (["8(i)", "11A", "11B", "11C"].includes(originalRow?.itemName))) ?
                             <Button size='sm' data-tip="View" variant="primary"

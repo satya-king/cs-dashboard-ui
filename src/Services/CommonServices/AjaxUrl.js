@@ -319,3 +319,7 @@ export const GET_MST_SERVICES = API_URL + "/getServices"
 export const GET_DEPARTMENTS = API_URL + "/getDepartments"
 export const SAVE_SERVICE_DEPT_MAPPED_DATA=API_URL +"/saveServiceDeptMapping"
 
+//Nodal Officers And Service Mapping
+export const GET_NODAL_OFFICER_AND_SERVICE_MAPPING=API_URL +"/getServicesForNodalOfficers"
+export const SAVE_NODAL_OFFICER_AND_SERVICE_MAPPING=API_URL +"/saveNodalOfficerServiceMapping"
+
