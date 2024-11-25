@@ -448,7 +448,7 @@ function NewVisionMst() {
     const getVisionDataMst = (deptId) => {
         masterService.getVisionMasterDataAll(deptId).then((res) => {
             setVisionDataALL(res?.data);
-            setFilteredData(res?.data)
+            sortDataLoaded(dept, res?.data)
             console.log('getvisiondataall', res?.data);
         });
     };
@@ -482,13 +482,27 @@ function NewVisionMst() {
     }
 
     const sortData = (dept) => {
-        if (dept == 'all') {
+        console.log('xyz', dept);
+        console.log('xyz', visionDataALL);
+        console.log('xyz', visionDataALL?.filter(x => x.deptId == dept));
+        
+        if (dept == 'all' || dept == 0) {
             setFilteredData(visionDataALL)
         }
         else {
             setFilteredData(visionDataALL?.filter(x => x.deptId == dept))
         }
     }
+
+    const sortDataLoaded = (dept, allData) => {
+        if (dept == 'all' || dept == 0) {
+            setFilteredData(allData)
+        }
+        else {
+            setFilteredData(allData?.filter(x => x.deptId == dept))
+        }
+    }
+
 
 
     const onAddClick = (originalRow) => {
@@ -674,8 +688,8 @@ function NewVisionMst() {
             }
         })
     }
-    const onStatusChange = (itemSlNo) => {
-        masterService.getNoOfIndicatorsData(itemSlNo).then((res) => {
+    const onStatusChange = (itemSlNo, deptId) => {
+        masterService.getNoOfIndicatorsData(itemSlNo, deptId).then((res) => {
             const noOfIndicators = res?.data?.noOfIndicators || 0;
             setNoOfIndicatorsData(noOfIndicators);
             console.log(" state-----------------:", res?.data?.rows[0]?.noOfFields);
@@ -762,11 +776,12 @@ function NewVisionMst() {
                             className="form-control"
                             name='filter2'
                             onChange={e => {
-                                sortData(e.target.value)
-                                setDept(e.target.value); getVisionDataMst(e.target.value)
+                                setDept(e.target.value); 
+                                // getVisionDataMst(e.target.value)
                                 getValidationCheckDeptIdItemIds(e.target.value)
                                 getItemNameDropDown(e.target.value)
                                 getVisionMasterData(e.target.value); getItemSlNoDesc(e.target.value)
+                                sortData(e.target.value)
                             }}
                             disabled={departments.length == 1}>
                             {departments.length == 1 ?
@@ -956,7 +971,7 @@ function NewVisionMst() {
                                                                                                             size="25px"
                                                                                                             onClick={() => {
                                                                                                                 setItemSlNoData(item?.itemSlNo);
-                                                                                                                onStatusChange(item?.itemSlNo);
+                                                                                                                onStatusChange(item?.itemSlNo, values?.deptId);
                                                                                                                 setDept(values?.deptId);
                                                                                                                 setEnterNoOfFieldsModal(true);
                                                                                                             }}
@@ -1153,7 +1168,7 @@ function NewVisionMst() {
                                                                     onChange={(e) => {
                                                                         setFieldValue("descStatus", e.target.value)
                                                                     }}
-                                                                    disabled
+                                                                // disabled
                                                                 >
                                                                     <option value="">--Select--</option>
                                                                     <option value="true">Yes</option>
@@ -1166,13 +1181,13 @@ function NewVisionMst() {
                                                     {/* Add the icon next to the select input */}
                                                     {String(values?.itemId) === "1B" &&
                                                         (String(values?.itemSlNo) === "5" || String(values?.itemSlNo) === "6") &&
-                                                        (values?.descStatus == true) && (
+                                                        (values?.descStatus == true || values?.descStatus == "true") && (
                                                             <Col xs={2} sm={2} md={2} lg={2} xl={2} xxl={2} className="d-flex align-items-center">
                                                                 <ADD_ICON
                                                                     size="25px"
                                                                     onClick={() => {
                                                                         setItemSlNoData(values?.itemSlNo)
-                                                                        onStatusChange(values?.itemSlNo)
+                                                                        onStatusChange(values?.itemSlNo, values?.deptId)
                                                                         setDept(values?.deptId)
                                                                         setEnterNoOfFieldsModal(true);
                                                                     }}

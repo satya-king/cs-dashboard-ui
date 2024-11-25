@@ -1,10 +1,10 @@
 import { Field, Formik } from 'formik';
 import React, { useEffect, useState } from 'react';
-import { Button, Col, Container, Modal, Row,Form } from "react-bootstrap";
+import { Button, Col, Container, Modal, Row, Form } from "react-bootstrap";
 import { BiPlusCircle } from 'react-icons/bi';
 import * as Yup from 'yup';
 import masterService from '../CommonServices/masterService';
-import { EDIT_ICON, REMOVE_ICON, isValidNumberWithZero, showNotification } from '../CommonServices/commonFunctions';
+import { EDIT_ICON, OnlyNumbers, REMOVE_ICON, isValidMobile, isValidNumberWithZero, showNotification } from '../CommonServices/commonFunctions';
 import ConfirmationModal from '../CommonServices/ConfirmationDialog';
 import REGTable from '../Tables/RegularTable';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
@@ -14,11 +14,13 @@ import FormHeader from '../../Components/Header/FormHeader';
 const LoginUsersMaster = (props) => {
     const [loginUserMasterData, setLoginUserMasterData] = useState([]);
     const [roleMasterData, setRoleMaster] = useState([]);
-    const [deptMasterData, setDeptMasterDaa] = useState([]);
+    const [departments, setDepartments] = useState([]);
     const [show, setShow] = useState(false);
     const [showModal, setshowModal] = useState(false);
     const [cancelIndex, setCancelIndex] = useState('')
     const [row, setRow] = useState('')
+    const [dept, setDept] = useState(0);
+    const deptCode = localStorage.getItem("deptCode")
 
     const [initialValues, setInitialValues] = useState({
         loginUserId: '',
@@ -27,6 +29,7 @@ const LoginUsersMaster = (props) => {
         districtCode: '',
         deptCode: '',
         roleId: '',
+        mobile: '',
         isEdit: false,
     });
 
@@ -53,7 +56,7 @@ const LoginUsersMaster = (props) => {
         },
         {
             id: "Login User Name",
-            Header: () => <div style={{ textAlign: "left" }}> User Name</div>,
+            Header: () => <div style={{ textAlign: "left" }}>Login User Name</div>,
 
             Footer: "",
             accessor: (originalRow, index) => originalRow?.loginUserName,
@@ -110,6 +113,16 @@ const LoginUsersMaster = (props) => {
                 <div style={{ textAlign: "left", }}>{getRoleNameById(value)}</div>
             ),
         },
+        {
+            id: "Mobile",
+            Header: () => <div style={{ textAlign: "left" }}>Mobile </div>,
+
+            Footer: "",
+            accessor: (originalRow, index) => originalRow?.mobile,
+            Cell: ({ cell: { value } }) => (
+                <div style={{ textAlign: "center", }}>{value}</div>
+            ),
+        },
 
         {
             id: "Action",
@@ -125,11 +138,11 @@ const LoginUsersMaster = (props) => {
                             setRow(originalRow)
                         }}
                     />
-                    <REMOVE_ICON size="20" className="text-danger" onClick={() => {
+                    {/* <REMOVE_ICON size="20" className="text-danger" onClick={() => {
                         setRow(originalRow)
                         setCancelIndex(index)
                         setShow(true)
-                    }} />
+                    }} /> */}
                 </div>
             ),
             button: true,
@@ -146,17 +159,24 @@ const LoginUsersMaster = (props) => {
             setRoleMaster(res?.data);
         });
     };
-    const getBillDeptMaster = () => {
-        masterService.getBillDeptMaster().then((res) => {
-            setDeptMasterDaa(res?.data);
-        });
-    };
+    const getDeptListMaster = () => {
+        if (deptCode == 0) {
+            masterService.getDeptListMaster().then(res => {
+                setDepartments(res.data)
+            })
+        } else {
+            masterService.getDeptListMasterByCode(deptCode).then(res => {
+                setDepartments(res.data)
+            }
+            )
 
+        }
+    }
     const getDeptNameById = (id) => {
-        return deptMasterData?.filter(x =>  x?.deptCode == id)[0]?.deptName || 0
+        return departments?.filter(x => x?.deptId == id)[0]?.descriptionLong || 0
     }
     const getRoleNameById = (id) => {
-        return roleMasterData?.filter(x =>  x?.roleId == id)[0]?.roleName || 0
+        return roleMasterData?.filter(x => x?.roleId == id)[0]?.roleName || 0
     }
 
     const onAddClick = (originalRow) => {
@@ -168,6 +188,7 @@ const LoginUsersMaster = (props) => {
             districtCode: '',
             deptCode: '',
             roleId: '',
+            mobile: '',
             isEdit: false,
         });
         setshowModal(true);
@@ -176,15 +197,15 @@ const LoginUsersMaster = (props) => {
     useEffect(() => {
         getLoginUserMaster();
         getRoleMaster();
-        getBillDeptMaster();
+        getDeptListMaster();
     }, []);
 
     const onClickSaveData = (values) => {
         let formData = { ...values }
-        if(values?.districtCode == ""){
+        if (values?.districtCode == "") {
             formData["districtCode"] = 0
         }
-        if(values?.deptCode == ""){
+        if (values?.deptCode == "") {
             formData["deptCode"] = 0
         }
         if (values?.isEdit) {
@@ -226,6 +247,7 @@ const LoginUsersMaster = (props) => {
             districtCode: originalRow?.districtCode,
             deptCode: originalRow?.deptCode,
             roleId: originalRow?.roleId,
+            mobile: originalRow?.mobile,
             isEdit: true,
         });
         setshowModal(true);
@@ -256,7 +278,7 @@ const LoginUsersMaster = (props) => {
     return (
         <>
             <FormHeader formHeading=""></FormHeader>
-            <Container className='outer-page-content-container-big-large-withoutstyle'>
+            <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
                 <Row className='mb-4'>
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
                         <div className="inner-herbpage-service-title-menu m-0">
@@ -314,6 +336,8 @@ const LoginUsersMaster = (props) => {
                                     // districtCode: Yup.number().nullable().required("Required"),
                                     // deptCode: Yup.string().nullable().required("Required"),
                                     roleId: Yup.number().nullable().required("Required"),
+                                    mobile: Yup.string().nullable().required("  Mobile is required").min(10, 'Mobile Number Must be exactly 10 digits').max(10, 'Mobile Number Must be exactly 10 digits'),
+
                                 })}
                                 onSubmit={(values, { resetForm }) => {
                                     onClickSaveData(values)
@@ -332,21 +356,21 @@ const LoginUsersMaster = (props) => {
                                         <Row className="m-3">
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                 <label htmlFor="loginUserId">
-                                                     User Id:<span className="text-danger">*</span>
+                                                    User Id:<span className="text-danger">*</span>
                                                 </label>
                                                 <Field
                                                     type="text"
                                                     name="loginUserId"
                                                     value={values?.loginUserId}
                                                     className="form-control"
-                                                
-                                                    // disabled={values?.isEdit}
+
+                                                    disabled={values?.isEdit}
 
 
                                                     onChange={(e) => {
-                                                       
-                                                            handleChange(e)
-                                                    
+
+                                                        handleChange(e)
+
                                                     }}
                                                 />
                                                 {touched.loginUserId && errors.loginUserId && (
@@ -357,14 +381,14 @@ const LoginUsersMaster = (props) => {
                                             </Col>
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                 <label htmlFor="loginUserName">
-                                                     User Name:<span className="text-danger">*</span>
+                                                    Login User Name:<span className="text-danger">*</span>
                                                 </label>
                                                 <Field
                                                     type="text"
                                                     name="loginUserName"
                                                     value={values?.loginUserName}
                                                     className="form-control"
-                                                 
+
                                                     onChange={(e) => {
                                                         handleChange(e);
                                                     }}
@@ -384,7 +408,6 @@ const LoginUsersMaster = (props) => {
                                                     name="officerName"
                                                     value={values?.officerName}
                                                     className="form-control"
-                                                    // maxLength={10}
                                                     onChange={(e) => {
                                                         handleChange(e);
                                                     }}
@@ -402,16 +425,17 @@ const LoginUsersMaster = (props) => {
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                 <label htmlFor="districtCode">
                                                     District Code:
-                                                    {/* <span className="text-danger">*</span> */}
                                                 </label>
                                                 <Field
                                                     type="text"
                                                     name="districtCode"
                                                     value={values?.districtCode}
                                                     className="form-control"
-                                                    // maxLength={10}
                                                     onChange={(e) => {
-                                                        handleChange(e);
+                                                        if (isValidNumberWithZero(e?.target?.value)) {
+                                                            handleChange(e)
+                                                        }
+
                                                     }}
                                                 />
                                                 {touched.districtCode && errors.districtCode && (
@@ -421,28 +445,29 @@ const LoginUsersMaster = (props) => {
                                                 )}
                                             </Col>
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label htmlFor="deptCode">Department: 
-                                                    {/* <span className="text-danger">*</span> */}
-                                                    </label>
-                                                <Field name="deptCode">
+                                                <label className="" htmlFor="filter2"> Department : </label>
+                                                <Field
+                                                    name={`deptCode`}
+                                                    className='form-control'
+                                                    value={values?.deptCode}
+                                                >
                                                     {({ field, form }) => (
                                                         <Form.Select
-                                                            {...field}
+                                                            {...field} name='deptCode' className='form-control'
+                                                            disabled={departments.length == 0}
                                                             onChange={(e) => {
-                                                                const { name, value } = e.target
-                                                                setShow(false)
-                                                                handleChange(e)
+                                                                setFieldValue(e.target.name, e.target.value);
                                                             }}
                                                         >
-                                                            <option value="">Select</option>
-                                                            {deptMasterData?.map((option, i) => (
-                                                                <option key={i} value={option?.deptCode}>{option?.deptName}</option>
-                                                            ))}
+
+                                                            <option value=''>--select--</option>
+                                                            {
+                                                                departments.map(x => <> <option value={x?.deptId}>{x?.descriptionLong}</option>
+                                                                </>)
+                                                            }
                                                         </Form.Select>
                                                     )}
                                                 </Field>
-                                                {touched.deptCode && errors.deptCode && <small className="text-danger form-text">{errors.deptCode}</small>}
-
                                             </Col>
 
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
@@ -466,6 +491,32 @@ const LoginUsersMaster = (props) => {
                                                 </Field>
                                                 {touched.roleId && errors.roleId && <small className="text-danger form-text">{errors.roleId}</small>}
 
+                                            </Col>
+                                        </Row>
+                                        <Row className='m-3'>
+                                            <Col xs={12} sm={12} md={12} lg={4} xl={4} xxl={4} >
+                                                <label className='' htmlFor='mobile'>Officer Mobile :<span className='text-danger'>*</span></label>
+                                                <Field
+                                                    type='text'
+                                                    name='mobile'
+                                                    maxLength={10}
+                                                    value={values?.mobile}
+                                                    className='form-control'
+                                                    onChange={(e) => {
+                                                        if (OnlyNumbers(e.target.value)) {
+                                                            handleChange(e)
+                                                        }
+                                                    }}
+                                                    onBlur={(e) => {
+                                                        if (isValidMobile(e?.target?.value)) {
+                                                            handleChange(e)
+                                                        } else {
+                                                            showNotification("error", "Enter valid Mobile Number")
+                                                            setFieldValue("mobile", "")
+                                                        }
+                                                    }}
+                                                />
+                                                {touched.mobile && errors.mobile && <small className='text-danger form-text'>{errors.mobile}</small>}
                                             </Col>
                                         </Row>
                                         <Row>
