@@ -1311,7 +1311,7 @@ function NewVisionMst() {
                                                     onChange={(e) => {
                                                         if (isValidNumber(e.target.value)) {
                                                             console.log("values---Alli", values?.rows);
-                                                            setInitialValuesForEnterNoOfFields({ ...initialValuesForEnterNoOfFields, rows: [{ noOfFields: [] }] })
+                                                            // setInitialValuesForEnterNoOfFields({ ...initialValuesForEnterNoOfFields, rows: [{ noOfFields: [] }] })
                                                             handleChange(e);
                                                         
                                                         }
