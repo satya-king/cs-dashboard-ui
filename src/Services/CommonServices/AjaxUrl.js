@@ -277,6 +277,7 @@ export const VIEW_ITEM_9_PDF = API_URL + "/getItem9DetailsPdf"
 //  Item 10 
 export const GET_TEN_ITEM_TYPES = API_URL + "/getTenItemTypes"
 export const GET_ITEM_TEN_TOTAL_DATA = API_URL + "/getItemTenData"
+export const GET_COMPANY_TYPE_DATA = API_URL + "/getCompanyType"
 export const GET_ITEM_TEN_SIZE = API_URL + "/getTenItemSize"
 export const GET_ITEM_TEN_CATEGORY = API_URL + "/getTenItemCategory"
 export const GET_ITEM_TEN_DISTRICT = API_URL + "/getTenItemDist"
