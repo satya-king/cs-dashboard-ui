@@ -348,10 +348,9 @@ const EarlierProgramsMaster = (props) => {
         },
         {
             id: "Delete",
-            width: "5%",
             Header: () => <div style={
                 { textAlign: "center" }}>Delete</div>,
-
+            width: "5%",
             accessor: (originalRow, index) => (
                 <div style={{ textAlign: "center" }
                 }>
@@ -567,14 +566,16 @@ const EarlierProgramsMaster = (props) => {
                 <StickyRowTopStrip />
 
                 <Row className="mb-3">
-                    <Col 
-                    xs={12} sm={12} md={4} 
-                    lg={4} 
-                    xl={4} xxl={4}>
-                        <label class="fw-bold" htmlFor="filter2"> Department: </label>
+                    <Col
+                        xs={12} sm={12} md={4}
+                        lg={4}
+                        xl={4} xxl={4}>
+                        <label class="fw-bold"
+                            htmlFor="filter2">
+                            Department: </label>
                         <select
-                            className="form-control"
                             name='filter21'
+                            className="form-control"
                             onChange={e => {
                                 sortData(e.target.value, statusVar)
                                 setDept(e.target.value);
@@ -595,7 +596,9 @@ const EarlierProgramsMaster = (props) => {
                     <Col xxs={12} sm={12} md={6} lg={6} xl={6} xxl={6} className='mt-4 d-flex justify-content-end'>
                         <label className='mt-2 fw-6'><FiFilter size={18} />&nbsp;Status:</label>
                         <div className='mx-2'>
-                            <select className={"form-control"} value={statusVar}
+                            <select
+                                value={statusVar}
+                                className={"form-control"}
                                 onChange={
                                     (e) => {
                                         sortData(dept, e.target.value)
@@ -672,9 +675,9 @@ const EarlierProgramsMaster = (props) => {
                                 {({
                                     errors,
                                     handleSubmit,
+                                    setFieldValue,
                                     touched,
                                     values,
-                                    setFieldValue,
                                     handleChange,
                                     setValues,
                                 }) => (
@@ -862,7 +865,7 @@ const EarlierProgramsMaster = (props) => {
 
                                                                 )
                                                             }}
-                                                        
+
                                                         >
                                                             <option value="">--Select--</option>
                                                             <option value="Y">Scheme Continued With Same Name</option>
@@ -928,8 +931,8 @@ const EarlierProgramsMaster = (props) => {
                                             </Col>
                                         </Row>
 
-                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} 
-                                        xxl={12} className="d-flex justify-content-end">
+                                        <Col xs={12} sm={12} md={12} lg={12} xl={12}
+                                            xxl={12} className="d-flex justify-content-end">
                                             <Button type="submit" className='me-2'> {values?.isEdit ? "Update " : "Save "} </Button>
                                             <Button variant="danger" onClick={() => { setshowModal(false); }} > Cancel</Button>
                                         </Col>
@@ -947,12 +950,12 @@ const EarlierProgramsMaster = (props) => {
                     show={updateHistoryModal}
                 >
                     <Modal.Header>
-                        <Col 
-                        xs={12} sm={12} md={11} lg={11} xl={11} xxl={11}>
+                        <Col
+                            xs={12} sm={12} md={11} lg={11} xl={11} xxl={11}>
                             <Modal.Title> Change History </Modal.Title>
                         </Col>
-                        <Col xs={12} sm={12} md={1} lg={1} xl={1} 
-                        xxl={1} className='text-end'>
+                        <Col xs={12} sm={12} md={1} lg={1} xl={1}
+                            xxl={1} className='text-end'>
                             <Button variant="danger" onClick={() => { setUpdateHistoryModal(false); }} > <MdClose />  </Button>
                         </Col>
                     </Modal.Header>
@@ -961,9 +964,9 @@ const EarlierProgramsMaster = (props) => {
                         <Container className='outer-page-content-container-big-large-withoutstyle'>
                             {
                                 updateHistoryData?.length > 0 ?
-                                    <Col 
-                                    xs={12} sm={12} md={12} 
-                                    lg={12} xl={12} xxl={12}>
+                                    <Col
+                                        xs={12} sm={12} md={12}
+                                        lg={12} xl={12} xxl={12}>
                                         <REGTable
                                             data={updateHistoryData}
                                             columns={updateHistoryColumns}
@@ -973,16 +976,17 @@ const EarlierProgramsMaster = (props) => {
                                         />
                                     </Col>
                                     :
-                                    <Col xs={12} sm={12} md={12} lg={12} 
-                                    xl={12} xxl={12}>
+                                    <Col xs={12} sm={12} md={12} lg={12}
+                                        xl={12} xxl={12}>
                                         <h5 style={{ textAlign: 'center' }}>There is No History Available For Priority Subjects</h5>
                                     </Col>}
                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="d-flex justify-content-end">
                                 <Button
                                     size='sm'
                                     variant="warning"
-                                    onClick={() => { 
-                                        setUpdateHistoryModal(false); }}
+                                    onClick={() => {
+                                        setUpdateHistoryModal(false);
+                                    }}
                                 >
                                     Cancel
                                 </Button>

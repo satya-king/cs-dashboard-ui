@@ -62,10 +62,8 @@ const ServiceDeptMapping = (props) => {
             })
         }
     }
-    const handleSect = (e, i, item) => {
+    const handleSelect = (e, i, item) => {
         let array = [...data]
-        console.log("array status----", array[i]["status"])
-        console.log("item----", item)
         array[i]["status"] = e.target.checked
         setData(array);
         console.log("array123---", array)
@@ -141,8 +139,9 @@ const ServiceDeptMapping = (props) => {
                                                     <thead>
                                                         <tr>
                                                             <th>S.No</th>
-                                                            <th style={{ textAlign: 'left' }}>Department Name</th>
-                                                            <th>Action</th>
+                                                            <th style={{ textAlign: 'left' 
+                                                            }}>Department Name</th>
+                                                            <th style={{textAlign:'center'}}>Action</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
@@ -153,9 +152,8 @@ const ServiceDeptMapping = (props) => {
                                                                 <td style={{ textAlign: 'left' }}>{item?.deptName}</td>
                                                                 <td style={{ textAlign: 'center' }}><input type="checkbox" name='status' checked={item?.status}
                                                                     onChange={(e) => {
-                                                                        handleSect(e, i, item)
-                                                                    }
-                                                                    }
+                                                                        handleSelect(e, i, item)
+                                                                    }}
                                                                 /></td>
                                                             </tr>
                                                         ))}
@@ -176,8 +174,8 @@ const ServiceDeptMapping = (props) => {
                                         <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9}></Col>
                                         <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2} style={{ textAlign: "right" }}>
                                             <Button type="button" size='sm'
-                                                className='sub-dis-button'
                                                 disabled={sectorPoConfirmationList[0]?.soPoConfirmationStatus === "Y"}
+                                                className='sub-dis-button'
                                                 onClick={() => onClickSave(values)} variant="success" > {(sectorPoConfirmationList[0]?.soPoConfirmationStatus === "N" ? "SAVE" : " Update")}
                                             </Button>
                                         </Col>
