@@ -265,7 +265,6 @@ const WhitePapersMst = (props) => {
                     <OverlayTrigger
                      width='14rem'
                         placement="right"
-                        width='10rem'
                         overlay={<Tooltip id={`tooltip-${value}`}> {value} </Tooltip>}
                     >
                         <div className="d-flex align-items-center"> {displayDescription || '-'}  </div>
@@ -770,6 +769,7 @@ const WhitePapersMst = (props) => {
                                                     {({ field, form }) => (
                                                         <Form.Select
                                                             {...field}
+                                                            disabled={(departments.length == 1 || initialValues?.isEdit)}
                                                             onChange={(e) => {
                                                                 handleChange(e)
                                                                 getWhitePapersList(e.target.value)

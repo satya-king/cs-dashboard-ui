@@ -680,7 +680,7 @@ function ItemFivePostsVisitsOfHcm() {
                                     }) => (
                                     <form noValidate onSubmit={handleSubmit}>
                                         <Row className="m-3">
-                                            <Col xs={12} sm={12} md={4}
+                                            {/* <Col xs={12} sm={12} md={4}
                                                 lg={4} xl={4} xxl={4}>
                                                 <label class="fw-bold"
                                                     htmlFor="csTxnId">
@@ -706,9 +706,9 @@ function ItemFivePostsVisitsOfHcm() {
                                                         {errors.csTxnId}
                                                     </small>
                                                 )}
-                                            </Col>
+                                            </Col> */}
                                             <Col xs={12} sm={12}
-                                                md={4} lg={4} xl={4} xxl={4}>
+                                                md={4} lg={4} xl={4} xxl={4} className='mb-4'>
                                                 <label htmlFor="deptCodeCode">Department:
                                                     <span className="text-danger">*</span>
                                                 </label>
@@ -716,6 +716,7 @@ function ItemFivePostsVisitsOfHcm() {
                                                     {({ field, form }) => (
                                                         <Form.Select
                                                             {...field}
+                                                            disabled={(departments.length == 1 || initialValues?.isEdit)}
                                                             onChange={(e) => {
 
                                                                 handleChange(e)

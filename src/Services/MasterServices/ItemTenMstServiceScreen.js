@@ -482,28 +482,31 @@ function ItemTenMstServiceScreen() {
                 <StickyRowTopStrip />
 
                 <Row className="mb-2">
-                    <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
+                    <Col xs={12} sm={12} md={3} lg={3}
+                        xl={3} xxl={3}>
                         <label class="fw-bold" htmlFor="filter2"> Department: </label>
                         <select
                             className="form-control"
                             name='filter2'
                             onChange={e => {
+                                setDept(e.target.value);
                                 // sortData(e.target.value)
                                 // if (e.target.value != "" && itemIdData != "") {
                                 //     getItemNineTotalData(dept, e.target.value)
                                 // }
-                                setDept(e.target.value);
                             }}
                         // disabled={departments.length == 1}
                         >
                             {departments.length == 1 ?
-                                <><option value='0'>{departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}</option></>
+                                <><option value='0'>{departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}
+                                </option></>
                                 : <><option value='0'>ALL</option></>
                             }
 
                             {
                                 departments.map(x => <>
-                                    <option value={x?.deptId}>{x?.descriptionLong}</option>
+                                    <option value={x?.deptId}>{x?.descriptionLong}
+                                    </option>
                                 </>)
                             }
                         </select>
@@ -535,7 +538,7 @@ function ItemTenMstServiceScreen() {
                             <PDF_ICON /> &nbsp; Detailed
                         </Button> */}
                         <Button
-                            disabled={ dept == 0 || itemIdData == 0}
+                            disabled={dept == 0 || itemIdData == 0}
                             onClick={() => {
                                 // if (validationCheckDeptIdItemIds == true) {
                                 //     showNotification("error", "Data Already Existed")
@@ -552,13 +555,15 @@ function ItemTenMstServiceScreen() {
 
                 {filteredData?.length > 0 ?
                     <REGTable
-                        columns={columns}
                         data={filteredData}
+                        columns={columns}
                         hiddenColumns={hiddenColumns}
                     />
                     : <Row>
                         <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                            <h1 className='text-danger p-5' style={{ textAlign: "center" }}>No Data Found</h1>
+                            <h1 className='text-danger p-5' style={{ textAlign: "center" }}>No Data Found
+
+                            </h1>
                         </Col>
                     </Row>
                 }
@@ -579,35 +584,6 @@ function ItemTenMstServiceScreen() {
                                 initialValues={initialValues}
                                 enableReinitialize={true}
                                 validationSchema={Yup.object().shape({
-
-                                    // itemId: Yup.string().nullable().required("Required"),
-
-                                    // completionDate: Yup.string().when("itemId", {
-                                    //     is: (val) => val === "9A",
-                                    //     then: Yup.string().required("Required")
-                                    // }),
-                                    // agreementSigning: Yup.string().when("itemId", {
-                                    //     is: (val) => val === "9B",
-                                    //     then: Yup.string().required("Required")
-                                    // }),
-                                    // projectCompletionPercent: Yup.string().when("itemId", {
-                                    //     is: (val) => val === "9B",
-                                    //     then: Yup.string().required("Required")
-                                    // }),
-                                    // scheduledCompletionDate: Yup.string().when("itemId", {
-                                    //     is: (val) => val === "9B",
-                                    //     then: Yup.string().required("Required")
-                                    // }),
-                                    // targetBiddingCompletionDate: Yup.string().when("itemId", {
-                                    //     is: (val) => val === "9C",
-                                    //     then: Yup.string().required("Required")
-                                    // }),
-                                    // proposedProjectTimeline: Yup.string().when("itemId", {
-                                    //     is: (val) => val === "9C",
-                                    //     then: Yup.string().required("Required")
-                                    // }),
-                                    // status: Yup.string().nullable().required("Required"),
-
                                 })}
                                 onSubmit={(values, { resetForm }) => {
                                     onClickSaveData(values)
@@ -642,13 +618,14 @@ function ItemTenMstServiceScreen() {
                                                         disabled
                                                     >
                                                         {departments.length == 1 ? <>
-                                                            <option value='0'>{departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}
+                                                            <option value='0'>
+                                                                {departments.filter(x => x?.deptId == deptCode)[0]?.descriptionLong}
                                                             </option>
-
                                                         </> : <><option value='0'>ALL</option></>}
                                                         {
                                                             departments.map(x => <>
-                                                                <option value={x?.deptId}>{x?.descriptionLong}</option>
+                                                                <option value={x?.deptId}>
+                                                                    {x?.descriptionLong}</option>
                                                             </>)
                                                         }
                                                     </select>
@@ -730,9 +707,7 @@ function ItemTenMstServiceScreen() {
                                                     <Field
                                                         type="text"
                                                         name="subItemIdAdd"
-                                                        value={values?.subItemIdAdd}
-                                                        className="form-control"
-                                                        maxLength={10}
+                                                        value={values?.subItemIdAdd} className="form-control" maxLength={10}
                                                         onChange={(e) => handleChange(e)}
                                                     />
                                                     {touched.subItemIdAdd && errors.subItemIdAdd && <small className="text-danger form-text">{errors.subItemIdAdd}</small>}
@@ -1166,12 +1141,13 @@ function ItemTenMstServiceScreen() {
                             {
                                 updateHistoryData?.length > 0 ?
                                     <Col xs={12} sm={12}
-                                        md={12} lg={12} xl={12} xxl={12}
+                                        md={12} lg={12} xl={12} 
+                                        xxl={12}
                                     >
                                         <REGTable
-                                            columns={updateHistoryColumns}
-                                            data={updateHistoryData}
                                             pagination={true}
+                                            data={updateHistoryData}
+                                            columns={updateHistoryColumns}
                                             paginationPerPage="10"
                                             persistTableHead={true}
                                         />
@@ -1183,7 +1159,9 @@ function ItemTenMstServiceScreen() {
                                         <h5 style={{ textAlign: 'center' }
                                         }>There is No History Available For Vision Documents</h5>
                                     </Col>}
-                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="my-3 text-end">
+                            <Col xs={12} sm={12} md={12} lg={12} xl={12} 
+                            xxl={12} 
+                            className="my-3 text-end">
                                 <Button
                                     type="button" size='sm'
                                     variant="warning"

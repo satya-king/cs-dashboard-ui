@@ -604,6 +604,7 @@ const ItemSevenEducatInstitMaster = (props) => {
                                                         {({ field, form }) => (
                                                             <Form.Select
                                                                 {...field}
+                                                                disabled={(departments.length == 1 || initialValues?.isEdit)}
                                                                 onChange={(e) => {
                                                                     const { name, value } = e.target
                                                                     handleChange(e)

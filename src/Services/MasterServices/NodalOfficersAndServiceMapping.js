@@ -8,31 +8,31 @@ import masterService from '../CommonServices/masterService';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 
 const NodalOfficersAndServiceMapping = (props) => {
-    const [csOfficersList, setCsOfficersList] = useState([])
     const [data, setData] = useState([])
-    const [show, setShow] = useState(false)
+    const [csOfficersList, setCsOfficersList] = useState([])
     const [initialValues, setInitialValues] = useState({
         userSerialNo: '',
 
     })
+    const [show, setShow] = useState(false)
     const headerStyle = {
         backgroundColor: '#4a4a4a',
-        verticalAlign: "baseline",
         fontSize: '18px',
-        color: '#fff',
+        verticalAlign: "baseline",
         fontWeight: '500',
+        color: '#fff',
         textAlign: 'center'
     };
-    useEffect(() => {
-        getCsOfficersList()
-    }, [])
 
     const getCsOfficersList = () => {
         masterService.getCsOfficersList().then(res =>
             setCsOfficersList(res.data)
         )
     }
- 
+    useEffect(() => {
+        getCsOfficersList()
+    }, [])
+
     const onClickGet = (values) => {
         let userSerialNo = values?.userSerialNo
         masterService.getServicesForNodalOfficers(userSerialNo).then(res => {
@@ -54,43 +54,48 @@ const NodalOfficersAndServiceMapping = (props) => {
         }
         else {
             masterService.saveServicesForNodalOfficers(td, selectedItem).then(res => {
-                if (res?.data?.status === 'success') 
-                    {
+
+                if (res?.data?.status === 'success') {
                     showNotification('success', res?.data?.message)
                 }
-                else if (res?.data?.status === 'error') 
-                    {
+                else if (res?.data?.status === 'error') {
                     showNotification("error", res?.data?.message)
-                } })}
-           
-        
+                }
+            }
+            )
+        }
     }
     const handleSect = (e, i, item) => {
         let array = [...data]
+
         array[i]["status"] = e.target.checked
+
         setData(array);
     }
 
     return (
         <>
-            <FormHeader 
-            formHeading="" className=""></FormHeader>
-            <Container fluid 
-            className='outer-page-content-container-big-large-withoutstyle'>
-                    <Row className='mb-4'>
-                        <Col xs={12} sm={12} md={12} 
-                        lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
-                            <div className="inner-herbpage-service-title-menu m-0"
-                            >
-                                <h1 className=''>Mapping of Nodal Officers and Services
+            <FormHeader formHeading="" className="">
 
-                                </h1>
-                            </div>
-                        </Col>
-                    </Row>  </Container>
-              
-            <Container 
-            className="outer-page-content-container-big-large ">
+            </FormHeader>
+            <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
+                <Row
+                    className='mb-4'
+                >
+                    <Col xs={12} sm={12}
+                        md={12} lg={12}
+                        xl={12} xxl={12}
+                        className="page-titlespacing mb-0 ">
+                        <div
+                            className="inner-herbpage-service-title-menu m-0"
+                        >
+                            <h1 className=''>Mapping of Nodal Officers and Services</h1>
+                        </div>
+                    </Col></Row>
+            </Container>
+
+            <Container className="outer-page-content-container-big-large "
+            >
                 <StickyRowTopStrip />
                 <Formik initialValues={initialValues}
                     enableReinitialize={true}
@@ -102,13 +107,19 @@ const NodalOfficersAndServiceMapping = (props) => {
                         onClickGet(values)
                     }}
                 >
-                    {({ errors, handleSubmit, touched, values, setFieldValue, handleChange, setValues }) => (
+                    {({ errors, handleSubmit, touched, values, 
+                    setFieldValue, handleChange, 
+                    setValues }) => (
 
-                        <form noValidate onSubmit={handleSubmit} >
+                        <form noValidate 
+                        onSubmit={handleSubmit} >
 
                             <Row className='m-3'>
-                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                    <label htmlFor="userSerialNo">Select Nodal Officer: <span className="text-danger">*</span></label>
+                                <Col xs={12} sm={12} md={4} 
+                                lg={4} xl={4} 
+                                xxl={4}>
+                                    <label htmlFor="userSerialNo">Select Nodal Officer: <span className="text-danger">*</span>
+                                    </label>
                                     <Field name="userSerialNo">
                                         {({ field, form }) => (
                                             <Form.Select
@@ -126,12 +137,14 @@ const NodalOfficersAndServiceMapping = (props) => {
                                             </Form.Select>
                                         )}
                                     </Field>
-                                    {touched.userSerialNo && errors.userSerialNo && <small className="text-danger form-text">{errors.userSerialNo}</small>}
+                                    {touched.userSerialNo && errors.userSerialNo && <small 
+                                    className="text-danger form-text">{errors.userSerialNo}</small>}
 
                                 </Col>
 
                                 <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2}>
-                                    <Button type="submit" className='sub-dis-button' style={{ marginTop: '22px' }}>Get </Button>&nbsp;
+                                    <Button type="submit" className='sub-dis-button' 
+                                    style={{ marginTop: '22px' }}>Get </Button>&nbsp;
 
                                 </Col>
                             </Row>
@@ -156,7 +169,9 @@ const NodalOfficersAndServiceMapping = (props) => {
                                                         <tbody>
                                                             <tr key={i}>
                                                                 <td style={{ textAlign: 'center' }}>{i + 1}</td>
+
                                                                 <td style={{ textAlign: 'left' }}>{item?.serviceName}</td>
+
                                                                 <td style={{ textAlign: 'center' }}><input type="checkbox" name='status' checked={item?.status}
                                                                     onChange={(e) => {
                                                                         handleSect(e, i, item)
@@ -171,19 +186,21 @@ const NodalOfficersAndServiceMapping = (props) => {
                                     }
                                 </Col>
                             </Row>
-                        
+
                             {show &&
                                 <Row className='m-3'>
                                     <div className='d-flex justify-content-end'>
-                                        <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9}></Col>
-                                        <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2} style={{ textAlign: "right" }}>
+                                        <Col xs={12} sm={12} 
+                                        md={9} lg={9} xl={9} 
+                                        xxl={9}></Col>
+                                        <Col xs={12} 
+                                        sm={12} md={2} lg={2}
+                                         xl={2} xxl={2} style={{ textAlign: "right" }}>
                                             <Button type="button"
                                                 className='sub-dis-button'
                                                 onClick={() => onClickSave(values)} variant="primary" style={{ marginTop: '22px' }} > Update
-                                            </Button>
-                                        </Col>
+                                            </Button></Col>
                                     </div>
-
                                 </Row>}
                         </form>
                     )}
