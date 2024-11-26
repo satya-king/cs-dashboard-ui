@@ -485,7 +485,7 @@ function NewVisionMst() {
         console.log('xyz', dept);
         console.log('xyz', visionDataALL);
         console.log('xyz', visionDataALL?.filter(x => x.deptId == dept));
-        
+
         if (dept == 'all' || dept == 0) {
             setFilteredData(visionDataALL)
         }
@@ -776,7 +776,7 @@ function NewVisionMst() {
                             className="form-control"
                             name='filter2'
                             onChange={e => {
-                                setDept(e.target.value); 
+                                setDept(e.target.value);
                                 // getVisionDataMst(e.target.value)
                                 getValidationCheckDeptIdItemIds(e.target.value)
                                 getItemNameDropDown(e.target.value)
@@ -800,7 +800,7 @@ function NewVisionMst() {
                         <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2} className='mt-4 d-flex justify-content-end'>
                             <Button
                                 variant='success'
-                                disabled={dept == 'all' || dept == 0}
+                                disabled={((dept == 'all' || dept == 0) && (departments.length > 1))}
                                 onClick={() => {
                                     if (validationCheckDeptIdItemIds == true) {
                                         showNotification("error", "Data Already Existed")
@@ -1030,7 +1030,14 @@ function NewVisionMst() {
                                                 xl={12} xxl={12} className="d-flex justify-content-end">
                                                 <Button type="submit">
                                                     {values?.isEdit ? "Update " : "Save "} </Button> &nbsp; &nbsp; &nbsp;
-                                                <Button type="button" variant="warning" onClick={() => { setshowModal(false); }}>
+                                                <Button type="button" variant="warning" onClick={() => {
+                                                    setshowModal(false);
+                                                    //  getVisionDataMst(dept)
+                                                    // getValidationCheckDeptIdItemIds(deptId)
+                                                    // getItemNameDropDown(deptId)
+                                                    // getVisionMasterData(deptId)
+                                                    // getItemSlNoDesc(deptId)
+                                                }}>
                                                     Cancel
                                                 </Button>
                                             </Col>
@@ -1232,7 +1239,14 @@ function NewVisionMst() {
 
                                         <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="d-flex justify-content-end">
                                             <Button type="submit" className='me-2'> {values?.isEdit ? "Update " : "Save "} </Button>
-                                            <Button type="button" variant="danger" onClick={() => { setShowEditModal(false); }} > Cancel</Button>
+                                            <Button type="button" variant="danger" onClick={() => {
+                                                setShowEditModal(false);
+                                                getVisionDataMst(values?.deptId)
+                                                getValidationCheckDeptIdItemIds(values?.deptId)
+                                                getItemNameDropDown(values?.deptId)
+                                                getVisionMasterData(values?.deptId)
+                                                getItemSlNoDesc(values?.deptId)
+                                            }} > Cancel</Button>
                                         </Col>
                                     </form>
                                 )}
