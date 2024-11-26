@@ -28,7 +28,7 @@ function NewVisionMst() {
 
     const [deptFilters, setDeptFilters] = useState('')
     const [filteredData, setFilteredData] = useState([]);
-    const [dept, setDept] = useState('all');
+    const [dept, setDept] = useState(0);
     const [itemNameDropDown, setItemNameDropDown] = useState([]);
     const [itemNameDropDownForNames, setItemNameDropDownForNames] = useState([]);
 
@@ -485,7 +485,7 @@ function NewVisionMst() {
         console.log('xyz', dept);
         console.log('xyz', visionDataALL);
         console.log('xyz', visionDataALL?.filter(x => x.deptId == dept));
-        
+
         if (dept == 'all' || dept == 0) {
             setFilteredData(visionDataALL)
         }
@@ -596,7 +596,6 @@ function NewVisionMst() {
     };
 
     const onClickSaveNoOfIndicatorsData = (values) => {
-        console.log("========== ", noOfIndicatorsData);
 
         if (false
             // values?.noOfIndicators == "" || values?.rows[0]?.noOfFields?.length == 0
@@ -624,20 +623,21 @@ function NewVisionMst() {
 
 
             let list = values.rows[0].noOfFields;
-            let isValid = true;
+            let isValid = false;
             for (let index = 0; index < list.length; index++) {
                 let element = list[index];
                 console.log("element", element);
-                if (element = '') {
-                    showNotification("error", "Please enter all indicators")
-                    isValid = false;
+                if (element != "") {
+
+                    isValid = true;
                 }
+
             }
-            if (list.length != values?.noOfIndicators) {
-                showNotification("error", "Please enter all indicators")
-                isValid = false;
-            }
-            console.log("list", list.length);
+            // if (list.length != values?.noOfIndicators) {
+            //     showNotification("error", "Please enter all indicators")
+            //     isValid = false;
+            // }
+            console.log("list1", list.length);
             console.log("list", values?.noOfIndicators);
 
             if (isValid) {
@@ -662,6 +662,11 @@ function NewVisionMst() {
                         }
                     });
                 }
+            }
+            else {
+
+                showNotification("error", "Please enter all indicators")
+
             }
 
         }
@@ -702,9 +707,9 @@ function NewVisionMst() {
 
 
 
-    useEffect(() => {
-        console.log("State updated:", initialValuesForEnterNoOfFields);
-    }, [initialValuesForEnterNoOfFields.noOfIndicators]);
+    // useEffect(() => {
+    //     console.log("State updated:", initialValuesForEnterNoOfFields);
+    // }, [initialValuesForEnterNoOfFields.noOfIndicators]);
 
 
 
@@ -776,7 +781,7 @@ function NewVisionMst() {
                             className="form-control"
                             name='filter2'
                             onChange={e => {
-                                setDept(e.target.value); 
+                                setDept(e.target.value);
                                 // getVisionDataMst(e.target.value)
                                 getValidationCheckDeptIdItemIds(e.target.value)
                                 getItemNameDropDown(e.target.value)
@@ -800,7 +805,7 @@ function NewVisionMst() {
                         <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2} className='mt-4 d-flex justify-content-end'>
                             <Button
                                 variant='success'
-                                disabled={dept == 'all' || dept == 0}
+                                disabled={((dept == 'all' || dept == 0) && (departments.length > 1))}
                                 onClick={() => {
                                     if (validationCheckDeptIdItemIds == true) {
                                         showNotification("error", "Data Already Existed")
@@ -1030,7 +1035,14 @@ function NewVisionMst() {
                                                 xl={12} xxl={12} className="d-flex justify-content-end">
                                                 <Button type="submit">
                                                     {values?.isEdit ? "Update " : "Save "} </Button> &nbsp; &nbsp; &nbsp;
-                                                <Button type="button" variant="warning" onClick={() => { setshowModal(false); }}>
+                                                <Button type="button" variant="warning" onClick={() => {
+                                                    setshowModal(false);
+                                                    //  getVisionDataMst(dept)
+                                                    // getValidationCheckDeptIdItemIds(deptId)
+                                                    // getItemNameDropDown(deptId)
+                                                    // getVisionMasterData(deptId)
+                                                    // getItemSlNoDesc(deptId)
+                                                }}>
                                                     Cancel
                                                 </Button>
                                             </Col>
@@ -1117,6 +1129,7 @@ function NewVisionMst() {
                                                                     e.target.value)
                                                             }}
                                                             value={values.itemId}
+                                                            disabled
                                                         >
                                                             <option value="">--Select--</option>
                                                             {/* <option value="1A">Vision document</option>
@@ -1141,6 +1154,7 @@ function NewVisionMst() {
                                                             onChange={(e) => {
                                                                 handleChange(e)
                                                             }}
+                                                            disabled
                                                         >
                                                             <option value=""></option>
                                                             {itemSlNoDesc?.filter(x => x.itemId == values.itemId).map((option, i) => (
@@ -1232,7 +1246,14 @@ function NewVisionMst() {
 
                                         <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="d-flex justify-content-end">
                                             <Button type="submit" className='me-2'> {values?.isEdit ? "Update " : "Save "} </Button>
-                                            <Button type="button" variant="danger" onClick={() => { setShowEditModal(false); }} > Cancel</Button>
+                                            <Button type="button" variant="danger" onClick={() => {
+                                                setShowEditModal(false);
+                                                getVisionDataMst(values?.deptId)
+                                                getValidationCheckDeptIdItemIds(values?.deptId)
+                                                getItemNameDropDown(values?.deptId)
+                                                getVisionMasterData(values?.deptId)
+                                                getItemSlNoDesc(values?.deptId)
+                                            }} > Cancel</Button>
                                         </Col>
                                     </form>
                                 )}
@@ -1288,10 +1309,33 @@ function NewVisionMst() {
                                                     className="form-control"
 
                                                     onChange={(e) => {
-                                                        if (isValidNumberWithZero(e.target.value)) {
-                                                            handleChange(e)
+                                                        if (isValidNumber(e.target.value)) {
+                                                            console.log("values---Alli", values?.rows);
+                                                            // setInitialValuesForEnterNoOfFields({ ...initialValuesForEnterNoOfFields, rows: [{ noOfFields: [] }] })
+                                                            handleChange(e);
+                                                        
                                                         }
+                                                        // let list = []
+                                                        // let indicators = e.target.value
+                                                        // for (let index = 0; index < indicators; index++) {
+                                                        //     const x = values.rows[0].noOfFields[index];
+                                                        //     if (index > e.target.value)
+                                                        //         list.push("")
+                                                        //     else
+                                                        //         list.push(x)
+                                                        // }
+                                                        // console.log("xyz", list);
+                                                        // setFieldValue(`values.rows`, [list])
+
                                                     }}
+
+                                                    // onClick={(e) => {
+                                                    //     if (isValidNumber(e.target.value)) {
+                                                    //         setInitialValuesForEnterNoOfFields({ ...initialValuesForEnterNoOfFields, rows: [{ noOfFields: [] }] })
+                                                    //         handleChange(e);
+                                                        
+                                                    //     }
+                                                    // }}
                                                 />
                                                 {touched.noOfIndicators && errors.noOfIndicators && (
                                                     <small className="text-danger form-text">

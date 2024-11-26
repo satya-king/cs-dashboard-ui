@@ -12,6 +12,18 @@ export const UPDATE_ROLE_MST = API_URL + '/updateRoleMst/'
 export const DELETE_ROLE_MST = API_URL + '/deleteNewRoleMst/'
 export const GET_ROLE_MAX_ID = API_URL + '/getMaxRoleId'
 
+//cs Activity venues
+export const GET_CSACTVITY_MST = API_URL + '/getCsActivitiesVenues'
+export const GET_CS_MAX_ID = API_URL + '/getCsActivitiesVenueMaxId'
+export const SAVE_CSACTIVITY_MST = API_URL + '/saveVenueMst'
+export const UPDATE_CSACTIVITY_MST = API_URL + '/updateVenueMst/'
+export const DELETE_CSACTIVITY_MST = API_URL + '/deleteVenueMst/'
+//  Color Master
+export const GET_COLOR_MST = API_URL + '/getCsActivitiesColors'
+export const GET_COLOR_MAX_ID = API_URL + '/getCsActivitiesColorsMaxId'
+export const SAVE_COLOR_MST = API_URL + '/saveColorMst'
+export const UPDATE_COLOR_MST = API_URL + '/updateColorMst/'
+export const DELETE_COLOR_MST = API_URL + '/deleteColorMst/'
 //Service Master
 export const GET_SERVICE_MST = API_URL + '/getServiceMst'
 export const GET_SERVICE_MAX_ID = API_URL + '/getServiceMaxIdMst'
@@ -145,6 +157,7 @@ export const GET_VISIONALL_MST_DATA = API_URL + '/getMainItemOneTableVisionMaste
 export const GET_ANNEXURE_MST_DATA = API_URL + '/getActivity4Mst'
 export const GET_DEPTLIST_MST = API_URL + "/deptList";
 export const GET_ANEXLIST_MST = API_URL + "/annexList";
+export const GET_WHITE_PAPERS_LIST = API_URL + "/getWhitePapersList";
 export const GET_DEPTLIST_DEPT_HIERARCHY = API_URL + "/findAllDeptByDeptHierarchy";
 
 // Dept Officer Details Update
@@ -252,7 +265,7 @@ export const GET_ITEM_6_DETAILS_BY_DEPT = API_URL + "/getItem6DetailsByStatusAnd
 export const GET_ITEM_6_SUMMARY_PDF = API_URL + "/getItem6SummaryPdf"
 export const GET_ITEM_6_DETAILS_PDF = API_URL + "/getItem6DetailsPdf"
 
-//  Item 9 Mst
+//  Item 9
 export const GET_NINE_ITEM_TABLE_TYPES = API_URL + "/getNineItemTypes"
 export const GET_NINE_PROJECT_TYPES = API_URL + "/getNineProjectTypes"
 export const GET_ITEM_NINE_TOTAL_DATA = API_URL + "/getNineData"
@@ -261,9 +274,10 @@ export const SAVE_NINE_ITEM_SERVICE = API_URL + "/saveItemNine"
 export const UPDATE_NINE_ITEM_SERVICE = API_URL + "/updateItemNine"
 export const VIEW_ITEM_9_PDF = API_URL + "/getItem9DetailsPdf"
 
-//  Item 10 Mst
+//  Item 10 
 export const GET_TEN_ITEM_TYPES = API_URL + "/getTenItemTypes"
 export const GET_ITEM_TEN_TOTAL_DATA = API_URL + "/getItemTenData"
+export const GET_COMPANY_TYPE_DATA = API_URL + "/getCompanyType"
 export const GET_ITEM_TEN_SIZE = API_URL + "/getTenItemSize"
 export const GET_ITEM_TEN_CATEGORY = API_URL + "/getTenItemCategory"
 export const GET_ITEM_TEN_DISTRICT = API_URL + "/getTenItemDist"
@@ -324,6 +338,16 @@ export const SAVE_SERVICE_DEPT_MAPPED_DATA=API_URL +"/saveServiceDeptMapping"
 //Nodal Officers And Service Mapping
 export const GET_NODAL_OFFICER_AND_SERVICE_MAPPING=API_URL +"/getServicesForNodalOfficers"
 export const SAVE_NODAL_OFFICER_AND_SERVICE_MAPPING=API_URL +"/saveNodalOfficerServiceMapping"
+
+
+// White Papers Item4 Mst Data
+
+//  Role Master
+export const GET_WHITE_PAPER_MST_DATA = API_URL + '/whitePaperMstData'
+export const SAVE_WHITE_PAPER_MST_DATA = API_URL + '/saveWhitePaperMstData'
+export const UPDATE_WHITE_PAPER_MST_DATA = API_URL + '/updateWhitePaperMstData/'
+export const DELETE_WHITE_PAPER_MST_DATA = API_URL + '/deleteNewWhitePaperMstData/'
+export const GET_WHITE_PAPER_MST_MAX_ID = API_URL + '/getMaxWhitePaperMstDataId'
 
 //Item 8(ii)
 export const REVIEW_OF_FINANCIAL_POSITION_WITH_FPS=API_URL +"/getReviewOfFinancialPosition"

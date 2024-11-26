@@ -306,11 +306,11 @@ const EarlierProgramsMaster = (props) => {
                 { textAlign: "center" }}>View</div>,
 
             accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }
-                }>
+                <div style={{ textAlign: "center" }}
+                >
                     <VIEW_ICON
-                        size="20"
                         className="text-primary"
+                        size="20"
                         onClick={() => {
                             getUpdatedHistoryDetails(originalRow?.csTxnId,
                                 originalRow?.priorityItemDesc)
@@ -325,19 +325,20 @@ const EarlierProgramsMaster = (props) => {
         {
             id: "Edit",
             width: "5%",
-            Header: () => <div style={
-                { textAlign: "center" }}>Edit</div>,
+            Header: () => <div style={{ textAlign: "center" }}
+            >Edit
+            </div>,
 
             accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }
-                }>
+                <div
+                    style={{ textAlign: "center" }}
+                >
                     <EDIT_ICON
                         size="20"
                         className="text-success"
                         onClick={() => {
                             onClickEditData(originalRow);
-                        }
-                        }
+                        }}
                     />
 
 
@@ -355,85 +356,17 @@ const EarlierProgramsMaster = (props) => {
                 <div style={{ textAlign: "center" }
                 }>
                     <DeleteConfirmationPopupWithIcon component={<>
-                        <DELETE_ICON size="20" className="text-danger" /></>}
+                        <DELETE_ICON size="20"
+                            className="text-danger" /></>}
                         confirm={() => {
                             onClickDeleteData(originalRow?.csTxnId)
-                        }} />
+                        }}
+                    />
 
                 </div>
             ),
             button: true,
         },
-        // {
-        //     id: "View",
-        //     width: "12%",
-        //     Header: () => <div style={{ textAlign: "center" }}>Action</div>,
-        //     accessor: (originalRow, index) => (<div style={{ textAlign: "center" }}>
-        //         <Button size='sm' variant='primary' className='me-2'>
-        //             <VIEW_ICON
-        //                 onClick={() => {
-        //                     getUpdatedHistoryDetails(originalRow?.csTxnId, originalRow?.priorityItemDesc)
-        //                     setUpdateHistoryModal(true);
-        //                 }}
-        //             />
-        //         </Button>
-        //         <Button size='sm' variant='warning' className='me-2'>
-        //             <EDIT_ICON
-        //                 onClick={() => {
-        //                     onClickEditData(originalRow);
-        //                 }}
-        //             />
-        //         </Button>
-        //         {
-        //             isDeptUser && <Button size='sm' variant='danger'>
-        //                 <DeleteConfirmationPopupWithIcon component={<>
-        //                     <DELETE_ICON /></>}
-        //                     confirm={() => {
-        //                         onClickDeleteData(originalRow?.csTxnId)
-        //                     }} />
-        //             </Button>
-        //         }
-        //     </div>
-        //     ),
-        //     button: true,
-        // },
-
-        // {
-        //     id: "Edit",
-        //     width: "5%",
-        //     Header: () => <div style={{ textAlign: "center" }}>Edit</div>,
-        //     accessor: (originalRow, index) => (
-        //         <div style={{ textAlign: "center" }}>
-        //             <EDIT_ICON
-        //                 size="20"
-        //                 className="text-primary"
-        //                 onClick={() => {
-        //                     onClickEditData(originalRow);
-        //                 }}
-        //             />
-
-        //         </div>
-        //     ),
-        //     button: true,
-        // },
-        // {
-        //     id: "Delete",
-        //     width: "5%",
-        //     Header: () => <div style={{ textAlign: "center" }}>Delete</div>,
-
-        //     accessor: (originalRow, index) => (
-        //         <div style={{ textAlign: "center" }}>
-        //             <DeleteConfirmationPopupWithIcon component={<>
-        //                 <DELETE_ICON size="20" className="text-danger" /></>}
-        //                 confirm={() => {
-        //                     onClickDeleteData(originalRow?.csTxnId)
-        //                 }} />
-
-        //         </div>
-        //     ),
-        //     button: true,
-        // },
-
     ]
 
     const getDeptListMaster = () => {
@@ -634,11 +567,14 @@ const EarlierProgramsMaster = (props) => {
                 <StickyRowTopStrip />
 
                 <Row className="mb-3">
-                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                    <Col 
+                    xs={12} sm={12} md={4} 
+                    lg={4} 
+                    xl={4} xxl={4}>
                         <label class="fw-bold" htmlFor="filter2"> Department: </label>
                         <select
                             className="form-control"
-                            name='filter2'
+                            name='filter21'
                             onChange={e => {
                                 sortData(e.target.value, statusVar)
                                 setDept(e.target.value);
@@ -753,7 +689,7 @@ const EarlierProgramsMaster = (props) => {
                                                             onChange={(e) => {
                                                                 handleChange(e)
                                                             }}
-                                                            disabled={departments.length == 1}
+                                                            disabled={(departments.length == 1 || initialValues?.isEdit)}
                                                         >
                                                             <option value="">Select </option>
                                                             {departments?.map((option, i) => (

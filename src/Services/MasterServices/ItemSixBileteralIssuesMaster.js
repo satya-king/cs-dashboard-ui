@@ -139,13 +139,14 @@ const ItemSixBileteralIssuesMaster = (props) => {
             width: 180,
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
-                const shortDescription = words?.slice(0, 2).join(' ');
+                const shortDescription = words?.slice(0, 3).join(' ');
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
                 return (
                     <OverlayTrigger
-                        placement="right"
-                        width='10rem'
+
+                        width='15rem'
                         overlay={<Tooltip id={`tooltip-${value}`}> {value}  </Tooltip>}
+                        placement="right"
                     >
                         <div className="d-flex align-items-center">
                             {displayDescription || '-'}
@@ -358,9 +359,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
             Header: 'Last Update On',
             width: "10%",
             accessor: 'updatedOn',
-            Cell: ({ cell: { value } }) => (< div className="">
-                {changeDateFormatForUpdatedOn(value)}
-            </div>),
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: 'left' }}>{changeDateFormatForUpdatedOn(value)} </div>),
         },
         {
             id: "View",
@@ -584,13 +583,16 @@ const ItemSixBileteralIssuesMaster = (props) => {
                         <Col xxs={12} sm={12} md={6} lg={6} xl={6} xxl={6} className='mt-4 d-flex justify-content-end'>
                             <label className='mt-2 fw-6'><FiFilter size={18} />&nbsp;&nbsp;Status:</label>
                             <div className='mx-2'>
-                                <select className={"form-control"} value={status}
-                                    onChange={
-                                        (e) => {
-                                            sortData(dept, e.target.value)
-                                            setStatus(e.target.value)
+                                <select className={"form-control"}
+                         value={status  
+                            
+                         }
+                                    onChange={(e) => {
+                                        setStatus(e.target.value)
+                                        sortData(dept, e.target.value)
 
-                                        }
+
+                                    }
                                     }>
                                     <option value="all">All</option>
                                     <option value="0">Not Started</option>
@@ -678,6 +680,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                                             {({ field, form }) => (
                                                                 <Form.Select
                                                                     {...field}
+                                                                    disabled={(departments.length == 1 || initialValues?.isEdit)}
                                                                     onChange={(e) => {
                                                                         handleChange(e);
                                                                     }}

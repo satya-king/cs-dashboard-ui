@@ -19,8 +19,10 @@ import Item6SummaryModal from './Item6SummaryModal';
 import Item7SummaryModal from './Item7SummaryModal';
 import Item8iService from '../MasterServices/Item8iService';
 import ItemEightIISummary from '../../Assets/docs/ItemEightIISummary.pdf';
+import ItemEightIIDetail from '../../Assets/docs/ItemEightIIDetail.pdf';
 import ItemEightIIISummary from '../../Assets/docs/ItemEightIIISummary.pdf';
 import ItemEightIIIDetail from '../../Assets/docs/ItemEightIIIDetail.pdf';
+import ItemNineDetail from '../../Assets/docs/ItemNineDetail.pdf';
 import ItemNineSummary from '../../Assets/docs/ItemNineSummary.pdf';
 import ItemTenSummary from '../../Assets/docs/ItemTenSummary.pdf';
 import ItemThirteenDetails from '../../Assets/docs/ItemThirteenDetails.pdf';
@@ -316,7 +318,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             Header: () => <div style={{ textAlign: "center" }}>Details</div>,
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
-                    {([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13].includes(originalRow?.itemId) && (!(['8(i)', '10(ii)', '10(iii)'].includes(originalRow?.itemName)))) ?
+                    {([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13].includes(originalRow?.itemId) && (!(['8(i)','8(ii)', '10(ii)', '10(iii)'].includes(originalRow?.itemName)))) ?
                         <Button size='sm' data-tip="View" variant="danger"
                             onClick={() => {
                                 setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - Details')
@@ -342,16 +344,10 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                     getItem7Pdf(originalRow?.itemName)
                                 }
                                 else if (originalRow?.itemId === 9) {
-                                    getItem9Pdf()
+                                    Item12Files(originalRow?.itemName)
                                 }
                                 else if (originalRow?.itemId === 8) {
-                                    console.log('xyz', originalRow?.itemName);
-                                    
-                                    if (originalRow?.itemName == '8(iii)') {
-                                        Item12Files(originalRow?.itemName)
-                                    } else {
-                                        getItemSummarySecWisePdf(originalRow?.itemName);
-                                    }
+                                    Item12Files(originalRow?.itemName)
                                 }
                                 else if (originalRow?.itemId === 10) {
                                     ItemNewFiles(originalRow?.itemName+"D")
@@ -396,8 +392,14 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
         if (itemName == "13D") {
             url = ItemThirteenDetails
         }
+        if (itemName == '8(ii)') {
+            url = ItemEightIIDetail
+        }
         if (itemName == '8(iii)') {
             url = ItemEightIIIDetail
+        }
+        if (itemName == '9') {
+            url = ItemNineDetail
         }
         setPdfUrl(url)
         setShowPdfModal(true);
