@@ -22,6 +22,7 @@ import ItemEightIISummary from '../../Assets/docs/ItemEightIISummary.pdf';
 import ItemEightIIDetail from '../../Assets/docs/ItemEightIIDetail.pdf';
 import ItemEightIIISummary from '../../Assets/docs/ItemEightIIISummary.pdf';
 import ItemEightIIIDetail from '../../Assets/docs/ItemEightIIIDetail.pdf';
+import ItemNineDetail from '../../Assets/docs/ItemNineDetail.pdf';
 import ItemNineSummary from '../../Assets/docs/ItemNineSummary.pdf';
 import ItemTenSummary from '../../Assets/docs/ItemTenSummary.pdf';
 import ItemThirteenDetails from '../../Assets/docs/ItemThirteenDetails.pdf';
@@ -343,7 +344,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                     getItem7Pdf(originalRow?.itemName)
                                 }
                                 else if (originalRow?.itemId === 9) {
-                                    getItem9Pdf()
+                                    Item12Files(originalRow?.itemName)
                                 }
                                 else if (originalRow?.itemId === 8) {
                                     Item12Files(originalRow?.itemName)
@@ -396,6 +397,9 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
         }
         if (itemName == '8(iii)') {
             url = ItemEightIIIDetail
+        }
+        if (itemName == '9') {
+            url = ItemNineDetail
         }
         setPdfUrl(url)
         setShowPdfModal(true);
