@@ -50,24 +50,25 @@ const ItemFourWhitePapersMstData = (props) => {
 
         {
             id: "White Paper Name",
-            Header: () => <div style={{ textAlign: "left" }}>White Paper Name</div>,
-
+            Header: () => <div style={{ textAlign: "left" }}>White Paper Name
+            </div>,
             Footer: "",
             accessor: (originalRow, index) => originalRow?.whitePaperName,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "left" }}>{value}</div>
+                <div style={{ textAlign: "left" }}>{value}
+                </div>
             ),
         },
-
-
         {
             id: "Dispaly Order",
-            Header: () => <div style={{ textAlign: "left" }}>Dispaly Order</div>,
-
+            Header: () => <div style={{ textAlign: "left" }}>Dispaly Order
+            </div>,
             Footer: "",
             accessor: (originalRow, index) => originalRow?.displayOrder,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "left", }}>{value}</div>
+                <div style={{ textAlign: "left", }}
+                >
+                    {value}</div>
             ),
         },
 
@@ -83,10 +84,12 @@ const ItemFourWhitePapersMstData = (props) => {
                         className="text-primary"
                         onClick={() => {
                             onClickEditData(originalRow);
+
                         }}
                     />
                     <REMOVE_ICON size="20" className="text-danger" onClick={() => {
                         setRow(originalRow)
+
                         setShow(true)
                     }} />
                 </div>
@@ -190,25 +193,28 @@ const ItemFourWhitePapersMstData = (props) => {
         <>
             <FormHeader formHeading=""></FormHeader>
             <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
-                    <Row className='mb-4'>
-                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
-                            <div className="inner-herbpage-service-title-menu m-0">
-                                <h1 className=''>White Papers Master</h1>
-                            </div>
-                        </Col>
-                    </Row>
-                </Container>
+                <Row className='mb-4'>
+                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
+                        <div className="inner-herbpage-service-title-menu m-0">
+                            <h1 className=''>White Papers Master</h1>
+                        </div>
+                    </Col>
+                </Row>
+            </Container>
             <Container className="outer-page-content-container-big-large ">
                 <StickyRowTopStrip />
 
                 <Row className="m-2  mb-2">
-                    <Col xs={12} sm={12} md={6} lg={6} xl={6} xxl={6}>
+                    <Col xs={12} sm={12}
+                        md={6} lg={6} xl={6}
+                        xxl={6}>
                         <p style={{ color: 'red' }}><b>Note :</b> Adding new white papers</p>
                     </Col>
                     <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} style={{ textAlign: 'right' }} >
-                        <Button size='sm' variant="primary" onClick={() => {
-                            onAddClick()
-                        }}> <BiPlusCircle />Add </Button>&nbsp;
+                        <Button size='sm' variant="primary"
+                            onClick={() => {
+                                onAddClick()
+                            }}> <BiPlusCircle />Add </Button>&nbsp;
                     </Col>
                 </Row>
                 <Row className="mt-2">
@@ -225,20 +231,19 @@ const ItemFourWhitePapersMstData = (props) => {
                 </Row>
                 <Modal
                     size="xl"
-                    aria-labelledby="contained-modal-title-vcenter"
                     centered
+                    aria-labelledby="contained-modal-title-vcenter"
                     show={showModal}
                 >
                     <Modal.Header>
                         <Modal.Title>
-                            {initialValues?.isEdit === true ? "Edit White Paper" : "Add White Paper"}
-                        </Modal.Title>
+                            {initialValues?.isEdit === true ? "Edit White Paper" : "Add White Paper"}</Modal.Title>
                     </Modal.Header>
                     <Modal.Body>
                         <Container>
                             <Formik
-                                initialValues={initialValues}
                                 enableReinitialize={true}
+                                initialValues={initialValues}
                                 validationSchema={Yup.object().shape({
                                     whitePaperId: Yup.number().nullable().required("Required"),
                                     displayOrder: Yup.string().nullable().required("Required"),
@@ -304,16 +309,18 @@ const ItemFourWhitePapersMstData = (props) => {
                                                     </small>
                                                 )}
                                             </Col>
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                            <Col xs={12}
+                                                sm={12} md={4} lg={4}
+                                                xl={4} xxl={4}>
                                                 <label htmlFor="displayOrder">
                                                     Display order:<span className="text-danger">*</span>
                                                 </label>
                                                 <Field
-                                                    type="text"
                                                     name="displayOrder"
+                                                    type="text"
                                                     value={values?.displayOrder}
-                                                    className="form-control"
                                                     maxLength={5}
+                                                    className="form-control"
                                                     onChange={(e) => {
                                                         if (isValidNumberWithZero(e.target.value)) {
                                                             handleChange(e)
@@ -322,49 +329,41 @@ const ItemFourWhitePapersMstData = (props) => {
                                                 />
                                                 {touched.displayOrder && errors.displayOrder && (
                                                     <small className="text-danger form-text">
-                                                        {errors.displayOrder}
-                                                    </small>
+                                                        {errors.displayOrder}</small>
                                                 )}
                                             </Col>
                                         </Row>
                                         <Row className="m-3">
-
-
-
-                                            <Col xs={12} sm={12} 
-                                            md={3} lg={3} xl={3} xxl={3} className="m-3">
+                                            <Col xs={12} sm={12}
+                                                md={3} lg={3} xl={3}
+                                                xxl={3} className="m-3">
                                                 <Button type="submit">
-                                                    {values?.isEdit ? "Update " : 
-                                                    "Save "}
+                                                    {values?.isEdit ? "Update " :
+                                                        "Save "}
                                                 </Button>
                                                 &nbsp; &nbsp; &nbsp;
                                                 <Button
                                                     type="button"
                                                     variant="warning"
-                                                    onClick={() =>
-                                                         {
+                                                    onClick={() => {
                                                         setshowModal(false);
                                                     }}
                                                 >
                                                     Cancel </Button>
-                                               
-                                            </Col>
-                                        </Row> </form>
-                                   
+
+                                            </Col></Row> </form>
                                 )}
                             </Formik>
-                        </Container>
-                    </Modal.Body> </Modal>
-               
+                        </Container></Modal.Body> </Modal>
 
             </Container>
-            <ConfirmationModal show={show}
-             message="Are you sure want to proceed?" 
-             cancel={() => setShow(false)}
+            <ConfirmationModal
+                message="Are you sure want to proceed?" cancel={() => setShow(false)}
+                show={show}
                 confirm={() => {
                     onClickDeleteData()
                 }} />
-        
+
             <Row style={{ marginBottom: '1em' }}
             ></Row>  </>
     )

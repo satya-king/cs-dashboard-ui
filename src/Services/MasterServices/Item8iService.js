@@ -247,11 +247,11 @@ const Item8iService = ({ isModal }) => {
                             }}
                         />
                     </Button>
-                    <Button size='sm' variant='warning'>
-                        <>
-                            {
-                                isModal ? <>
-                                </> : <>
+                    <>
+                        {
+                            isModal ? <>
+                            </> : <>
+                                <Button size='sm' variant='warning'>
                                     <EDIT_ICON
                                         onClick={() => {
                                             // console.log('xyz', originalRow);
@@ -261,11 +261,10 @@ const Item8iService = ({ isModal }) => {
                                             // setUpdateHistoryModal(true);
                                         }}
                                     />
-                                </>
-                            }
-
-                        </>
-                    </Button>
+                                </Button>
+                            </>
+                        }
+                    </>
                 </>
             ),
         },

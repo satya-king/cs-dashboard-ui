@@ -873,7 +873,7 @@ const SchemeMasterSimple = (props) => {
                                                                 onChange={(e) => {
                                                                     setFieldValue("itemId", e.target.value)
                                                                 }}
-                                                                disabled={initialValues?.isEdit && deptCode != 0}
+                                                                disabled={initialValues?.isEdit}
                                                             >
                                                                 <option value="">--Select--</option>
                                                                 {filters?.map((option, i) => (
