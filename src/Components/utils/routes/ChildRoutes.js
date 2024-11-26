@@ -55,6 +55,7 @@ import ItemNineReport from '../../../Services/MasterServices/ItemNineReport'
 import CSActivities from '../../../Services/MasterServices/CSActivities'
 import ServiceDeptMapping from '../../../Services/MasterServices/ServiceDeptMapping'
 import NodalOfficersAndServiceMapping from '../../../Services/MasterServices/NodalOfficersAndServiceMapping'
+import Item8iiService from '../../../Services/MasterServices/Item8iiService'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -143,6 +144,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/CSActivities" ><CSActivities /></Route>
             <Route path="/ServiceDeptMapping"><ServiceDeptMapping /></Route>
             <Route path="/NodalOfficersAndServiceMapping"><NodalOfficersAndServiceMapping /></Route>
+            <Route path="/Item8iiService"><Item8iiService /></Route>
         </>
     )
 }

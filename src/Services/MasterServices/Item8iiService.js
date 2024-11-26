@@ -1,0 +1,1031 @@
+import React, { useEffect } from "react";
+import { Col, Container, Row, Form, Button, Modal } from "react-bootstrap";
+import FormHeader from "../../Components/Header/FormHeader";
+import StickyRowTopStrip from "../../Components/utils/StickyRowTopStrip";
+import { Field, Formik } from 'formik';
+import * as Yup from 'yup';
+import { useState } from "react";
+import masterService from "../CommonServices/masterService";
+import REGTable from "../Tables/RegularTable";
+import { dateFormatWithoutTime, DELETE_ICON, DeleteConfirmationPopupWithIcon, EDIT_ICON, showNotification } from "../CommonServices/commonFunctions";
+import { MdClose } from "react-icons/md";
+
+const Item8iiService = () => {
+    const [reviewData, setReviewData] = useState([])
+    const [detailsData, setDetailsData] = useState([])
+    const [review, setReview] = useState([])
+    const [categoryId, setCategoryId] = useState('')
+    const [department, setDepartment] = useState(null)
+    const [showModal, setShowModal] = useState(false)
+    const [showModalB, setShowModalB] = useState(false)
+    const [showModalC, setShowModalC] = useState(false)
+    const [showModalCii, setShowModalCii] = useState(false)
+    const [detailsDataForB, setDetailsDataForB] = useState([])
+    const [detailsDataForC, setDetailsDataForC] = useState([])
+    const [detailsDataForCii, setDetailsDataForCii] = useState([])
+    const [departments, setDepartments] = useState([])
+    const [initialValues, setInitialValues] = useState({
+        csTxnId: '',
+        previousYearAchievementInCr: 0.0,
+        currentYearTargetInCr: 0.0,
+        previousYearAchievementTillDateInCr: 0.0,
+        currentYearAchievementTillDateInCr: 0.0,
+        percentageOfAnnualTarget: 0.0
+
+    })
+
+    const [initialValuesB, setInitialValuesB] = useState({
+        csTxnId: '',
+        uptoPrevYearMonthTaxDeduction: 0.0,
+        uptoCurrYearMonthTaxDeduction: 0.0,
+        prevYearTaxDeduction: 0.0,
+        currYearTaxDeduction: 0.0,
+        currYearTargetTaxDeduction: 0.0
+
+    })
+
+    const [initialValuesCii, setInitialValuesCii] = useState({
+        csTxnId:0,
+        monthId: 0,
+        monthName:'',
+        yearId: 0,
+        amount: 0.0,
+    })
+
+    const columns = [
+        {
+            Header: "S.No",
+            width: "3%",
+            accessor: (originalRow, index) => (index + 1),
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
+        },
+        {
+            Header: "Department/HOD",
+            width: "16%",
+            accessor: "deptName"
+        },
+        {
+            Header: "Source of Revenue",
+            width: "16%",
+            accessor: "sourceOfRevenueName"
+        },
+        {
+            Header: "Previous Year Achievement(Rs.Cr) ",
+            width: "12%",
+            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.previousYearAchievementInCr}</div>,
+           
+
+        },
+        {
+            Header: "Current Year Target(Rs.Cr) ",
+            width: "8%",
+            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.currentYearTargetInCr}</div>,
+           
+
+        },
+        {
+            Header: "Previous Year Achievement till 31.10.2023(Rs.Cr) ",
+            width: "12%",
+            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.previousYearAchievementTillDateInCr}</div>,
+           
+
+        },
+        {
+            Header: "Current Year Achievement till 31.10.2024(Rs. In Cr )",
+            width: "10%",
+            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.currentYearAchievementTillDateInCr}</div>,
+           
+        },
+        {
+            Header: "% of Annual Target ",
+            width: "8%",
+            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.percentageOfAnnualTarget}</div>,
+          
+        },
+        {
+            id: "Edit",
+            width: "6%",
+            Header: () => <div style={{ textAlign: "center" }}>Edit</div>,
+            accessor: (originalRow, index) => (<div style={{ textAlign: "center" }}>
+                <Button size="sm" variant="success" className="me-2"   onClick={() => {
+                            onClickEditData(originalRow);
+                        }}>
+                    <EDIT_ICON
+                      
+                    />
+                </Button>
+                {/* <Button size="sm" variant="danger">
+                    <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON /></>}
+                        confirm={() => {
+                            //onClickDeleteData(originalRow)
+                        }} />
+                </Button> */}
+            </div>
+            ),
+            button: true,
+        },
+
+    ]
+    const columnsB = [
+        {
+            Header: "S.No",
+            width: "3%",
+            accessor: (originalRow, index) => (index + 1),
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
+        },
+        {
+            Header: "Category",
+            width: "18%",
+            accessor: "categoryName"
+        },
+        {
+            Header: "Upto Previous Year Month Tax Deduction(Rs.Cr)",
+            width: "8%",
+            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.uptoPrevYearMonthTaxDeduction}</div>,
+           
+        },
+        {
+            Header: "Upto Current Year Month Tax Deduction(Rs.Cr) ",
+            width: "8%",
+            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.uptoCurrYearMonthTaxDeduction}</div>,
+           
+
+        },
+        {
+            Header: "Prev Year Tax Deduction(Rs.Cr) ",
+            width: "8%",
+            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.prevYearTaxDeduction}</div>,
+           
+
+        },
+        {
+            Header: "Current Year Tax Deduction(Rs.Cr)  ",
+            width: "8%",
+            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.currYearTaxDeduction}</div>,
+          
+
+        },
+        {
+            Header: "Curr Year Target Tax Deduction(Rs.Cr) ",
+            width: "10%",
+            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.currYearTargetTaxDeduction}</div>,
+           
+
+        },
+        {
+            id: "Edit",
+            width: "6%",
+            Header: () => <div style={{ textAlign: "center" }}>Edit</div>,
+            accessor: (originalRow, index) => (<div style={{ textAlign: "center" }}>
+                <Button size="sm" variant="success" className="me-2"  onClick={() => {
+                            onClickEditDataB(originalRow);
+                        }}>
+                    <EDIT_ICON
+                       
+                    />
+                </Button>
+                {/* <Button size="sm" variant="danger">
+                    <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON /></>}
+                        confirm={() => {
+                            //onClickDeleteData(originalRow)
+                        }} />
+                </Button> */}
+            </div>
+            ),
+            button: true,
+        },
+
+    ]
+
+    const columnsC = [
+        {
+            Header: "S.No",
+            width: "6%",
+            accessor: (originalRow, index) => (index + 1),
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
+        },
+        {
+            Header: "Category ",
+            width: "22%",
+            accessor: (originalRow, index) => <div style={{textAlign:"left"}}>{originalRow?.categoryName}</div>,
+          
+        },
+        {
+            Header: "June2023",
+            width: "13%",
+            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.june2023}</div>,
+           
+        },
+        {
+            Header: "June2024 ",
+            width: "13%",
+            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.june2024}</div>,
+         
+
+        },
+        {
+            Header: "July2023 ",
+            width: "12%",
+            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.july2023}</div>,
+     
+
+        },
+        {
+            Header: "July2024 ",
+            width: "12%",
+            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.july2024}</div>,
+          
+
+        },
+        {
+            Header: "Aug2023",
+            width: "12%",
+            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.aug2023}</div>,
+            
+        },
+        {
+            Header: "Aug2024 ",
+            width: "12%",
+            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.aug2024}</div>,
+         
+        },
+        {
+            Header: "Sept2023 ",
+            width: "12%",
+            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.sept2023}</div>,
+           
+
+        },
+        {
+            Header: "Sept2024",
+            width: "12%",
+            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.sept2024}</div>,
+            
+        },
+        {
+            Header: "Oct2023 ",
+            width: "12%",
+            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.oct2023}</div>,
+       
+        },
+        {
+            Header: "Oct2024 ",
+            width: "12%",
+            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.oct2024}</div>,
+        
+
+        },
+        {
+            Header: "Total202324",
+            width: "13%",
+            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.total202324}</div>,
+          
+        },
+        {
+            Header: "Total202425 ",
+            width: "13%",
+            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.total202425}</div>,
+        },
+        {
+            id: "Edit",
+            width: "8%",
+            Header: () => <div style={{ textAlign: "center" }}>Edit</div>,
+            accessor: (originalRow, index) => (<div style={{ textAlign: "center" }}>
+                <Button size="sm" variant="success" className="me-2"  onClick={() => {
+                            onClickChangeDataC(originalRow?.categoryId);
+                        }}>
+                    <EDIT_ICON
+                       
+                    />
+                </Button>
+                {/* <Button size="sm" variant="danger">
+                    <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON /></>}
+                        confirm={() => {
+                            //onClickDeleteData(originalRow)
+                        }} />
+                </Button> */}
+            </div>
+            ),
+            button: true,
+        },
+
+    ]
+
+  
+
+
+
+    useEffect(() => {
+        masterService.getReviewOfFinancialPositionWithFps().then(res => {
+            setReviewData(res?.data);
+        })
+    }, [])
+
+
+    const onChangeData = (review, department) => {
+        console.log("value", review)
+        if (review === "8(ii).a") {
+            masterService.getReviewOfFinancialPositionWithFpsDetails_A().then(res => {
+                console.log("department", department)
+                if (department === null || department === undefined) {
+                    setDetailsData(res?.data);
+                }
+                else {
+                    let filteredData = res?.data?.filter(item => item?.deptName === department)
+                    console.log("filteredData", filteredData)
+                    setDetailsData(filteredData);
+                }
+
+                let departments = [... new Set(res?.data?.map(item => item?.deptName))];
+                setDepartments(departments)
+            })
+        }
+        else if (review === "8(ii).b") {
+            masterService.getReviewOfFinancialPositionWithFpsDetails_B().then(res => {
+                setDetailsDataForB(res?.data);
+            })
+        }
+        else {
+            masterService.getReviewOfFinancialPositionWithFpsDetailsFor_C().then(res => {
+                setDetailsDataForC(res?.data);
+            })
+        }
+
+
+    }
+
+    const onClickChangeDataC = (originalRow) => {
+        setCategoryId(originalRow);
+        masterService.getReviewOfFinancialPositionWithFpsDetailsFor_C_ii(originalRow).then(res => {
+            setDetailsDataForCii(res?.data);
+        })
+        setShowModalC(true)
+    }
+
+    const onClickEditData = (originalRow) => {
+        setInitialValues({
+            ...initialValues,
+            review: "",
+            csTxnId: originalRow?.csTxnId,
+            previousYearAchievementInCr: originalRow?.previousYearAchievementInCr,
+            currentYearTargetInCr: originalRow?.currentYearTargetInCr,
+            previousYearAchievementTillDateInCr: originalRow?.previousYearAchievementTillDateInCr,
+            currentYearAchievementTillDateInCr: originalRow?.currentYearAchievementTillDateInCr,
+            percentageOfAnnualTarget: originalRow?.percentageOfAnnualTarget,
+        });
+        setShowModal(true)
+    }
+
+
+    const onClickEditDataB = (originalRow) => {
+        setInitialValuesB({
+            ...initialValuesB,
+            csTxnId: originalRow?.csTxnId,
+            uptoPrevYearMonthTaxDeduction: originalRow?.uptoPrevYearMonthTaxDeduction,
+            uptoCurrYearMonthTaxDeduction: originalRow?.uptoCurrYearMonthTaxDeduction,
+            prevYearTaxDeduction: originalRow?.prevYearTaxDeduction,
+            currYearTaxDeduction: originalRow?.currYearTaxDeduction,
+            currYearTargetTaxDeduction: originalRow?.currYearTargetTaxDeduction,
+        });
+        setShowModalB(true)
+    }
+
+    const onClickEditDataC = (originalRow) => {
+        setInitialValuesCii({
+            ...initialValuesCii,
+            csTxnId:originalRow?.csTxnId,
+            monthId: originalRow?.monthId,
+            monthName:originalRow?.monthName,
+            yearId: originalRow?.yearId,
+            amount: originalRow?.amount,
+          
+        });
+        setShowModalCii(true)
+    }
+
+
+
+    const onClickUpdateData = (values) => {
+        let csTxnId = initialValues?.csTxnId;
+        let formData = new FormData();
+        formData.append('previousYearAchievementInCr', parseFloat(values?.previousYearAchievementInCr))
+        formData.append(`currentYearTargetInCr`, parseFloat(values?.currentYearTargetInCr))
+        formData.append(`previousYearAchievementTillDateInCr`, parseFloat(values?.previousYearAchievementTillDateInCr))
+        formData.append(`currentYearAchievementTillDateInCr`, parseFloat(values?.currentYearAchievementTillDateInCr))
+        formData.append(`percentageOfAnnualTarget`, parseFloat(values?.percentageOfAnnualTarget))
+        masterService.updateReviewOfFinancialPositionWithFpsDetailsFor_A(csTxnId, formData).then(res => {
+            if (res?.data?.status === "success") {
+                showNotification("success", res?.data?.message);
+                onChangeData(review);
+                setShowModal(false)
+            } else {
+                showNotification("warning", res?.data?.message);
+            }
+        })
+    }
+
+    const onClickUpdateDataB = (values) => {
+        let csTxnId = initialValuesB?.csTxnId;
+        let formData = new FormData();
+        formData.append('uptoPrevYearMonthTaxDeduction', parseFloat(values?.uptoPrevYearMonthTaxDeduction))
+        formData.append(`uptoCurrYearMonthTaxDeduction`, parseFloat(values?.uptoCurrYearMonthTaxDeduction))
+        formData.append(`prevYearTaxDeduction`, parseFloat(values?.prevYearTaxDeduction))
+        formData.append(`currYearTaxDeduction`, parseFloat(values?.currYearTaxDeduction))
+        formData.append(`currYearTargetTaxDeduction`, parseFloat(values?.currYearTargetTaxDeduction))
+        masterService.updateReviewOfFinancialPositionWithFpsDetailsFor_B(csTxnId, formData).then(res => {
+            if (res?.data?.status === "success") {
+                showNotification("success", res?.data?.message);
+                onChangeData(review);
+                setShowModalB(false)
+            } else {
+                showNotification("warning", res?.data?.message);
+            }
+        })
+    }
+
+
+    const onClickUpdateDataC =(values)=>{
+        let csTxnId = initialValuesCii?.csTxnId;
+        let formData = new FormData();
+        formData.append('amount', parseFloat(values?.amount))
+        masterService.updateReviewOfFinancialPositionWithFpsDetailsFor_C(csTxnId, formData).then(res => {
+            if (res?.data?.status === "success") {
+                showNotification("success", res?.data?.message);
+                onClickChangeDataC(categoryId);
+                setShowModalCii(false)
+            } else {
+                showNotification("warning", res?.data?.message);
+            }
+        })
+    }
+
+    return (
+        <>
+            <FormHeader />
+            <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
+                <Row className='mb-4'>
+                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
+                        <div className="inner-herbpage-service-title-menu m-0">
+                            <h1>Review of Financial Position along with FPS - Details</h1>
+                        </div>
+                    </Col>
+                </Row>
+            </Container>
+
+            <Container className="outer-page-content-container-big-large ">
+                <StickyRowTopStrip />
+                <Row className='my-3'>
+                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                        <label htmlFor="review">Review of Financial Position along with FPS: <span className="text-danger">*</span></label>
+                        <select className={"form-control"} value={review}
+                            onChange={(e) => {
+                                const { name, value } = e.target
+                                setReview(e.target.value)
+                                onChangeData(e?.target?.value, null)
+
+                            }}
+                        >
+                            <option value="">Select</option>
+                            {reviewData?.map((option, i) => (
+                                <option key={i} value={option?.itemId}>{option?.itemName}</option>
+                            ))}
+                        </select>
+
+
+
+
+                    </Col>
+                </Row>
+                {review === "8(ii).a" &&
+                    <>
+
+                        <Row className='mt-3'  >
+                            <div className='d-flex justify-content-end'>
+                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}  >
+                                    <label htmlFor="deptName">Department: </label>
+                                    <select className={"form-control"} value={department}
+                                        onChange={(e) => {
+                                            const { name, value } = e.target
+                                            setDepartment(e.target.value)
+                                            if (value == "") {
+                                                onChangeData(review, null)
+                                            } else {
+                                                onChangeData(review, e?.target.value)
+                                            }
+                                        }}
+                                    >
+                                        <option value="">Select</option>
+                                        {departments?.map((option, i) => (
+                                            <option key={i} value={option}>{option}</option>
+                                        ))}
+                                    </select>
+                                </Col>
+                            </div>
+                        </Row>
+
+                        <Row className='mt-3'>
+                            <REGTable
+                                columns={columns}
+                                data={detailsData}
+                            />
+
+                        </Row>
+                    </>
+                }
+                {review === "8(ii).b" &&
+
+                    <Row className='mt-3'>
+                        <REGTable
+                            columns={columnsB}
+                            data={detailsDataForB}
+                        />
+
+                    </Row>
+                }
+                {review === "8(ii).c" &&
+
+                    <Row className='mt-3'>
+                        <REGTable
+                            columns={columnsC}
+                            data={detailsDataForC}
+                        />
+
+                    </Row>
+                }
+            </Container >
+
+            <Modal size="xl"
+                aria-labelledby="contained-modal-title-vcenter"
+                centered
+                show={showModal}>
+                <Modal.Header className='d-flex justify-content-between'>
+                    <Modal.Title className="fw-6">Edit </Modal.Title>
+                    <div>
+                        <Button variant="danger" onClick={() => { setShowModal(false); }} >
+                            <MdClose />
+                        </Button>
+                    </div>
+                </Modal.Header>
+                <Modal.Body>
+                    <Container className='outer-page-content-container-big-large-withoutstyle'>
+                        <Formik
+                            initialValues={initialValues}
+                            enableReinitialize={true}
+                            validationSchema={Yup.object().shape({
+
+                            })}
+                            onSubmit={(values, { resetForm }) => {
+                                onClickUpdateData(values)
+                            }}
+                        >
+                            {({
+                                errors,
+                                values,
+                                setFieldValue,
+                                handleSubmit,
+                                touched,
+                                handleChange,
+                                setValues,
+                            }) => (
+                                <form noValidate onSubmit={handleSubmit} className="p-3">
+                                    <Row className="mb-3">
+                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                            <label className='fw-bold' htmlFor="previousYearAchievementInCr">
+                                                Previous Year Achievement(Rs.Cr):<span className="text-danger">*</span>
+                                            </label>
+                                            <Field
+                                                type="text"
+                                                name="previousYearAchievementInCr"
+                                                value={values?.previousYearAchievementInCr}
+                                                className="form-control"
+
+
+                                                onChange={(e) => {
+
+                                                    handleChange(e)
+
+                                                }}
+                                            />
+                                            {touched.previousYearAchievementInCr && errors.previousYearAchievementInCr && (
+                                                <small className="text-danger form-text">
+                                                    {errors.previousYearAchievementInCr}
+                                                </small>
+                                            )}
+
+                                        </Col>
+                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                            <label className='fw-bold' htmlFor="currentYearTargetInCr">
+                                                Current Year Target(Rs.Cr):<span className="text-danger">*</span>
+                                            </label>
+                                            <Field
+                                                type="text"
+                                                name="currentYearTargetInCr"
+                                                value={values?.currentYearTargetInCr}
+                                                className="form-control"
+                                                onChange={(e) => {
+                                                    handleChange(e)
+                                                }}
+                                            />
+                                            {touched.currentYearTargetInCr && errors.currentYearTargetInCr && (
+                                                <small className="text-danger form-text">
+                                                    {errors.currentYearTargetInCr}
+                                                </small>
+                                            )}
+
+                                        </Col>
+                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                            <label className='fw-bold' htmlFor="previousYearAchievementTillDateInCr">
+                                                Previous Year Achievement till 31.10.2023(Rs.Cr):<span className="text-danger">*</span>
+                                            </label>
+                                            <Field
+                                                type="text"
+                                                name="previousYearAchievementTillDateInCr"
+                                                value={values?.previousYearAchievementTillDateInCr}
+                                                className="form-control"
+                                                onChange={(e) => {
+                                                    handleChange(e)
+                                                }}
+                                            />
+                                            {touched.previousYearAchievementTillDateInCr && errors.previousYearAchievementTillDateInCr && (
+                                                <small className="text-danger form-text">
+                                                    {errors.previousYearAchievementTillDateInCr}
+                                                </small>
+                                            )}
+
+                                        </Col>
+                                    </Row>
+
+                                    <Row className="mb-3">
+                                        <Col xs={12} sm={12} md={5} lg={5} xl={5} xxl={5}>
+                                            <label className='fw-bold' htmlFor="currentYearAchievementTillDateInCr">
+                                                Current Year Achievement till 31.10.2024(Rs. In Cr ):<span className="text-danger">*</span>
+                                            </label>
+                                            <Field
+                                                type="text"
+                                                name="currentYearAchievementTillDateInCr"
+                                                value={values?.currentYearAchievementTillDateInCr}
+                                                className="form-control"
+                                                onChange={(e) => {
+                                                    handleChange(e)
+                                                }}
+                                            />
+                                            {touched.currentYearAchievementTillDateInCr && errors.currentYearAchievementTillDateInCr && (
+                                                <small className="text-danger form-text">
+                                                    {errors.currentYearAchievementTillDateInCr}
+                                                </small>
+                                            )}
+
+                                        </Col>
+                                    </Row>
+
+                                    <Row>
+                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="d-flex justify-content-end">
+                                            <Button type="submit" variant="success" className="me-2"> Update </Button>
+                                            <Button type="button" variant="danger" onClick={() => { setShowModal(false) }}>  Cancel </Button>
+                                        </Col>
+                                    </Row>
+
+                                </form>
+                            )}
+                        </Formik>
+
+                    </Container>
+                </Modal.Body>
+            </Modal>
+
+
+
+            <Modal size="xl"
+                aria-labelledby="contained-modal-title-vcenter"
+                centered
+                show={showModalB}>
+                <Modal.Header className='d-flex justify-content-between'>
+                    <Modal.Title className="fw-6">Edit </Modal.Title>
+                    <div>
+                        <Button variant="danger" onClick={() => { setShowModalB(false); }} >
+                            <MdClose />
+                        </Button>
+                    </div>
+                </Modal.Header>
+                <Modal.Body>
+                    <Container className='outer-page-content-container-big-large-withoutstyle'>
+                        <Formik
+                            initialValues={initialValuesB}
+                            enableReinitialize={true}
+                            validationSchema={Yup.object().shape({
+
+                            })}
+                            onSubmit={(values, { resetForm }) => {
+                                onClickUpdateDataB(values)
+                            }}
+                        >
+                            {({
+                                errors,
+                                values,
+                                setFieldValue,
+                                handleSubmit,
+                                touched,
+                                handleChange,
+                                setValues,
+                            }) => (
+                                <form noValidate onSubmit={handleSubmit} className="p-3">
+                                    <Row className="mb-3">
+                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                            <label className='fw-bold' htmlFor="uptoPrevYearMonthTaxDeduction">
+                                                Upto Previous Year Month Tax Deduction(Rs.Cr):<span className="text-danger">*</span>
+                                            </label>
+                                            <Field
+                                                type="text"
+                                                name="uptoPrevYearMonthTaxDeduction"
+                                                value={values?.uptoPrevYearMonthTaxDeduction}
+                                                className="form-control"
+
+
+                                                onChange={(e) => {
+
+                                                    handleChange(e)
+
+                                                }}
+                                            />
+                                            {touched.uptoPrevYearMonthTaxDeduction && errors.uptoPrevYearMonthTaxDeduction && (
+                                                <small className="text-danger form-text">
+                                                    {errors.uptoPrevYearMonthTaxDeduction}
+                                                </small>
+                                            )}
+
+                                        </Col>
+                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                            <label className='fw-bold' htmlFor="uptoCurrYearMonthTaxDeduction">
+                                                Upto Current Year Month Tax Deduction(Rs.Cr):<span className="text-danger">*</span>
+                                            </label>
+                                            <Field
+                                                type="text"
+                                                name="uptoCurrYearMonthTaxDeduction"
+                                                value={values?.uptoCurrYearMonthTaxDeduction}
+                                                className="form-control"
+                                                onChange={(e) => {
+                                                    handleChange(e)
+                                                }}
+                                            />
+                                            {touched.uptoCurrYearMonthTaxDeduction && errors.uptoCurrYearMonthTaxDeduction && (
+                                                <small className="text-danger form-text">
+                                                    {errors.uptoCurrYearMonthTaxDeduction}
+                                                </small>
+                                            )}
+
+                                        </Col>
+                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                            <label className='fw-bold' htmlFor="prevYearTaxDeduction">
+                                                Prev Year Tax Deduction(Rs.Cr):<span className="text-danger">*</span>
+                                            </label>
+                                            <Field
+                                                type="text"
+                                                name="prevYearTaxDeduction"
+                                                value={values?.prevYearTaxDeduction}
+                                                className="form-control"
+                                                onChange={(e) => {
+                                                    handleChange(e)
+                                                }}
+                                            />
+                                            {touched.prevYearTaxDeduction && errors.prevYearTaxDeduction && (
+                                                <small className="text-danger form-text">
+                                                    {errors.prevYearTaxDeduction}
+                                                </small>
+                                            )}
+
+                                        </Col>
+                                    </Row>
+
+                                    <Row className="mb-3">
+                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                            <label className='fw-bold' htmlFor="currYearTaxDeduction">
+                                                Current Year Tax Deduction(Rs.Cr):<span className="text-danger">*</span>
+                                            </label>
+                                            <Field
+                                                type="text"
+                                                name="currYearTaxDeduction"
+                                                value={values?.currYearTaxDeduction}
+                                                className="form-control"
+                                                onChange={(e) => {
+                                                    handleChange(e)
+                                                }}
+                                            />
+                                            {touched.currYearTaxDeduction && errors.currYearTaxDeduction && (
+                                                <small className="text-danger form-text">
+                                                    {errors.currYearTaxDeduction}
+                                                </small>
+                                            )}
+
+                                        </Col>
+                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                            <label className='fw-bold' htmlFor="currYearTargetTaxDeduction">
+                                                Curr Year Target Tax Deduction(Rs.Cr):<span className="text-danger">*</span>
+                                            </label>
+                                            <Field
+                                                type="text"
+                                                name="currYearTargetTaxDeduction"
+                                                value={values?.currYearTargetTaxDeduction}
+                                                className="form-control"
+                                                onChange={(e) => {
+                                                    handleChange(e)
+                                                }}
+                                            />
+                                            {touched.currYearTargetTaxDeduction && errors.currYearTargetTaxDeduction && (
+                                                <small className="text-danger form-text">
+                                                    {errors.currYearTargetTaxDeduction}
+                                                </small>
+                                            )}
+
+                                        </Col>
+                                    </Row>
+
+                                    <Row>
+                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="d-flex justify-content-end">
+                                            <Button type="submit" variant="success" className="me-2"> Update </Button>
+                                            <Button type="button" variant="danger" onClick={() => { setShowModalB(false) }}>  Cancel </Button>
+                                        </Col>
+                                    </Row>
+
+                                </form>
+                            )}
+                        </Formik>
+
+                    </Container>
+                </Modal.Body>
+            </Modal>
+
+            <Modal size="xl"
+                aria-labelledby="contained-modal-title-vcenter"
+                centered
+                show={showModalC}>
+                <Modal.Header className='d-flex justify-content-between'>
+                    <Modal.Title className="fw-6">Edit </Modal.Title>
+                    <div>
+                        <Button variant="danger" onClick={() => { setShowModalC(false); }} >
+                            <MdClose />
+                        </Button>
+                    </div>
+                </Modal.Header>
+                <Modal.Body>
+                    <Container className='outer-page-content-container-big-large-withoutstyle'>
+                        <Row className='mt-3'>
+
+                            <table className="table table-bordered table-hover" >
+                                <thead>
+                                    <tr>
+                                        <th style={{ backgroundColor: "#603913", color: "white" }}>S.NO</th>
+                                        <th style={{ backgroundColor: "#603913", color: "white" }}>Month</th>
+                                        <th style={{ backgroundColor: "#603913", color: "white" }}>Year</th>
+                                        <th style={{ backgroundColor: "#603913", color: "white" }}>Amount</th>
+                                        <th style={{ backgroundColor: "#603913", color: "white" }}>Edit</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {detailsDataForCii?.map((item, i) => (
+
+                                        <tr>
+                                            <td style={{width:"65px"}}>{i + 1}</td>
+                                            <td style={{width:"300px"}}>{item?.monthName}</td>
+                                            <td style={{textAlign:"center"}}>{item?.yearId}</td>
+                                            <td style={{textAlign:"right"}}>{item?.amount}</td>
+                                            <td className="d-flex justify-content-center"><Button size="sm" variant="success" className="me-2" onClick={() => {
+                                                onClickEditDataC(item);  }}><EDIT_ICON 
+                                            /></Button></td>
+                                        </tr>
+
+                                    ))}
+                                </tbody>
+                            </table>
+
+                        </Row>
+
+                    </Container>
+                </Modal.Body>
+            </Modal>
+
+
+            <Modal size="sm"
+                aria-labelledby="contained-modal-title-vcenter"
+                centered
+                show={showModalCii}>
+                <Modal.Header className='d-flex justify-content-between'>
+                    <Modal.Title className="fw-6">Edit </Modal.Title>
+                    <div>
+                        <Button variant="danger" onClick={() => { setShowModalCii(false); }} >
+                            <MdClose />
+                        </Button>
+                    </div>
+                </Modal.Header>
+                <Modal.Body>
+                    <Container className='outer-page-content-container-big-large-withoutstyle'>
+                        <Formik
+                            initialValues={initialValuesCii}
+                            enableReinitialize={true}
+                            validationSchema={Yup.object().shape({
+
+                            })}
+                            onSubmit={(values, { resetForm }) => {
+                                onClickUpdateDataC(values)
+                            }}
+                        >
+                            {({
+                                errors,
+                                values,
+                                setFieldValue,
+                                handleSubmit,
+                                touched,
+                                handleChange,
+                                setValues,
+                            }) => (
+                                <form noValidate onSubmit={handleSubmit} className="p-3">
+                                    <Row className="mb-3">
+                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                            <label className='fw-bold' htmlFor="monthName">
+                                               Month:<span className="text-danger">*</span>
+                                            </label>
+                                            <Field
+                                                type="text"
+                                                name="monthName"
+                                                value={values?.monthName}
+                                                className="form-control"
+                                                disabled
+
+
+                                                onChange={(e) => {
+
+                                                    handleChange(e)
+
+                                                }}
+                                            />
+                                            {touched.monthName && errors.monthName && (
+                                                <small className="text-danger form-text">
+                                                    {errors.monthName}
+                                                </small>
+                                            )}
+
+                                        </Col>
+                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                            <label className='fw-bold' htmlFor="yearId">
+                                               Year:<span className="text-danger">*</span>
+                                            </label>
+                                            <Field
+                                                type="text"
+                                                name="yearId"
+                                                value={values?.yearId}
+                                                className="form-control"
+                                                disabled
+                                                onChange={(e) => {
+                                                    handleChange(e)
+                                                }}
+                                            />
+                                            {touched.yearId && errors.yearId && (
+                                                <small className="text-danger form-text">
+                                                    {errors.yearId}
+                                                </small>
+                                            )}
+
+                                        </Col>
+                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                            <label className='fw-bold' htmlFor="amount">
+                                               Amount(Rs.Cr):<span className="text-danger">*</span>
+                                            </label>
+                                            <Field
+                                                type="text"
+                                                name="amount"
+                                                value={values?.amount}
+                                                className="form-control"
+                                                onChange={(e) => {
+                                                    handleChange(e)
+                                                }}
+                                            />
+                                            {touched.amount && errors.amount && (
+                                                <small className="text-danger form-text">
+                                                    {errors.amount}
+                                                </small>
+                                            )}
+
+                                        </Col>
+                                    </Row>
+
+                                 
+
+                                    <Row>
+                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="d-flex justify-content-end">
+                                            <Button type="submit" variant="success" className="me-2"> Update </Button>
+                                            <Button type="button" variant="danger" onClick={() => { setShowModalCii(false) }}>  Cancel </Button>
+                                        </Col>
+                                    </Row>
+
+                                </form>
+                            )}
+                        </Formik>
+
+                    </Container>
+                </Modal.Body>
+            </Modal>
+
+        </>
+    )
+
+}
+export default Item8iiService;

@@ -345,6 +345,8 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                     getItem9Pdf()
                                 }
                                 else if (originalRow?.itemId === 8) {
+                                    console.log('xyz', originalRow?.itemName);
+                                    
                                     if (originalRow?.itemName == '8(iii)') {
                                         Item12Files(originalRow?.itemName)
                                     } else {

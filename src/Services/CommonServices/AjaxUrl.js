@@ -325,3 +325,13 @@ export const SAVE_SERVICE_DEPT_MAPPED_DATA=API_URL +"/saveServiceDeptMapping"
 export const GET_NODAL_OFFICER_AND_SERVICE_MAPPING=API_URL +"/getServicesForNodalOfficers"
 export const SAVE_NODAL_OFFICER_AND_SERVICE_MAPPING=API_URL +"/saveNodalOfficerServiceMapping"
 
+//Item 8(ii)
+export const REVIEW_OF_FINANCIAL_POSITION_WITH_FPS=API_URL +"/getReviewOfFinancialPosition"
+export const REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_A=API_URL +"/getReviewOfFinancialPositionWithFPSDetails"
+export const REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_B=API_URL +"/getReviewOfFinancialPositionWithFPSDetailsForB"
+export const REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_C=API_URL +"/getReviewOfFinancialPositionWithFPSDetailsForC"
+export const REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_Cii=API_URL +"/getReviewOfFinancialPositionWithFPSDetailsForCii"
+export const UPDATE_REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_A=API_URL +"/updateReviewOfFinancialPositionWithFPSDetails_A/"
+export const UPDATE_REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_B=API_URL +"/updateReviewOfFinancialPositionWithFPSDetails_B/"
+export const UPDATE_REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_C=API_URL +"/updateReviewOfFinancialPositionWithFPSDetails_C/"
+
