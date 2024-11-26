@@ -11,6 +11,7 @@ import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip'
 import { ADD_ICON, dateFormatStringWithoutTimeStamp, DELETE_ICON, DeleteConfirmationPopupWithIcon, DETAILS_OF_WORK_LENGTH, EDIT_ICON, isValidNumber, isValidNumberWithZero, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions'
 import masterService from '../CommonServices/masterService'
 import REGTable from '../Tables/RegularTable'
+import { Del } from 'glamorous'
 
 function NewVisionMst() {
     const [showModal, setshowModal] = useState(false);
@@ -57,6 +58,7 @@ function NewVisionMst() {
         annexRemarks: "",
     });
     const [initialValuesForEnterNoOfFields, setInitialValuesForEnterNoOfFields] = useState({
+        isEdit: false,
         deptId: '',
         itemSlNo: '',
         noOfIndicators: '',
@@ -628,8 +630,10 @@ function NewVisionMst() {
                 let element = list[index];
                 console.log("element", element);
                 if (element != "") {
-
                     isValid = true;
+                }
+                else{
+                    isValid = false; 
                 }
 
             }
@@ -666,6 +670,8 @@ function NewVisionMst() {
             else {
 
                 showNotification("error", "Please enter all indicators")
+     
+                setInitialValuesForEnterNoOfFields({ ...initialValuesForEnterNoOfFields, noOfIndicators: values?.noOfIndicators })
 
             }
 
@@ -713,37 +719,144 @@ function NewVisionMst() {
 
 
 
-    const renderInputFields = (values, errors, touched, handleChange, setFieldValue) => {
-        console.log("values---------------------------", values);
+    // const renderInputFields = (values, errors, touched, handleChange, setFieldValue) => {
+    //     console.log("values---------------------------", values);
 
+    //     let data = parseInt(values.noOfIndicators, 10);
+    //     if (isNaN(data) || data <= 0) {
+    //         data = 1;
+    //     }
+
+    //     return Array.from({ length: data }, (_, index) => {
+    //         const fieldName = `noOfFields${index + 1}`;
+
+    //         return (
+    //             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} key={index}>
+    //                 <label htmlFor={fieldName}>
+    //                     {index + 1}.  Indicator Name: <span className="text-danger">*</span>
+    //                 </label>
+    //                 <Field
+    //                     type="text"
+    //                     name={`values.rows[0].noOfFields[${index}]`}
+    //                     value={values.rows[0].noOfFields[index] || ""}
+    //                     className="form-control"
+    //                     onChange={(e) => {
+    //                         // console.log("valuesA------------------", values.rows[0].noOfFields[index]);
+    //                         let tempRows = values.rows[0]
+    //                         tempRows.noOfFields[index] = e.target.value
+    //                         // console.log("valuesB------------------", tempRows.noOfFields[index]);
+    //                         setFieldValue(`values.rows`, tempRows)
+    //                     }}
+    //                 />
+    //                 {touched[fieldName] && errors[fieldName] && (
+    //                     <small className="text-danger form-text">{errors[fieldName]}</small>
+    //                 )}
+    //             </Col>
+    //         );
+    //     });
+    // };
+
+    // const renderInputFields = (values, errors, touched, handleChange, setFieldValue) => {
+    //     console.log("values---------------------------", values);
+
+    //     let data = parseInt(values.noOfIndicators, 10);
+    //     if (isNaN(data) || data <= 0) {
+    //         data = 1;
+    //     }
+
+    //     return Array.from({ length: data }, (_, index) => {
+    //         const fieldName = `noOfFields${index + 1}`;
+
+    //         return (
+    //             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} key={index}>
+    //                 <label htmlFor={fieldName}>
+    //                     {index + 1}.  Indicator Name: <span className="text-danger">*</span>
+    //                 </label>
+    //                 <div className="d-flex align-items-center">
+    //                     <Field
+    //                         type="text"
+    //                         name={`values.rows[0].noOfFields[${index}]`}
+    //                         value={values.rows[0].noOfFields[index] || ""}
+    //                         className="form-control"
+    //                         onChange={(e) => {
+    //                             let tempRows = values.rows[0];
+    //                             tempRows.noOfFields[index] = e.target.value;
+    //                             setFieldValue(`values.rows`, tempRows);
+    //                         }}
+    //                     />
+    //                     <button
+    //                         type="button"
+    //                         className="ml-2 text-danger"
+    //                         onClick={() => {
+    //                             // Delete the field at the given index
+    //                             let tempRows = values.rows[0];
+    //                             tempRows.noOfFields.splice(index, 1);
+    //                             setFieldValue(`values.rows`, tempRows);
+
+    //                             // Adjust the number of indicators by reducing by 1
+    //                             let newNoOfIndicators = values.noOfIndicators - 1;
+    //                             if (newNoOfIndicators < 0) newNoOfIndicators = 0;
+    //                             setFieldValue("noOfIndicators", newNoOfIndicators);
+    //                         }}
+    //                     >
+    //                         <DELETE_ICON />
+    //                     </button>
+    //                 </div>
+    //                 {touched[`noOfFields${index + 1}`] && errors[`noOfFields${index + 1}`] && (
+    //                     <small className="text-danger form-text">{errors[`noOfFields${index + 1}`]}</small>
+    //                 )}
+    //             </Col>
+    //         );
+    //     });
+    // };
+    const renderInputFields = (values, errors, touched, handleChange, setFieldValue) => {
         let data = parseInt(values.noOfIndicators, 10);
         if (isNaN(data) || data <= 0) {
-            data = 1;
+            data = 0;
         }
 
         return Array.from({ length: data }, (_, index) => {
             const fieldName = `noOfFields${index + 1}`;
 
             return (
-                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} key={index}>
+                <Col xs={12} sm={12} md={8} lg={8} xl={8} xxl={8} key={index}>
                     <label htmlFor={fieldName}>
                         {index + 1}.  Indicator Name: <span className="text-danger">*</span>
                     </label>
-                    <Field
-                        type="text"
-                        name={`values.rows[0].noOfFields[${index}]`}
-                        value={values.rows[0].noOfFields[index] || ""}
-                        className="form-control"
-                        onChange={(e) => {
-                            // console.log("valuesA------------------", values.rows[0].noOfFields[index]);
-                            let tempRows = values.rows[0]
-                            tempRows.noOfFields[index] = e.target.value
-                            // console.log("valuesB------------------", tempRows.noOfFields[index]);
-                            setFieldValue(`values.rows`, tempRows)
-                        }}
-                    />
-                    {touched[fieldName] && errors[fieldName] && (
-                        <small className="text-danger form-text">{errors[fieldName]}</small>
+                    <div className="d-flex align-items-center">
+                        <Field
+                            type="text"
+                            name={`values.rows[0].noOfFields[${index}]`}
+                            value={values.rows[0].noOfFields[index] || ""}
+                            className="form-control"
+                            onChange={(e) => {
+                                let tempRows = values.rows[0];
+                                tempRows.noOfFields[index] = e.target.value;
+                                setFieldValue(`values.rows`, tempRows);
+                            }}
+                        />
+                        &nbsp;&nbsp;
+                        <button
+                            type="button"
+                            className="ml-2 text-danger"
+                            size="sm"
+                            onClick={() => {
+                                // Delete the field at the given index
+                                let tempRows = values.rows[0];
+                                tempRows.noOfFields.splice(index, 1);
+                                setFieldValue(`values.rows`, tempRows);
+
+                                // Adjust the number of indicators by reducing by 1
+                                let newNoOfIndicators = values.noOfIndicators - 1;
+                                if (newNoOfIndicators < 0) newNoOfIndicators = 0;
+                                setFieldValue("noOfIndicators", newNoOfIndicators);
+                            }}
+                        >
+                          <DELETE_ICON/>
+                        </button>
+                    </div>
+                    {touched[`noOfFields${index + 1}`] && errors[`noOfFields${index + 1}`] && (
+                        <small className="text-danger form-text">{errors[`noOfFields${index + 1}`]}</small>
                     )}
                 </Col>
             );
@@ -1264,7 +1377,7 @@ function NewVisionMst() {
 
                 </Modal>
 
-                <Modal
+                {/* <Modal
                     size="lg"
                     aria-labelledby="contained-modal-title-vcenter"
                     centered
@@ -1367,6 +1480,109 @@ function NewVisionMst() {
                                             </Button>
                                             &nbsp; &nbsp; &nbsp;
 
+                                        </Col>
+                                    </form>
+                                )}
+                            </Formik>
+                        </Container>
+                    </Modal.Body>
+                </Modal> */}
+
+                <Modal
+                    size="lg"
+                    aria-labelledby="contained-modal-title-vcenter"
+                    centered
+                    show={enterNoOfFieldsModal}
+                    onHide={() => setEnterNoOfFieldsModal(false)}
+                >
+                    <Modal.Header>
+                        <Modal.Title>Enter Indicator Details</Modal.Title>
+                    </Modal.Header>
+
+                    <Modal.Body>
+                        <Container className="outer-page-content-container-big-large-withoutstyle">
+                            <Formik
+                                initialValues={initialValuesForEnterNoOfFields} // Correct initial values
+                                enableReinitialize={true}
+                                validationSchema={validSchemaForNoOfFields}
+                                onSubmit={(values, { resetForm }) => {
+                                    onClickSaveNoOfIndicatorsData(values);
+                                    resetForm();
+                                }}
+                            >
+                                {({
+                                    errors,
+                                    handleSubmit,
+                                    touched,
+                                    values,
+                                    handleChange,
+                                    setFieldValue,
+                                    setValues,
+                                }) => (
+                                    <form noValidate onSubmit={handleSubmit}>
+                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                            <label htmlFor="noOfIndicators">
+                                                No Of Indicators :<span className="text-danger">*</span>
+                                            </label>
+                                            <div className="d-flex align-items-center">
+                                                <Field
+                                                    type="text"
+                                                    name="noOfIndicators"
+                                                    value={values?.noOfIndicators}
+                                                    className="form-control"
+                                                    onChange={(e) => {
+                                                        if (isValidNumber(e.target.value)) {
+                                                            handleChange(e);
+                                                        }
+                                                    }}
+                                                    disabled={true}
+                                                />
+                                                <button
+                                                    type="button"
+                                                    className="ml-2 btn btn-success"
+                                                    onClick={() => {
+                                                        // Add a new field when "+" button is clicked
+                                                        let tempRows = values.rows[0];
+                                                        tempRows.noOfFields.push(""); // Add an empty string for new field
+                                                        setFieldValue(`values.rows`, tempRows);
+
+                                                        // Increase the number of indicators
+                                                        let newNoOfIndicators = values.noOfIndicators + 1;
+                                                        setFieldValue("noOfIndicators", newNoOfIndicators);
+                                                    }}
+                                                >
+                                                  <ADD_ICON/>
+                                                </button>
+                                            </div>
+                                            {touched.noOfIndicators && errors.noOfIndicators && (
+                                                <small className="text-danger form-text">
+                                                    {errors.noOfIndicators}
+                                                </small>
+                                            )}
+                                        </Col>
+
+                                        {/* Render input fields dynamically based on noOfIndicators */}
+                                        {values?.noOfIndicators !== "" && (
+                                            <div className="mt-3">
+                                                {renderInputFields(values, errors, touched, handleChange, setFieldValue)}
+                                            </div>
+                                        )}
+
+                                        <Col xs={12} sm={12} md={3} lg={12} xl={12} xxl={12} className="d-flex justify-content-end">
+                                            <Button type="submit">
+                                                {noOfIndicatorsData > 0 ? 'Update' : 'Save '}
+                                            </Button>
+                                            &nbsp; &nbsp; &nbsp;
+                                            <Button
+                                                type="button"
+                                                variant="warning"
+                                                onClick={() => {
+                                                    setEnterNoOfFieldsModal(false);
+                                                }}
+                                            >
+                                                Cancel
+                                            </Button>
+                                            &nbsp; &nbsp; &nbsp;
                                         </Col>
                                     </form>
                                 )}
