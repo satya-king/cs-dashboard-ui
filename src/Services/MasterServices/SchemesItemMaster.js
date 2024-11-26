@@ -254,7 +254,7 @@ const SchemesItemMaster = ({ props, homeScreen }) => {
 
                     {/* <Row> */}
 
-                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="mt-2 daitable">
+                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="mt-2">
                         <REGTable
                             columns={columns}
                             data={schemeMasterData}
