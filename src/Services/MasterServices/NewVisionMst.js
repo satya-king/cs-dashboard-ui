@@ -596,7 +596,6 @@ function NewVisionMst() {
     };
 
     const onClickSaveNoOfIndicatorsData = (values) => {
-        console.log("========== ", noOfIndicatorsData);
 
         if (false
             // values?.noOfIndicators == "" || values?.rows[0]?.noOfFields?.length == 0
@@ -624,20 +623,21 @@ function NewVisionMst() {
 
 
             let list = values.rows[0].noOfFields;
-            let isValid = true;
+            let isValid = false;
             for (let index = 0; index < list.length; index++) {
                 let element = list[index];
                 console.log("element", element);
-                if (element = '') {
-                    showNotification("error", "Please enter all indicators")
-                    isValid = false;
+                if (element != "") {
+
+                    isValid = true;
                 }
+
             }
-            if (list.length != values?.noOfIndicators) {
-                showNotification("error", "Please enter all indicators")
-                isValid = false;
-            }
-            console.log("list", list.length);
+            // if (list.length != values?.noOfIndicators) {
+            //     showNotification("error", "Please enter all indicators")
+            //     isValid = false;
+            // }
+            console.log("list1", list.length);
             console.log("list", values?.noOfIndicators);
 
             if (isValid) {
@@ -662,6 +662,11 @@ function NewVisionMst() {
                         }
                     });
                 }
+            }
+            else {
+
+                showNotification("error", "Please enter all indicators")
+
             }
 
         }
@@ -702,9 +707,9 @@ function NewVisionMst() {
 
 
 
-    useEffect(() => {
-        console.log("State updated:", initialValuesForEnterNoOfFields);
-    }, [initialValuesForEnterNoOfFields.noOfIndicators]);
+    // useEffect(() => {
+    //     console.log("State updated:", initialValuesForEnterNoOfFields);
+    // }, [initialValuesForEnterNoOfFields.noOfIndicators]);
 
 
 
@@ -1124,6 +1129,7 @@ function NewVisionMst() {
                                                                     e.target.value)
                                                             }}
                                                             value={values.itemId}
+                                                            disabled
                                                         >
                                                             <option value="">--Select--</option>
                                                             {/* <option value="1A">Vision document</option>
@@ -1148,6 +1154,7 @@ function NewVisionMst() {
                                                             onChange={(e) => {
                                                                 handleChange(e)
                                                             }}
+                                                            disabled
                                                         >
                                                             <option value=""></option>
                                                             {itemSlNoDesc?.filter(x => x.itemId == values.itemId).map((option, i) => (
@@ -1302,10 +1309,33 @@ function NewVisionMst() {
                                                     className="form-control"
 
                                                     onChange={(e) => {
-                                                        if (isValidNumberWithZero(e.target.value)) {
-                                                            handleChange(e)
+                                                        if (isValidNumber(e.target.value)) {
+                                                            console.log("values---Alli", values?.rows);
+                                                            // setInitialValuesForEnterNoOfFields({ ...initialValuesForEnterNoOfFields, rows: [{ noOfFields: [] }] })
+                                                            handleChange(e);
+                                                        
                                                         }
+                                                        // let list = []
+                                                        // let indicators = e.target.value
+                                                        // for (let index = 0; index < indicators; index++) {
+                                                        //     const x = values.rows[0].noOfFields[index];
+                                                        //     if (index > e.target.value)
+                                                        //         list.push("")
+                                                        //     else
+                                                        //         list.push(x)
+                                                        // }
+                                                        // console.log("xyz", list);
+                                                        // setFieldValue(`values.rows`, [list])
+
                                                     }}
+
+                                                    // onClick={(e) => {
+                                                    //     if (isValidNumber(e.target.value)) {
+                                                    //         setInitialValuesForEnterNoOfFields({ ...initialValuesForEnterNoOfFields, rows: [{ noOfFields: [] }] })
+                                                    //         handleChange(e);
+                                                        
+                                                    //     }
+                                                    // }}
                                                 />
                                                 {touched.noOfIndicators && errors.noOfIndicators && (
                                                     <small className="text-danger form-text">
