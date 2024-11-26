@@ -29,12 +29,13 @@ function CSActivtiesVenues() {
     const columns = [
         {
             id: "S.No",
-            Header: () => <div style={{ textAlign: "left" }}>S.No</div>,
-
             Footer: "",
+            Header: () => <div style={{ textAlign: "left" }}>S.No
+            </div>,
             accessor: (originalRow, index) => index + 1,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "left" }}>{value}</div>
+                <div style={{ textAlign: "left" }}>
+                    {value}</div>
             ),
         },
         {
@@ -59,16 +60,13 @@ function CSActivtiesVenues() {
         },
         {
             id: "Dispaly Order",
-            Header: () => <div style={{ textAlign: "left" }}>Dispaly Order</div>,
-
+            Header: () => <div style={{ textAlign: "left" }}>Display Order</div>,
             Footer: "",
             accessor: (originalRow, index) => originalRow?.displayOrder,
             Cell: ({ cell: { value } }) => (
                 <div style={{ textAlign: "left", }}>{value}</div>
             ),
         },
-
-
         {
             id: "Action",
             Header: () => <div style={{ textAlign: "left" }}>Action</div>,
@@ -76,15 +74,15 @@ function CSActivtiesVenues() {
             accessor: (originalRow, index) => (
                 <div style={{ textAlign: "left" }}>
                     <EDIT_ICON
-                        size="20"
                         className="text-primary"
+                        size="20"
                         onClick={() => {
                             onClickEditData(originalRow);
                         }}
                     />
                     <REMOVE_ICON size="20" className="text-danger" onClick={() => {
-                        setRow(originalRow)
                         setCancelIndex(index)
+                        setRow(originalRow)
                         setShow(true)
                     }} />
                 </div>
@@ -201,20 +199,22 @@ function CSActivtiesVenues() {
                         <p style={{ color: 'red' }}><b>Note :</b> Adding new Venues</p>
                     </Col>
                     <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} style={{ textAlign: 'right' }} >
-                        <Button size='sm' variant="primary" onClick={() => {
-                            onAddClick()
-                        }}> <BiPlusCircle />Add </Button>&nbsp;
+                        <Button size='sm' variant="primary" onClick={() => {onAddClick()
+                        }}> <BiPlusCircle />
+                        Add </Button>
+                        
+                        &nbsp;
                     </Col>
                 </Row>
                 <Row className="mt-2">
 
                     <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                         <REGTable
-                            columns={columns}
                             data={activityMasterData}
+                            columns={columns}
+                            persistTableHead={true}
                             pagination={true}
                             paginationPerPage="10"
-                            persistTableHead={true}
                         />
                     </Col>
                 </Row>
@@ -245,11 +245,9 @@ function CSActivtiesVenues() {
                                 }}
                             >
                                 {({
-                                    errors,
-                                    handleSubmit,
+                                    errors,handleSubmit,
                                     touched,
-                                    values,
-                                    setFieldValue,
+                                    values,setFieldValue,
                                     handleChange,
                                     setValues,
                                 }) => (
@@ -264,10 +262,7 @@ function CSActivtiesVenues() {
                                                     name="venueId"
                                                     value={values?.venueId}
                                                     className="form-control"
-                                                    // maxLength={10}
-                                                    // disabled={values?.isEdit}
                                                     disabled
-
                                                     onChange={(e) => {
                                                         if (isValidNumberWithZero(e.target.value)) {
                                                             handleChange(e)
@@ -303,15 +298,18 @@ function CSActivtiesVenues() {
                                             </Col>
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                                 <label htmlFor="displayOrder">
-                                                    Display order:<span className="text-danger">*</span>
+                                                    Display order:
+                                                    <span className="text-danger">*</span>
                                                 </label>
                                                 <Field
-                                                    type="text"
                                                     name="displayOrder"
+                                                    type="text"
                                                     value={values?.displayOrder}
-                                                    className="form-control"
                                                     maxLength={5}
+                                                    className="form-control"
                                                     onChange={(e) => {
+
+
                                                         if (isValidNumberWithZero(e.target.value)) {
                                                             handleChange(e)
                                                         }
@@ -319,8 +317,7 @@ function CSActivtiesVenues() {
                                                 />
                                                 {touched.displayOrder && errors.displayOrder && (
                                                     <small className="text-danger form-text">
-                                                        {errors.displayOrder}
-                                                    </small>
+                                                        {errors.displayOrder}</small>
                                                 )}
                                             </Col>
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='justify content- items-center mt-1'>
