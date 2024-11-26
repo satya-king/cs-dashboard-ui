@@ -753,7 +753,7 @@ const EarlierProgramsMaster = (props) => {
                                                             onChange={(e) => {
                                                                 handleChange(e)
                                                             }}
-                                                            disabled={departments.length == 1}
+                                                            disabled={(departments.length == 1 || initialValues?.isEdit)}
                                                         >
                                                             <option value="">Select </option>
                                                             {departments?.map((option, i) => (
