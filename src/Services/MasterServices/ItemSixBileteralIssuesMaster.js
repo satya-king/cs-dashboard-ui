@@ -680,6 +680,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                                             {({ field, form }) => (
                                                                 <Form.Select
                                                                     {...field}
+                                                                    disabled={(departments.length == 1 || initialValues?.isEdit)}
                                                                     onChange={(e) => {
                                                                         handleChange(e);
                                                                     }}

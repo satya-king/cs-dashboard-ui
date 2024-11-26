@@ -487,7 +487,8 @@ const SchemeMasterSimple = (props) => {
         if (deptCode != 0) {
             masterService.getSchemeMaster(task, deptCode).then((res) => {
                 setRoleMasterData(res?.data);
-                setFilteredData(res?.data)
+                // setFilteredData(res?.data)
+                sortDataLoaded(task, dept, "all", res?.data)
                 setStatus("all")
                 getFilters(res?.data)
             });
@@ -495,7 +496,8 @@ const SchemeMasterSimple = (props) => {
         else {
             masterService.getSchemeMaster(task, dept).then((res) => {
                 setRoleMasterData(res?.data);
-                setFilteredData(res?.data)
+                // setFilteredData(res?.data)
+                sortDataLoaded(task, dept, "all", res?.data)
                 setStatus("all")
                 getFilters(res?.data)
             });
@@ -642,16 +644,25 @@ const SchemeMasterSimple = (props) => {
         }
     }
 
-    const sortDataRefresh = (task, dept, data) => {
-        if (task == 'all' && dept == 'all') {
+    const sortDataLoaded = (task, dept, status, data) => {
+        if (task == 'all' && dept == 'all' && status == 'all') {
             setFilteredData(data)
         } else {
-            if (task == 'all') {
-                setFilteredData(data.filter(x => x.deptId == dept))
+            if (task == 'all' && dept == 'all') {
+                setFilteredData(data?.filter(x => x.status == status))
+            } else if (task == 'all' && status == 'all') {
+                setFilteredData(data?.filter(x => x.deptId == dept))
+            } else if (dept == 'all' && status == 'all') {
+                setFilteredData(data?.filter(x => x.itemId == task))
+            }
+            else if (task == 'all') {
+                setFilteredData(data?.filter(x => x.deptId == dept).filter(x => x.status == status))
             } else if (dept == 'all') {
-                setFilteredData(data.filter(x => x.itemId == task))
+                setFilteredData(data?.filter(x => x.itemId == task).filter(x => x.status == status))
+            } else if (status == 'all') {
+                setFilteredData(data?.filter(x => x.itemId == task).filter(x => x.deptId == dept))
             } else {
-                setFilteredData(data.filter(x => x.itemId == task).filter(x => x.deptId == dept))
+                setFilteredData(data?.filter(x => x.itemId == task).filter(x => x.deptId == dept).filter(x => x.status == status))
             }
         }
     }
@@ -894,7 +905,7 @@ const SchemeMasterSimple = (props) => {
                                                         <Field name="deptId">
                                                             {({ field, form }) => (
                                                                 <Form.Select
-                                                                    disabled={(departments.length == 1 || initialValues?.isEdit) && deptCode != 0}
+                                                                    disabled={(departments.length == 1 || initialValues?.isEdit)}
                                                                     {...field}
                                                                     onChange={(e) => {
                                                                         setFieldValue("deptId", e.target.value)
@@ -930,7 +941,7 @@ const SchemeMasterSimple = (props) => {
                                                                         setFieldValue('deptId', selectedOptions);
                                                                     }}
                                                                     value={values?.deptId || []}
-                                                                    disabled={initialValues?.isEdit && deptCode != 0}
+                                                                    // disabled={initialValues?.isEdit && deptCode != 0}
                                                                 />
                                                             )}
                                                         </Field>
@@ -953,7 +964,7 @@ const SchemeMasterSimple = (props) => {
                                                         onChange={(e) => {
                                                             handleChange(e);
                                                         }}
-                                                        disabled={initialValues?.isEdit && deptCode != 0}
+                                                        // disabled={initialValues?.isEdit && deptCode != 0}
                                                     />
                                                     {touched.subItemId && errors.subItemId && (
                                                         <small className="text-danger form-text">
@@ -979,7 +990,7 @@ const SchemeMasterSimple = (props) => {
                                                             onChange={(e) => {
                                                                 handleChange(e);
                                                             }}
-                                                            disabled={initialValues?.isEdit && deptCode != 0}
+                                                            // disabled={initialValues?.isEdit && deptCode != 0}
                                                         />
                                                         {touched.subItemIdAdd && errors.subItemIdAdd && (
                                                             <small className="text-danger form-text">
@@ -1003,7 +1014,7 @@ const SchemeMasterSimple = (props) => {
                                                         onChange={(e) => {
                                                             handleChange(e);
                                                         }}
-                                                        disabled={initialValues?.isEdit && deptCode != 0}
+                                                        // disabled={initialValues?.isEdit && deptCode != 0}
                                                     />
                                                     {touched.priorityItemDesc && errors.priorityItemDesc && (
                                                         <small className="text-danger form-text">
@@ -1024,7 +1035,7 @@ const SchemeMasterSimple = (props) => {
                                                         onChange={(e) => {
                                                             handleChange(e);
                                                         }}
-                                                        disabled={initialValues?.isEdit && deptCode != 0}
+                                                        // disabled={initialValues?.isEdit && deptCode != 0}
                                                     />
                                                     {touched.gistProposal && errors.gistProposal && (
                                                         <small className="text-danger form-text">
