@@ -527,8 +527,7 @@ function ItemTenMstServiceScreen() {
                     <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} style={{ textAlign: 'left', marginTop: '1.5em' }} >
                         <Button variant="success" onClick={() => { getItemTenTotalData() }}>Get</Button>
                     </Col>
-                    <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2}></Col>
-                    <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className='mt-4 d-flex justify-content-end'>
+                    <Col xs={12} sm={12} md={3} lg={2} xl={2} xxl={2} className='mt-4 d-flex justify-content-end'>
                         {/* <Button
                             variant="warning"
                             className='me-2'
