@@ -681,7 +681,7 @@ const EarlierProgramsMaster = (props) => {
                                     <form noValidate onSubmit={handleSubmit}>
                                         <Row className='mb-3'>
                                             <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                                                <label htmlFor="deptCodeCode">Department :<span className="text-danger">*</span> </label>
+                                                <label htmlFor="deptId">Department :<span className="text-danger">*</span> </label>
                                                 <Field name="deptId">
                                                     {({ field, form }) => (
                                                         <Form.Select
@@ -856,9 +856,13 @@ const EarlierProgramsMaster = (props) => {
                                                     {({ field, form }) => (
                                                         <Form.Select
                                                             {...field}
+
                                                             onChange={(e) => {
-                                                                setFieldValue("schemeNamedReviewStatus", e.target.value)
+                                                                setFieldValue("schemeNamedReviewStatus", e.target.value
+
+                                                                )
                                                             }}
+                                                        
                                                         >
                                                             <option value="">--Select--</option>
                                                             <option value="Y">Scheme Continued With Same Name</option>
@@ -913,8 +917,8 @@ const EarlierProgramsMaster = (props) => {
                                                 <label class="fw-bold" htmlFor="remarks">Remarks :{remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.remarks)}</label>
                                                 <Form.Control as="textarea" rows={3}
                                                     name="remarks"
-                                                    value={values?.remarks}
                                                     className="form-control"
+                                                    value={values?.remarks}
                                                     maxLength={DETAILS_OF_WORK_LENGTH}
                                                     onChange={(e) => {
                                                         handleChange(e);
@@ -924,7 +928,8 @@ const EarlierProgramsMaster = (props) => {
                                             </Col>
                                         </Row>
 
-                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="d-flex justify-content-end">
+                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} 
+                                        xxl={12} className="d-flex justify-content-end">
                                             <Button type="submit" className='me-2'> {values?.isEdit ? "Update " : "Save "} </Button>
                                             <Button variant="danger" onClick={() => { setshowModal(false); }} > Cancel</Button>
                                         </Col>
@@ -937,16 +942,17 @@ const EarlierProgramsMaster = (props) => {
 
                 <Modal
                     size="xl"
-                    aria-labelledby="contained-modal-title-vcenter"
                     centered
+                    aria-labelledby="contained-modal-title-vcenter"
                     show={updateHistoryModal}
                 >
-
                     <Modal.Header>
-                        <Col xs={12} sm={12} md={11} lg={11} xl={11} xxl={11}>
+                        <Col 
+                        xs={12} sm={12} md={11} lg={11} xl={11} xxl={11}>
                             <Modal.Title> Change History </Modal.Title>
                         </Col>
-                        <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} className='text-end'>
+                        <Col xs={12} sm={12} md={1} lg={1} xl={1} 
+                        xxl={1} className='text-end'>
                             <Button variant="danger" onClick={() => { setUpdateHistoryModal(false); }} > <MdClose />  </Button>
                         </Col>
                     </Modal.Header>
@@ -955,24 +961,28 @@ const EarlierProgramsMaster = (props) => {
                         <Container className='outer-page-content-container-big-large-withoutstyle'>
                             {
                                 updateHistoryData?.length > 0 ?
-                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                    <Col 
+                                    xs={12} sm={12} md={12} 
+                                    lg={12} xl={12} xxl={12}>
                                         <REGTable
-                                            columns={updateHistoryColumns}
                                             data={updateHistoryData}
-                                            pagination={true}
+                                            columns={updateHistoryColumns}
                                             paginationPerPage="10"
+                                            pagination={true}
                                             persistTableHead={true}
                                         />
                                     </Col>
                                     :
-                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                    <Col xs={12} sm={12} md={12} lg={12} 
+                                    xl={12} xxl={12}>
                                         <h5 style={{ textAlign: 'center' }}>There is No History Available For Priority Subjects</h5>
                                     </Col>}
                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="d-flex justify-content-end">
                                 <Button
                                     size='sm'
                                     variant="warning"
-                                    onClick={() => { setUpdateHistoryModal(false); }}
+                                    onClick={() => { 
+                                        setUpdateHistoryModal(false); }}
                                 >
                                     Cancel
                                 </Button>
