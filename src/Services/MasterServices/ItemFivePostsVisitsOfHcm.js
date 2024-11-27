@@ -654,11 +654,12 @@ function ItemFivePostsVisitsOfHcm() {
                                     {
                                         //csTxnId: Yup.mixed().required(`ID is mandatory`),
                                         //programeName: Yup.string().required(`Programe Name is mandatory`),
-                                        //deptId: Yup.mixed().required(`Department is mandatory`),
+                                        deptId: Yup.mixed().required(`Department is mandatory`),
+                                        dateLtrRef: Yup.mixed().required(`Date Letter Reference is mandatory`),
+                                        status: Yup.mixed().required(`Whether Action is Completed is mandatory`),
                                         //subItemId: Yup.mixed().required(`Sub-Item is mandatory`),
                                         // deptRemarks: Yup.string().required(`Description is mandatory`),
                                         // conseq: Yup.string().required(`Consequence is mandatory`),
-                                        //status: Yup.mixed().required(`Status is mandatory`),
                                         // schemeNamedReviewStatus: Yup.mixed().required(`Status is mandatory`),
                                     })
                                 }
@@ -738,7 +739,7 @@ function ItemFivePostsVisitsOfHcm() {
                                             </Col>
                                             <Col xs={12} sm={12} md={4} lg={4}
                                                 xl={4} xxl={4}>
-                                                <label class="fw-bold" htmlFor='actionReviewstatus'>Whether Action is Completed :
+                                                <label class="fw-bold" htmlFor='status'>Whether Action is Completed :
                                                     <span className="text-danger">*</span></label>
                                                 <Field name="status">
                                                     {({ field, form }) => (
@@ -765,8 +766,8 @@ function ItemFivePostsVisitsOfHcm() {
                                                         </Form.Select>)}
 
                                                 </Field>
-                                                {touched.actionReviewstatus && errors.actionReviewstatus &&
-                                                    <small className="text-danger form-text">{errors.actionReviewstatus}</small>}
+                                                {touched.status && errors.status &&
+                                                    <small className="text-danger form-text">{errors.status}</small>}
                                             </Col>
                                             <Col xs={12} sm={12} md={12} lg={12} xl={12}
                                                 xxl={12}>
