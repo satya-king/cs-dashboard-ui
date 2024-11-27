@@ -349,3 +349,4 @@ export const UPDATE_WHITE_PAPER_MST_DATA = API_URL + '/updateWhitePaperMstData/'
 export const DELETE_WHITE_PAPER_MST_DATA = API_URL + '/deleteNewWhitePaperMstData/'
 export const GET_WHITE_PAPER_MST_MAX_ID = API_URL + '/getMaxWhitePaperMstDataId'
 
+export const ITEM_DETAIL_PDF = ""
