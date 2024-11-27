@@ -28,19 +28,16 @@ const ItemFourWhitePapersMstData = (props) => {
 
     const columns = [
         {
-            id: "S.No",
-            Header: () => <div style={{ textAlign: "left" }}>S.No</div>,
-
-            Footer: "",
-            accessor: (originalRow, index) => index + 1,
+            Header: 'S.No',
+            width: "7%",
+            accessor: (originalRow, i) => <> {i + 1}</>,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "left" }}>{value}</div>
-            ),
+                <div style={{ textAlign: "center", }}> <span style={{ alignItems: "center", }}>  {value}   </span> </div>),
         },
         {
             id: "White Paper Id",
             Header: () => <div style={{ textAlign: "left" }}>White Paper Id</div>,
-
+            width: "7%",
             Footer: "",
             accessor: (originalRow, index) => originalRow?.whitePaperId,
             Cell: ({ cell: { value } }) => (

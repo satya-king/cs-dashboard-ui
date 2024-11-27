@@ -112,6 +112,7 @@ export const SAVE_MAPPED_DATA = API_URL + '/savePSMappedData'
 
 //  Scheme Items
 export const GET_SCHEME_ITEM_MST = API_URL + '/getSchemeItemMst'
+export const GET_SCHEME_ITEM_MST_IS_DYNAMIC_FALSE = API_URL + '/getSchemeItemMstIsDynamicFalse'
 export const SAVE_SCHEME_ITEM_MST = API_URL + '/saveSchemeItemMst'
 export const UPDATE_SCHEME_ITEM_MST = API_URL + '/updateSchemeItemMst/'
 export const DELETE_SCHEME_MST_MST = API_URL + '/deleteSchemeItemMst/'
