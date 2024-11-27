@@ -13,6 +13,10 @@ import { MdClose } from "react-icons/md";
 const Item8iiService = () => {
     const [reviewData, setReviewData] = useState([])
     const [detailsData, setDetailsData] = useState([])
+    const [categoryList, setCategoryList] = useState([])
+    const [categoryList2, setCategoryList2] = useState([])
+    const [category,setCategory] = useState(null)
+    const [category2,setCategory2] = useState(null)
     const [review, setReview] = useState([])
     const [categoryId, setCategoryId] = useState('')
     const [department, setDepartment] = useState(null)
@@ -45,9 +49,9 @@ const Item8iiService = () => {
     })
 
     const [initialValuesCii, setInitialValuesCii] = useState({
-        csTxnId:0,
+        csTxnId: 0,
         monthId: 0,
-        monthName:'',
+        monthName: '',
         yearId: 0,
         amount: 0.0,
     })
@@ -72,54 +76,48 @@ const Item8iiService = () => {
         {
             Header: "Previous Year Achievement(Rs.Cr) ",
             width: "12%",
-            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.previousYearAchievementInCr}</div>,
-           
+            accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.previousYearAchievementInCr}</div>,
+
 
         },
         {
             Header: "Current Year Target(Rs.Cr) ",
             width: "8%",
-            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.currentYearTargetInCr}</div>,
-           
+            accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.currentYearTargetInCr}</div>,
+
 
         },
         {
             Header: "Previous Year Achievement till 31.10.2023(Rs.Cr) ",
             width: "12%",
-            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.previousYearAchievementTillDateInCr}</div>,
-           
+            accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.previousYearAchievementTillDateInCr}</div>,
+
 
         },
         {
             Header: "Current Year Achievement till 31.10.2024(Rs. In Cr )",
             width: "10%",
-            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.currentYearAchievementTillDateInCr}</div>,
-           
+            accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.currentYearAchievementTillDateInCr}</div>,
+
         },
         {
             Header: "% of Annual Target ",
             width: "8%",
-            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.percentageOfAnnualTarget}</div>,
-          
+            accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.percentageOfAnnualTarget}</div>,
+
         },
         {
             id: "Edit",
             width: "6%",
             Header: () => <div style={{ textAlign: "center" }}>Edit</div>,
             accessor: (originalRow, index) => (<div style={{ textAlign: "center" }}>
-                <Button size="sm" variant="success" className="me-2"   onClick={() => {
-                            onClickEditData(originalRow);
-                        }}>
+                <Button size="sm" variant="success" className="me-2" onClick={() => {
+                    onClickEditData(originalRow);
+                }}>
                     <EDIT_ICON
-                      
+
                     />
                 </Button>
-                {/* <Button size="sm" variant="danger">
-                    <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON /></>}
-                        confirm={() => {
-                            //onClickDeleteData(originalRow)
-                        }} />
-                </Button> */}
             </div>
             ),
             button: true,
@@ -141,35 +139,35 @@ const Item8iiService = () => {
         {
             Header: "Upto Previous Year Month Tax Deduction(Rs.Cr)",
             width: "8%",
-            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.uptoPrevYearMonthTaxDeduction}</div>,
-           
+            accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.uptoPrevYearMonthTaxDeduction}</div>,
+
         },
         {
             Header: "Upto Current Year Month Tax Deduction(Rs.Cr) ",
             width: "8%",
-            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.uptoCurrYearMonthTaxDeduction}</div>,
-           
+            accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.uptoCurrYearMonthTaxDeduction}</div>,
+
 
         },
         {
             Header: "Prev Year Tax Deduction(Rs.Cr) ",
             width: "8%",
-            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.prevYearTaxDeduction}</div>,
-           
+            accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.prevYearTaxDeduction}</div>,
+
 
         },
         {
             Header: "Current Year Tax Deduction(Rs.Cr)  ",
             width: "8%",
-            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.currYearTaxDeduction}</div>,
-          
+            accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.currYearTaxDeduction}</div>,
+
 
         },
         {
             Header: "Curr Year Target Tax Deduction(Rs.Cr) ",
             width: "10%",
-            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.currYearTargetTaxDeduction}</div>,
-           
+            accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.currYearTargetTaxDeduction}</div>,
+
 
         },
         {
@@ -177,19 +175,13 @@ const Item8iiService = () => {
             width: "6%",
             Header: () => <div style={{ textAlign: "center" }}>Edit</div>,
             accessor: (originalRow, index) => (<div style={{ textAlign: "center" }}>
-                <Button size="sm" variant="success" className="me-2"  onClick={() => {
-                            onClickEditDataB(originalRow);
-                        }}>
+                <Button size="sm" variant="success" className="me-2" onClick={() => {
+                    onClickEditDataB(originalRow);
+                }}>
                     <EDIT_ICON
-                       
+
                     />
                 </Button>
-                {/* <Button size="sm" variant="danger">
-                    <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON /></>}
-                        confirm={() => {
-                            //onClickDeleteData(originalRow)
-                        }} />
-                </Button> */}
             </div>
             ),
             button: true,
@@ -207,103 +199,97 @@ const Item8iiService = () => {
         {
             Header: "Category ",
             width: "22%",
-            accessor: (originalRow, index) => <div style={{textAlign:"left"}}>{originalRow?.categoryName}</div>,
-          
+            accessor: (originalRow, index) => <div style={{ textAlign: "left" }}>{originalRow?.categoryName}</div>,
+
         },
         {
             Header: "June2023",
             width: "13%",
-            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.june2023}</div>,
-           
+            accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.june2023}</div>,
+
         },
         {
             Header: "June2024 ",
             width: "13%",
-            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.june2024}</div>,
-         
+            accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.june2024}</div>,
+
 
         },
         {
             Header: "July2023 ",
             width: "12%",
-            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.july2023}</div>,
-     
+            accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.july2023}</div>,
+
 
         },
         {
             Header: "July2024 ",
             width: "12%",
-            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.july2024}</div>,
-          
+            accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.july2024}</div>,
+
 
         },
         {
             Header: "Aug2023",
             width: "12%",
-            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.aug2023}</div>,
-            
+            accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.aug2023}</div>,
+
         },
         {
             Header: "Aug2024 ",
             width: "12%",
-            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.aug2024}</div>,
-         
+            accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.aug2024}</div>,
+
         },
         {
             Header: "Sept2023 ",
             width: "12%",
-            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.sept2023}</div>,
-           
+            accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.sept2023}</div>,
+
 
         },
         {
             Header: "Sept2024",
             width: "12%",
-            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.sept2024}</div>,
-            
+            accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.sept2024}</div>,
+
         },
         {
             Header: "Oct2023 ",
             width: "12%",
-            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.oct2023}</div>,
-       
+            accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.oct2023}</div>,
+
         },
         {
             Header: "Oct2024 ",
             width: "12%",
-            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.oct2024}</div>,
-        
+            accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.oct2024}</div>,
+
 
         },
         {
             Header: "Total202324",
             width: "13%",
-            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.total202324}</div>,
-          
+            accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.total202324}</div>,
+
         },
         {
             Header: "Total202425 ",
             width: "13%",
-            accessor: (originalRow, index) => <div style={{textAlign:"right"}}>{originalRow?.total202425}</div>,
+            accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.total202425}</div>,
         },
         {
             id: "Edit",
             width: "8%",
             Header: () => <div style={{ textAlign: "center" }}>Edit</div>,
             accessor: (originalRow, index) => (<div style={{ textAlign: "center" }}>
-                <Button size="sm" variant="success" className="me-2"  onClick={() => {
-                            onClickChangeDataC(originalRow?.categoryId);
-                        }}>
+                <Button size="sm" variant="success" className="me-2" onClick={() => {
+                    onClickChangeDataC(originalRow?.categoryId);
+                }}>
                     <EDIT_ICON
-                       
+
                     />
                 </Button>
-                {/* <Button size="sm" variant="danger">
-                    <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON /></>}
-                        confirm={() => {
-                            //onClickDeleteData(originalRow)
-                        }} />
-                </Button> */}
             </div>
             ),
             button: true,
@@ -311,7 +297,7 @@ const Item8iiService = () => {
 
     ]
 
-  
+
 
 
 
@@ -322,16 +308,16 @@ const Item8iiService = () => {
     }, [])
 
 
-    const onChangeData = (review, department) => {
+    const onChangeData = (review, filterValue) => {
         console.log("value", review)
+        console.log("filterValue", filterValue)
         if (review === "8(ii).a") {
             masterService.getReviewOfFinancialPositionWithFpsDetails_A().then(res => {
-                console.log("department", department)
-                if (department === null || department === undefined) {
+                if (filterValue === null) {
                     setDetailsData(res?.data);
                 }
                 else {
-                    let filteredData = res?.data?.filter(item => item?.deptName === department)
+                    let filteredData = res?.data?.filter(item => item?.deptName === filterValue)
                     console.log("filteredData", filteredData)
                     setDetailsData(filteredData);
                 }
@@ -342,12 +328,40 @@ const Item8iiService = () => {
         }
         else if (review === "8(ii).b") {
             masterService.getReviewOfFinancialPositionWithFpsDetails_B().then(res => {
-                setDetailsDataForB(res?.data);
+                if(filterValue === null ){
+                    setDetailsDataForB(res?.data);
+                }
+                else{
+                    let categories=res?.data.filter(item=>item?.categoryName === filterValue)
+                    setDetailsDataForB(categories)
+                }
+                let categoriesArray=[]
+               res?.data.map(item=>{
+                if(!categoriesArray.includes(item?.categoryName)){
+                    categoriesArray.push(item?.categoryName)}
+               })
+               console.log("setCategoryList" , categoriesArray)
+               setCategoryList(categoriesArray)
+              
+           
+              
+              
+                
             })
         }
         else {
+           
             masterService.getReviewOfFinancialPositionWithFpsDetailsFor_C().then(res => {
-                setDetailsDataForC(res?.data);
+                if(filterValue === null){
+                    setDetailsDataForC(res?.data);
+                }
+                else{
+                    let categoryFilterData = res?.data?.filter(item=>item?.categoryName === filterValue)
+                    setDetailsDataForC(categoryFilterData)
+                }
+                let categoryList = [... new Set(res?.data.map(item=>item?.categoryName))]
+                setCategoryList2(categoryList)
+                
             })
         }
 
@@ -393,12 +407,12 @@ const Item8iiService = () => {
     const onClickEditDataC = (originalRow) => {
         setInitialValuesCii({
             ...initialValuesCii,
-            csTxnId:originalRow?.csTxnId,
+            csTxnId: originalRow?.csTxnId,
             monthId: originalRow?.monthId,
-            monthName:originalRow?.monthName,
+            monthName: originalRow?.monthName,
             yearId: originalRow?.yearId,
             amount: originalRow?.amount,
-          
+
         });
         setShowModalCii(true)
     }
@@ -416,7 +430,7 @@ const Item8iiService = () => {
         masterService.updateReviewOfFinancialPositionWithFpsDetailsFor_A(csTxnId, formData).then(res => {
             if (res?.data?.status === "success") {
                 showNotification("success", res?.data?.message);
-                onChangeData(review);
+                onChangeData(review,department);
                 setShowModal(false)
             } else {
                 showNotification("warning", res?.data?.message);
@@ -435,7 +449,7 @@ const Item8iiService = () => {
         masterService.updateReviewOfFinancialPositionWithFpsDetailsFor_B(csTxnId, formData).then(res => {
             if (res?.data?.status === "success") {
                 showNotification("success", res?.data?.message);
-                onChangeData(review);
+                onChangeData(review,category);
                 setShowModalB(false)
             } else {
                 showNotification("warning", res?.data?.message);
@@ -444,7 +458,7 @@ const Item8iiService = () => {
     }
 
 
-    const onClickUpdateDataC =(values)=>{
+    const onClickUpdateDataC = (values) => {
         let csTxnId = initialValuesCii?.csTxnId;
         let formData = new FormData();
         formData.append('amount', parseFloat(values?.amount))
@@ -452,6 +466,7 @@ const Item8iiService = () => {
             if (res?.data?.status === "success") {
                 showNotification("success", res?.data?.message);
                 onClickChangeDataC(categoryId);
+                onChangeData(review,category2)
                 setShowModalCii(false)
             } else {
                 showNotification("warning", res?.data?.message);
@@ -533,16 +548,62 @@ const Item8iiService = () => {
                     </>
                 }
                 {review === "8(ii).b" &&
+                    <>
 
-                    <Row className='mt-3'>
-                        <REGTable
-                            columns={columnsB}
-                            data={detailsDataForB}
-                        />
+                        <Row className='mt-3'  >
+                            <div className='d-flex justify-content-end'>
+                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}  >
+                                    <label htmlFor="categoryName">Category: </label>
+                                    <select className={"form-control"} value={category}
+                                        onChange={(e) => {
+                                            const { name, value } = e.target
+                                            setCategory(e.target.value)
+                                                onChangeData(review, e?.target.value)
+                                         
+                                        }}
+                                    >
+                                        <option value="">Select</option>
+                                        {categoryList?.map((option, i) => (
+                                            <option key={i} value={option}>{option}</option>
+                                        ))}
+                                    </select>
+                                </Col>
+                            </div>
+                        </Row>
 
-                    </Row>
+
+                        <Row className='mt-3'>
+                            <REGTable
+                                columns={columnsB}
+                                data={detailsDataForB}
+                            />
+                        </Row>
+                    </>
                 }
                 {review === "8(ii).c" &&
+                <>
+
+                <Row className='mt-3'  >
+                    <div className='d-flex justify-content-end'>
+                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}  >
+                            <label htmlFor="categoryName">Category: </label>
+                            <select className={"form-control"} value={category2}
+                                onChange={(e) => {
+                                    const { name, value } = e.target
+                                    setCategory2(e.target.value)
+                                        onChangeData(review, e?.target.value)
+                                 
+                                }}
+                            >
+                                <option value="">Select</option>
+                                {categoryList2?.map((option, i) => (
+                                    <option key={i} value={option}>{option}</option>
+                                ))}
+                            </select>
+                        </Col>
+                    </div>
+                </Row>
+
 
                     <Row className='mt-3'>
                         <REGTable
@@ -551,6 +612,7 @@ const Item8iiService = () => {
                         />
 
                     </Row>
+                    </>
                 }
             </Container >
 
@@ -613,7 +675,7 @@ const Item8iiService = () => {
                                             )}
 
                                         </Col>
-                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                        <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
                                             <label className='fw-bold' htmlFor="currentYearTargetInCr">
                                                 Current Year Target(Rs.Cr):<span className="text-danger">*</span>
                                             </label>
@@ -633,7 +695,7 @@ const Item8iiService = () => {
                                             )}
 
                                         </Col>
-                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                        <Col xs={12} sm={12} md={5} lg={5} xl={5} xxl={5}>
                                             <label className='fw-bold' htmlFor="previousYearAchievementTillDateInCr">
                                                 Previous Year Achievement till 31.10.2023(Rs.Cr):<span className="text-danger">*</span>
                                             </label>
@@ -730,7 +792,7 @@ const Item8iiService = () => {
                             }) => (
                                 <form noValidate onSubmit={handleSubmit} className="p-3">
                                     <Row className="mb-3">
-                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                        <Col xs={12} sm={12} md={5} lg={5} xl={5} xxl={5}>
                                             <label className='fw-bold' htmlFor="uptoPrevYearMonthTaxDeduction">
                                                 Upto Previous Year Month Tax Deduction(Rs.Cr):<span className="text-danger">*</span>
                                             </label>
@@ -754,7 +816,7 @@ const Item8iiService = () => {
                                             )}
 
                                         </Col>
-                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                        <Col xs={12} sm={12} md={5} lg={5} xl={5} xxl={5}>
                                             <label className='fw-bold' htmlFor="uptoCurrYearMonthTaxDeduction">
                                                 Upto Current Year Month Tax Deduction(Rs.Cr):<span className="text-danger">*</span>
                                             </label>
@@ -774,7 +836,11 @@ const Item8iiService = () => {
                                             )}
 
                                         </Col>
-                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                      
+                                    </Row>
+
+                                    <Row className="mb-3">
+                                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                             <label className='fw-bold' htmlFor="prevYearTaxDeduction">
                                                 Prev Year Tax Deduction(Rs.Cr):<span className="text-danger">*</span>
                                             </label>
@@ -794,9 +860,6 @@ const Item8iiService = () => {
                                             )}
 
                                         </Col>
-                                    </Row>
-
-                                    <Row className="mb-3">
                                         <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                             <label className='fw-bold' htmlFor="currYearTaxDeduction">
                                                 Current Year Tax Deduction(Rs.Cr):<span className="text-danger">*</span>
@@ -884,13 +947,14 @@ const Item8iiService = () => {
                                     {detailsDataForCii?.map((item, i) => (
 
                                         <tr>
-                                            <td style={{width:"65px"}}>{i + 1}</td>
-                                            <td style={{width:"300px"}}>{item?.monthName}</td>
-                                            <td style={{textAlign:"center"}}>{item?.yearId}</td>
-                                            <td style={{textAlign:"right"}}>{item?.amount}</td>
+                                            <td style={{ width: "65px" }}>{i + 1}</td>
+                                            <td style={{ width: "300px" }}>{item?.monthName}</td>
+                                            <td style={{ textAlign: "center" }}>{item?.yearId}</td>
+                                            <td style={{ textAlign: "right" }}>{item?.amount}</td>
                                             <td className="d-flex justify-content-center"><Button size="sm" variant="success" className="me-2" onClick={() => {
-                                                onClickEditDataC(item);  }}><EDIT_ICON 
-                                            /></Button></td>
+                                                onClickEditDataC(item);
+                                            }}><EDIT_ICON
+                                                /></Button></td>
                                         </tr>
 
                                     ))}
@@ -941,7 +1005,7 @@ const Item8iiService = () => {
                                     <Row className="mb-3">
                                         <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                             <label className='fw-bold' htmlFor="monthName">
-                                               Month:<span className="text-danger">*</span>
+                                                Month:<span className="text-danger">*</span>
                                             </label>
                                             <Field
                                                 type="text"
@@ -966,7 +1030,7 @@ const Item8iiService = () => {
                                         </Col>
                                         <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                             <label className='fw-bold' htmlFor="yearId">
-                                               Year:<span className="text-danger">*</span>
+                                                Year:<span className="text-danger">*</span>
                                             </label>
                                             <Field
                                                 type="text"
@@ -987,7 +1051,7 @@ const Item8iiService = () => {
                                         </Col>
                                         <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                                             <label className='fw-bold' htmlFor="amount">
-                                               Amount(Rs.Cr):<span className="text-danger">*</span>
+                                                Amount(Rs.Cr):<span className="text-danger">*</span>
                                             </label>
                                             <Field
                                                 type="text"
@@ -1007,7 +1071,7 @@ const Item8iiService = () => {
                                         </Col>
                                     </Row>
 
-                                 
+
 
                                     <Row>
                                         <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="d-flex justify-content-end">

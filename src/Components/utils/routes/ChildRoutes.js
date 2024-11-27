@@ -59,6 +59,7 @@ import ItemFourWhitePapersMstData from '../../../Services/MasterServices/ItemFou
 import CSActivtiesVenues from '../../../Services/MasterServices/CSActivtiesVenues'
 import CSActivitiesColours from '../../../Services/MasterServices/CSActivitiesColours'
 import Item8iiService from '../../../Services/MasterServices/Item8iiService'
+import WhitePapersAndDepartmentsMapping from '../../../Services/MasterServices/WhitePapersAndDepartmentsMapping'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -151,6 +152,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/CSActivitiesColours"><CSActivitiesColours /></Route>
             <Route path="/NodalOfficersAndServiceMapping"><NodalOfficersAndServiceMapping /></Route>
             <Route path="/Item8iiService"><Item8iiService /></Route>
+            <Route path="/WhitePapersAndDepartmentsMapping"><WhitePapersAndDepartmentsMapping /></Route>
         </>
     )
 }

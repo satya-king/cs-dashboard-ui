@@ -359,3 +359,8 @@ export const UPDATE_REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_A=API_URL +"/u
 export const UPDATE_REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_B=API_URL +"/updateReviewOfFinancialPositionWithFPSDetails_B/"
 export const UPDATE_REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_C=API_URL +"/updateReviewOfFinancialPositionWithFPSDetails_C/"
 
+//white papers and dept mapping
+export const GET_WHITE_PAPERS__DEPT_MAPPED_DATA=API_URL +"/getWhitePapersAndDeptMappingData"
+export const SAVE_WHITE_PAPERS__DEPT_MAPPED_DATA=API_URL +"/saveWhitePapersAndDeptMapping"
+
+
