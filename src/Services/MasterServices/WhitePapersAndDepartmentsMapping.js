@@ -109,9 +109,11 @@ const WhitePapersAndDepartmentsMapping = () => {
 
                                                 <tr key={i}>
                                                     <td style={{ textAlign: 'center' }}>{i + 1}</td>
-                                                    <td style={{ textAlign: 'left' }}>{item?.deptName}
+                                                    <td style={{ textAlign: 'left' }}>
+                                                        {item?.deptName}
                                                     </td>
-                                                    <td style={{ textAlign: 'center' }}><input type="checkbox" name='status' checked={item?.status}
+                                                    <td style={{ textAlign: 'center' }}><input type="checkbox" 
+                                                    name='status' checked={item?.status}
                                                         onChange={(e) => {
                                                             handleSelect(e, i, item)
                                                         }  } /></td>
@@ -130,10 +132,12 @@ const WhitePapersAndDepartmentsMapping = () => {
                 {show &&
                     <Row className='mt-3'>
                         <div className='d-flex justify-content-end'>
-                            <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9}></Col>
+                            <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9}>
+                            </Col>
                             <Col xs={12} sm={12} md={2} lg={2} xl={2}
                             xxl={2} style={{ textAlign: "right" }}>
-                                <Button type="button" size='sm'
+                                <Button type="button"
+                                 size='sm'
                                     className='sub-dis-button'
                                     onClick={() => onClickSaveDepartmentData()} variant="success" > Update
                                 </Button>
