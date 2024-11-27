@@ -54,14 +54,21 @@ const ConsolidatedReport = () => {
     const computeSummary = (item) => {
         if (item?.isSummaryDynamic) {
             return <>
-                <Button size='sm' data-tip="View" variant="danger"
-                    onClick={() => {
-                        setModalTitle(item?.itemName + ' - ' + item?.itemDescription + ' - Summary')
-                        getSummaryPdf(item?.summaryDynamicUrl)
-                    }}
-                >
-                    <PDF_ICON />
-                </Button>
+                {
+                    ((item?.summaryDynamicUrl == null) || (item?.summaryDynamicUrl == "-")) ? <>
+                        -
+                    </> : <>
+                        {/* <span>{item?.summaryDynamicUrl}</span> */}
+                        <Button size='sm' data-tip="View" variant="danger"
+                            onClick={() => {
+                                setModalTitle(item?.itemName + ' - ' + item?.itemDescription + ' - Summary')
+                                getSummaryPdf(item?.summaryDynamicUrl)
+                            }}
+                        >
+                            <PDF_ICON />
+                        </Button>
+                    </>
+                }
             </>
         }
         return <>
@@ -86,14 +93,21 @@ const ConsolidatedReport = () => {
     const computeDetails = (item) => {
         if (item?.isDetailsDynamic) {
             return <>
-                <Button size='sm' data-tip="View" variant="danger"
-                    onClick={() => {
-                        setModalTitle(item?.itemName + ' - ' + item?.itemDescription + ' - Details')
-                        getSummaryPdf(item?.detailsDynamicUrl)
-                    }}
-                >
-                    <PDF_ICON />
-                </Button>
+                {
+                    ((item?.detailsDynamicUrl == null) || (item?.detailsDynamicUrl == "-")) ? <>
+                        -
+                    </> : <>
+                        {/* <span>{item?.detailsDynamicUrl}</span> */}
+                        <Button size='sm' data-tip="View" variant="danger"
+                            onClick={() => {
+                                setModalTitle(item?.itemName + ' - ' + item?.itemDescription + ' - Details')
+                                getSummaryPdf(item?.detailsDynamicUrl)
+                            }}
+                        >
+                            <PDF_ICON />
+                        </Button>
+                    </>
+                }
             </>
         }
         return <>
