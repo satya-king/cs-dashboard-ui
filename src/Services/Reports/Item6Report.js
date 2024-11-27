@@ -72,18 +72,21 @@ const Item6Report = () => {
 
 
     // Extend the imported columns with the 'View' column
-    const columns = [{
+    const columns = [
+        {
 
-        Header: 'Sl.No',
-        accessor: (originalRow, i) => <>{i + 1}
-        </>,
-        Cell: ({ cell: { value } }) => (<div>
-            <span style={{ testAlign: "center" }
-            }>
-                {value}
-            </span>
-        </div>),
-    },
+            Header: 'S.No',
+            width: "7%",
+            accessor: (originalRow, i) => <> {i + 1}</>,
+            Cell: ({ cell: { value } }) => (
+                <div style={{ textAlign: "center", }}>
+                    <span style={{ alignItems: "center",
+                        
+                     }}>
+                        {value}
+                    </span>
+                </div>),
+        },
     {
         Header: 'Item',
 

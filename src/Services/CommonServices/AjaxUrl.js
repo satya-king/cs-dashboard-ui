@@ -112,6 +112,7 @@ export const SAVE_MAPPED_DATA = API_URL + '/savePSMappedData'
 
 //  Scheme Items
 export const GET_SCHEME_ITEM_MST = API_URL + '/getSchemeItemMst'
+export const GET_SCHEME_ITEM_MST_IS_DYNAMIC_FALSE = API_URL + '/getSchemeItemMstIsDynamicFalse'
 export const SAVE_SCHEME_ITEM_MST = API_URL + '/saveSchemeItemMst'
 export const UPDATE_SCHEME_ITEM_MST = API_URL + '/updateSchemeItemMst/'
 export const DELETE_SCHEME_MST_MST = API_URL + '/deleteSchemeItemMst/'
@@ -349,3 +350,17 @@ export const UPDATE_WHITE_PAPER_MST_DATA = API_URL + '/updateWhitePaperMstData/'
 export const DELETE_WHITE_PAPER_MST_DATA = API_URL + '/deleteNewWhitePaperMstData/'
 export const GET_WHITE_PAPER_MST_MAX_ID = API_URL + '/getMaxWhitePaperMstDataId'
 
+//Item 8(ii)
+export const REVIEW_OF_FINANCIAL_POSITION_WITH_FPS=API_URL +"/getReviewOfFinancialPosition"
+export const REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_A=API_URL +"/getReviewOfFinancialPositionWithFPSDetails"
+export const REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_B=API_URL +"/getReviewOfFinancialPositionWithFPSDetailsForB"
+export const REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_C=API_URL +"/getReviewOfFinancialPositionWithFPSDetailsForC"
+export const REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_Cii=API_URL +"/getReviewOfFinancialPositionWithFPSDetailsForCii"
+export const UPDATE_REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_A=API_URL +"/updateReviewOfFinancialPositionWithFPSDetails_A/"
+export const UPDATE_REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_B=API_URL +"/updateReviewOfFinancialPositionWithFPSDetails_B/"
+export const UPDATE_REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_C=API_URL +"/updateReviewOfFinancialPositionWithFPSDetails_C/"
+
+//white papers and dept mapping
+export const GET_WHITE_PAPERS__DEPT_MAPPED_DATA=API_URL +"/getWhitePapersAndDeptMappingData"
+export const SAVE_WHITE_PAPERS__DEPT_MAPPED_DATA=API_URL +"/saveWhitePapersAndDeptMapping"
+export const ITEM_DETAIL_PDF = ""
