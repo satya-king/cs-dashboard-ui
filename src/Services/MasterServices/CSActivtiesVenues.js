@@ -27,21 +27,25 @@ function CSActivtiesVenues() {
     });
 
     const columns = [
+
+
         {
-            id: "S.No",
-            Footer: "",
-            Header: () => <div style={{ textAlign: "left" }}>S.No
-            </div>,
-            accessor: (originalRow, index) => index + 1,
+
+            Header: 'S.No',
+            width: "5%",
+            accessor: (originalRow, i) => <> {i + 1}</>,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "left" }}>
-                    {value}</div>
-            ),
+                <div style={{ textAlign: "center", }}>
+                    <span style={{ alignItems: "center", }}>
+                        {value}
+                    </span>
+                </div>),
         },
         {
             id: "Venue Id",
-            Header: () => <div style={{ textAlign: "left" }}>Venue Id</div>,
 
+            Header: () => <div style={{ textAlign: "left" }}>Venue Id</div>,
+            width: "10%",
             Footer: "",
             accessor: (originalRow, index) => originalRow?.venueId,
             Cell: ({ cell: { value } }) => (
@@ -51,7 +55,7 @@ function CSActivtiesVenues() {
         {
             id: "Venue Name",
             Header: () => <div style={{ textAlign: "left" }}>venue Name</div>,
-
+            width: "30%",
             Footer: "",
             accessor: (originalRow, index) => originalRow?.venueName,
             Cell: ({ cell: { value } }) => (
@@ -199,10 +203,11 @@ function CSActivtiesVenues() {
                         <p style={{ color: 'red' }}><b>Note :</b> Adding new Venues</p>
                     </Col>
                     <Col xs={12} sm={12} md={4} lg={6} xl={6} xxl={6} style={{ textAlign: 'right' }} >
-                        <Button size='sm' variant="primary" onClick={() => {onAddClick()
+                        <Button size='sm' variant="primary" onClick={() => {
+                            onAddClick()
                         }}> <BiPlusCircle />
-                        Add </Button>
-                        
+                            Add </Button>
+
                         &nbsp;
                     </Col>
                 </Row>
@@ -245,9 +250,9 @@ function CSActivtiesVenues() {
                                 }}
                             >
                                 {({
-                                    errors,handleSubmit,
+                                    errors, handleSubmit,
                                     touched,
-                                    values,setFieldValue,
+                                    values, setFieldValue,
                                     handleChange,
                                     setValues,
                                 }) => (
