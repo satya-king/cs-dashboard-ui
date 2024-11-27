@@ -84,16 +84,16 @@ const PSWiseReport = () => {
     // Extend the imported columns with the 'View' column
     const columns = [
         {
-            Header: 'Sl.No',
-            accessor: (originalRow, i) => <>{i + 1}</>,
+
+            Header: 'S.No',
+            width: "7%",
+            accessor: (originalRow, i) => <> {i + 1}</>,
             Cell: ({ cell: { value } }) => (
-                <div>
-                    <span style={
-                        { testAlign: "center" }}>
+                <div style={{ textAlign: "center", }}>
+                    <span style={{ alignItems: "center", }}>
                         {value}
                     </span>
-                </div>
-            ),
+                </div>),
         },
         {
             Header: 'Item',

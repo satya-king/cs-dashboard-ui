@@ -58,6 +58,7 @@ import NodalOfficersAndServiceMapping from '../../../Services/MasterServices/Nod
 import ItemFourWhitePapersMstData from '../../../Services/MasterServices/ItemFourWhitePapersMstData'
 import CSActivtiesVenues from '../../../Services/MasterServices/CSActivtiesVenues'
 import CSActivitiesColours from '../../../Services/MasterServices/CSActivitiesColours'
+import SchemeItemMasterWithUpload from '../../../Services/MasterServices/SchemeItemMasterWithUpload'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -96,6 +97,8 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/csa"><CSActivities /></Route>
 
             {/* Scheme and Items */}
+
+            <Route path="/SchemeItemMasterWithUpload"><SchemeItemMasterWithUpload /></Route>
             <Route path="/SchemesItemMaster"><SchemesItemMaster /></Route>
             <Route path="/SchemeMaster"><SchemeMasterSimple /></Route>
             <Route path="/WhitePapersMst">< WhitePapersMst /></Route>
