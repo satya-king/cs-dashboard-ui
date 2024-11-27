@@ -58,6 +58,8 @@ import NodalOfficersAndServiceMapping from '../../../Services/MasterServices/Nod
 import ItemFourWhitePapersMstData from '../../../Services/MasterServices/ItemFourWhitePapersMstData'
 import CSActivtiesVenues from '../../../Services/MasterServices/CSActivtiesVenues'
 import CSActivitiesColours from '../../../Services/MasterServices/CSActivitiesColours'
+import Item8iiService from '../../../Services/MasterServices/Item8iiService'
+import WhitePapersAndDepartmentsMapping from '../../../Services/MasterServices/WhitePapersAndDepartmentsMapping'
 import ConsolidatedReport from '../../../Services/Reports/ConsolidatedReport'
 
 
@@ -150,6 +152,8 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/CSActivitiesVenues"><CSActivtiesVenues /></Route>
             <Route path="/CSActivitiesColours"><CSActivitiesColours /></Route>
             <Route path="/NodalOfficersAndServiceMapping"><NodalOfficersAndServiceMapping /></Route>
+            <Route path="/ItemEightiiService"><Item8iiService /></Route>
+            <Route path="/WhitePapersAndDepartmentsMapping"><WhitePapersAndDepartmentsMapping /></Route>
             <Route path="/ConsolidatedReport"><ConsolidatedReport /></Route>
         </>
     )

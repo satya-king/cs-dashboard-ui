@@ -74,7 +74,7 @@ const CSActivities = () => {
             Header: "Venue Details",
             width: "6%",
             accessor: (originalRow, index) => originalRow?.venueId ==999 ? (originalRow?.locationDetails + "-" + originalRow?.locationDetailsOthers) : originalRow?.locationDetails,
-            //Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
+            
         },
         {
             id: "Action",
@@ -98,20 +98,7 @@ const CSActivities = () => {
             ),
             button: true,
         },
-        // {
-        //     id: "Delete",
-        //     width: "5%",
-        //     Header: () => <div style={{ textAlign: "center" }}>Delete</div>,
-        //     accessor: (originalRow, index) => (<div style={{ textAlign: "center" }}>
-        //         <DeleteConfirmationPopupWithIcon component={<>
-        //             <DELETE_ICON size="18" className="text-danger" /></>}
-        //             confirm={() => {
-        //                 onClickDeleteData(originalRow)
-        //             }} />
-        //     </div>
-        //     ),
-        //     button: true,
-        // },
+
     ]
 
     const getCSaActivityData = () => {
