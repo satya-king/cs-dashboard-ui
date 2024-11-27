@@ -309,8 +309,6 @@ const Item8iiService = () => {
 
 
     const onChangeData = (review, filterValue) => {
-        console.log("value", review)
-        console.log("filterValue", filterValue)
         if (review === "8(ii).a") {
             masterService.getReviewOfFinancialPositionWithFpsDetails_A().then(res => {
                 if (filterValue === null) {
@@ -479,7 +477,8 @@ const Item8iiService = () => {
             <FormHeader />
             <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
                 <Row className='mb-4'>
-                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
+                    <Col xs={12} sm={12} md={12} lg={12} xl={12} 
+                    xxl={12} className="page-titlespacing mb-0 ">
                         <div className="inner-herbpage-service-title-menu m-0">
                             <h1>Review of Financial Position along with FPS - Details</h1>
                         </div>
@@ -490,8 +489,10 @@ const Item8iiService = () => {
             <Container className="outer-page-content-container-big-large ">
                 <StickyRowTopStrip />
                 <Row className='my-3'>
-                    <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
-                        <label htmlFor="review">Review of Financial Position along with FPS: <span className="text-danger">*</span></label>
+                    <Col xs={12} sm={12} md={4} lg={4} xl={4}
+                     xxl={4}>
+                        <label htmlFor="review">Review of Financial Position along with FPS: <span className="text-danger">*</span>
+                        </label>
                         <select className={"form-control"} value={review}
                             onChange={(e) => {
                                 const { name, value } = e.target
@@ -516,7 +517,8 @@ const Item8iiService = () => {
 
                         <Row className='mt-3'  >
                             <div className='d-flex justify-content-end'>
-                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}  >
+                                <Col xs={12} sm={12} md={4} lg={4} xl={4} 
+                                xxl={4}  >
                                     <label htmlFor="deptName">Department: </label>
                                     <select className={"form-control"} value={department}
                                         onChange={(e) => {
@@ -552,7 +554,8 @@ const Item8iiService = () => {
 
                         <Row className='mt-3'  >
                             <div className='d-flex justify-content-end'>
-                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}  >
+                                <Col xs={12} sm={12} md={4} lg={4} xl={4}
+                                 xxl={4}  >
                                     <label htmlFor="categoryName">Category: </label>
                                     <select className={"form-control"} value={category}
                                         onChange={(e) => {
@@ -586,8 +589,11 @@ const Item8iiService = () => {
                 <Row className='mt-3'  >
                     <div className='d-flex justify-content-end'>
                         <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}  >
-                            <label htmlFor="categoryName">Category: </label>
-                            <select className={"form-control"} value={category2}
+                            <label htmlFor="categoryName">Category: 
+
+                            </label>
+                            <select className={"form-control"} 
+                            value={category2}
                                 onChange={(e) => {
                                     const { name, value } = e.target
                                     setCategory2(e.target.value)
@@ -651,7 +657,8 @@ const Item8iiService = () => {
                             }) => (
                                 <form noValidate onSubmit={handleSubmit} className="p-3">
                                     <Row className="mb-3">
-                                        <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                        <Col xs={12} sm={12}
+                                         md={4} lg={4} xl={4} xxl={4}>
                                             <label className='fw-bold' htmlFor="previousYearAchievementInCr">
                                                 Previous Year Achievement(Rs.Cr):<span className="text-danger">*</span>
                                             </label>

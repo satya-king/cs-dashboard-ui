@@ -26,11 +26,8 @@ const WhitePapersAndDepartmentsMapping = () => {
     }
     const handleSelect = (e, i, item) => {
         let dataArray = [...departmentData]
-        console.log("array dfgfstatus----", dataArray[i]["status"])
-        console.log("item cvcv----", item)
         dataArray[i]["status"] = e.target.checked
         setDepartmentData(dataArray);
-        console.log("arrayvcxv123---", dataArray)
     }
 
     const onClickSaveDepartmentData = () => {
