@@ -74,8 +74,8 @@ const ServiceMaster = (props) => {
             id: "Service Type",
             Header: () => <div style={{ textAlign: "center" }}>Service Type</div>,
             Footer: '',
-            accessor: (originalRow, index) => originalRow?.serviceType,
-            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value == "R" ? "Root" : value == "M" ? "Menu" : "Tile"}</div>)
+            accessor: (originalRow, index) => originalRow?.serviceType  == "R" ? "Root" : originalRow?.serviceType  == "M" ? "Menu" : "Tile",
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value}</div>)
         },
         {
             id: "Is Active",
