@@ -138,7 +138,7 @@ function UpdateDeptOfficerDetailsMaster() {
                                     }>
 
                                     <option value="All">All</option>
-                                    <option value="HOD">HOD</option>
+                                    {/* <option value="HOD">HOD</option> */}
                                     <option value="SECRETARIAT">SECRETARIAT</option>
 
                                 </select>
