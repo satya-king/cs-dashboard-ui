@@ -84,11 +84,11 @@ function CSActivtiesVenues() {
                             onClickEditData(originalRow);
                         }}
                     />
-                    <REMOVE_ICON size="20" className="text-danger" onClick={() => {
+                    {/* <REMOVE_ICON size="20" className="text-danger" onClick={() => {
                         setCancelIndex(index)
                         setRow(originalRow)
                         setShow(true)
-                    }} />
+                    }} /> */}
                 </div>
             ),
             button: true,

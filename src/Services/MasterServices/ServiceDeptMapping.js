@@ -138,18 +138,17 @@ const ServiceDeptMapping = (props) => {
                                                 < Table className="table table-striped table-bordered table-hover ">
                                                     <thead>
                                                         <tr>
-                                                            <th>S.No</th>
-                                                            <th style={{ textAlign: 'left' 
-                                                            }}>Department Name</th>
-                                                            <th style={{textAlign:'center'}}>Action</th>
+                                                            <th style={{ textAlign: 'center',width:'7%' }}>S.No</th>
+                                                            <th style={{ textAlign: 'left',width:'30%'  }}>Department Name</th>
+                                                            <th>Action</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
                                                         {data?.map((item, i) => (
 
                                                             <tr key={i}>
-                                                                <td style={{ textAlign: 'center' }}>{i + 1}</td>
-                                                                <td style={{ textAlign: 'left' }}>{item?.deptName}</td>
+                                                                <td style={{ textAlign: 'center',width:'7%' }}>{i + 1}</td>
+                                                                <td style={{ textAlign: 'left',width:'30%'  }}>{item?.deptName}</td>
                                                                 <td style={{ textAlign: 'center' }}><input type="checkbox" name='status' checked={item?.status}
                                                                     onChange={(e) => {
                                                                         handleSelect(e, i, item)

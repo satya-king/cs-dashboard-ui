@@ -15,6 +15,7 @@ function UpdateDeptOfficerDetailsMaster() {
     const columns = [
         {
             Header: "Sl. No",
+            width:'7%',
             Footer: '',
             accessor: (originalRow, index) => index + 1,
             Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value}</div>)
@@ -138,7 +139,7 @@ function UpdateDeptOfficerDetailsMaster() {
                                     }>
 
                                     <option value="All">All</option>
-                                    <option value="HOD">HOD</option>
+                                    {/* <option value="HOD">HOD</option> */}
                                     <option value="SECRETARIAT">SECRETARIAT</option>
 
                                 </select>

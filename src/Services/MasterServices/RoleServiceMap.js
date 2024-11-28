@@ -28,6 +28,7 @@ function RoleServiceMap() {
         id: "S.No",
         Header: () => <div style={
             { textAlign: "left" }}>S.No</div>,
+        width:'7%',
         Footer: '',
         accessor: (originalRow, index) => index + 1,
         Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }
@@ -38,6 +39,7 @@ function RoleServiceMap() {
     {
         id: "Service Id",
         Header: () => <div style={{ textAlign: "left" }}>Service Id</div>,
+        width:'7%',
         Footer: '',
         accessor: (originalRow, index) => originalRow?.serviceId,
         Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>

@@ -34,6 +34,7 @@ const ServiceMaster = (props) => {
     const columns = [
         {
             id: "S.No",
+            width:'6%',
             Header: () => <div style={{ textAlign: "center" }}>S.No</div>,
             Footer: '',
             accessor: (originalRow, index) => index + 1,
@@ -41,6 +42,7 @@ const ServiceMaster = (props) => {
         },
         {
             id: "Service Id",
+            width:'7%',
             Header: () => <div style={{ textAlign: "center" }}>Service Id</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.serviceId,
@@ -57,6 +59,7 @@ const ServiceMaster = (props) => {
         {
             id: "Service Name",
             Header: () => <div style={{ textAlign: "left" }}>Service Name</div>,
+            width:'15%',
             Footer: '',
             accessor: (originalRow, index) => originalRow?.serviceName,
             Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
@@ -65,27 +68,30 @@ const ServiceMaster = (props) => {
         {
             id: "Service URL",
             Header: () => <div style={{ textAlign: "left" }}>Service URL</div>,
+            width:'15%',
             Footer: '',
             accessor: (originalRow) => originalRow?.serviceUrl,
             Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }} >{value}</div>),
-            width: '170px',
         },
         {
             id: "Service Type",
             Header: () => <div style={{ textAlign: "center" }}>Service Type</div>,
+            width:'10%',
             Footer: '',
-            accessor: (originalRow, index) => originalRow?.serviceType,
-            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value == "R" ? "Root" : value == "M" ? "Menu" : "Tile"}</div>)
+            accessor: (originalRow, index) => originalRow?.serviceType  == "R" ? "Root" : originalRow?.serviceType  == "M" ? "Menu" : "Tile",
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value}</div>)
         },
         {
             id: "Is Active",
             Header: () => <div style={{ textAlign: "center" }}>Is Active</div>,
+            width:'8%',
             Footer: '',
             accessor: (originalRow, index) => originalRow?.isActive == true ? 'true' : 'false',
             Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center", minWidth: '100px' }}>{value}</div>)
         },
         {
             id: "Display Order",
+            width:'9%',
             Header: () => <div style={{ textAlign: "center" }}>Display Order</div>,
             Footer: '',
             accessor: (originalRow, index) => originalRow?.displayOrder,
