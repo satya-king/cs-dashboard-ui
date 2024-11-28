@@ -14,6 +14,8 @@ import Item6SummaryModal from './Item6SummaryModal';
 import Item7SummaryModal from './Item7SummaryModal';
 import ItemNineReport from '../MasterServices/ItemNineReport';
 import Item8iService from '../MasterServices/Item8iService';
+import Item8iiService from '../MasterServices/Item8iiService';
+import ItemTenMstServiceScreen from '../MasterServices/ItemTenMstServiceScreen';
 
 const ConsolidatedReport = () => {
     const [data, setData] = useState([]);
@@ -168,17 +170,16 @@ const ConsolidatedReport = () => {
             accessor: (originalRow) => (<>
                 <div style={{ textAlign: "center" }}>
                     {
-                        ['1', '2A', '2B', '2C', '3', '4', '5', '6A', '6B', '7A', '7B', '8(i)', '9', '11A', '11B', '11C'].includes(originalRow?.itemName) ? <>
+                        ['1', '2A', '2B', '2C', '3', '4', '5', '6A', '6B', '7A', '7B', '8(i)', '8(ii)', '9', '10(i)', '11A', '11B', '11C'].includes(originalRow?.itemName) ? <>
                             <Button size='sm' data-tip="View" variant="primary"
                                 onClick={() => {
                                     if (originalRow?.itemId === 11) {
-                                        var url = "https://sspensions.ap.gov.in/SSP/Home/DashBoard";
-                                        if (originalRow?.itemName == "11C") {
-                                            url = "https://annacanteenstrust.ap.gov.in/#/publicdashboard";
-                                        } else if (originalRow?.itemName == "11B") {
-                                            url = "https://sand.ap.gov.in/#/auth/dashboardfive";
+                                        const urlMap = {
+                                            "11A" : "https://sspensions.ap.gov.in/SSP/Home/DashBoard",
+                                            "11B" : "https://sand.ap.gov.in/#/auth/dashboardfive",
+                                            "11C" : "https://annacanteenstrust.ap.gov.in/#/publicdashboard",
                                         }
-                                        // window.location.href = url;
+                                        const url = urlMap[originalRow?.itemName] || "";
                                         window.open(url, '_blank');
                                     }
                                     else {
@@ -332,11 +333,17 @@ const AllItemModal = ({ show, setShow, modalTitle, itemId }) => {
             case "7B":
                 component = <Item7SummaryModal code={itemId} heading={"TEST"} isNotModal={true} isModal={true} />;
                 break;
+            case "8(i)":
+                component = <Item8iService isModal={true} />;
+                break;
+            case "8(ii)":
+                component = <Item8iiService isModal={true} />;
+                break;
             case "9":
                 component = <ItemNineReport isModal={true} />;
                 break;
             default:
-                component = <Item8iService isModal={true} />;
+                component = <ItemTenMstServiceScreen isModal={true} />;
         }
 
         return component
