@@ -29,6 +29,7 @@ function UpdateCsOfficerDetailsMaster() {
     const columns = [
         {
             Header: "Sl. No",
+            width:'7%',
             Footer: '',
             accessor: (originalRow, index) => index + 1,
             Cell: ({ cell: { value } }) => (< div style={{ textAlign: "center" }}>{value}</div>)
