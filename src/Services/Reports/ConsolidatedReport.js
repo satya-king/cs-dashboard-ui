@@ -175,9 +175,9 @@ const ConsolidatedReport = () => {
                                 onClick={() => {
                                     if (originalRow?.itemId === 11) {
                                         const urlMap = {
-                                            "11A" : "https://sspensions.ap.gov.in/SSP/Home/DashBoard",
-                                            "11B" : "https://sand.ap.gov.in/#/auth/dashboardfive",
-                                            "11C" : "https://annacanteenstrust.ap.gov.in/#/publicdashboard",
+                                            "11A": "https://sspensions.ap.gov.in/SSP/Home/DashBoard",
+                                            "11B": "https://sand.ap.gov.in/#/auth/dashboardfive",
+                                            "11C": "https://annacanteenstrust.ap.gov.in/#/publicdashboard",
                                         }
                                         const url = urlMap[originalRow?.itemName] || "";
                                         window.open(url, '_blank');
