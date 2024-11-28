@@ -31,17 +31,19 @@ function CSActivitiesColours() {
 
     const columns = [
         {
-            id: "S.No",
-            Header: () => <div style={{ textAlign: "left" }}>S.No</div>,
 
-            Footer: "",
-            accessor: (originalRow, index) => index + 1,
+            Header: 'S.No', width: "5%",
+            accessor: (originalRow, i) => <>  {i + 1}</>,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "left" }}>{value}</div>
-            ),
+                <div style={{ textAlign: "center", }}>
+                    <span style={{ alignItems: "center", }}>
+                        {value}
+                    </span>
+                </div>),
         },
         {
             id: "Colour Id",
+            width: "7%",
             Header: () => <div style={{ textAlign: "left" }}>Colour Id</div>,
 
             Footer: "",
@@ -65,7 +67,7 @@ function CSActivitiesColours() {
             Header: () => <div style={{ textAlign: "left" }}>Code Red</div>,
 
             Footer: "",
-            accessor: (originalRow, index) => originalRow?.codeRed,
+            accessor: (originalRow, index) => originalRow?.colorCodeRed,
             Cell: ({ cell: { value } }) => (
                 <div style={{ textAlign: "left" }}>{value}</div>
             ),
@@ -75,7 +77,7 @@ function CSActivitiesColours() {
             Header: () => <div style={{ textAlign: "left" }}>Code Green</div>,
 
             Footer: "",
-            accessor: (originalRow, index) => originalRow?.codeGreen,
+            accessor: (originalRow, index) => originalRow?.colorCodeGreen,
             Cell: ({ cell: { value } }) => (
                 <div style={{ textAlign: "left" }}>{value}</div>
             ),
@@ -85,7 +87,7 @@ function CSActivitiesColours() {
             Header: () => <div style={{ textAlign: "left" }}>Code Blue</div>,
 
             Footer: "",
-            accessor: (originalRow, index) => originalRow?.codeBlue,
+            accessor: (originalRow, index) => originalRow?.colorCodeBlue,
             Cell: ({ cell: { value } }) => (
                 <div style={{ textAlign: "left" }}>{value}</div>
             ),
@@ -193,9 +195,9 @@ function CSActivitiesColours() {
             displayOrder: originalRow?.displayOrder,
             colourName: originalRow?.colourName,
             orgType: originalRow?.orgType,
-            codeRed: originalRow?.codeRed,
-            codeGreen: originalRow?.codeGreen,
-            codeBlue: originalRow?.codeBlue,
+            codeRed: originalRow?.colorCodeRed,
+            codeGreen: originalRow?.colorCodeGreen,
+            codeBlue: originalRow?.colorCodeBlue,
             isActive: originalRow?.isActive == true ? "true" : "false",
             isEdit: true,
         });
@@ -364,19 +366,7 @@ function CSActivitiesColours() {
                                                         </small>
                                                     )}
                                                 </Col>
-                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='justify content- items-center mt-1'>
-                                                    <label> Is Active &nbsp;<span className="text-danger">*</span> </label> &nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;
-                                                    <Field type="radio" name="isActive" className="m-2" value={"true"}
-                                                        onChange={(e) => {
-                                                            handleChange(e)
-                                                        }} /> <b>Yes</b>
-                                                    <label>&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;
-                                                        <Field type="radio" name="isActive" className="m-2" value={"false"}
-                                                            onChange={(e) => {
-                                                                handleChange(e)
-                                                            }} /> <b>No</b> </label> &nbsp; &nbsp;
-                                                    {errors.isActive && touched.isActive && (<small className="text-danger form-text">{errors.isActive}{" "} </small>)}
-                                                </Col>
+
                                             </Row>
                                             <Row className='m-3'>
                                                 <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
@@ -388,10 +378,11 @@ function CSActivitiesColours() {
                                                         name="codeRed"
                                                         value={values?.codeRed}
                                                         className="form-control"
-                                                        // maxLength={10}
+                                                        maxLength={5}
                                                         onChange={(e) => {
-                                                            handleChange(e);
-                                                            // setFieldValue("codeRed", e.target.value)
+                                                            if (isValidNumberWithZero(e.target.value)) {
+                                                                handleChange(e)
+                                                            }
                                                         }}
                                                     />
                                                     {touched.codeRed && errors.codeRed && (
@@ -408,11 +399,12 @@ function CSActivitiesColours() {
                                                         type="text"
                                                         name="codeGreen"
                                                         value={values?.codeGreen}
+                                                        maxLength={5}
                                                         className="form-control"
-                                                        // maxLength={10}
                                                         onChange={(e) => {
-                                                            handleChange(e);
-                                                            // setFieldValue("codeGreen", e.target.value)
+                                                            if (isValidNumberWithZero(e.target.value)) {
+                                                                handleChange(e)
+                                                            }
                                                         }}
                                                     />
                                                     {touched.codeGreen && errors.codeGreen && (
@@ -430,10 +422,11 @@ function CSActivitiesColours() {
                                                         name="codeBlue"
                                                         value={values?.codeBlue}
                                                         className="form-control"
-                                                        // maxLength={10}
+                                                        maxLength={5}
                                                         onChange={(e) => {
-                                                            handleChange(e);
-                                                            // setFieldValue("codeBlue", e.target.value)
+                                                            if (isValidNumberWithZero(e.target.value)) {
+                                                                handleChange(e)
+                                                            }
                                                         }}
                                                     />
                                                     {touched.codeBlue && errors.codeBlue && (
@@ -443,6 +436,21 @@ function CSActivitiesColours() {
                                                     )}
                                                 </Col>
 
+                                            </Row>
+                                            <Row className='m-3'>
+                                                <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='justify content- items-center mt-1'>
+                                                    <label> Is Active &nbsp;<span className="text-danger">*</span> </label> &nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;
+                                                    <Field type="radio" name="isActive" className="m-2" value={"true"}
+                                                        onChange={(e) => {
+                                                            handleChange(e)
+                                                        }} /> <b>Yes</b>
+                                                    <label>&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;
+                                                        <Field type="radio" name="isActive" className="m-2" value={"false"}
+                                                            onChange={(e) => {
+                                                                handleChange(e)
+                                                            }} /> <b>No</b> </label> &nbsp; &nbsp;
+                                                    {errors.isActive && touched.isActive && (<small className="text-danger form-text">{errors.isActive}{" "} </small>)}
+                                                </Col>
                                             </Row>
 
                                             <Row className="m-3">

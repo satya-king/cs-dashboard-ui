@@ -104,7 +104,8 @@ function REGTable({
                                 <tr {...headerGroup.getHeaderGroupProps()} key={headerGroup.id}>
                                     {headerGroup.headers.map(column => (
                                         <th
-                                            {...column.getHeaderProps()}
+                                            // {...column.getHeaderProps()}
+                                            {...column.getHeaderProps(column.getSortByToggleProps)}
                                             style={{ width: column.width || 'auto' }}
                                             key={column.id}
                                         >
@@ -124,7 +125,6 @@ function REGTable({
                                 </tr>
                             ))}
                         </thead>
-
                         <tbody {...getTableBodyProps()}>
                             {page.map((row, i) => {
                                 prepareRow(row);
