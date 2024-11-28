@@ -151,7 +151,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/CSActivitiesVenues"><CSActivtiesVenues /></Route>
             <Route path="/CSActivitiesColours"><CSActivitiesColours /></Route>
             <Route path="/NodalOfficersAndServiceMapping"><NodalOfficersAndServiceMapping /></Route>
-            <Route path="/Item8iiService"><Item8iiService /></Route>
+            <Route path="/ItemEightiiService"><Item8iiService /></Route>
             <Route path="/WhitePapersAndDepartmentsMapping"><WhitePapersAndDepartmentsMapping /></Route>
         </>
     )
