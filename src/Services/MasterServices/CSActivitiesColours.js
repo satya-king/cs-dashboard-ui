@@ -455,6 +455,18 @@ function CSActivitiesColours() {
                                                 </Col>
                                             </Row>
 
+                                            <Row>
+                                                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                                    <div
+                                                        style={{
+                                                            minHeight: "8px",
+                                                            background: `rgb(${values?.codeRed}, ${values?.codeGreen}, ${values?.codeBlue})`,
+                                                        }}
+                                                    >
+                                                    </div>
+                                                </Col>
+                                            </Row>
+
                                             <Row className="m-3">
                                                 <Col xs={12} sm={12}
                                                     md={3} lg={3} xl={3} xxl={3} className="m-3">
