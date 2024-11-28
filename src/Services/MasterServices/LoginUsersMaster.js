@@ -9,6 +9,7 @@ import ConfirmationModal from '../CommonServices/ConfirmationDialog';
 import REGTable from '../Tables/RegularTable';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 import FormHeader from '../../Components/Header/FormHeader';
+import { FiFilter } from 'react-icons/fi';
 
 
 const LoginUsersMaster = (props) => {
@@ -20,6 +21,8 @@ const LoginUsersMaster = (props) => {
     const [cancelIndex, setCancelIndex] = useState('')
     const [row, setRow] = useState('')
     const [dept, setDept] = useState(0);
+    const [roleDataForFilter, setRoleDataForFilter] = useState('all');
+    const [filteredData, setFilteredData] = useState([]);
     const deptCode = localStorage.getItem("deptCode")
 
     const [initialValues, setInitialValues] = useState({
@@ -35,14 +38,14 @@ const LoginUsersMaster = (props) => {
 
     const columns = [
         {
-            id: "S.No",
-            Header: () => <div style={{ textAlign: "center" }}>S.No</div>,
 
-            Footer: "",
-            accessor: (originalRow, index) => index + 1,
+            Header: 'Sl.No',
+            width: "5%",
+            accessor: (originalRow, i) => <> {i + 1}</>,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "center" }}>{value}</div>
-            ),
+                <div style={{ textAlign: "center",   }}>
+                    <span style={{  alignItems: "center",  }}> {value}  </span>
+                </div>),
         },
         {
             id: "Login User Id",
@@ -149,9 +152,22 @@ const LoginUsersMaster = (props) => {
         },
     ];
 
+
+    const sortData = (role) => {
+        if (role == 'all') {
+          setFilteredData(loginUserMasterData)
+        }
+        else {
+            setFilteredData(loginUserMasterData?.filter(x => x.roleId == role))
+        }
+    }
+
+
+
     const getLoginUserMaster = () => {
         masterService.getLoginUserMaster().then((res) => {
             setLoginUserMasterData(res?.data);
+            setFilteredData(res?.data)
         });
     };
     const getRoleMaster = () => {
@@ -193,6 +209,8 @@ const LoginUsersMaster = (props) => {
         });
         setshowModal(true);
     };
+
+
 
     useEffect(() => {
         getLoginUserMaster();
@@ -257,12 +275,9 @@ const LoginUsersMaster = (props) => {
 
     const onClickDeleteData = () => {
         setShow(false)
-        let array = [...loginUserMasterData];
         masterService.DeleteLoginUserMaster(row?.userSerialNo).then(res => {
             if (res?.data?.status === 'success') {
                 showNotification("success", res.data.message)
-                array.splice(cancelIndex, 1);
-                setLoginUserMasterData(array)
                 getLoginUserMaster()
 
 
@@ -300,12 +315,36 @@ const LoginUsersMaster = (props) => {
                         }}> <BiPlusCircle />Add </Button>&nbsp;
                     </Col>
                 </Row>
-                {loginUserMasterData?.length > 0 &&
+                <Row className="mb-2">
+
+                    <Col xs={12} sm={12} md={6} lg={12} xl={12} xxl={12} className='mt-4 d-flex justify-content-end'>
+                        <label className='mt-2 fw-6'> <FiFilter size={18} />&nbsp;&nbsp;Role:</label>
+                        <div className='mx-2'>
+                            <select className={"form-control"} value={roleDataForFilter}
+                                onChange={
+                                    (e) => {
+                                        sortData(e.target.value)
+                                        setRoleDataForFilter(e.target.value)
+                                    }
+                                }>
+                                <option value="">Select</option>
+                                <option value="all">All</option>
+                                {roleMasterData?.map((option, i) => (
+                                    <option key={i} value={option?.roleId}>{option?.roleName}</option>
+                                ))}
+                            </select >
+                        </div>
+
+                      
+
+                    </Col>
+                </Row>
+                {filteredData?.length > 0 &&
                     <Row className="mt-2">
                         <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                             <REGTable
                                 columns={columns}
-                                data={loginUserMasterData}
+                                data={filteredData}
                                 pagination={true}
                                 paginationPerPage="10"
                                 persistTableHead={true}

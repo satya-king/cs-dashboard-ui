@@ -112,6 +112,7 @@ export const SAVE_MAPPED_DATA = API_URL + '/savePSMappedData'
 
 //  Scheme Items
 export const GET_SCHEME_ITEM_MST = API_URL + '/getSchemeItemMst'
+export const GET_SCHEME_ITEM_MST_IS_DYNAMIC_FALSE = API_URL + '/getSchemeItemMstIsDynamicFalse'
 export const SAVE_SCHEME_ITEM_MST = API_URL + '/saveSchemeItemMst'
 export const UPDATE_SCHEME_ITEM_MST = API_URL + '/updateSchemeItemMst/'
 export const DELETE_SCHEME_MST_MST = API_URL + '/deleteSchemeItemMst/'
@@ -362,5 +363,4 @@ export const UPDATE_REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_C=API_URL +"/u
 //white papers and dept mapping
 export const GET_WHITE_PAPERS__DEPT_MAPPED_DATA=API_URL +"/getWhitePapersAndDeptMappingData"
 export const SAVE_WHITE_PAPERS__DEPT_MAPPED_DATA=API_URL +"/saveWhitePapersAndDeptMapping"
-
-
+export const ITEM_DETAIL_PDF = ""
