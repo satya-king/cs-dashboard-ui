@@ -22,6 +22,7 @@ const DeptPSMapping = (props) => {
         () => [
             {
                 Header: "S.No",
+                width:'7%',
                 Footer: "",
                 accessor: (originalRow, index) => index + 1,
                 Cell: ({ cell: { value } }) => (
@@ -181,8 +182,8 @@ const DeptPSMapping = (props) => {
                                                 < Table className="table table-striped table-bordered table-hover ">
                                                     <thead>
                                                         <tr>
-                                                            <th>S.No</th>
-                                                            <th style={{ textAlign: 'left' }}>Department Name</th>
+                                                            <th style={{ textAlign: 'center',width:'7%' } }>S.No</th>
+                                                            <th style={{ textAlign: 'left' ,width:'30%'}}>Department Name</th>
                                                             <th>Action</th>
                                                         </tr>
                                                     </thead>
@@ -190,8 +191,8 @@ const DeptPSMapping = (props) => {
                                                         {data?.map((item, i) => (
 
                                                             <tr key={i}>
-                                                                <td style={{ textAlign: 'center' }}>{i + 1}</td>
-                                                                <td style={{ textAlign: 'left' }}>{item?.deptName}</td>
+                                                                <td style={{ textAlign: 'center',width:'7%' }}>{i + 1}</td>
+                                                                <td style={{ textAlign: 'left',width:'30%'}}>{item?.deptName}</td>
                                                                 <td style={{ textAlign: 'center' }}><input type="checkbox" name='status' checked={item?.status}
                                                                     onChange={(e) => {
                                                                         handleSect(e, i, item)

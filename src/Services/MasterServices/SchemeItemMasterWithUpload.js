@@ -263,9 +263,9 @@ const SchemeItemMasterWithUpload = ({ props, homeScreen }) => {
                     <Row className='mb-4'>
                         <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
                             <div className='d-flex justify-content-between'>
-                                <div className="inner-herbpage-service-title-menu m-0">
+                                {/* <div className="inner-herbpage-service-title-menu m-0">
                                     <h1 className=''>Item Master</h1>
-                                </div>
+                                </div> */}
                                 {/* <div className='mt-5'>
                                     {
                                         homeScreen ?
@@ -279,7 +279,7 @@ const SchemeItemMasterWithUpload = ({ props, homeScreen }) => {
                 </Container>
 
                 <Container fluid className='outer-page-content-container-big-large'>
-                    <StickyRowTopStrip />
+                <StickyRowTopStrip title={"Consolidated Report"} />
                     <Row className="mb-2">
                         <Col xs={12} sm={12} md={12} lg={9} xl={9} xxl={9}>
                         </Col>

@@ -30,6 +30,7 @@ const UserRoleMapping = (props) => {
         {
             id: "S.No",
             Header: () => <div style={{ textAlign: "left" }}>S.No</div>,
+            width:'7%',
             Footer: "",
             accessor: (originalRow, index) => index + 1,
             Cell: ({ cell: { value } }) => (
@@ -49,6 +50,7 @@ const UserRoleMapping = (props) => {
         {
             id: "Login user ",
             Header: () => <div style={{ textAlign: "left" }}>Login User</div>,
+            width:'20%',
             Footer: "",
             accessor: (originalRow, index) => originalRow?.loginUserName,
             Cell: ({ cell: { value } }) => (

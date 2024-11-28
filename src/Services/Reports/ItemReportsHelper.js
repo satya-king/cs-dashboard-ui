@@ -284,7 +284,7 @@ export const getItem_3_ValueColumns = (elements, getDetailsData) => {
                             getDetailsData(
                                 {
                                 cmo: null,
-                                status: [0],
+                                status: ['Y'],
                                 deptId: y?.deptId
                             })
                         }}>{y?.schemeContinuedWithSameName}</span>
@@ -294,7 +294,7 @@ export const getItem_3_ValueColumns = (elements, getDetailsData) => {
                         onClick={() => {
                             getDetailsData({
                                 cmo: null,
-                                status: [0],
+                                status: ['N'],
                                 deptId: y?.deptId
                             })
                         }}>{y?.continuedWithChangeOfName}
@@ -304,7 +304,7 @@ export const getItem_3_ValueColumns = (elements, getDetailsData) => {
                         onClick={() => {
                             getDetailsData({
                                 cmo: null,
-                                status: [0],
+                                status: ['X'],
                                 deptId: y?.deptId
                             })
                         }}>{y?.schemeDiscontinued}</span></td>

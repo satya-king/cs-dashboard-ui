@@ -12,7 +12,6 @@ import UserRoleMapping from '../../../Services/MasterServices/UserRoleMapping'
 import HomeScreen from '../../Home/HomeScreen'
 import DeptPSMapping from '../../../Services/MasterServices/DeptPSMapping'
 import ChangePassword from '../../../Services/LoginServices/ChangePassword'
-import SchemesItemMaster from '../../../Services/MasterServices/SchemesItemMaster'
 import SchemeMasterSimple from '../../../Services/MasterServices/SchemeMasterSimple'
 import SchemesPdf from '../../../Services/SchemesPdf'
 import SupersetDashboard from '../../../Services/SuperSetDashBoards/SupersetDashboard'
@@ -102,7 +101,6 @@ const ChildRoutes = ({ AdminRoute }) => {
             {/* Scheme and Items */}
 
             <Route path="/SchemeItemMasterWithUpload"><SchemeItemMasterWithUpload /></Route>
-            <Route path="/SchemesItemMaster"><SchemesItemMaster /></Route>
             <Route path="/SchemeMaster"><SchemeMasterSimple /></Route>
             <Route path="/WhitePapersMst">< WhitePapersMst /></Route>
             <Route path="/SchemesPdf"><SchemesPdf /></Route>
@@ -111,6 +109,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/ItemOneMaster"><ItemOneItemAddingMaster /></Route>
             <Route path="/ItemNineMst"><ItemNineMst /></Route>
             <Route path="/ItemTenServiceScreen"><ItemTenMstServiceScreen /></Route>
+            <Route path="/ItemTenServiceScreenModal"><ItemTenMstServiceScreen isModal={true} /></Route>
             <Route path="/ItemFourWhitePapersMstData"><ItemFourWhitePapersMstData /></Route>
 
             {/* Upload File at Department Login */}
@@ -156,6 +155,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/CSActivitiesColours"><CSActivitiesColours /></Route>
             <Route path="/NodalOfficersAndServiceMapping"><NodalOfficersAndServiceMapping /></Route>
             <Route path="/ItemEightiiService"><Item8iiService /></Route>
+            <Route path="/ItemEightiiServiceModal"><Item8iiService isModal={true} /></Route>
             <Route path="/WhitePapersAndDepartmentsMapping"><WhitePapersAndDepartmentsMapping /></Route>
             <Route path="/ConsolidatedReport"><ConsolidatedReport /></Route>
         </>

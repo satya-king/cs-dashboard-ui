@@ -37,6 +37,8 @@ import ElevenBpdf from '../../Assets/docs/ElevenBpdf.pdf';
 import ElevenCpdf from '../../Assets/docs/ElevenCpdf.pdf';
 import ElevenDpdf from '../../Assets/docs/ElevenDpdf.pdf';
 import ElevenEpdf from '../../Assets/docs/ElevenEpdf.pdf';
+import Item8iiService from '../MasterServices/Item8iiService';
+import ItemTenMstServiceScreen from '../MasterServices/ItemTenMstServiceScreen';
 
 
 
@@ -185,7 +187,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                         >
                             {[1, 2, 3, 4, 5, 6, 7, 9].includes(originalRow?.itemId) && <VIEW_ICON />}
                         </Button>
-                        : ([8, 11].includes(originalRow?.itemId) && (["8(i)", "11A", "11B", "11C"].includes(originalRow?.itemName))) ?
+                        : ([8, 10, 11].includes(originalRow?.itemId) && (["8(i)", "8(ii)", "10(i)", "11A", "11B", "11C"].includes(originalRow?.itemName))) ?
                             <Button size='sm' data-tip="View" variant="primary"
                                 onClick={() => {
                                     if (originalRow?.itemId === 11) {
@@ -198,7 +200,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                         // window.location.href = url;
                                         window.open(url, '_blank');
                                     }
-                                    else if (originalRow?.itemId === 8) {
+                                    else if ((originalRow?.itemId === 8) || (originalRow?.itemId === 10)) {
                                         setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - View')
                                         setItemIdForModal(originalRow?.itemName)
                                         setShowItemModal(true)
@@ -206,7 +208,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
 
                                 }}
                             >
-                                {[8, 11].includes(originalRow?.itemId) && <VIEW_ICON />}
+                                {[8, 10, 11].includes(originalRow?.itemId) && <VIEW_ICON />}
                             </Button>
                             : '-'}
                 </div>
@@ -318,7 +320,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
             Header: () => <div style={{ textAlign: "center" }}>Details</div>,
             accessor: (originalRow) => (
                 <div style={{ textAlign: "center" }}>
-                    {([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13].includes(originalRow?.itemId) && (!(['8(i)','8(ii)', '10(ii)', '10(iii)'].includes(originalRow?.itemName)))) ?
+                    {([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13].includes(originalRow?.itemId) && (!(['8(i)', '8(ii)', '10(ii)', '10(iii)'].includes(originalRow?.itemName)))) ?
                         <Button size='sm' data-tip="View" variant="danger"
                             onClick={() => {
                                 setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - Details')
@@ -350,7 +352,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                     Item12Files(originalRow?.itemName)
                                 }
                                 else if (originalRow?.itemId === 10) {
-                                    ItemNewFiles(originalRow?.itemName+"D")
+                                    ItemNewFiles(originalRow?.itemName + "D")
                                 }
                                 else if (originalRow?.itemId == 12) {
                                     getSummary13Pdf()
@@ -729,8 +731,14 @@ const AllItemModal = ({ show, setShow, modalTitle, itemId }) => {
             case "9":
                 component = <ItemNineReport isModal={true} />;
                 break;
-            default:
+            case "8(i)":
                 component = <Item8iService isModal={true} />;
+                break;
+            case "8(ii)":
+                component = <Item8iiService isModal={true} />;
+                break;
+            default:
+                component = <ItemTenMstServiceScreen isModal={true} />;
         }
 
         return component
