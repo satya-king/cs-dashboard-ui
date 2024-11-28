@@ -10,7 +10,7 @@ import { dateFormatStringWithoutTimeStamp, EDIT_ICON, isValidNumberWithZero, isV
 import masterService from '../CommonServices/masterService'
 import REGTable from '../Tables/RegularTable'
 
-function ItemTenMstServiceScreen() {
+function ItemTenMstServiceScreen({ isModal }) {
     const [showModal, setshowModal] = useState(false);
     const [updateHistoryModal, setUpdateHistoryModal] = useState(false);
     const [departments, setDepartments] = useState([]);
@@ -182,13 +182,19 @@ function ItemTenMstServiceScreen() {
                                     setUpdateHistoryModal(true);
                                 }} />
                         </Button>
-                        <Button size='sm' variant='warning'>
-                            <EDIT_ICON
-                                onClick={() => {
-                                    onClickEditData(originalRow);
-                                    setItemIdData(originalRow?.itemId)
-                                }} />
-                        </Button>
+                        {
+                            isModal ? <>
+
+                            </> : <>
+                                <Button size='sm' variant='warning'>
+                                    <EDIT_ICON
+                                        onClick={() => {
+                                            onClickEditData(originalRow);
+                                            setItemIdData(originalRow?.itemId)
+                                        }} />
+                                </Button>
+                            </>
+                        }
                     </div>
                 ),
                 button: true,
@@ -469,17 +475,29 @@ function ItemTenMstServiceScreen() {
 
     return (
         <>
-            <FormHeader />
-            <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
-                <Row className='mb-4'>
-                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
-                        <div className="inner-herbpage-service-title-menu m-0"> <h1>{title}</h1>
-                        </div>
-                    </Col>
-                </Row>
-            </Container>
-            <Container className="outer-page-content-container-big-large ">
-                <StickyRowTopStrip />
+            {
+                isModal ? <>
+
+                </> : <>
+                    <FormHeader />
+                    <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
+                        <Row className='mb-4'>
+                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
+                                <div className="inner-herbpage-service-title-menu m-0"> <h1>{title}</h1>
+                                </div>
+                            </Col>
+                        </Row>
+                    </Container>
+                </>
+            }
+            <Container className={isModal ? "" : "outer-page-content-container-big-large "}>
+                {
+                    isModal ? <>
+
+                    </> : <>
+                        <StickyRowTopStrip />
+                    </>
+                }
 
                 <Row className="mb-2">
                     <Col xs={12} sm={12} md={3} lg={3}
@@ -537,19 +555,25 @@ function ItemTenMstServiceScreen() {
                             onClick={() => { getSummaryPdf() }}>
                             <PDF_ICON /> &nbsp; Detailed
                         </Button> */}
-                        <Button
-                            disabled={dept == 0 || itemIdData == 0}
-                            onClick={() => {
-                                // if (validationCheckDeptIdItemIds == true) {
-                                //     showNotification("error", "Data Already Existed")
-                                // }
-                                // else {
-                                onAddClick()
-                                // }
+                        {
+                            isModal ? <>
 
-                            }} variant='warning'>
-                            <BsFillPlusCircleFill className='me-2 fs-6' />Add
-                        </Button>
+                            </> : <>
+                                <Button
+                                    disabled={dept == 0 || itemIdData == 0}
+                                    onClick={() => {
+                                        // if (validationCheckDeptIdItemIds == true) {
+                                        //     showNotification("error", "Data Already Existed")
+                                        // }
+                                        // else {
+                                        onAddClick()
+                                        // }
+
+                                    }} variant='warning'>
+                                    <BsFillPlusCircleFill className='me-2 fs-6' />Add
+                                </Button>
+                            </>
+                        }
                     </Col>
                 </Row>
 
@@ -1141,7 +1165,7 @@ function ItemTenMstServiceScreen() {
                             {
                                 updateHistoryData?.length > 0 ?
                                     <Col xs={12} sm={12}
-                                        md={12} lg={12} xl={12} 
+                                        md={12} lg={12} xl={12}
                                         xxl={12}
                                     >
                                         <REGTable
@@ -1159,9 +1183,9 @@ function ItemTenMstServiceScreen() {
                                         <h5 style={{ textAlign: 'center' }
                                         }>There is No History Available For Vision Documents</h5>
                                     </Col>}
-                            <Col xs={12} sm={12} md={12} lg={12} xl={12} 
-                            xxl={12} 
-                            className="my-3 text-end">
+                            <Col xs={12} sm={12} md={12} lg={12} xl={12}
+                                xxl={12}
+                                className="my-3 text-end">
                                 <Button
                                     type="button" size='sm'
                                     variant="warning"
