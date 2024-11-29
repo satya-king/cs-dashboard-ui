@@ -165,6 +165,7 @@ const ServiceMaster = (props) => {
                 if (res?.data?.status === 'success') {
                     showNotification('success', res?.data?.message)
                     getserviceMst();
+                    getServiceMaxId();
                     setshowModal(false)
                 }
                 else if (res?.data?.status === 'error') {
