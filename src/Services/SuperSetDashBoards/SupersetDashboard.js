@@ -3,12 +3,13 @@ import { useEffect, useState } from "react";
 import { Col, Container, Row } from "react-bootstrap";
 import FormHeader from "../../Components/Header/FormHeader";
 import masterService from "../CommonServices/masterService";
+import { SUPERSET_DOMAIN_ID, SUPERSET_DOMAIN_URL } from "../CommonServices/ConfigService";
 
 const SupersetDashboard = () => {
 
     const getToken = async () => {
         // const dashBoardId = "4ddbb76d-db72-4543-9bbe-0fba8d96d488";
-        const dashBoardId = "eac88efd-bda7-4b3d-85da-02414184cb8d";        
+        const dashBoardId = SUPERSET_DOMAIN_ID;        
         const token = await masterService.getSuperSetToken(dashBoardId);
         console.log("Token === ", token?.data?.token);
         // const token = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyIjp7Imxhc3RfbmFtZSI6Imxhc3RuYW1lIiwidXNlcm5hbWUiOiJiaWVfZGFzaGJvYXJkIiwiZmlyc3RfbmFtZSI6ImZpcnN0bmFtZSJ9LCJyZXNvdXJjZXMiOlt7ImlkIjoiZDdjYjM2MGQtMzVkZS00NWU4LWJkODItNWFkMzVkMWE5YjQ5IiwidHlwZSI6ImRhc2hib2FyZCJ9XSwicmxzX3J1bGVzIjpbXSwiaWF0IjoxNzA4NDM1NTE3LjE5NDcwNDUsImV4cCI6MTcwODQzNTgxNy4xOTQ3MDQ1LCJhdWQiOiJodHRwOi8vMC4wLjAuMDo4MDgwLyIsInR5cGUiOiJndWVzdCJ9.EsnvNmLdJBnPrMmx6_3-uAEmDq3LRnwNLvBC7676KWg"
@@ -19,9 +20,9 @@ const SupersetDashboard = () => {
         const embed = async () => {
             await embedDashboard({
                 // id: "4ddbb76d-db72-4543-9bbe-0fba8d96d488", // given by the Superset embedding UI
-                id: "eac88efd-bda7-4b3d-85da-02414184cb8d", // given by the Superset embedding UI
+                id: SUPERSET_DOMAIN_ID, // given by the Superset embedding UI
                 // supersetDomain: "http://13.233.140.177:8083/",
-                supersetDomain: " https://superset3.dev.nidhi.apcfss.in/",
+                supersetDomain: SUPERSET_DOMAIN_URL,
                 mountPoint: document.getElementById("superset-container"), // any html element that can contain an iframe
                 fetchGuestToken: () => getToken(),
                 dashboardUiConfig: { // dashboard UI config: hideTitle, hideTab, hideChartControls, filters.visible, filters.expanded (optional)
