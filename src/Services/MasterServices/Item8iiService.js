@@ -651,7 +651,7 @@ const Item8iiService = ({ isModal }) => {
                     <Modal.Title className="fw-6">Edit </Modal.Title>
                     <div>
                         <Button variant="danger" onClick={() => { setShowModal(false); }} >
-                            <MdClose />
+                            Close
                         </Button>
                     </div>
                 </Modal.Header>
@@ -793,7 +793,7 @@ const Item8iiService = ({ isModal }) => {
                     <Modal.Title className="fw-6">Edit </Modal.Title>
                     <div>
                         <Button variant="danger" onClick={() => { setShowModalB(false); }} >
-                            <MdClose />
+                            Close
                         </Button>
                     </div>
                 </Modal.Header>
@@ -953,7 +953,7 @@ const Item8iiService = ({ isModal }) => {
                     <Modal.Title className="fw-6">Edit </Modal.Title>
                     <div>
                         <Button variant="danger" onClick={() => { setShowModalC(false); }} >
-                            <MdClose />
+                            Close
                         </Button>
                     </div>
                 </Modal.Header>
@@ -1004,7 +1004,7 @@ const Item8iiService = ({ isModal }) => {
                     <Modal.Title className="fw-6">Edit </Modal.Title>
                     <div>
                         <Button variant="danger" onClick={() => { setShowModalCii(false); }} >
-                            <MdClose />
+                            Close
                         </Button>
                     </div>
                 </Modal.Header>

@@ -318,7 +318,7 @@ const CSActivities = () => {
                     <Modal.Title className="fw-6">{initialValues?.isEdit === true ? "Edit Activity Plan" : "Add Activity Plan"} </Modal.Title>
                     <div>
                         <Button variant="danger" onClick={() => { setShowModal(false); }} >
-                            <MdClose />
+                            Close
                         </Button>
                     </div>
                 </Modal.Header>

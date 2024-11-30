@@ -967,7 +967,7 @@ const WhitePapersMst = (props) => {
                                 onClick={() => {
                                     setUpdateHistoryModal(false);
                                 }}
-                            >  <MdClose />
+                            >  Close
                             </Button>
                         </Col>
                     </Modal.Header>

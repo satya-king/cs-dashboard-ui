@@ -61,6 +61,7 @@ import SchemeItemMasterWithUpload from '../../../Services/MasterServices/SchemeI
 import Item8iiService from '../../../Services/MasterServices/Item8iiService'
 import WhitePapersAndDepartmentsMapping from '../../../Services/MasterServices/WhitePapersAndDepartmentsMapping'
 import ConsolidatedReport from '../../../Services/Reports/ConsolidatedReport'
+import LatestLoginDetailsReport from '../../../Services/MasterServices/LatestLoginDetailsReport'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -158,6 +159,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/ItemEightiiServiceModal"><Item8iiService isModal={true} /></Route>
             <Route path="/WhitePapersAndDepartmentsMapping"><WhitePapersAndDepartmentsMapping /></Route>
             <Route path="/ConsolidatedReport"><ConsolidatedReport /></Route>
+            <Route path="/LatestLoginDetailsReport"><LatestLoginDetailsReport /></Route>
         </>
     )
 }
