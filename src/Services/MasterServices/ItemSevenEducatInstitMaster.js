@@ -810,7 +810,7 @@ const ItemSevenEducatInstitMaster = (props) => {
                                     }
                                     }
                                 >
-                                    <MdClose /></Button>
+                                    Close</Button>
 
                             </Col>
                         </Modal.Header>

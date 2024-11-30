@@ -790,7 +790,7 @@ const SchemeMasterSimple = (props) => {
                         </Col>
                         <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3} className='d-flex justify-content-end'>
                             <Button type="submit" className='me-2'> {initialValues?.isEdit ? "Update " : "Save "}</Button>
-                            <Button variant="danger" onClick={() => { setshowModal(false); }} > <MdClose /> </Button>
+                            <Button variant="danger" onClick={() => { setshowModal(false); }} > Close </Button>
                         </Col>
                         {/* <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
                             <Button type="submit">
@@ -1173,7 +1173,7 @@ const SchemeMasterSimple = (props) => {
                                     setUpdateHistoryModal(false);
                                 }}
                             >
-                                <MdClose />
+                                Close
                             </Button>
                         </Col>
                     </Modal.Header>

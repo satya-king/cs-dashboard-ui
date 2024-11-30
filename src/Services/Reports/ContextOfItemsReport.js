@@ -667,7 +667,7 @@ const ContextOfItemsReport = ({ props, homeScreen }) => {
                                     setShowPdfModal(false);
                                 }}
                             >
-                                {/* <MdClose /> */}
+                                {/* Close */}
                                 Close
                             </Button>
                         </Col>
@@ -767,7 +767,7 @@ const AllItemModal = ({ show, setShow, modalTitle, itemId }) => {
                                 setShow(false);
                             }}
                         >
-                            {/* <MdClose /> */}
+                            {/* Close */}
                             Close
                         </Button>
                     </Col>

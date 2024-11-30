@@ -1187,7 +1187,7 @@ function ItemNineMst() {
                                 onClick={() => {
                                     setUpdateHistoryModal(false);
                                 }}  >
-                                <MdClose />
+                                Close
                             </Button>
                         </Col>
 

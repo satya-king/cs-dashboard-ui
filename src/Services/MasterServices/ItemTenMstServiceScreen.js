@@ -1155,7 +1155,7 @@ function ItemTenMstServiceScreen({ isModal }) {
                                     setUpdateHistoryModal(false);
                                 }}  >
 
-                                <MdClose />
+                                Close
                             </Button> </Col>
 
                     </Modal.Header>
