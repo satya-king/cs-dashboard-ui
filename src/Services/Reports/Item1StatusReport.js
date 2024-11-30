@@ -57,7 +57,8 @@ const Item1StatusReport = ({ isModal }) => {
             yes: data.names.map(y => data.collect[y].map(x => (x[key] == "Yes" ? 1 : 0)).reduce((i, j) => parseFloat(i) + parseFloat(j))).reduce((i, j) => parseFloat(i) + parseFloat(j)),
             no: data.names.map(y => data.collect[y].map(x => (x[key] == "No" ? 1 : 0)).reduce((i, j) => parseFloat(i) + parseFloat(j))).reduce((i, j) => parseFloat(i) + parseFloat(j)),
         }
-        return `${temp.yes + temp.no}/${temp.yes}/${temp.no}`
+        // return `${temp.yes + temp.no}/${temp.yes}/${temp.no}`
+        return `Y:${temp.yes}\nN:${temp.no}`
     }
 
     const getSummaryPdf = () => {

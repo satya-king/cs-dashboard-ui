@@ -9,6 +9,7 @@ import masterService from "../CommonServices/masterService";
 import REGTable from "../Tables/RegularTable";
 import { dateFormatWithoutTime, DELETE_ICON, DeleteConfirmationPopupWithIcon, EDIT_ICON, showNotification } from "../CommonServices/commonFunctions";
 import { MdClose } from "react-icons/md";
+import { FiFilter } from "react-icons/fi";
 
 const Item8iiService = ({ isModal }) => {
     const [reviewData, setReviewData] = useState([])
@@ -74,21 +75,21 @@ const Item8iiService = ({ isModal }) => {
             accessor: "sourceOfRevenueName"
         },
         {
-            Header: "Previous Year Achievement(Rs.Cr) ",
+            Header: "Previous Year Achievement ",
             width: "12%",
             accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.previousYearAchievementInCr}</div>,
 
 
         },
         {
-            Header: "Current Year Target(Rs.Cr) ",
+            Header: "Current Year Target ",
             width: "8%",
             accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.currentYearTargetInCr}</div>,
 
 
         },
         {
-            Header: "Previous Year Achievement till 31.10.2023(Rs.Cr) ",
+            Header: "Previous Year Achievement till 31.10.2023 ",
             width: "12%",
             accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.previousYearAchievementTillDateInCr}</div>,
 
@@ -115,7 +116,7 @@ const Item8iiService = ({ isModal }) => {
                     onClickEditData(originalRow);
                 }}>
                     <EDIT_ICON
-        
+
                     />
                 </Button>
             </div>
@@ -137,34 +138,34 @@ const Item8iiService = ({ isModal }) => {
             accessor: "categoryName"
         },
         {
-            Header: "Upto Previous Year Month Tax Deduction(Rs.Cr)",
+            Header: "Upto Previous Year Month Tax Deduction",
             width: "8%",
             accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.uptoPrevYearMonthTaxDeduction}</div>,
 
         },
         {
-            Header: "Upto Current Year Month Tax Deduction(Rs.Cr) ",
+            Header: "Upto Current Year Month Tax Deduction ",
             width: "8%",
             accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.uptoCurrYearMonthTaxDeduction}</div>,
 
 
         },
         {
-            Header: "Prev Year Tax Deduction(Rs.Cr) ",
+            Header: "Prev Year Tax Deduction ",
             width: "8%",
             accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.prevYearTaxDeduction}</div>,
 
 
         },
         {
-            Header: "Current Year Tax Deduction(Rs.Cr)  ",
+            Header: "Current Year Tax Deduction  ",
             width: "8%",
             accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.currYearTaxDeduction}</div>,
 
 
         },
         {
-            Header: "Curr Year Target Tax Deduction(Rs.Cr) ",
+            Header: "Curr Year Target Tax Deduction ",
             width: "10%",
             accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.currYearTargetTaxDeduction}</div>,
 
@@ -202,78 +203,78 @@ const Item8iiService = ({ isModal }) => {
 
         },
         {
-            Header: "June2023",
+            Header: "June 2023",
             width: "13%",
             accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.june2023}</div>,
 
         },
         {
-            Header: "June2024 ",
+            Header: "June 2024 ",
             width: "13%",
             accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.june2024}</div>,
 
 
         },
         {
-            Header: "July2023 ",
+            Header: "July 2023 ",
             width: "12%",
             accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.july2023}</div>,
 
 
         },
         {
-            Header: "July2024 ",
+            Header: "July 2024 ",
             width: "12%",
             accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.july2024}</div>,
 
 
         },
         {
-            Header: "Aug2023",
+            Header: "Aug 2023",
             width: "12%",
             accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.aug2023}</div>,
 
         },
         {
-            Header: "Aug2024 ",
+            Header: "Aug 2024 ",
             width: "12%",
             accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.aug2024}</div>,
 
         },
         {
-            Header: "Sept2023 ",
+            Header: "Sept 2023 ",
             width: "12%",
             accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.sept2023}</div>,
 
 
         },
         {
-            Header: "Sept2024",
+            Header: "Sept 2024",
             width: "12%",
             accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.sept2024}</div>,
 
         },
         {
-            Header: "Oct2023 ",
+            Header: "Oct 2023 ",
             width: "12%",
             accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.oct2023}</div>,
 
         },
         {
-            Header: "Oct2024 ",
+            Header: "Oct 2024 ",
             width: "12%",
             accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.oct2024}</div>,
 
 
         },
         {
-            Header: "Total202324",
+            Header: "Total 2023-24",
             width: "13%",
             accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.total202324}</div>,
 
         },
         {
-            Header: "Total202425 ",
+            Header: "Total 2024-25 ",
             width: "13%",
             accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{originalRow?.total202425}</div>,
         },
@@ -502,7 +503,7 @@ const Item8iiService = ({ isModal }) => {
                 <Row className='my-3'>
                     <Col xs={12} sm={12} md={4} lg={4} xl={4}
                         xxl={4}>
-                        <label htmlFor="review">Review of Financial Position along with FPS: <span className="text-danger">*</span>
+                        <label htmlFor="review" className="fw-bold">Review of Financial Position along with FPS: <span className="text-danger">*</span>
                         </label>
                         <select className={"form-control"} value={review}
                             onChange={(e) => {
@@ -530,7 +531,7 @@ const Item8iiService = ({ isModal }) => {
                             <div className='d-flex justify-content-end'>
                                 <Col xs={12} sm={12} md={4} lg={4} xl={4}
                                     xxl={4}  >
-                                    <label htmlFor="deptName">Department: </label>
+                                    <label htmlFor="deptName" className="fw-bold"><FiFilter size={14} />&nbsp;Department: </label>
                                     <select className={"form-control"} value={department}
                                         onChange={(e) => {
                                             const { name, value } = e.target
@@ -552,6 +553,9 @@ const Item8iiService = ({ isModal }) => {
                         </Row>
 
                         <Row className='mt-3'>
+                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="d-flex justify-content-end">
+                                <span className="text-danger fw-bold">* Amount in Cr.</span>
+                            </Col>
                             <REGTable
                                 columns={columns}
                                 data={detailsData}
@@ -567,7 +571,7 @@ const Item8iiService = ({ isModal }) => {
                             <div className='d-flex justify-content-end'>
                                 <Col xs={12} sm={12} md={4} lg={4} xl={4}
                                     xxl={4}  >
-                                    <label htmlFor="categoryName">Category: </label>
+                                    <label htmlFor="categoryName" className="fw-bold"><FiFilter size={14} />&nbsp;Category: </label>
                                     <select className={"form-control"} value={category}
                                         onChange={(e) => {
                                             const { name, value } = e.target
@@ -587,6 +591,9 @@ const Item8iiService = ({ isModal }) => {
 
 
                         <Row className='mt-3'>
+                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="d-flex justify-content-end">
+                                <span className="text-danger fw-bold">* Amount in Cr.</span>
+                            </Col>
                             <REGTable
                                 columns={columnsB}
                                 data={detailsDataForB}
@@ -600,7 +607,7 @@ const Item8iiService = ({ isModal }) => {
                         <Row className='mt-3'  >
                             <div className='d-flex justify-content-end'>
                                 <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}  >
-                                    <label htmlFor="categoryName">Category:
+                                    <label htmlFor="categoryName" className="fw-bold"><FiFilter size={14} />&nbsp;Category:
 
                                     </label>
                                     <select className={"form-control"}
@@ -623,6 +630,9 @@ const Item8iiService = ({ isModal }) => {
 
 
                         <Row className='mt-3'>
+                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="d-flex justify-content-end">
+                                <span className="text-danger fw-bold">* Amount in Cr.</span>
+                            </Col>
                             <REGTable
                                 columns={columnsC}
                                 data={detailsDataForC}

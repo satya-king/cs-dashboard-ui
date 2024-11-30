@@ -29,17 +29,20 @@ const RoleMaster = (props) => {
 
     const columns = [
         {
-            id: "S.No",
-            Header: () => <div style={{ textAlign: "left" }}>S.No</div>,
-
-            Footer: "",
-            accessor: (originalRow, index) => index + 1,
+            Header: 'S.No',
+            width: "8%",
+            accessor: (originalRow, i) =>
+                <> {i + 1}</>,
             Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "left" }}>{value}</div>
-            ),
+                <div style={{ textAlign: "center", }}>
+                    <span style={{ alignItems: "center", }}>
+                        {value}
+                    </span>
+                </div>),
         },
         {
             id: "Role Id",
+            width: "8%",
             Header: () => <div style={{ textAlign: "left" }}>Role Id</div>,
 
             Footer: "",
@@ -64,7 +67,7 @@ const RoleMaster = (props) => {
         {
             id: "Dispaly Order",
             Header: () => <div style={{ textAlign: "left" }}>Dispaly Order</div>,
-
+            width: '9%',
             Footer: "",
             accessor: (originalRow, index) => originalRow?.displayOrder,
             Cell: ({ cell: { value } }) => (
@@ -199,14 +202,14 @@ const RoleMaster = (props) => {
         <>
             <FormHeader formHeading=""></FormHeader>
             <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
-                    <Row className='mb-4'>
-                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
-                            <div className="inner-herbpage-service-title-menu m-0">
-                                <h1 className=''>Role Master</h1>
-                            </div>
-                        </Col>
-                    </Row>
-                </Container>
+                <Row className='mb-4'>
+                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
+                        <div className="inner-herbpage-service-title-menu m-0">
+                            <h1 className=''>Role Master</h1>
+                        </div>
+                    </Col>
+                </Row>
+            </Container>
             <Container className="outer-page-content-container-big-large ">
                 <StickyRowTopStrip />
 
@@ -340,40 +343,39 @@ const RoleMaster = (props) => {
 
 
 
-                                            <Col xs={12} sm={12} 
-                                            md={3} lg={3} xl={3} xxl={3} className="m-3">
+                                            <Col xs={12} sm={12}
+                                                md={3} lg={3} xl={3} xxl={3} className="m-3">
                                                 <Button type="submit">
-                                                    {values?.isEdit ? "Update " : 
-                                                    "Save "}
+                                                    {values?.isEdit ? "Update " :
+                                                        "Save "}
                                                 </Button>
                                                 &nbsp; &nbsp; &nbsp;
                                                 <Button
                                                     type="button"
                                                     variant="warning"
-                                                    onClick={() =>
-                                                         {
+                                                    onClick={() => {
                                                         setshowModal(false);
                                                     }}
                                                 >
                                                     Cancel </Button>
-                                               
+
                                             </Col>
                                         </Row> </form>
-                                   
+
                                 )}
                             </Formik>
                         </Container>
                     </Modal.Body> </Modal>
-               
+
 
             </Container>
             <ConfirmationModal show={show}
-             message="Are you sure want to proceed?" 
-             cancel={() => setShow(false)}
+                message="Are you sure want to proceed?"
+                cancel={() => setShow(false)}
                 confirm={() => {
                     onClickDeleteData()
                 }} />
-           
+
 
 
 
@@ -384,7 +386,7 @@ const RoleMaster = (props) => {
             ></Row>  </>
 
 
-      
+
 
     )
 }
