@@ -364,3 +364,6 @@ export const UPDATE_REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_C=API_URL +"/u
 export const GET_WHITE_PAPERS__DEPT_MAPPED_DATA=API_URL +"/getWhitePapersAndDeptMappingData"
 export const SAVE_WHITE_PAPERS__DEPT_MAPPED_DATA=API_URL +"/saveWhitePapersAndDeptMapping"
 export const ITEM_DETAIL_PDF = ""
+
+// Latest Login Details Report 
+export const GET_LATEST_LOGIN_DETAILS_REPORT = API_URL + '/getLatestLoginDetailsReport'

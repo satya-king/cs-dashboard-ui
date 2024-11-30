@@ -139,7 +139,7 @@ const ServiceDeptMapping = (props) => {
                                                     <thead>
                                                         <tr>
                                                             <th style={{width:"100px" }}>S.No</th>
-                                                            <th style={{ textAlign: 'left' }}>Department Name</th>
+                                                            <th>Department Name</th>
                                                             <th style={{width:"300px" }}>Action</th>
                                                         </tr>
                                                     </thead>
