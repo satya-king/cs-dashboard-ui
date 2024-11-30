@@ -326,7 +326,7 @@ const SchemeItemMasterWithUpload = ({ props, homeScreen }) => {
                                 setshowModal(false);
                             }}
                         >
-                            <MdClose />
+                            Close
                         </Button></div>
                     </Modal.Header>
                     <Modal.Body>

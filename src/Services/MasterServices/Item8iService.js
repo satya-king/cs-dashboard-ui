@@ -403,7 +403,7 @@ const Item8iService = ({ isModal }) => {
                                     setShowModal(false);
                                 }}
                             >
-                                <MdClose />
+                                Close
                             </Button>
                         </Col>
                     </Modal.Header>

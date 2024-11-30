@@ -854,7 +854,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                         setUpdateHistoryModal(false);
                                     }}
                                 >
-                                    <MdClose />
+                                    Close
                                 </Button>
                             </Col>       </Modal.Header>
 

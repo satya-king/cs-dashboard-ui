@@ -956,7 +956,7 @@ const EarlierProgramsMaster = (props) => {
                         </Col>
                         <Col xs={12} sm={12} md={1} lg={1} xl={1}
                             xxl={1} className='text-end'>
-                            <Button variant="danger" onClick={() => { setUpdateHistoryModal(false); }} > <MdClose />  </Button>
+                            <Button variant="danger" onClick={() => { setUpdateHistoryModal(false); }} > Close  </Button>
                         </Col>
                     </Modal.Header>
 
