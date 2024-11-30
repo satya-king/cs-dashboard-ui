@@ -138,9 +138,9 @@ const ServiceDeptMapping = (props) => {
                                                 < Table className="table table-striped table-bordered table-hover ">
                                                     <thead>
                                                         <tr>
-                                                            <th style={{ textAlign: 'center',width:'7%' }}>S.No</th>
-                                                            <th style={{ textAlign: 'left',width:'30%'  }}>Department Name</th>
-                                                            <th>Action</th>
+                                                            <th style={{width:"100px" }}>S.No</th>
+                                                            <th style={{ textAlign: 'left' }}>Department Name</th>
+                                                            <th style={{width:"300px" }}>Action</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
