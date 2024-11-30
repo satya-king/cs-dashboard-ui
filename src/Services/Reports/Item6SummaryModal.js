@@ -139,7 +139,7 @@ const Item6SummaryModal = ({ show, setShow, code, heading, isNotModal, isModal }
                             <Col xs={12} sm={12} md={3} lg={3} xl={3}
                                 xxl={3}>
                                 <Button variant="danger" style={{ float: 'right' }}
-                                    onClick={() => { setShow(false) }}><MdClose />
+                                    onClick={() => { setShow(false) }}>Close
                                 </Button>
                             </Col>
                         </Modal.Header>
@@ -546,7 +546,7 @@ const DetailsModal = ({ show, setShow, codes, heading }) => {
                             } onClick={() => {
                                 setShow(false)
 
-                            }}><MdClose />
+                            }}>Close
                             </Button>
                         </Col></Modal.Header>
 

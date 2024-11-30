@@ -928,7 +928,7 @@ function ItemFivePostsVisitsOfHcm() {
                                 }
                                 }
                             >
-                                <MdClose />
+                                Close
                             </Button>
                         </Col> </Modal.Header>
 

@@ -56,6 +56,7 @@ function NewVisionMst() {
         itemSlNo: "",
         descStatus: "",
         annexRemarks: "",
+        noOfIndicators: null,
     });
     const [initialValuesForEnterNoOfFields, setInitialValuesForEnterNoOfFields] = useState({
         isEdit: false,
@@ -534,6 +535,7 @@ function NewVisionMst() {
             descStatus: originalRow?.descStatus,
             itemSlNo: originalRow?.itemSlNo,
             subItemId: originalRow?.subItemId,
+            noOfIndicators: originalRow?.noOfIndicators,
             isEdit: true,
         });
         console.log("itemSlNoAlli---------------------", originalRow?.itemSlNo)
@@ -632,8 +634,8 @@ function NewVisionMst() {
                 if (element != "") {
                     isValid = true;
                 }
-                else{
-                    isValid = false; 
+                else {
+                    isValid = false;
                 }
 
             }
@@ -650,6 +652,11 @@ function NewVisionMst() {
                         if (res?.data?.status === "success") {
                             showNotification("success", res?.data?.message);
                             setEnterNoOfFieldsModal(false);
+                            setEditInitialValues({
+                                ...editInitialValues,
+                                noOfIndicators: values?.noOfIndicators,
+                                descStatus: "true"
+                            })
                         } else {
                             showNotification("warning", res?.data?.message);
                         }
@@ -660,7 +667,11 @@ function NewVisionMst() {
                         if (res?.data?.status === "success") {
                             showNotification("success", res?.data?.message);
                             setEnterNoOfFieldsModal(false);
-
+                            setEditInitialValues({
+                                ...editInitialValues,
+                                noOfIndicators: values?.noOfIndicators,
+                                descStatus: "true"
+                            })
                         } else {
                             showNotification("warning", res?.data?.message);
                         }
@@ -670,7 +681,7 @@ function NewVisionMst() {
             else {
 
                 showNotification("error", "Please enter all indicators")
-     
+
                 setInitialValuesForEnterNoOfFields({ ...initialValuesForEnterNoOfFields, noOfIndicators: values?.noOfIndicators })
 
             }
@@ -852,7 +863,7 @@ function NewVisionMst() {
                                 setFieldValue("noOfIndicators", newNoOfIndicators);
                             }}
                         >
-                          <DELETE_ICON/>
+                            <DELETE_ICON />
                         </button>
                     </div>
                     {touched[`noOfFields${index + 1}`] && errors[`noOfFields${index + 1}`] && (
@@ -1055,14 +1066,7 @@ function NewVisionMst() {
                                                                                     <td>{index + 1}</td>
 
                                                                                     <td>
-                                                                                        <Field
-                                                                                            type="text"
-                                                                                            className="form-control"
-                                                                                            name={`rows.${index}.itemSlNo`}
-                                                                                            value={values.rows[index]?.itemSlNo || item.itemDesc}
-                                                                                            disabled
-                                                                                            style={{ fontSize: '14px', width: '615px' }}
-                                                                                        />
+                                                                                        {item.itemDesc}
                                                                                     </td>
 
                                                                                     <td>
@@ -1358,7 +1362,13 @@ function NewVisionMst() {
                                         </Row>
 
                                         <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="d-flex justify-content-end">
-                                            <Button type="submit" className='me-2'> {values?.isEdit ? "Update " : "Save "} </Button>
+                                            {
+                                                ((values?.itemSlNo == 5 || values?.itemSlNo == 6) ? (values?.descStatus == "true") ? (values?.noOfIndicators) : true : true)
+                                                    ? <>
+                                                        <Button type="submit" className='me-2'> {values?.isEdit ? "Update " : "Save "}</Button>
+                                                    </> : <>
+                                                    </>
+                                            }
                                             <Button type="button" variant="danger" onClick={() => {
                                                 setShowEditModal(false);
                                                 getVisionDataMst(values?.deptId)
@@ -1367,6 +1377,8 @@ function NewVisionMst() {
                                                 getVisionMasterData(values?.deptId)
                                                 getItemSlNoDesc(values?.deptId)
                                             }} > Cancel</Button>
+
+
                                         </Col>
                                     </form>
                                 )}
@@ -1551,7 +1563,7 @@ function NewVisionMst() {
                                                         setFieldValue("noOfIndicators", newNoOfIndicators);
                                                     }}
                                                 >
-                                                  <ADD_ICON/>
+                                                    <ADD_ICON />
                                                 </button>
                                             </div>
                                             {touched.noOfIndicators && errors.noOfIndicators && (
@@ -1611,7 +1623,7 @@ function NewVisionMst() {
                                 onClick={() => {
                                     setUpdateHistoryModal(false);
                                 }}
-                            > <MdClose />
+                            > Close
                             </Button>
                         </Col>
                     </Modal.Header>
