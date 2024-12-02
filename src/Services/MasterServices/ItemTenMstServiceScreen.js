@@ -98,9 +98,9 @@ function ItemTenMstServiceScreen({ isModal }) {
             // },
 
             {
-                id: "Investor / Company Name",
+                id: "company_unit_name",
                 width: "15%",
-                Header: () => <div style={{ textAlign: "left" }}>Investor / Company Name</div>,
+                Header: () => <div style={{ textAlign: "left" }}>Investor/Company/Unit Name</div>,
 
                 Footer: "",
                 accessor: (originalRow, index) => originalRow?.companyUnitName,
@@ -114,7 +114,7 @@ function ItemTenMstServiceScreen({ isModal }) {
             },
 
             {
-                id: "Investment Type",
+                id: "investment_type",
                 width: "10%",
                 Header: () => <div style={{ textAlign: "left" }}>Investment Type</div>,
 
@@ -129,7 +129,7 @@ function ItemTenMstServiceScreen({ isModal }) {
                 ),
             },
             {
-                id: "Line Of Activity",
+                id: "line_of_activity ",
                 width: "20%",
                 Header: () => <div style={{ textAlign: "left" }}>Line Of Activity
                 </div>,
@@ -144,7 +144,7 @@ function ItemTenMstServiceScreen({ isModal }) {
                 ),
             },
             {
-                id: "Whether Action is Completed",
+                id: "status",
                 Header: () => <div style={{ textAlign: "center" }}>Status</div>,
                 width: "10%",
                 accessor: 'status',
@@ -155,7 +155,7 @@ function ItemTenMstServiceScreen({ isModal }) {
                 </div>),
             },
             {
-                id: "Status Remarks",
+                id: "Status_remarks",
                 width: "15%",
                 Header: () => <div style={{ textAlign: "left" }}>Status Remarks</div>,
 
@@ -169,6 +169,198 @@ function ItemTenMstServiceScreen({ isModal }) {
                         {value || '-'}</div>
                 ),
             },
+            {
+                id: "remarks",
+                width: "15%",
+                Header: () => <div style={{ textAlign: "left" }}>Remarks</div>,
+                Footer: "",
+                accessor: (originalRow, index) => originalRow?.remarks,
+                Cell: ({ cell: { value } }) => (
+                    <div style={{
+                        textAlign: "left"
+
+                    }}>
+                        {value || '-'}</div>
+                ),
+            },
+
+            {
+                id: "district_code",
+                width: "15%",
+                Header: () => <div style={{ textAlign: "left" }}>District</div>,
+                Footer: "",
+                accessor: (originalRow, index) => originalRow?.districtCode,
+                Cell: ({ cell: { value } }) => (
+                    <div style={{
+                        textAlign: "left"
+
+                    }}>
+                        {itemTenDistrictData?.filter(x => x.distId == value)[0]?.distName ||
+                            "-"}</div>
+                ),
+            },
+
+            {
+                id: "Investment_in_cr",
+                width: "15%",
+                Header: () => <div style={{ textAlign: "left" }}>Investment(Rs. Cr)</div>,
+                Footer: "",
+                accessor: (originalRow, index) => originalRow?.investmentInCr,
+                Cell: ({ cell: { value } }) => (
+                    <div style={{
+                        textAlign: "left"
+
+                    }}>
+                        {value || '-'}</div>
+                ),
+            },
+
+            {
+                id: "employment",
+                width: "15%",
+                Header: () => <div style={{ textAlign: "left" }}>Employment</div>,
+                Footer: "",
+                accessor: (originalRow, index) => originalRow?.employment,
+                Cell: ({ cell: { value } }) => (
+                    <div style={{
+                        textAlign: "left"
+
+                    }}>
+                        {value || '-'}</div>
+                ),
+            },
+            {
+                id: "category",
+                width: "15%",
+                Header: () => <div style={{ textAlign: "left" }}>Category</div>,
+                Footer: "",
+                accessor: (originalRow, index) => originalRow?.category,
+                Cell: ({ cell: { value } }) => (
+                    <div style={{
+                        textAlign: "left"
+
+                    }}>
+                        {value || '-'}</div>
+                ),
+            },
+            {
+                id: "sector",
+                width: "15%",
+                Header: () => <div style={{ textAlign: "left" }}>Sector</div>,
+                Footer: "",
+                accessor: (originalRow, index) => originalRow?.sector,
+                Cell: ({ cell: { value } }) => (
+                    <div style={{
+                        textAlign: "left"
+
+                    }}>
+                        {value || '-'}</div>
+                ),
+            },
+
+            {
+                id: "project_size",
+                width: "15%",
+                Header: () => <div style={{ textAlign: "left" }}>Size</div>,
+                Footer: "",
+                accessor: (originalRow, index) => originalRow?.projectSize,
+                Cell: ({ cell: { value } }) => (
+                    <div style={{
+                        textAlign: "left"
+
+                    }}>
+                        {value || '-'}</div>
+                ),
+            },
+            {
+                id: 'dept_id',
+                Header: () => <div style={{ textAlign: "center" }}>	Department/HOD</div>,
+                accessor: 'deptId',
+                Cell: ({ cell: { value } }) => (< div
+                    className=""
+
+                >
+                    <b>
+                        {departments?.filter(x => x.deptId == value)[0]?.descriptionLong ||
+                            "-"}
+                    </b>
+                </div>),
+            },
+            {
+                id: "company_type_id",
+                width: "15%",
+                Header: () => <div style={{ textAlign: "left" }}>Company Type</div>,
+                Footer: "",
+                accessor: (originalRow, index) => originalRow?.companyTypeId,
+                Cell: ({ cell: { value } }) => (
+                    <div style={{
+                        textAlign: "left"
+
+                    }}>
+                        {companyTypeData?.filter(x => x.companyTypeId == value)[0]?.companyTypeName ||
+                            "-"}
+
+                        {value || '-'}</div>
+                ),
+            },
+
+            {
+                id: "source_of_lead",
+                width: "15%",
+                Header: () => <div style={{ textAlign: "left" }}>Source of Lead</div>,
+                Footer: "",
+                accessor: (originalRow, index) => originalRow?.sourceOfLead,
+                Cell: ({ cell: { value } }) => (
+                    <div style={{
+                        textAlign: "left"
+
+                    }}>
+                        {value || '-'}</div>
+                ),
+            },
+            {
+                id: "point_of_contact",
+                width: "15%",
+                Header: () => <div style={{ textAlign: "left" }}>Point of Contact</div>,
+                Footer: "",
+                accessor: (originalRow, index) => originalRow?.pointOfContact,
+                Cell: ({ cell: { value } }) => (
+                    <div style={{
+                        textAlign: "left"
+
+                    }}>
+                        {value || '-'}</div>
+                ),
+            },
+            {
+                id: "discussions_ongoing",
+                width: "15%",
+                Header: () => <div style={{ textAlign: "left" }}>Discussions ongoing</div>,
+                Footer: "",
+                accessor: (originalRow, index) => originalRow?.discussionsOngoing,
+                Cell: ({ cell: { value } }) => (
+                    <div style={{
+                        textAlign: "left"
+
+                    }}>
+                        {value || '-'}</div>
+                ),
+            },
+            {
+                id: "committed_remarks",
+                width: "15%",
+                Header: () => <div style={{ textAlign: "left" }}>Committed</div>,
+                Footer: "",
+                accessor: (originalRow, index) => originalRow?.committedRemarks,
+                Cell: ({ cell: { value } }) => (
+                    <div style={{
+                        textAlign: "left"
+
+                    }}>
+                        {value || '-'}</div>
+                ),
+            },
+
             {
                 id: "View",
                 width: "8%",
@@ -321,6 +513,60 @@ function ItemTenMstServiceScreen({ isModal }) {
             setItemTenTotalData(res?.data);
             // setHiddenColumns(['Category'])
             setFilteredData(res?.data)
+            switch (itemIdData) {
+                case '10A':
+                    setHiddenColumns([
+                        'company_unit_name',
+                        'sector',
+                        'Investment_in_cr',
+                        'source_of_lead',
+                        'point_of_contact',
+                        'category',
+                        'discussions_ongoing',
+                        'committed_remarks'
+                    ])
+                    break;
+                case '10B':
+                    setHiddenColumns([
+                        'company_unit_name',
+                        'sector',
+                        'investment_type',
+                        'Investment_in_cr',
+                        'source_of_lead',
+                        'point_of_contact',
+                        'project_size',
+                        'discussions_ongoing',
+                        'committed_remarks'
+                    ])
+                    break;
+                case '10C':
+                    setHiddenColumns([
+                        'company_unit_name',
+                        'investment_type',
+                        'line_of_activity ',
+                        'Investment_in_cr',
+                        'source_of_lead',
+                        'point_of_contact',
+                        'project_size',
+                        'discussions_ongoing',
+                        'committed_remarks'
+                    ])
+                    break;
+                case '10D':
+                    setHiddenColumns([
+                        'investment_type',
+                        'line_of_activity ',
+                        'district_code',
+                        'employment',
+                        'project_size',
+                        'category',
+                        'Status_remarks'
+                    ])
+                    break;
+                default:
+                    setHiddenColumns([])
+                    break;
+            }
         });
     };
 
