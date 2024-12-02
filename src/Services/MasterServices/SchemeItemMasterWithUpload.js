@@ -100,7 +100,7 @@ const SchemeItemMasterWithUpload = ({ props, homeScreen }) => {
         {
             id: "Action",
             width: "10%",
-            Header: () => <div style={{ textAlign: "center" }}>Action</div>,
+            Header: () => <div style={{ textAlign: "center" }}>Upload</div>,
 
             accessor: (originalRow, index) => (
                 <div style={{ textAlign: "center" }}>
@@ -129,9 +129,9 @@ const SchemeItemMasterWithUpload = ({ props, homeScreen }) => {
             });
         }
         else {
-        masterService.getSchemeItemMstIsDynamicFalse().then((res) => {
-            setSchemeMasterData(res?.data);
-        });
+            masterService.getSchemeItemMstIsDynamicFalse().then((res) => {
+                setSchemeMasterData(res?.data);
+            });
         }
     };
     const getMaximumSchemeId = () => {
@@ -279,7 +279,7 @@ const SchemeItemMasterWithUpload = ({ props, homeScreen }) => {
                 </Container>
 
                 <Container fluid className='outer-page-content-container-big-large'>
-                <StickyRowTopStrip title={"Consolidated Report"} />
+                    <StickyRowTopStrip title={"Upload Documents"} />
                     <Row className="mb-2">
                         <Col xs={12} sm={12} md={12} lg={9} xl={9} xxl={9}>
                         </Col>
@@ -492,82 +492,7 @@ const SchemeItemMasterWithUpload = ({ props, homeScreen }) => {
                                             </Col>
 
                                         </Row>
-                                        {localStorage?.getItem("roleId") == 9 &&
-                                            <Row className='my-3'>
-                                                <Col xs={12} sm={12} md={6} lg={6} xl={6} xxl={6} className='justify content- items-center mt-1'>
-                                                    <label> Is Details Dynamic &nbsp;<span className="text-danger">*</span> </label> &nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;
-                                                    <Field type="radio" name="isDetailsDynamic" className="m-2" value={"true"}
-                                                        disabled={localStorage?.getItem("roleId") != 9}
-                                                        onChange={(e) => {
-                                                            handleChange(e)
-                                                        }} /> <b>Yes</b>
-                                                    <label>&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;
-                                                        <Field type="radio" name="isDetailsDynamic" className="m-2" value={"false"}
-                                                            disabled={localStorage?.getItem("roleId") != 9}
-                                                            onChange={(e) => {
-                                                                handleChange(e)
-                                                            }} /> <b>No</b> </label> &nbsp; &nbsp;
-                                                    {errors.isDetailsDynamic && touched.isDetailsDynamic && (<small className="text-danger form-text">{errors.isDetailsDynamic}{" "} </small>)}
-                                                </Col>
-                                            </Row>
-                                        }
 
-
-                                        {(values?.isDetailsDynamic == false || values?.isDetailsDynamic == "false") && values?.isDetailsDynamic != "" &&
-                                            <Row className='my-3'>
-                                                <Col xs={12} sm={12} md={12} lg={4} xl={4} xxl={4}>
-                                                    <label htmlFor="detailsFile">Details File<span className="text-danger">*</span></label>
-                                                    <input type="file" accept='.pdf' className="form-control" name={`detailsFile`}
-                                                        onChange={e => {
-                                                            const { name } = e.target;
-                                                            const file = e.target.files[0];
-                                                            if (file) {
-                                                                const size = file.size;
-                                                                const fileName = file.name;
-                                                                // if (size < 1000000) {
-                                                                setFieldValue(name, file);
-                                                                setFieldValue("detailsFileName", fileName)
-                                                                console.log("Uploaded file:", fileName);
-                                                                // } else {
-                                                                //     showNotification("error", "File Must be Less than 1 MB");
-                                                                //     e.target.files = null;
-                                                                // }
-                                                            }
-                                                        }} />
-                                                    {values.isEdit ? <p className="mt-2"> Existing File: <a href={''} about="_blank" style={{ textDecoration: 'none' }}
-                                                        onClick={(e) => { e.preventDefault(); getAttachmentsData(values?.detailsFile) }} > Details File </a> </p> : null}
-                                                    <small className="text-danger form-text"><ErrorMessage name={`detailsFile`} /></small>
-                                                </Col>
-                                            </Row>
-                                        }
-
-
-                                        {(values?.isDetailsDynamic == true || values?.isDetailsDynamic == "true") && values?.isDetailsDynamic != "" &&
-
-                                            <>
-                                                {localStorage?.getItem("roleId") == 9 &&
-                                                    <Row className='my-3'>
-                                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                                            <label class="fw-bold" htmlFor="detailsDynamicUrl">
-                                                                Details Dynamic Url:
-                                                                {/* {remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.detailsDynamicUrl)} */}
-                                                            </label>
-                                                            <Form.Control as="textarea" name="detailsDynamicUrl"
-                                                                value={values?.detailsDynamicUrl
-                                                                }
-                                                                className="form-control"
-                                                                maxLength={DETAILS_OF_WORK_LENGTH}
-                                                                onChange={(e) => {
-                                                                    handleChange(e);
-                                                                }}
-                                                            />
-                                                            {touched.detailsDynamicUrl && errors.detailsDynamicUrl && (<small className="text-danger form-text">
-                                                                {errors.detailsDynamicUrl}  </small>)}
-                                                        </Col>
-                                                    </Row>
-                                                }
-                                                </>
-                                        }
                                         {localStorage?.getItem("roleId") == 9 &&
                                             <Row className='my-3'>
                                                 <Col xs={12} sm={12} md={6} lg={6} xl={6} xxl={6} className='justify content- items-center mt-1'>
@@ -641,6 +566,83 @@ const SchemeItemMasterWithUpload = ({ props, homeScreen }) => {
                                                             />
                                                             {touched.summaryDynamicUrl && errors.summaryDynamicUrl && (<small className="text-danger form-text">
                                                                 {errors.summaryDynamicUrl}  </small>)}
+                                                        </Col>
+                                                    </Row>
+                                                }
+                                            </>
+                                        }
+
+                                        {localStorage?.getItem("roleId") == 9 &&
+                                            <Row className='my-3'>
+                                                <Col xs={12} sm={12} md={6} lg={6} xl={6} xxl={6} className='justify content- items-center mt-1'>
+                                                    <label> Is Details Dynamic &nbsp;<span className="text-danger">*</span> </label> &nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;
+                                                    <Field type="radio" name="isDetailsDynamic" className="m-2" value={"true"}
+                                                        disabled={localStorage?.getItem("roleId") != 9}
+                                                        onChange={(e) => {
+                                                            handleChange(e)
+                                                        }} /> <b>Yes</b>
+                                                    <label>&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;
+                                                        <Field type="radio" name="isDetailsDynamic" className="m-2" value={"false"}
+                                                            disabled={localStorage?.getItem("roleId") != 9}
+                                                            onChange={(e) => {
+                                                                handleChange(e)
+                                                            }} /> <b>No</b> </label> &nbsp; &nbsp;
+                                                    {errors.isDetailsDynamic && touched.isDetailsDynamic && (<small className="text-danger form-text">{errors.isDetailsDynamic}{" "} </small>)}
+                                                </Col>
+                                            </Row>
+                                        }
+
+
+                                        {(values?.isDetailsDynamic == false || values?.isDetailsDynamic == "false") && values?.isDetailsDynamic != "" &&
+                                            <Row className='my-3'>
+                                                <Col xs={12} sm={12} md={12} lg={4} xl={4} xxl={4}>
+                                                    <label htmlFor="detailsFile">Details File<span className="text-danger">*</span></label>
+                                                    <input type="file" accept='.pdf' className="form-control" name={`detailsFile`}
+                                                        onChange={e => {
+                                                            const { name } = e.target;
+                                                            const file = e.target.files[0];
+                                                            if (file) {
+                                                                const size = file.size;
+                                                                const fileName = file.name;
+                                                                // if (size < 1000000) {
+                                                                setFieldValue(name, file);
+                                                                setFieldValue("detailsFileName", fileName)
+                                                                console.log("Uploaded file:", fileName);
+                                                                // } else {
+                                                                //     showNotification("error", "File Must be Less than 1 MB");
+                                                                //     e.target.files = null;
+                                                                // }
+                                                            }
+                                                        }} />
+                                                    {values.isEdit ? <p className="mt-2"> Existing File: <a href={''} about="_blank" style={{ textDecoration: 'none' }}
+                                                        onClick={(e) => { e.preventDefault(); getAttachmentsData(values?.detailsFile) }} > Details File </a> </p> : null}
+                                                    <small className="text-danger form-text"><ErrorMessage name={`detailsFile`} /></small>
+                                                </Col>
+                                            </Row>
+                                        }
+
+
+                                        {(values?.isDetailsDynamic == true || values?.isDetailsDynamic == "true") && values?.isDetailsDynamic != "" &&
+
+                                            <>
+                                                {localStorage?.getItem("roleId") == 9 &&
+                                                    <Row className='my-3'>
+                                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                                            <label class="fw-bold" htmlFor="detailsDynamicUrl">
+                                                                Details Dynamic Url:
+                                                                {/* {remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.detailsDynamicUrl)} */}
+                                                            </label>
+                                                            <Form.Control as="textarea" name="detailsDynamicUrl"
+                                                                value={values?.detailsDynamicUrl
+                                                                }
+                                                                className="form-control"
+                                                                maxLength={DETAILS_OF_WORK_LENGTH}
+                                                                onChange={(e) => {
+                                                                    handleChange(e);
+                                                                }}
+                                                            />
+                                                            {touched.detailsDynamicUrl && errors.detailsDynamicUrl && (<small className="text-danger form-text">
+                                                                {errors.detailsDynamicUrl}  </small>)}
                                                         </Col>
                                                     </Row>
                                                 }
