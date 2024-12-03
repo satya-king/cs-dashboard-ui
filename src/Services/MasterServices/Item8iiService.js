@@ -684,7 +684,7 @@ const Item8iiService = ({ isModal }) => {
                                                 Previous Year Achievement(Rs.Cr):<span className="text-danger">*</span>
                                             </label>
                                             <Field
-                                                type="text"
+                                                type="number"
                                                 name="previousYearAchievementInCr"
                                                 value={values?.previousYearAchievementInCr}
                                                 className="form-control"
@@ -708,7 +708,7 @@ const Item8iiService = ({ isModal }) => {
                                                 Current Year Target(Rs.Cr):<span className="text-danger">*</span>
                                             </label>
                                             <Field
-                                                type="text"
+                                                type="number"
                                                 name="currentYearTargetInCr"
                                                 value={values?.currentYearTargetInCr}
                                                 className="form-control"
@@ -728,7 +728,7 @@ const Item8iiService = ({ isModal }) => {
                                                 Previous Year Achievement till 31.10.2023(Rs.Cr):<span className="text-danger">*</span>
                                             </label>
                                             <Field
-                                                type="text"
+                                                type="number"
                                                 name="previousYearAchievementTillDateInCr"
                                                 value={values?.previousYearAchievementTillDateInCr}
                                                 className="form-control"
@@ -751,7 +751,7 @@ const Item8iiService = ({ isModal }) => {
                                                 Current Year Achievement till 31.10.2024(Rs. In Cr ):<span className="text-danger">*</span>
                                             </label>
                                             <Field
-                                                type="text"
+                                                type="number"
                                                 name="currentYearAchievementTillDateInCr"
                                                 value={values?.currentYearAchievementTillDateInCr}
                                                 className="form-control"
