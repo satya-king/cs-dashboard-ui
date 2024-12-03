@@ -164,7 +164,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/WhitePapersAndDepartmentsMapping"><WhitePapersAndDepartmentsMapping /></Route>
             <Route path="/ConsolidatedReport"><ConsolidatedReport /></Route>
             <Route path="/LatestLoginDetailsReport"><LatestLoginDetailsReport /></Route>
-            <Route path="/Item12Service"><Item12Service /></Route>            
+            <Route path="/ItemTwelveService"><Item12Service /></Route>            
         </>
     )
 }

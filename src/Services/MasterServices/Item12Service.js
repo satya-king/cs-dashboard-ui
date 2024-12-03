@@ -71,24 +71,26 @@ const Item12Service = ({ isModal }) => {
             Header: () => <div style={{ textAlign: "center" }}>Proposed Value Improvements In Governance</div>,
             accessor: "proposedValueImpInGov"
         },
-        {
-            id: "View",
-            Header: () => <div style={{ textAlign: "center" }}>View</div>,
-            accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }}
-                >
-                    <EDIT_ICON
-                        className="text-primary"
-                        size="20"
-                        onClick={() => {
-                            onEditClick(originalRow)
-                            setShowModal(true)
-                        }}
-                    />
-                </div>
-            ),
-            button: true,
-        }
+        ...(isModal ? [] : [
+            {
+                id: "View",
+                Header: () => <div style={{ textAlign: "center" }}>View</div>,
+                accessor: (originalRow, index) => (
+                    <div style={{ textAlign: "center" }}
+                    >
+                        <EDIT_ICON
+                            className="text-primary"
+                            size="20"
+                            onClick={() => {
+                                onEditClick(originalRow)
+                                setShowModal(true)
+                            }}
+                        />
+                    </div>
+                ),
+                button: true,
+            }
+        ])
     ]
 
     const onClickConfirm = (values) => {
