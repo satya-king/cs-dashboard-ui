@@ -38,8 +38,8 @@ function UpdateCsOfficerDetailsMaster() {
         {
             Header: "Login User",
             Footer: '',
-            accessor: (originalRow, index) => originalRow?.loginUserName,
-            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left" }}>{value}</div>)
+            accessor: (originalRow, index) => originalRow?.loginUserId,
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: "left", textTransform: "lowercase" }}>{value}</div>)
         },
 
         {
