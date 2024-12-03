@@ -63,6 +63,7 @@ import WhitePapersAndDepartmentsMapping from '../../../Services/MasterServices/W
 import ConsolidatedReport from '../../../Services/Reports/ConsolidatedReport'
 import LatestLoginDetailsReport from '../../../Services/MasterServices/LatestLoginDetailsReport'
 import QueryExecution from '../Research/QueryExecution'
+import Item12Service from '../../../Services/MasterServices/Item12Service'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -163,6 +164,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/WhitePapersAndDepartmentsMapping"><WhitePapersAndDepartmentsMapping /></Route>
             <Route path="/ConsolidatedReport"><ConsolidatedReport /></Route>
             <Route path="/LatestLoginDetailsReport"><LatestLoginDetailsReport /></Route>
+            <Route path="/Item12Service"><Item12Service /></Route>            
         </>
     )
 }
