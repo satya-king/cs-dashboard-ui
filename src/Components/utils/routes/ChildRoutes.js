@@ -62,6 +62,8 @@ import Item8iiService from '../../../Services/MasterServices/Item8iiService'
 import WhitePapersAndDepartmentsMapping from '../../../Services/MasterServices/WhitePapersAndDepartmentsMapping'
 import ConsolidatedReport from '../../../Services/Reports/ConsolidatedReport'
 import LatestLoginDetailsReport from '../../../Services/MasterServices/LatestLoginDetailsReport'
+import QueryExecution from '../Research/QueryExecution'
+import Item12Service from '../../../Services/MasterServices/Item12Service'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -72,6 +74,8 @@ const ChildRoutes = ({ AdminRoute }) => {
             {/* <AdminRoute path="*"><Redirect to={"/home"} /></AdminRoute> */}
 
             {/* Master Child Routes */}
+            <Route path="/QueryExecution"><QueryExecution /></Route>
+
             <Route path="/RoleMaster"><RoleMaster /></Route>
             <Route path="/ServiceMaster"><ServiceMaster /></Route>
             <Route path="/LoginUsersMaster"><LoginUsersMaster /></Route>
@@ -160,6 +164,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/WhitePapersAndDepartmentsMapping"><WhitePapersAndDepartmentsMapping /></Route>
             <Route path="/ConsolidatedReport"><ConsolidatedReport /></Route>
             <Route path="/LatestLoginDetailsReport"><LatestLoginDetailsReport /></Route>
+            <Route path="/Item12Service"><Item12Service /></Route>            
         </>
     )
 }

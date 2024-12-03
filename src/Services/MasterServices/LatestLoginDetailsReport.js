@@ -74,7 +74,7 @@ const LatestLoginDetailsReport = () => {
 
                                     <tr key={i}>
                                         <td style={{ textAlign: 'center', width: '7%' }}>{i + 1}</td>
-                                        <td style={{ textAlign: 'left', width: '7%' }}>{item?.userName}</td>
+                                        <td style={{ textAlign: 'left', width: '7%' }}> <span style={{ textTransform: "lowercase" }}> {item?.userName}</span></td>
                                         <td style={{ textAlign: 'left', width: '50%' }}>{item?.departmentOrOfficer}</td>
                                         <td style={{ textAlign: 'center' }}>{item?.loggedOn}
                                         </td>
@@ -86,7 +86,7 @@ const LatestLoginDetailsReport = () => {
 
 
                 </Row>
-            </Container>
+            </Container >
         </>
     )
 }
