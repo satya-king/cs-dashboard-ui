@@ -17,8 +17,13 @@ details_file
 from mst_items order by item_id, item_name, item_sl_no;`)
     const [tableData, setTableData] = useState([])
     const [columns, setColumns] = useState([])
-    const EXECUTE_QUERY = API_URL + "/executeQuery"
+    const [initVals, setInitVals] = useState({})
+    const [editClick, setEditClick] = useState({})
+    const [getUrl, setGetUrl] = useState("executeQuery")
 
+    function snakeToCamel(str) {
+        return str.replace(/_([a-z])/g, (match, letter) => letter.toUpperCase());
+    }
 
     const makeColumns = (headers) => {
         const columnsZZ = []
@@ -31,7 +36,31 @@ from mst_items order by item_id, item_name, item_sl_no;`)
         setColumns(columnsZZ)
     }
 
+    const makeInitValues = (headers) => {
+        const columnsZZ = {}
+        headers?.forEach((item, i) => {
+            columnsZZ[snakeToCamel(item)] = '';
+        })
+        setInitVals(columnsZZ)
+    }
+    const makeOnEditClick = (headers) => {
+        const columnsZZ = {}
+        headers?.forEach((item, i) => {
+            columnsZZ[snakeToCamel(item)] = 'originalRow?.' + item;
+        })
+        setEditClick(columnsZZ)
+    }
+
+    const getTypes = (headers) => {
+        var types = {}
+        headers.map(x => {
+            types[x] = (typeof x)
+        })
+        console.log('xyz', types);
+    }
+
     const runQuery = (query) => {
+        const EXECUTE_QUERY = API_URL + "/" + getUrl
         var formData = {
             query: query,
             type: "",
@@ -40,6 +69,9 @@ from mst_items order by item_id, item_name, item_sl_no;`)
         axiosLoaderServices.post(EXECUTE_QUERY, formData).then(res => {
             console.log('xyz', res.data);
             makeColumns(Object.keys(res?.data[0]))
+            makeInitValues(Object.keys(res?.data[0]))
+            makeOnEditClick(Object.keys(res?.data[0]))
+            getTypes(Object.keys(res?.data[0]))
             setTableData(Object.values(res?.data))
         })
     }
@@ -83,6 +115,16 @@ from mst_items order by item_id, item_name, item_sl_no;`)
 
             <Row>
                 <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+
+                    {/* <Form.Control
+                        type="text"
+                        value={getUrl}
+                        className="form-control"
+                        onChange={(e) => {
+                            setGetUrl((e.target.value));
+                        }}
+                    /> */}
+                    <h4 className="mt-4"> &nbsp; Columns </h4>
                     <Form.Control
                         as="textarea"
                         rows={3}
@@ -92,6 +134,29 @@ from mst_items order by item_id, item_name, item_sl_no;`)
                             setColumns(JSON.parse(e.target.value));
                         }}
                     />
+
+                    <h4 className="mt-4"> &nbsp; On Add Click / Init Values </h4>
+                    <Form.Control
+                        as="textarea"
+                        rows={3}
+                        value={JSON.stringify(initVals)}
+                        className="form-control"
+                        onChange={(e) => {
+                            setInitVals(JSON.parse(e.target.value));
+                        }}
+                    />
+
+                    <h4 className="mt-4"> &nbsp; On Edit Click </h4>
+                    <Form.Control
+                        as="textarea"
+                        rows={3}
+                        value={JSON.stringify(editClick)}
+                        className="form-control"
+                        onChange={(e) => {
+                            setEditClick(JSON.parse(e.target.value));
+                        }}
+                    />
+
                     {/* <span>
                         {
                             JSON.stringify(columns)
@@ -100,23 +165,20 @@ from mst_items order by item_id, item_name, item_sl_no;`)
                 </Col>
             </Row>
 
-            <Row>
-                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                    <div
-                        style={{
-                            overflow: 'scroll'
-                        }}
-                    >
-                        <REGTable
-                            columns={columns}
-                            data={tableData}
-                            pagination={true}
-                            paginationPerPage="10"
-                            persistTableHead={true}
-                        />
-                    </div>
-                </Col>
-            </Row>
+            <div
+                style={{
+                    overflowX: 'scroll',
+                    maxWidth: "92vw"
+                }}
+            >
+                <REGTable
+                    columns={columns}
+                    data={tableData}
+                    pagination={true}
+                    paginationPerPage="10"
+                    persistTableHead={true}
+                />
+            </div>
         </Container>
     </>)
 }
