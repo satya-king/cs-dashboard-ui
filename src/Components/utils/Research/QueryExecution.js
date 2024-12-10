@@ -10,16 +10,19 @@ import REGTable from "../../../Services/Tables/RegularTable";
 
 const QueryExecution = (props) => {
 
-    const [queryString, setQueryString] = useState(`select
-item_name,
-summery_file,
-details_file
-from mst_items order by item_id, item_name, item_sl_no;`)
+    const [queryString, setQueryString] = useState(`
+        select  'D' as heading_type, field_id::text as field_id, field_name as field_name from mst_item_10_fields mif 
+        union
+        (select  'H' as heading_type, 'Field ID' as field_id, 'Field Name' as field_name_h from mst_item_10_fields mif limit 1)
+        --union
+        --(select  'T' as heading_type, 'Di4' as field_id, 'D' as field_name_h from mst_item_10_fields mif limit 1)
+        order by 1 desc
+        `)
     const [tableData, setTableData] = useState([])
     const [columns, setColumns] = useState([])
     const [initVals, setInitVals] = useState({})
     const [editClick, setEditClick] = useState({})
-    const [getUrl, setGetUrl] = useState("executeQuery")
+    const [getUrl, setGetUrl] = useState("executeQueryAndTypes")
 
     function snakeToCamel(str) {
         return str.replace(/_([a-z])/g, (match, letter) => letter.toUpperCase());
@@ -68,11 +71,13 @@ from mst_items order by item_id, item_name, item_sl_no;`)
         }
         axiosLoaderServices.post(EXECUTE_QUERY, formData).then(res => {
             console.log('xyz', res.data);
-            makeColumns(Object.keys(res?.data[0]))
-            makeInitValues(Object.keys(res?.data[0]))
-            makeOnEditClick(Object.keys(res?.data[0]))
-            getTypes(Object.keys(res?.data[0]))
-            setTableData(Object.values(res?.data))
+            var queryData = res.data.queryData
+            var typeData = res.data.typeData
+            makeColumns(Object.keys(queryData[0]))
+            makeInitValues(Object.keys(queryData[0]))
+            makeOnEditClick(Object.keys(queryData[0]))
+            getTypes(Object.keys(queryData[0]))
+            setTableData(Object.values(queryData))
         })
     }
 
@@ -111,6 +116,24 @@ from mst_items order by item_id, item_name, item_sl_no;`)
                         Run
                     </Button>
                 </Col>
+            </Row>
+
+            <Row>
+                {/* <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                    <table className="table table-striped table-bordered table-hover" size="xl" >
+                        <thead>
+                            <tr>
+                                <th style={{ textAlign: 'center' }}>Sl.No.  <p className='p-0 m-0'></p></th>
+                                <th style={{ textAlign: 'left' }}>Columns Name  <p className='p-0 m-0'></p></th>
+                                <th style={{ textAlign: 'left' }}>File Description  <p className='p-0 m-0'></p></th>
+                            </tr>
+                        </thead>
+                        <tbody style={{ overflowX: 'scroll' }}>
+
+
+                        </tbody>
+                    </table>
+                </Col> */}
             </Row>
 
             <Row>

@@ -239,6 +239,21 @@ const LoginUsersMaster = (props) => {
             });
         }
         else {
+            let formData2 = {}
+            formData2["userName"] = values?.loginUserId
+            if (values?.loginUserId != "") {
+                masterService.keyClockCreateUser(formData2).then(res => {
+                    if (res?.data === 'success') {
+                        showNotification('success', "User Created Successfully")
+                    }
+                    else {
+                        showNotification("error", "User failed to Create")
+                    }
+                })
+            }
+            else {
+                showNotification('warning', "Please Enter User Id")
+            }
             masterService.SaveLoginUserMaster(formData).then((res) => {
                 if (res?.data?.status === "success") {
                     showNotification("success", res?.data?.message);
