@@ -5,7 +5,7 @@ import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 import { BsFillPlusCircleFill } from 'react-icons/bs';
 import masterService from '../CommonServices/masterService';
 import REGTable from '../Tables/RegularTable';
-import { EDIT_ICON, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
+import { dateFormatStringWithoutTimeStamp, EDIT_ICON, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
 import * as Yup from 'yup'
 import { Field, Formik } from 'formik';
 
@@ -16,6 +16,8 @@ const Item12Service = ({ isModal }) => {
     const [showModal, setShowModal] = useState(false);
     const [maxId, setMaxId] = useState(null);
     const [title, setTitle] = useState("Involvement of premier institutions in Andhra Pradesh and outside with Governance in Andhra Pradesh");
+    const [updateHistoryModal, setUpdateHistoryModal] = useState(false);
+    const [updateHistoryData, setUpdateHistoryData] = useState([]);
     const [initialValues, setInitialValues] = useState({
         csTxnId: null,
         itemId: '',
@@ -45,6 +47,13 @@ const Item12Service = ({ isModal }) => {
         })
     }
 
+    const getUpdatedHistoryDetails = (csTxnId) => {
+        masterService.getUpdatedHistoryDetails(csTxnId, 12).then(res => {
+            setUpdateHistoryData(res?.data)
+            // setModalHeading(heading)
+        })
+    }
+
     const columns = [
         {
             id: "item_id",
@@ -71,10 +80,32 @@ const Item12Service = ({ isModal }) => {
             Header: () => <div style={{ textAlign: "center" }}>Proposed Value Improvements In Governance</div>,
             accessor: "proposedValueImpInGov"
         },
+        {
+            id: "View",
+            width: "5%",
+            Header: () => <div style={
+                { textAlign: "center" }}>View</div>,
+
+            accessor: (originalRow, index) => (
+                <div style={{ textAlign: "center" }}
+                >
+                    <VIEW_ICON
+                        className="text-primary"
+                        size="20"
+                        onClick={() => {
+                            getUpdatedHistoryDetails(originalRow?.csTxnId)
+                            setUpdateHistoryModal(true);
+                        }}
+
+                    />
+                </div>
+            ),
+            button: true,
+        },
         ...(isModal ? [] : [
             {
-                id: "View",
-                Header: () => <div style={{ textAlign: "center" }}>View</div>,
+                id: "Edit",
+                Header: () => <div style={{ textAlign: "center" }}>Edit</div>,
                 accessor: (originalRow, index) => (
                     <div style={{ textAlign: "center" }}
                     >
@@ -92,6 +123,45 @@ const Item12Service = ({ isModal }) => {
             }
         ])
     ]
+    const updateHistoryColumns = [
+        {
+            id: "S.No",
+            Header: () => <div style={
+                { textAlign: "center" }}>S.No</div>,
+
+            Footer: "",
+            accessor: (originalRow, index) => index + 1,
+            Cell: ({ cell: { value } }) => (
+                <div style={
+                    { textAlign: "center" }}>
+                    {value}</div>
+            ),
+        },
+        {
+            id: "name_of_the_institute",
+            Header: () => <div style={{ textAlign: "center" }}>Name of Institute</div>,
+            accessor: "nameOfTheInstitute"
+        },
+        {
+            id: "area_of_expertise",
+            Header: () => <div style={{ textAlign: "center" }}>Area of Expertise</div>,
+            accessor: "areaOfExpertise"
+        },
+        {
+            id: "proposed_value_improvements_in_governance",
+            Header: () => <div style={{ textAlign: "center" }}>Proposed Value Improvements In Governance</div>,
+            accessor: "proposedValueImpInGov"
+        },
+        {
+            Header: 'Updated On',
+            accessor: originalRow => dateFormatStringWithoutTimeStamp(originalRow?.deletedOn) || "-",
+            Cell: ({ cell: { value } }) => (
+                < div
+                    className="text-center"
+                >{value}
+                </div>),
+        },
+    ];
 
     const onClickConfirm = (values) => {
         masterService.saveItem(values).then(res => {
@@ -405,6 +475,58 @@ const Item12Service = ({ isModal }) => {
                 </Modal.Body>
             </Modal>
 
+
+            <Modal
+                size="xl"
+                centered
+                aria-labelledby="contained-modal-title-vcenter"
+                show={updateHistoryModal}
+            >
+                <Modal.Header>
+                    <Col
+                        xs={12} sm={12} md={11} lg={11} xl={11} xxl={11}>
+                        <Modal.Title> Change History </Modal.Title>
+                    </Col>
+                    <Col xs={12} sm={12} md={1} lg={1} xl={1}
+                        xxl={1} className='text-end'>
+                        <Button variant="danger" onClick={() => { setUpdateHistoryModal(false); }} > Close  </Button>
+                    </Col>
+                </Modal.Header>
+
+                <Modal.Body>
+                    <Container className='outer-page-content-container-big-large-withoutstyle'>
+                        {
+                            updateHistoryData?.length > 0 ?
+                                <Col
+                                    xs={12} sm={12} md={12}
+                                    lg={12} xl={12} xxl={12}>
+                                    <REGTable
+                                        data={updateHistoryData}
+                                        columns={updateHistoryColumns}
+                                        paginationPerPage="10"
+                                        pagination={true}
+                                        persistTableHead={true}
+                                    />
+                                </Col>
+                                :
+                                <Col xs={12} sm={12} md={12} lg={12}
+                                    xl={12} xxl={12}>
+                                    <h5 style={{ textAlign: 'center' }}>There is No History Available For Priority Subjects</h5>
+                                </Col>}
+                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="d-flex justify-content-end">
+                            <Button
+                                size='sm'
+                                variant="warning"
+                                onClick={() => {
+                                    setUpdateHistoryModal(false);
+                                }}
+                            >
+                                Cancel
+                            </Button>
+                        </Col>
+                    </Container>
+                </Modal.Body>
+            </Modal>
 
         </>)
 
