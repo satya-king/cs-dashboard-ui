@@ -16,7 +16,7 @@ import SortTable from '../Tables/SortTable';
 
 
 
-const SchemeMasterSimple = (props) => {
+const SchemeMasterSimple = ({ isHistoryModal, historyDeptCode }) => {
     const [roleMasterData, setRoleMasterData] = useState([]);
     const [show, setShow] = useState(false);
     const [showModal, setshowModal] = useState(false);
@@ -261,51 +261,55 @@ const SchemeMasterSimple = (props) => {
             ),
             button: true,
         },
-        {
-            id: "Edit",
-            width: "5%",
-            Header: () => <div style={
-                { textAlign: "center" }}>Edit</div>,
+        ...(
+            isHistoryModal ? [] : [
+                {
+                    id: "Edit",
+                    width: "5%",
+                    Header: () => <div style={
+                        { textAlign: "center" }}>Edit</div>,
 
-            accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }
-                }>
-                    <EDIT_ICON
-                        size="20"
-                        className="text-success"
-                        onClick={() => {
-                            onClickEditData(originalRow);
-                        }}
-                    />
-
-
-                </div>
-            ),
-            button: true,
-        },
-        {
-            id: "Delete",
-            width: "5%",
-            Header: () => <div style={
-                { textAlign: "center" }}>Delete</div>,
-
-            accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }
-                }>
-                    <DeleteConfirmationPopupWithIcon component={<>
-                        <DELETE_ICON size="20" className="text-danger" /></>}
-                        confirm={() => {
-                            onClickDeleteData(originalRow?.csTxnId)
+                    accessor: (originalRow, index) => (
+                        <div style={{ textAlign: "center" }
+                        }>
+                            <EDIT_ICON
+                                size="20"
+                                className="text-success"
+                                onClick={() => {
+                                    onClickEditData(originalRow);
+                                }}
+                            />
 
 
-                        }
-                        }
-                    />
+                        </div>
+                    ),
+                    button: true,
+                },
+                {
+                    id: "Delete",
+                    width: "5%",
+                    Header: () => <div style={
+                        { textAlign: "center" }}>Delete</div>,
 
-                </div>
-            ),
-            button: true,
-        },
+                    accessor: (originalRow, index) => (
+                        <div style={{ textAlign: "center" }
+                        }>
+                            <DeleteConfirmationPopupWithIcon component={<>
+                                <DELETE_ICON size="20" className="text-danger" /></>}
+                                confirm={() => {
+                                    onClickDeleteData(originalRow?.csTxnId)
+
+
+                                }
+                                }
+                            />
+
+                        </div>
+                    ),
+                    button: true,
+                },
+            ]
+        )
 
         // {
         //     id: "View",
@@ -484,23 +488,32 @@ const SchemeMasterSimple = (props) => {
     }
 
     const getRoleMst = () => {
-        if (deptCode != 0) {
-            masterService.getSchemeMaster(task, deptCode).then((res) => {
-                setRoleMasterData(res?.data);
-                // setFilteredData(res?.data)
+        if (isHistoryModal) {
+            masterService.getItemChangeHistory('2A', historyDeptCode).then(res => {
+                setRoleMasterData(res.data)
                 sortDataLoaded(task, dept, "all", res?.data)
                 setStatus("all")
                 getFilters(res?.data)
-            });
-        }
-        else {
-            masterService.getSchemeMaster(task, dept).then((res) => {
-                setRoleMasterData(res?.data);
-                // setFilteredData(res?.data)
-                sortDataLoaded(task, dept, "all", res?.data)
-                setStatus("all")
-                getFilters(res?.data)
-            });
+            })
+        } else {
+            if (deptCode != 0) {
+                masterService.getSchemeMaster(task, deptCode).then((res) => {
+                    setRoleMasterData(res?.data);
+                    // setFilteredData(res?.data)
+                    sortDataLoaded(task, dept, "all", res?.data)
+                    setStatus("all")
+                    getFilters(res?.data)
+                });
+            }
+            else {
+                masterService.getSchemeMaster(task, dept).then((res) => {
+                    setRoleMasterData(res?.data);
+                    // setFilteredData(res?.data)
+                    sortDataLoaded(task, dept, "all", res?.data)
+                    setStatus("all")
+                    getFilters(res?.data)
+                });
+            }
         }
     };
     const getRoleId = () => {
@@ -678,18 +691,32 @@ const SchemeMasterSimple = (props) => {
 
     return (
         <>
-            <FormHeader formHeading=""></FormHeader>
-            <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
-                <Row className='mb-4'>
-                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
-                        <div className="inner-herbpage-service-title-menu m-0">
-                            <h1>Priority Subjects</h1>
-                        </div>
-                    </Col>
-                </Row>
-            </Container>
-            <Container className="outer-page-content-container-big-large ">
-                <StickyRowTopStrip />
+            {
+                isHistoryModal ? <>
+
+                </> : <>
+                    <FormHeader formHeading=""></FormHeader>
+                    <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
+                        <Row className='mb-4'>
+                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
+                                <div className="inner-herbpage-service-title-menu m-0">
+                                    <h1>Priority Subjects</h1>
+                                </div>
+                            </Col>
+                        </Row>
+                    </Container>
+                </>
+            }
+
+            <Container className={isHistoryModal ? "" : "outer-page-content-container-big-large "}>
+                {
+                    isHistoryModal ? <>
+
+                    </> : <>
+                        <StickyRowTopStrip />
+                    </>
+                }
+
 
                 <Row className="mb-3">
                     <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
@@ -751,9 +778,15 @@ const SchemeMasterSimple = (props) => {
                     </Col>
 
                     <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2} className='mt-4 d-flex justify-content-end'>
-                        <button onClick={() => { onAddClick() }} className='btn btn-warning'>
-                            <BsFillPlusCircleFill className='me-2 fs-6' />Add Priority Subject
-                        </button>
+                        {
+                            isHistoryModal ? <>
+
+                            </> : <>
+                                <button onClick={() => { onAddClick() }} className='btn btn-warning'>
+                                    <BsFillPlusCircleFill className='me-2 fs-6' />Add Priority Subject
+                                </button>
+                            </>
+                        }
                     </Col>
 
                 </Row>
@@ -941,7 +974,7 @@ const SchemeMasterSimple = (props) => {
                                                                         setFieldValue('deptId', selectedOptions);
                                                                     }}
                                                                     value={values?.deptId || []}
-                                                                    // disabled={initialValues?.isEdit && deptCode != 0}
+                                                                // disabled={initialValues?.isEdit && deptCode != 0}
                                                                 />
                                                             )}
                                                         </Field>
@@ -964,7 +997,7 @@ const SchemeMasterSimple = (props) => {
                                                         onChange={(e) => {
                                                             handleChange(e);
                                                         }}
-                                                        // disabled={initialValues?.isEdit && deptCode != 0}
+                                                    // disabled={initialValues?.isEdit && deptCode != 0}
                                                     />
                                                     {touched.subItemId && errors.subItemId && (
                                                         <small className="text-danger form-text">
@@ -990,7 +1023,7 @@ const SchemeMasterSimple = (props) => {
                                                             onChange={(e) => {
                                                                 handleChange(e);
                                                             }}
-                                                            // disabled={initialValues?.isEdit && deptCode != 0}
+                                                        // disabled={initialValues?.isEdit && deptCode != 0}
                                                         />
                                                         {touched.subItemIdAdd && errors.subItemIdAdd && (
                                                             <small className="text-danger form-text">
@@ -1014,7 +1047,7 @@ const SchemeMasterSimple = (props) => {
                                                         onChange={(e) => {
                                                             handleChange(e);
                                                         }}
-                                                        // disabled={initialValues?.isEdit && deptCode != 0}
+                                                    // disabled={initialValues?.isEdit && deptCode != 0}
                                                     />
                                                     {touched.priorityItemDesc && errors.priorityItemDesc && (
                                                         <small className="text-danger form-text">
@@ -1035,7 +1068,7 @@ const SchemeMasterSimple = (props) => {
                                                         onChange={(e) => {
                                                             handleChange(e);
                                                         }}
-                                                        // disabled={initialValues?.isEdit && deptCode != 0}
+                                                    // disabled={initialValues?.isEdit && deptCode != 0}
                                                     />
                                                     {touched.gistProposal && errors.gistProposal && (
                                                         <small className="text-danger form-text">

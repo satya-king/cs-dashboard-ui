@@ -13,7 +13,7 @@ import masterService from '../CommonServices/masterService'
 import REGTable from '../Tables/RegularTable'
 import { Del } from 'glamorous'
 
-function NewVisionMst() {
+function NewVisionMst({ isHistoryModal, historyDeptCode }) {
     const [showModal, setshowModal] = useState(false);
     const [itemSlNoData, setItemSlNoData] = useState("");
     const [enterNoOfFieldsModal, setEnterNoOfFieldsModal] = useState(false);
@@ -224,41 +224,45 @@ function NewVisionMst() {
 
             button: true,
         },
-        {
-            id: 'Edit',
-            width: "5%",
-            Header: () => (<div style={{ textAlign: "center" }}>Edit</div>),
-            accessor: (originalRow, index) =>
-                <div style={{ textAlign: "center" }}>
+        ...(
+            isHistoryModal ? [] : [
+                {
+                    id: 'Edit',
+                    width: "5%",
+                    Header: () => (<div style={{ textAlign: "center" }}>Edit</div>),
+                    accessor: (originalRow, index) =>
+                        <div style={{ textAlign: "center" }}>
 
-                    <EDIT_ICON size="20" className="text-success" onClick={() => {
-                        onClickEditData(originalRow);
-                    }}
-                    />
+                            <EDIT_ICON size="20" className="text-success" onClick={() => {
+                                onClickEditData(originalRow);
+                            }}
+                            />
 
-                    {/* <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON size="20" className="text-danger" /></>} confirm={() => {
-                        onClickDeleteData(originalRow?.csTxnId)
-                    }} /> */}
-                </div>,
-            button: true,
-        },
-        {
-            id: 'Delete',
-            width: "5%",
-            Header: () => (<div style={{ textAlign: "center" }}>Delete</div>),
-            accessor: (originalRow, index) =>
-                <div style={{ textAlign: "center" }}>
+                            {/* <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON size="20" className="text-danger" /></>} confirm={() => {
+                                onClickDeleteData(originalRow?.csTxnId)
+                            }} /> */}
+                        </div>,
+                    button: true,
+                },
+                {
+                    id: 'Delete',
+                    width: "5%",
+                    Header: () => (<div style={{ textAlign: "center" }}>Delete</div>),
+                    accessor: (originalRow, index) =>
+                        <div style={{ textAlign: "center" }}>
 
-                    <DeleteConfirmationPopupWithIcon component={<>
-                        <DELETE_ICON size="20" className="text-danger" /></>}
-                        confirm={() => {
-                            onClickDeleteData(originalRow?.csTxnId)
-                        }} />
+                            <DeleteConfirmationPopupWithIcon component={<>
+                                <DELETE_ICON size="20" className="text-danger" /></>}
+                                confirm={() => {
+                                    onClickDeleteData(originalRow?.csTxnId)
+                                }} />
 
 
-                </div>,
-            button: true,
-        },
+                        </div>,
+                    button: true,
+                },
+            ]
+        )
         // {
         //     id: "View",
         //     width: "12%",
@@ -449,11 +453,19 @@ function NewVisionMst() {
         });
     };
     const getVisionDataMst = (deptId) => {
-        masterService.getVisionMasterDataAll(deptId).then((res) => {
-            setVisionDataALL(res?.data);
-            sortDataLoaded(dept, res?.data)
-            console.log('getvisiondataall', res?.data);
-        });
+        if (isHistoryModal) {
+            masterService.getItemChangeHistory('1', historyDeptCode).then(res => {
+                setVisionDataALL(res?.data);
+                sortDataLoaded('all', res?.data)
+                console.log('getvisiondataall', res?.data);
+            })
+        } else {
+            masterService.getVisionMasterDataAll(deptId).then((res) => {
+                setVisionDataALL(res?.data);
+                sortDataLoaded(dept, res?.data)
+                console.log('getvisiondataall', res?.data);
+            });
+        }
     };
     const getValidationCheckDeptIdItemIds = (deptId) => {
         masterService.getValidationCheckDeptIdItemIds(deptId).then((res) => {
@@ -886,18 +898,30 @@ function NewVisionMst() {
 
     return (
         <>
-            <FormHeader formHeading=""></FormHeader>
-            <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
-                <Row className='mb-4'>
-                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
-                        <div className="inner-herbpage-service-title-menu m-0">
-                            <h1>Vision Documents</h1>
-                        </div>
-                    </Col>
-                </Row>
-            </Container>
-            <Container className="outer-page-content-container-big-large ">
-                <StickyRowTopStrip />
+            {
+                isHistoryModal ? <>
+
+                </> : <>
+                    <FormHeader formHeading=""></FormHeader>
+                    <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
+                        <Row className='mb-4'>
+                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
+                                <div className="inner-herbpage-service-title-menu m-0">
+                                    <h1>Vision Documents</h1>
+                                </div>
+                            </Col>
+                        </Row>
+                    </Container>
+                </>
+            }
+            <Container className={isHistoryModal ? "" : "outer-page-content-container-big-large "}>
+                {
+                    isHistoryModal ? <>
+
+                    </> : <>
+                        <StickyRowTopStrip />
+                    </>
+                }
                 <Row className="mb-2">
                     <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                         <label class="fw-bold" htmlFor="filter2"> Department :</label>
@@ -927,19 +951,26 @@ function NewVisionMst() {
                     <Col xs={12} sm={12} md={6} lg={6} xl={6} xxl={6}></Col>
                     {
                         <Col xs={12} sm={12} md={2} lg={2} xl={2} xxl={2} className='mt-4 d-flex justify-content-end'>
-                            <Button
-                                variant='success'
-                                disabled={((dept == 'all' || dept == 0) && (departments.length > 1))}
-                                onClick={() => {
-                                    if (validationCheckDeptIdItemIds == true) {
-                                        showNotification("error", "Data Already Existed")
-                                    }
-                                    else {
-                                        onAddClick()
-                                    }
-                                }}>
-                                <BsFillPlusCircleFill className='fs-6' />&nbsp;Add Status
-                            </Button>
+                            {
+                                isHistoryModal ? <>
+
+                                </> : <>
+                                    <Button
+                                        variant='success'
+                                        disabled={((dept == 'all' || dept == 0) && (departments.length > 1))}
+                                        onClick={() => {
+                                            if (validationCheckDeptIdItemIds == true) {
+                                                showNotification("error", "Data Already Existed")
+                                            }
+                                            else {
+                                                onAddClick()
+                                            }
+                                        }}>
+                                        <BsFillPlusCircleFill className='fs-6' />&nbsp;Add Status
+                                    </Button>
+                                </>
+                            }
+
                         </Col>
                     }
                 </Row>

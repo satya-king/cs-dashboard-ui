@@ -11,8 +11,9 @@ import * as Yup from 'yup';
 import ConfirmationModal from "../CommonServices/ConfirmationDialog";
 import { MdClose } from "react-icons/md";
 import { FiFilter } from "react-icons/fi";
+import { BsFillPlusCircleFill } from "react-icons/bs";
 
-const WhitePapersMst = (props) => {
+const WhitePapersMst = ({ isHistoryModal, historyDeptCode }) => {
     const [show, setShow] = useState(false);
     const [showModal, setshowModal] = useState(false);
     const [cancelIndex, setCancelIndex] = useState('')
@@ -107,7 +108,7 @@ const WhitePapersMst = (props) => {
         {
             csTxnId: annexureMaxId,
             deptId: "",
-            whitePaperId:'',
+            whitePaperId: '',
             annexure: '',
             actionableItem: '',
             refWpPgno: '',
@@ -263,7 +264,7 @@ const WhitePapersMst = (props) => {
                 const displayDescription = words?.length > 3 ? `${shortDescription}...` : shortDescription;
                 return (
                     <OverlayTrigger
-                     width='14rem'
+                        width='14rem'
                         placement="right"
                         overlay={<Tooltip id={`tooltip-${value}`}> {value} </Tooltip>}
                     >
@@ -304,49 +305,53 @@ const WhitePapersMst = (props) => {
             ),
             button: true,
         },
-        {
-            id: "Edit",
-            width: "5%",
-            Header: () => <div style={
-                { textAlign: "center" }}>Edit</div>,
+        ...(
+            isHistoryModal ? [] : [
+                {
+                    id: "Edit",
+                    width: "5%",
+                    Header: () => <div style={
+                        { textAlign: "center" }}>Edit</div>,
 
-            accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }
-                }>
-                    <EDIT_ICON
-                        size="20"
-                        className="text-success"
-                        onClick={() => {
-                            onClickEditData(originalRow);
-                        }
-
-
-                        } />
-                </div>
-            ),
-            button: true,
-        },
-        {
-            id: "Delete",
-            width: "5%",
-            Header: () => <div style={
-                { textAlign: "center" }}>Delete</div>,
-
-            accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }
-                }>
-                    <DeleteConfirmationPopupWithIcon component={<>
-                        <DELETE_ICON size="20" className="text-danger" /></>}
-                        confirm={() => {
+                    accessor: (originalRow, index) => (
+                        <div style={{ textAlign: "center" }
+                        }>
+                            <EDIT_ICON
+                                size="20"
+                                className="text-success"
+                                onClick={() => {
+                                    onClickEditData(originalRow);
+                                }
 
 
-                            onClickDeleteData(originalRow?.csTxnId)
-                        }} />
+                                } />
+                        </div>
+                    ),
+                    button: true,
+                },
+                {
+                    id: "Delete",
+                    width: "5%",
+                    Header: () => <div style={
+                        { textAlign: "center" }}>Delete</div>,
 
-                </div>
-            ),
-            button: true,
-        },
+                    accessor: (originalRow, index) => (
+                        <div style={{ textAlign: "center" }
+                        }>
+                            <DeleteConfirmationPopupWithIcon component={<>
+                                <DELETE_ICON size="20" className="text-danger" /></>}
+                                confirm={() => {
+
+
+                                    onClickDeleteData(originalRow?.csTxnId)
+                                }} />
+
+                        </div>
+                    ),
+                    button: true,
+                },
+            ]
+        )
         // {
         //     id: "View",
         //     width: "12%",
@@ -484,15 +489,28 @@ const WhitePapersMst = (props) => {
         }
     }
     const getAnnexMstData = () => {
-        masterService.getAnnexureMasterData().then((res) => {
-            setAnnexureMstData(res?.data);
-            console.log('getdata', res?.data);
-            getFilters(res?.data)
-            if (deptCode == 0)
-                sortDataLoaded(dept, res?.data)
-            else
-                sortDataLoaded(deptCode, res?.data)
-        });
+        if (isHistoryModal) {
+            masterService.getItemChangeHistory('4', historyDeptCode).then(res => {
+                setAnnexureMstData(res?.data);
+                console.log('getdata', res?.data);
+                getFilters(res?.data)
+                if (deptCode == 0)
+                    sortDataLoaded(dept, res?.data)
+                else
+                    sortDataLoaded(deptCode, res?.data)
+            })
+        } else {
+            masterService.getAnnexureMasterData().then((res) => {
+                setAnnexureMstData(res?.data);
+                console.log('getdata', res?.data);
+                getFilters(res?.data)
+                if (deptCode == 0)
+                    sortDataLoaded(dept, res?.data)
+                else
+                    sortDataLoaded(deptCode, res?.data)
+            });
+        }
+        
     };
 
     const getDeptListMaster = () => {
@@ -559,7 +577,7 @@ const WhitePapersMst = (props) => {
             refWpPgno: '',
             gistActionTaken: '',
             status: '',
-            whitePaperId:'',
+            whitePaperId: '',
             actionTaken: '',
             remarks: '',
             isEdit: false,
@@ -575,9 +593,9 @@ const WhitePapersMst = (props) => {
             csTxnId: originalRow?.csTxnId,
             deptId: originalRow?.deptId,
             annexure: originalRow?.annexureNo,
-            whitePaperId:originalRow?.whitePaperId,
-            wpName:originalRow?.wpName,
-            whitePaperOrder:originalRow?.whitePaperOrder,
+            whitePaperId: originalRow?.whitePaperId,
+            wpName: originalRow?.wpName,
+            whitePaperOrder: originalRow?.whitePaperOrder,
             actionableItem: originalRow?.actionableItem,
             refWpPgno: originalRow?.refWpPgno,
             gistActionTaken: originalRow?.gistActionTaken,
@@ -604,19 +622,33 @@ const WhitePapersMst = (props) => {
 
     return (
         <>
-            <FormHeader />
-            <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
-                <Row className='mb-4'>
-                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
-                        <div className="inner-herbpage-service-title-menu m-0">
-                            <h1 className=''>White Papers </h1>
-                        </div>
-                    </Col>
-                </Row>
-            </Container>
+            {
+                isHistoryModal ? <>
 
-            <Container className="outer-page-content-container-big-large ">
-                <StickyRowTopStrip />
+                </> : <>
+                    <FormHeader />
+                    <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
+                        <Row className='mb-4'>
+                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
+                                <div className="inner-herbpage-service-title-menu m-0">
+                                    <h1 className=''>White Papers </h1>
+                                </div>
+                            </Col>
+                        </Row>
+                    </Container>
+                </>
+            }
+
+
+            <Container className={isHistoryModal ? "" : "outer-page-content-container-big-large "}>
+                {
+                    isHistoryModal ? <>
+
+                    </> : <>
+                        <StickyRowTopStrip />
+                    </>
+                }
+
 
                 <Row className="mb-2  d-flex justify-content-end">
                     <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
@@ -674,12 +706,19 @@ const WhitePapersMst = (props) => {
                     </Col>
 
                     <Col xxs={12} sm={12} md={2} lg={2} xl={2} xxl={2} className='mt-4 d-flex justify-content-end'>
-                        <Button
-                            variant="warning"
-                            onClick={() => {
-                                onAddClick()
-                            }}> <BiPlusCircle /> Add Annexure
-                        </Button>&nbsp;
+
+                        {
+                            isHistoryModal ? <>
+
+                            </> : <>
+                                <Button
+                                    variant="warning"
+                                    onClick={() => {
+                                        onAddClick()
+                                    }}> <BsFillPlusCircleFill /> Add Annexure
+                                </Button>&nbsp;
+                            </>
+                        }
                     </Col>
                 </Row>
 
@@ -720,17 +759,17 @@ const WhitePapersMst = (props) => {
                                 initialValues={initialValues}
                                 enableReinitialize={true}
                                 validationSchema={Yup.object().shape({
-     
+
                                     deptId: Yup.string().nullable().required("Required"),
                                     whitePaperId: Yup.string().nullable().required("Required"),
-                                    annexure:  Yup.string().nullable().required("Required"),
-                                    actionableItem:  Yup.string().nullable().required("Required"),
-                                    refWpPgno:  Yup.string().nullable().required("Required"),
-                                    gistActionTaken:  Yup.string().nullable().required("Required"),
-                                    status:  Yup.number().nullable().required("Required"),
-                                    actionTaken:  Yup.string().nullable().required("Required"),
-                                    remarks:  Yup.string().nullable().required("Required"),
-       
+                                    annexure: Yup.string().nullable().required("Required"),
+                                    actionableItem: Yup.string().nullable().required("Required"),
+                                    refWpPgno: Yup.string().nullable().required("Required"),
+                                    gistActionTaken: Yup.string().nullable().required("Required"),
+                                    status: Yup.number().nullable().required("Required"),
+                                    actionTaken: Yup.string().nullable().required("Required"),
+                                    remarks: Yup.string().nullable().required("Required"),
+
                                 })}
                                 onSubmit={(values, { resetForm }) => {
                                     onClickSaveData(values)
@@ -792,8 +831,8 @@ const WhitePapersMst = (props) => {
                                                             {...field}
                                                             onChange={(e) => {
                                                                 let filterName = whitePapersList.filter(item => item.whitePaperId == e.target.value);
-                                                                setFieldValue("wpName",filterName[0]?.whitePaperName)
-                                                                setFieldValue("whitePaperOrder",filterName[0]?.displayOrder)
+                                                                setFieldValue("wpName", filterName[0]?.whitePaperName)
+                                                                setFieldValue("whitePaperOrder", filterName[0]?.displayOrder)
                                                                 handleChange(e)
                                                             }}
                                                         >

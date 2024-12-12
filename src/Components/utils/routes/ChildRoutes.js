@@ -64,6 +64,7 @@ import ConsolidatedReport from '../../../Services/Reports/ConsolidatedReport'
 import LatestLoginDetailsReport from '../../../Services/MasterServices/LatestLoginDetailsReport'
 import QueryExecution from '../Research/QueryExecution'
 import Item12Service from '../../../Services/MasterServices/Item12Service'
+import AllItemEditHistory from '../../../Services/Reports/AllItemEditHistory'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -163,8 +164,10 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/ItemEightiiServiceModal"><Item8iiService isModal={true} /></Route>
             <Route path="/WhitePapersAndDepartmentsMapping"><WhitePapersAndDepartmentsMapping /></Route>
             <Route path="/ConsolidatedReport"><ConsolidatedReport /></Route>
+            <Route path="/ConsolidatedHistoryReport"><ConsolidatedReport isTypeTwo={true} /></Route>
             <Route path="/LatestLoginDetailsReport"><LatestLoginDetailsReport /></Route>
             <Route path="/ItemTwelveService"><Item12Service /></Route>            
+            <Route path="/AllItemEditHistory"><AllItemEditHistory /></Route>            
         </>
     )
 }
