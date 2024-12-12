@@ -17,15 +17,8 @@ import Item8iService from '../MasterServices/Item8iService';
 import Item8iiService from '../MasterServices/Item8iiService';
 import ItemTenMstServiceScreen from '../MasterServices/ItemTenMstServiceScreen';
 import Item12Service from '../MasterServices/Item12Service';
-import NewVisionMst from '../MasterServices/NewVisionMst';
-import SchemeMasterSimple from '../MasterServices/SchemeMasterSimple';
-import EarlierProgramsMaster from '../MasterServices/EarlierProgramsMaster';
-import WhitePapersMst from '../MasterServices/WhitePapersMst';
-import ItemFivePostsVisitsOfHcm from '../MasterServices/ItemFivePostsVisitsOfHcm';
-import ItemSixBileteralIssuesMaster from '../MasterServices/ItemSixBileteralIssuesMaster';
-import ItemSevenEducatInstitMaster from '../MasterServices/ItemSevenEducatInstitMaster';
 
-const ConsolidatedReport = ({ isTypeTwo }) => {
+const ConsolidatedReport = () => {
     const [data, setData] = useState([]);
     const [pdfUrl, setPdfUrl] = useState('')
     const [showPdfModal, setShowPdfModal] = useState(false)
@@ -232,59 +225,6 @@ const ConsolidatedReport = ({ isTypeTwo }) => {
         }
     ];
 
-    const columnsForHistory = [
-        {
-
-            Header: 'Sl.No',
-            width: "5%",
-            accessor: (originalRow, i) => <>
-                {i + 1}</>,
-            Cell: ({ cell: { value } }) => (
-                <div style={{
-                    textAlign: "center",
-                }}>
-                    <span style={{
-                        alignItems: "center",
-                    }}>
-                        {value}
-                    </span>
-                </div>),
-        },
-        {
-            id: "Item",
-            width: '70%',
-            Header: () => <div style={{ textAlign: "left" }}>Item ( Name + Description )</div>,
-            Footer: "",
-            accessor: (originalRow) => originalRow?.itemName + ' - ' + originalRow?.itemDescription,
-            Cell: ({ cell: { value } }) => (
-                <div style={{ textAlign: "left" }}>{value}</div>
-            ),
-        },
-        {
-            id: "Action",
-            width: '10%',
-            Header: () => <div style={{ textAlign: "center" }}>View</div>,
-            accessor: (originalRow) => (<>
-                <div style={{ textAlign: "center" }}>
-                    {
-                        ['1', '2A', '2B', '2C', '3', '4', '5', '6A', '6B', '7A', '7B'].includes(originalRow?.itemName) ? <>
-                            <Button size='sm' data-tip="View" variant="primary"
-                                onClick={() => {
-                                    setModalTitle(originalRow?.itemName + ' - ' + originalRow?.itemDescription + ' - View')
-                                    setItemIdForModal(originalRow?.itemName)
-                                    setShowItemModal(true)
-                                }}
-                            >
-                                <VIEW_ICON />
-                            </Button>
-                        </> : <>
-                            -
-                        </>
-                    }
-                </div>
-            </>)
-        },
-    ];
 
     return (
         <>
@@ -306,7 +246,7 @@ const ConsolidatedReport = ({ isTypeTwo }) => {
                 <StickyRowTopStrip title={"Consolidated Report"} />
                 <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                     <REGTable
-                        columns={isTypeTwo ? columnsForHistory : columns}
+                        columns={columns}
                         data={data}
                         pagination={true}
                         paginationPerPage="10"
@@ -356,7 +296,6 @@ const ConsolidatedReport = ({ isTypeTwo }) => {
                 setShow={setShowItemModal}
                 modalTitle={modalTitle}
                 itemId={itemIdForModal}
-                isTypeTwo={isTypeTwo}
             />
 
 
@@ -365,7 +304,7 @@ const ConsolidatedReport = ({ isTypeTwo }) => {
 }
 export default ConsolidatedReport;
 
-const AllItemModal = ({ show, setShow, modalTitle, itemId, isTypeTwo }) => {
+const AllItemModal = ({ show, setShow, modalTitle, itemId }) => {
 
     const getItemComponent = (itemId) => {
         let component = <></>;
@@ -413,41 +352,6 @@ const AllItemModal = ({ show, setShow, modalTitle, itemId, isTypeTwo }) => {
 
         return component
     }
-
-    const getItemHistoryComponent = (itemId) => {
-        let component = <></>;
-        switch (itemId) {
-            case "1":
-                component = <NewVisionMst isHistoryModal={true} />;
-                break;
-            case "2A":
-            case "2B":
-            case "2C":
-                component = <SchemeMasterSimple isHistoryModal={true} />;
-                break;
-            case "3":
-                component = <EarlierProgramsMaster isHistoryModal={true} />;
-                break;
-            case "4":
-                component = <WhitePapersMst isHistoryModal={true} />;
-                break;
-            case "5":
-                component = <ItemFivePostsVisitsOfHcm isHistoryModal={true} />;
-                break;
-            case "6A":
-            case "6B":
-                component = <ItemSixBileteralIssuesMaster code={itemId} heading={"TEST"} isNotModal={true} isHistoryModal={true} />;
-                break;
-            case "7A":
-            case "7B":
-                component = <ItemSevenEducatInstitMaster code={itemId} heading={"TEST"} isNotModal={true} isHistoryModal={true} />;
-                break;
-            default:
-                component = <NewVisionMst isHistoryModal={true} />;
-        }
-
-        return component
-    }
     return (
         <>
             <Modal
@@ -480,7 +384,7 @@ const AllItemModal = ({ show, setShow, modalTitle, itemId, isTypeTwo }) => {
                 <Modal.Body>
                     {/* <div style={{ height: "85vh", width: "90vw", overflow: "scroll" }}> */}
                     {
-                        isTypeTwo ? getItemHistoryComponent(itemId) : getItemComponent(itemId)
+                        getItemComponent(itemId)
                     }
                     {/* </div> */}
                 </Modal.Body>
