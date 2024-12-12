@@ -13,7 +13,7 @@ import { MdClose } from "react-icons/md";
 import { FiFilter } from "react-icons/fi";
 import { BsFillPlusCircleFill } from "react-icons/bs";
 
-const WhitePapersMst = ({ isHistoryModal }) => {
+const WhitePapersMst = ({ isHistoryModal, historyDeptCode }) => {
     const [show, setShow] = useState(false);
     const [showModal, setshowModal] = useState(false);
     const [cancelIndex, setCancelIndex] = useState('')
@@ -489,15 +489,28 @@ const WhitePapersMst = ({ isHistoryModal }) => {
         }
     }
     const getAnnexMstData = () => {
-        masterService.getAnnexureMasterData().then((res) => {
-            setAnnexureMstData(res?.data);
-            console.log('getdata', res?.data);
-            getFilters(res?.data)
-            if (deptCode == 0)
-                sortDataLoaded(dept, res?.data)
-            else
-                sortDataLoaded(deptCode, res?.data)
-        });
+        if (isHistoryModal) {
+            masterService.getItemChangeHistory('4', historyDeptCode).then(res => {
+                setAnnexureMstData(res?.data);
+                console.log('getdata', res?.data);
+                getFilters(res?.data)
+                if (deptCode == 0)
+                    sortDataLoaded(dept, res?.data)
+                else
+                    sortDataLoaded(deptCode, res?.data)
+            })
+        } else {
+            masterService.getAnnexureMasterData().then((res) => {
+                setAnnexureMstData(res?.data);
+                console.log('getdata', res?.data);
+                getFilters(res?.data)
+                if (deptCode == 0)
+                    sortDataLoaded(dept, res?.data)
+                else
+                    sortDataLoaded(deptCode, res?.data)
+            });
+        }
+        
     };
 
     const getDeptListMaster = () => {

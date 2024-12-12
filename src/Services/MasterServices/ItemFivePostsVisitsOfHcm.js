@@ -12,7 +12,7 @@ import ConfirmationModal from '../CommonServices/ConfirmationDialog';
 import { MdClose } from 'react-icons/md';
 import { FiFilter } from 'react-icons/fi';
 
-function ItemFivePostsVisitsOfHcm({ isHistoryModal }) {
+function ItemFivePostsVisitsOfHcm({ isHistoryModal, historyDeptCode }) {
     const [filters, setFilters] = useState([]);
     const [task, setTask] = useState('all');
 
@@ -426,15 +426,28 @@ function ItemFivePostsVisitsOfHcm({ isHistoryModal }) {
 
 
     const getItemFiveData = () => {
-        masterService.getItemFiveMstData().then((res) => {
-            setItemFiveData(res?.data);
-            console.log('getFIVEdata', res?.data);
-            getFilters(res?.data)
-            if (deptCode == 0)
-                sortDataLoaded(dept, res?.data)
-            else
-                sortDataLoaded(deptCode, res?.data)
-        });
+        if (isHistoryModal) {
+            masterService.getItemChangeHistory('5', historyDeptCode).then(res => {
+                setItemFiveData(res?.data);
+                console.log('getFIVEdata', res?.data);
+                getFilters(res?.data)
+                if (deptCode == 0)
+                    sortDataLoaded(dept, res?.data)
+                else
+                    sortDataLoaded(deptCode, res?.data)
+            })
+        } else {
+            masterService.getItemFiveMstData().then((res) => {
+                setItemFiveData(res?.data);
+                console.log('getFIVEdata', res?.data);
+                getFilters(res?.data)
+                if (deptCode == 0)
+                    sortDataLoaded(dept, res?.data)
+                else
+                    sortDataLoaded(deptCode, res?.data)
+            });
+        }
+        
     };
 
     const getItemFiveMaxIdId = () => {

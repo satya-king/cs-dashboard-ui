@@ -13,7 +13,7 @@ import masterService from '../CommonServices/masterService'
 import REGTable from '../Tables/RegularTable'
 import { Del } from 'glamorous'
 
-function NewVisionMst({ isHistoryModal }) {
+function NewVisionMst({ isHistoryModal, historyDeptCode }) {
     const [showModal, setshowModal] = useState(false);
     const [itemSlNoData, setItemSlNoData] = useState("");
     const [enterNoOfFieldsModal, setEnterNoOfFieldsModal] = useState(false);
@@ -453,11 +453,19 @@ function NewVisionMst({ isHistoryModal }) {
         });
     };
     const getVisionDataMst = (deptId) => {
-        masterService.getVisionMasterDataAll(deptId).then((res) => {
-            setVisionDataALL(res?.data);
-            sortDataLoaded(dept, res?.data)
-            console.log('getvisiondataall', res?.data);
-        });
+        if (isHistoryModal) {
+            masterService.getItemChangeHistory('1', historyDeptCode).then(res => {
+                setVisionDataALL(res?.data);
+                sortDataLoaded('all', res?.data)
+                console.log('getvisiondataall', res?.data);
+            })
+        } else {
+            masterService.getVisionMasterDataAll(deptId).then((res) => {
+                setVisionDataALL(res?.data);
+                sortDataLoaded(dept, res?.data)
+                console.log('getvisiondataall', res?.data);
+            });
+        }
     };
     const getValidationCheckDeptIdItemIds = (deptId) => {
         masterService.getValidationCheckDeptIdItemIds(deptId).then((res) => {

@@ -14,7 +14,7 @@ import REGTable from '../Tables/RegularTable';
 import { FiFilter } from 'react-icons/fi';
 
 
-const EarlierProgramsMaster = ({ isHistoryModal }) => {
+const EarlierProgramsMaster = ({ isHistoryModal, historyDeptCode }) => {
     const [show, setShow] = useState(false);
     const [showModal, setshowModal] = useState(false);
     const [cancelIndex, setCancelIndex] = useState('')
@@ -431,12 +431,21 @@ const EarlierProgramsMaster = ({ isHistoryModal }) => {
     }
 
     const getEarlierData = () => {
-        masterService.getEarlierMstData().then((res) => {
-            setEarlierData(res?.data);
-            console.log('getdata', res?.data);
-            getFilters(res?.data)
-            sortDataLoaded(dept, res?.data)
-        });
+        if (isHistoryModal) {
+            masterService.getItemChangeHistory('3', historyDeptCode).then(res => {
+                setEarlierData(res?.data);
+                console.log('getdata', res?.data);
+                getFilters(res?.data)
+                sortDataLoaded(dept, res?.data)
+            })
+        } else {
+            masterService.getEarlierMstData().then((res) => {
+                setEarlierData(res?.data);
+                console.log('getdata', res?.data);
+                getFilters(res?.data)
+                sortDataLoaded(dept, res?.data)
+            });
+        }
     };
     const getEarlyMaxIdId = () => {
         masterService.getEarlierMaxIdMst().then((res) => {

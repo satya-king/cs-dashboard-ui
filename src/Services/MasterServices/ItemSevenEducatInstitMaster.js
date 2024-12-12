@@ -13,7 +13,7 @@ import { FiFilter } from 'react-icons/fi';
 import ConfirmationModal from '../CommonServices/ConfirmationDialog';
 import { BsFillPlusCircleFill } from 'react-icons/bs';
 
-const ItemSevenEducatInstitMaster = ({ isHistoryModal }) => {
+const ItemSevenEducatInstitMaster = ({ isHistoryModal, historyDeptCode }) => {
     const [show, setShow] = useState(false);
     const [educatInstituteList, setEducatInstituteList] = useState([]);
     const [showModal, setshowModal] = useState(false);
@@ -356,15 +356,28 @@ const ItemSevenEducatInstitMaster = ({ isHistoryModal }) => {
 
 
     const geteducatInstituteList = () => {
-        masterService.getEducationalInstitItemSevenMst().then(res => {
-            setEducatInstituteList(res?.data)
-            console.log('getdata', res?.data);
-            getFilters(res?.data)
-            if (deptCode == 0)
-                sortDataLoaded(dept, res?.data)
-            else
-                sortDataLoaded(deptCode, res?.data)
-        })
+        if (isHistoryModal) {
+            masterService.getItemChangeHistory('7', historyDeptCode).then(res => {
+                setEducatInstituteList(res?.data)
+                console.log('getdata', res?.data);
+                getFilters(res?.data)
+                if (deptCode == 0)
+                    sortDataLoaded(dept, res?.data)
+                else
+                    sortDataLoaded(deptCode, res?.data)
+            })
+        } else {
+            masterService.getEducationalInstitItemSevenMst().then(res => {
+                setEducatInstituteList(res?.data)
+                console.log('getdata', res?.data);
+                getFilters(res?.data)
+                if (deptCode == 0)
+                    sortDataLoaded(dept, res?.data)
+                else
+                    sortDataLoaded(deptCode, res?.data)
+            })
+        }
+        
     }
 
     const getDeptListForItemSixMst = () => {

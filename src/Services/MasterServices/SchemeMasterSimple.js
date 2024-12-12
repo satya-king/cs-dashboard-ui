@@ -16,7 +16,7 @@ import SortTable from '../Tables/SortTable';
 
 
 
-const SchemeMasterSimple = ({ isHistoryModal }) => {
+const SchemeMasterSimple = ({ isHistoryModal, historyDeptCode }) => {
     const [roleMasterData, setRoleMasterData] = useState([]);
     const [show, setShow] = useState(false);
     const [showModal, setshowModal] = useState(false);
@@ -488,23 +488,32 @@ const SchemeMasterSimple = ({ isHistoryModal }) => {
     }
 
     const getRoleMst = () => {
-        if (deptCode != 0) {
-            masterService.getSchemeMaster(task, deptCode).then((res) => {
-                setRoleMasterData(res?.data);
-                // setFilteredData(res?.data)
+        if (isHistoryModal) {
+            masterService.getItemChangeHistory('2A', historyDeptCode).then(res => {
+                setRoleMasterData(res.data)
                 sortDataLoaded(task, dept, "all", res?.data)
                 setStatus("all")
                 getFilters(res?.data)
-            });
-        }
-        else {
-            masterService.getSchemeMaster(task, dept).then((res) => {
-                setRoleMasterData(res?.data);
-                // setFilteredData(res?.data)
-                sortDataLoaded(task, dept, "all", res?.data)
-                setStatus("all")
-                getFilters(res?.data)
-            });
+            })
+        } else {
+            if (deptCode != 0) {
+                masterService.getSchemeMaster(task, deptCode).then((res) => {
+                    setRoleMasterData(res?.data);
+                    // setFilteredData(res?.data)
+                    sortDataLoaded(task, dept, "all", res?.data)
+                    setStatus("all")
+                    getFilters(res?.data)
+                });
+            }
+            else {
+                masterService.getSchemeMaster(task, dept).then((res) => {
+                    setRoleMasterData(res?.data);
+                    // setFilteredData(res?.data)
+                    sortDataLoaded(task, dept, "all", res?.data)
+                    setStatus("all")
+                    getFilters(res?.data)
+                });
+            }
         }
     };
     const getRoleId = () => {

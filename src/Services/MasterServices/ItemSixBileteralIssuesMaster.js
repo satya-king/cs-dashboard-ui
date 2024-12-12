@@ -12,7 +12,7 @@ import React, { useEffect, useState } from 'react';
 import { FiFilter } from 'react-icons/fi';
 import { BsFillPlusCircleFill } from 'react-icons/bs';
 
-const ItemSixBileteralIssuesMaster = ({ isHistoryModal }) => {
+const ItemSixBileteralIssuesMaster = ({ isHistoryModal, historyDeptCode }) => {
     const [bileteralIssuesList, setBileteralIssuesList] = useState([]);
     const [showModal, setshowModal] = useState(false);
     const [csTxIdData, setCsTxnId] = useState("");
@@ -433,15 +433,27 @@ const ItemSixBileteralIssuesMaster = ({ isHistoryModal }) => {
 
 
     const getBileteralIssuesList = () => {
-        masterService.getBileratalIssuesItemSixMst().then(res => {
-            setBileteralIssuesList(res?.data)
-            console.log('getdata == > ', res?.data);
-            getFilters(res?.data)
-            if (deptCode == 0)
-                sortDataLoaded(dept, res?.data)
-            else
-                sortDataLoaded(deptCode, res?.data)
-        })
+        if (isHistoryModal) {
+            masterService.getItemChangeHistory('6', historyDeptCode).then(res => {
+                setBileteralIssuesList(res?.data)
+                console.log('getdata == > ', res?.data);
+                getFilters(res?.data)
+                if (deptCode == 0)
+                    sortDataLoaded(dept, res?.data)
+                else
+                    sortDataLoaded(deptCode, res?.data)
+            })
+        } else {
+            masterService.getBileratalIssuesItemSixMst().then(res => {
+                setBileteralIssuesList(res?.data)
+                console.log('getdata == > ', res?.data);
+                getFilters(res?.data)
+                if (deptCode == 0)
+                    sortDataLoaded(dept, res?.data)
+                else
+                    sortDataLoaded(deptCode, res?.data)
+            })
+        }
     }
 
     const getDeptListForItemSixMst = () => {
