@@ -9,7 +9,7 @@ import REGTable from '../Tables/RegularTable';
 import masterService from '../CommonServices/masterService';
 import { changeDateFormatForUpdatedOn, EDIT_ICON, VIEW_ICON } from '../CommonServices/commonFunctions';
 
-const Item8iService = ({ isModal }) => {
+const Item8iService = ({ isModal, isHistoryModal, historyDeptCode }) => {
 
     const [title, setTitle] = useState("Review of Financial Position along with FPS");
     const [showModal, setShowModal] = useState(false);
@@ -124,9 +124,16 @@ const Item8iService = ({ isModal }) => {
     }
 
     const getItem8MainData = () => {
-        masterService.getItem8MainData().then(res => {
-            setData(res.data)
-        })
+        if (isHistoryModal) {
+            masterService.getItemChangeHistory('8', historyDeptCode).then(res => {
+                setData(res.data)
+            })
+        } else {
+            masterService.getItem8MainData().then(res => {
+                setData(res.data)
+            })
+        }
+        
     }
 
     const columns = [

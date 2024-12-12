@@ -11,6 +11,11 @@ import WhitePapersMst from '../MasterServices/WhitePapersMst';
 import ItemFivePostsVisitsOfHcm from '../MasterServices/ItemFivePostsVisitsOfHcm';
 import ItemSixBileteralIssuesMaster from '../MasterServices/ItemSixBileteralIssuesMaster';
 import ItemSevenEducatInstitMaster from '../MasterServices/ItemSevenEducatInstitMaster';
+import Item8iService from '../MasterServices/Item8iService';
+import Item8iiService from '../MasterServices/Item8iiService';
+import Item12Service from '../MasterServices/Item12Service';
+import ItemNineMst from '../MasterServices/ItemNineMst';
+import ItemTenMstServiceScreen from '../MasterServices/ItemTenMstServiceScreen';
 
 const AllItemEditHistory = ({ isModal }) => {
 
@@ -21,7 +26,7 @@ const AllItemEditHistory = ({ isModal }) => {
     const [showItemModal, setShowItemModal] = useState(false)
     const [historyDeptCode, setHistoryDeptCode] = useState(0)
 
-    
+
     const getData = () => {
         masterService.getAllItemChangeHistory().then((res) => {
             transformData(res.data)
@@ -112,7 +117,7 @@ const AllItemEditHistory = ({ isModal }) => {
                                         <tr>
                                             {/* <td style={{ textAlign: 'center' }}>{y?.deptId}</td> */}
                                             <td style={{ textAlign: 'center' }}>{id + 1}</td>
-                                            <td style={{ textAlign: 'left' }}>{y?.deptName}</td>
+                                            <td style={{ textAlign: 'left' }}>{y?.item + " " + y?.deptName}</td>
                                             {/* <td style={{ textAlign: 'center' }}>{y?.secDeptName}</td>
                                         <td style={{ textAlign: 'center' }}>{y?.itemId}</td>
                                         <td style={{ textAlign: 'center' }}>{y?.item}</td>
@@ -180,8 +185,23 @@ const AllItemModal = ({ show, setShow, modalTitle, itemId, historyDeptCode }) =>
             case "7B":
                 component = <ItemSevenEducatInstitMaster code={itemId} heading={"TEST"} isNotModal={true} historyDeptCode={historyDeptCode} isHistoryModal={true} />;
                 break;
+            case "8(i)":
+                component = <Item8iService isModal={true} historyDeptCode={historyDeptCode} isHistoryModal={true} />;
+                break;
+            case "8(ii)":
+                component = <Item8iiService isModal={true} />;
+                break;
+            case "9":
+                component = <ItemNineMst historyDeptCode={historyDeptCode} isHistoryModal={true} />;
+                break;
+            case "10C":
+                component = <ItemTenMstServiceScreen isModal={true} historyDeptCode={historyDeptCode} isHistoryModal={true} />;
+                break;
+            case "12":
+                component = <Item12Service isModal={true} />;
+                break;
             default:
-                component = <NewVisionMst historyDeptCode={historyDeptCode} isHistoryModal={true} />;
+                component = <></>;
         }
 
         return component
