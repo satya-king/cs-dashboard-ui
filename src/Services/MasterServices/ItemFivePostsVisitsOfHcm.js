@@ -12,7 +12,7 @@ import ConfirmationModal from '../CommonServices/ConfirmationDialog';
 import { MdClose } from 'react-icons/md';
 import { FiFilter } from 'react-icons/fi';
 
-function ItemFivePostsVisitsOfHcm() {
+function ItemFivePostsVisitsOfHcm({ isHistoryModal }) {
     const [filters, setFilters] = useState([]);
     const [task, setTask] = useState('all');
 
@@ -284,58 +284,62 @@ function ItemFivePostsVisitsOfHcm() {
                         onClick={() => {
                             getUpdatedHistoryDetails(originalRow?.csTxnId,
                                 originalRow?.actionableItem
-                            
+
                             )
                             setUpdateHistoryModal(true);
-                        }} 
-                        
-                        />
-                </div>
-            ),
-            button: true,
-        },
-        {
-            id: "Edit",
-            width: "5%",
-            Header: () => <div style={
-                { textAlign: "center" }}>Edit</div>,
+                        }}
 
-            accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }
-                }>
-                    <EDIT_ICON
-                        size="20"
-                        className="text-success" onClick={() => {
-                            onClickEditData(originalRow);
-                        }
-                        }
                     />
-
-
                 </div>
             ),
             button: true,
         },
-        {
-            id: "Delete",
-            width: "5%",
-            Header: () => <div style={
-                { textAlign: "center" }}>Delete</div>,
+        ...(
+            isHistoryModal ? [] : [
+                {
+                    id: "Edit",
+                    width: "5%",
+                    Header: () => <div style={
+                        { textAlign: "center" }}>Edit</div>,
 
-            accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }
-                }>
-                    <DeleteConfirmationPopupWithIcon component={<>
-                        <DELETE_ICON size="20" 
-                        className="text-danger" /></>}
-                        confirm={() => {
-                            onClickDeleteData(originalRow?.csTxnId)
-                        }} />
+                    accessor: (originalRow, index) => (
+                        <div style={{ textAlign: "center" }
+                        }>
+                            <EDIT_ICON
+                                size="20"
+                                className="text-success" onClick={() => {
+                                    onClickEditData(originalRow);
+                                }
+                                }
+                            />
 
-                </div>
-            ),
-            button: true,
-        },
+
+                        </div>
+                    ),
+                    button: true,
+                },
+                {
+                    id: "Delete",
+                    width: "5%",
+                    Header: () => <div style={
+                        { textAlign: "center" }}>Delete</div>,
+
+                    accessor: (originalRow, index) => (
+                        <div style={{ textAlign: "center" }
+                        }>
+                            <DeleteConfirmationPopupWithIcon component={<>
+                                <DELETE_ICON size="20"
+                                    className="text-danger" /></>}
+                                confirm={() => {
+                                    onClickDeleteData(originalRow?.csTxnId)
+                                }} />
+
+                        </div>
+                    ),
+                    button: true,
+                },
+            ]
+        )
     ];
     const [initialValues, setInitialValues] = useState(
         {
@@ -518,19 +522,33 @@ function ItemFivePostsVisitsOfHcm() {
 
     return (
         <>
-            <FormHeader />
-            <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
-                <Row className='mb-4'>
-                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
-                        <div className="inner-herbpage-service-title-menu m-0">
-                            <h1>Posts Visits Of HCM</h1>
-                        </div>
-                    </Col>
-                </Row>
-            </Container>
+            {
+                isHistoryModal ? <>
 
-            <Container className="outer-page-content-container-big-large ">
-                <StickyRowTopStrip />
+                </> : <>
+                    <FormHeader />
+                    <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
+                        <Row className='mb-4'>
+                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
+                                <div className="inner-herbpage-service-title-menu m-0">
+                                    <h1>Posts Visits Of HCM</h1>
+                                </div>
+                            </Col>
+                        </Row>
+                    </Container>
+                </>
+            }
+
+
+            <Container className={isHistoryModal ? "" : "outer-page-content-container-big-large "}>
+                {
+                    isHistoryModal ? <>
+
+                    </> : <>
+                        <StickyRowTopStrip />
+                    </>
+                }
+
 
                 <Row className="mb-3">
                     <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
@@ -603,11 +621,17 @@ function ItemFivePostsVisitsOfHcm() {
                             </select >
                         </div>
 
-                        <Button
-                            variant='warning'
-                            onClick={() => { onAddClick() }} >
-                            <BsFillPlusCircleFill className='me-2 fs-6' />Add
-                        </Button>
+                        {
+                            isHistoryModal ? <>
+
+                            </> : <>
+                                <Button
+                                    variant='warning'
+                                    onClick={() => { onAddClick() }} >
+                                    <BsFillPlusCircleFill className='me-2 fs-6' />Add
+                                </Button>
+                            </>
+                        }
                     </Col>
                 </Row>
 
@@ -627,7 +651,7 @@ function ItemFivePostsVisitsOfHcm() {
                                     columns={columns}
                                     data={filteredData}
                                     hiddenColumns={hiddenColumns}
-                                    />
+                                />
                             </>
                         }
                     </Col>

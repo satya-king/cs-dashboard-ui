@@ -370,3 +370,4 @@ export const GET_LATEST_LOGIN_DETAILS_REPORT = API_URL + '/getLatestLoginDetails
 export const GET_ALL = API_URL + '/getAll'
 export const SAVE_ITEM = API_URL + '/saveItem'
 export const ITEM_12_MAX_ID = API_URL + '/item12MaxId'
+export const GET_ALL_ITEM_CHANGE_HISTORY = API_URL + '/getAllItemChangeHistory'
