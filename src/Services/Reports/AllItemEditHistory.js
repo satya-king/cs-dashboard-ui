@@ -37,7 +37,7 @@ const AllItemEditHistory = ({ isModal }) => {
             }
         })
         var tempRes = []
-        itemDesc.map(x => {
+        itemDesc.forEach(x => {
             tempRes[x] = data.filter(y => y?.itemDesc == x)
         })
         setItemDesc(itemDesc)
