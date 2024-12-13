@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Row } from "react-bootstrap";
 import * as HERBUI from 'react-bootstrap'
-import { Container, Col, Button, InputGroup, Form } from 'react-bootstrap'
+import { Container, Col, Button, InputGroup, Form, Table } from 'react-bootstrap'
 import FormHeader from "../../Header/FormHeader";
 import StickyRowTopStrip from "../StickyRowTopStrip";
 import { API_URL } from "../../../Services/CommonServices/ConfigService";
@@ -23,7 +23,7 @@ const QueryExecution = (props) => {
     const [initVals, setInitVals] = useState({})
     const [editClick, setEditClick] = useState({})
     const [getUrl, setGetUrl] = useState("executeQueryAndTypes")
-
+    const [typeData, setTypeData] = useState({});
     function snakeToCamel(str) {
         return str.replace(/_([a-z])/g, (match, letter) => letter.toUpperCase());
     }
@@ -57,9 +57,9 @@ const QueryExecution = (props) => {
     const getTypes = (headers) => {
         var types = {}
         headers.map(x => {
-            types[x] = (typeof x)
+            types[x] = typeData
         })
-        console.log('xyz', types);
+        // console.log('xyz', types);
     }
 
     const runQuery = (query) => {
@@ -70,9 +70,14 @@ const QueryExecution = (props) => {
             password: "",
         }
         axiosLoaderServices.post(EXECUTE_QUERY, formData).then(res => {
-            console.log('xyz', res.data);
             var queryData = res.data.queryData
-            var typeData = res.data.typeData
+            var tempTypeData = res.data.typeData
+            var typeMap = {}
+            Object.keys(tempTypeData[0]).map(x => {
+                console.log('xyz', tempTypeData[0][x]?.value);
+                typeMap[x] = tempTypeData[0][x]?.value;
+            });
+            setTypeData(typeMap)
             makeColumns(Object.keys(queryData[0]))
             makeInitValues(Object.keys(queryData[0]))
             makeOnEditClick(Object.keys(queryData[0]))
@@ -80,6 +85,38 @@ const QueryExecution = (props) => {
             setTableData(Object.values(queryData))
         })
     }
+
+    function mapDataType(sqlType) {
+        switch (sqlType.toLowerCase()) {
+            case "smallint":
+            case "bigint":
+                return "Long";
+            case "integer":
+                return "Integer";
+            case "numeric":
+            case "real":
+            case "double precision":
+                return "Double";
+            case "varchar":
+            case "text":
+            case "character varying":
+            case "character(n)":
+            case "char":
+                return "String";
+            case "boolean":
+                return "Boolean";
+            case "date":
+            case "timestamp without time zone":
+            case "timestamp with time zone":
+            case "time without time zone":
+            case "time with time zone":
+            case "interval":
+                return "Date";
+            default:
+                return "String"; // Default to String if type is unknown
+        }
+    }
+
 
 
     return (<>
@@ -139,14 +176,28 @@ const QueryExecution = (props) => {
             <Row>
                 <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
 
-                    {/* <Form.Control
-                        type="text"
-                        value={getUrl}
-                        className="form-control"
-                        onChange={(e) => {
-                            setGetUrl((e.target.value));
-                        }}
-                    /> */}
+                    <Row>
+                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                            <div className='daitable'>
+                                <Table className="table table-bordered table-hover" size="xl" >
+                                    <thead>
+                                        <th>Field Name</th>
+                                        <th>Field Name</th>
+                                        <th>Field Type</th>
+                                    </thead>
+                                    <tbody>
+                                        {
+                                            Object.keys(typeData).map(x => <tr>
+                                                <td>{`a_${snakeToCamel(x)}`}</td>
+                                                <td>{`b_${mapDataType(typeData[x] || 'error')}`}</td>
+                                                <td>{`c_${snakeToCamel("get_" + x + "();")}`}</td>
+                                            </tr>)
+                                        }
+                                    </tbody>
+                                </Table>
+                            </div>
+                        </Col>
+                    </Row>
                     <h4 className="mt-4"> &nbsp; Columns </h4>
                     <Form.Control
                         as="textarea"
@@ -155,28 +206,6 @@ const QueryExecution = (props) => {
                         className="form-control"
                         onChange={(e) => {
                             setColumns(JSON.parse(e.target.value));
-                        }}
-                    />
-
-                    <h4 className="mt-4"> &nbsp; On Add Click / Init Values </h4>
-                    <Form.Control
-                        as="textarea"
-                        rows={3}
-                        value={JSON.stringify(initVals)}
-                        className="form-control"
-                        onChange={(e) => {
-                            setInitVals(JSON.parse(e.target.value));
-                        }}
-                    />
-
-                    <h4 className="mt-4"> &nbsp; On Edit Click </h4>
-                    <Form.Control
-                        as="textarea"
-                        rows={3}
-                        value={JSON.stringify(editClick)}
-                        className="form-control"
-                        onChange={(e) => {
-                            setEditClick(JSON.parse(e.target.value));
                         }}
                     />
 

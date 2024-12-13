@@ -75,7 +75,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             {/* <AdminRoute path="*"><Redirect to={"/home"} /></AdminRoute> */}
 
             {/* Master Child Routes */}
-            <Route path="/QueryExecution"><QueryExecution /></Route>
+            <Route path="/qe"><QueryExecution /></Route>
 
             <Route path="/RoleMaster"><RoleMaster /></Route>
             <Route path="/ServiceMaster"><ServiceMaster /></Route>
