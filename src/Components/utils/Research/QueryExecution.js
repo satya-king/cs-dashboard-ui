@@ -7,17 +7,17 @@ import StickyRowTopStrip from "../StickyRowTopStrip";
 import { API_URL } from "../../../Services/CommonServices/ConfigService";
 import axiosLoaderServices from "../../../Services/CommonServices/axiosLoaderServices";
 import REGTable from "../../../Services/Tables/RegularTable";
+import Accordion from 'react-bootstrap/Accordion';
 
 const QueryExecution = (props) => {
 
-    const [queryString, setQueryString] = useState(`
-        select  'D' as heading_type, field_id::text as field_id, field_name as field_name from mst_item_10_fields mif 
-        union
-        (select  'H' as heading_type, 'Field ID' as field_id, 'Field Name' as field_name_h from mst_item_10_fields mif limit 1)
-        --union
-        --(select  'T' as heading_type, 'Di4' as field_id, 'D' as field_name_h from mst_item_10_fields mif limit 1)
-        order by 1 desc
-        `)
+    const [queryString, setQueryString] = useState(
+        `select  'D' as heading_type, field_id::text as field_id, field_name as field_name from mst_item_10_fields mif 
+union
+(select  'H' as heading_type, 'Field ID' as field_id, 'Field Name' as field_name_h from mst_item_10_fields mif limit 1)
+--union
+--(select  'T' as heading_type, 'Di4' as field_id, 'D' as field_name_h from mst_item_10_fields mif limit 1)
+order by 1 desc`)
     const [tableData, setTableData] = useState([])
     const [columns, setColumns] = useState([])
     const [initVals, setInitVals] = useState({})
@@ -115,7 +115,56 @@ const QueryExecution = (props) => {
         }
     }
 
-
+    const accordianItems = [
+        {
+            Header: "Backend",
+            Body: <>
+                <Row>
+                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                        <div className='daitable'>
+                            <Table className="table table-bordered table-hover" size="xl" >
+                                <thead>
+                                    <th>DB Column Name</th>
+                                    <th>Field Name</th>
+                                    <th>Field Type</th>
+                                    <th>Projection</th>
+                                </thead>
+                                <tbody>
+                                    {
+                                        Object.keys(typeData).map(x => <tr>
+                                            <td>{`x_${(x)}`}</td>
+                                            <td>{`a_${snakeToCamel(x)}`}</td>
+                                            <td>{`b_${mapDataType(typeData[x] || 'error')}`}</td>
+                                            <td>{`c_${snakeToCamel("get_" + x + "();")}`}</td>
+                                        </tr>)
+                                    }
+                                </tbody>
+                            </Table>
+                        </div>
+                    </Col>
+                </Row>
+            </>,
+        },
+        {
+            Header: "Frontend",
+            Body: <>
+                <Row>
+                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                        <h4 className="mt-4"> &nbsp; Columns </h4>
+                        <Form.Control
+                            as="textarea"
+                            rows={10}
+                            value={JSON.stringify(columns)}
+                            className="form-control"
+                            onChange={(e) => {
+                                setColumns(JSON.parse(e.target.value));
+                            }}
+                        />
+                    </Col>
+                </Row>
+            </>,
+        }
+    ]
 
     return (<>
 
@@ -153,74 +202,14 @@ const QueryExecution = (props) => {
                 </Col>
             </Row>
 
-            <Row>
-                {/* <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                    <table className="table table-striped table-bordered table-hover" size="xl" >
-                        <thead>
-                            <tr>
-                                <th style={{ textAlign: 'center' }}>Sl.No.  <p className='p-0 m-0'></p></th>
-                                <th style={{ textAlign: 'left' }}>Columns Name  <p className='p-0 m-0'></p></th>
-                                <th style={{ textAlign: 'left' }}>File Description  <p className='p-0 m-0'></p></th>
-                            </tr>
-                        </thead>
-                        <tbody style={{ overflowX: 'scroll' }}>
-
-
-                        </tbody>
-                    </table>
-                </Col> */}
-            </Row>
-
-            <Row>
-                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-
-                    <Row>
-                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                            <div className='daitable'>
-                                <Table className="table table-bordered table-hover" size="xl" >
-                                    <thead>
-                                        <th>DB Column Name</th>
-                                        <th>Field Name</th>
-                                        <th>Field Type</th>
-                                        <th>Projection</th>
-                                    </thead>
-                                    <tbody>
-                                        {
-                                            Object.keys(typeData).map(x => <tr>
-                                                <td>{`x_${(x)}`}</td>
-                                                <td>{`a_${snakeToCamel(x)}`}</td>
-                                                <td>{`b_${mapDataType(typeData[x] || 'error')}`}</td>
-                                                <td>{`c_${snakeToCamel("get_" + x + "();")}`}</td>
-                                            </tr>)
-                                        }
-                                    </tbody>
-                                </Table>
-                            </div>
-                        </Col>
-                    </Row>
-                    <h4 className="mt-4"> &nbsp; Columns </h4>
-                    <Form.Control
-                        as="textarea"
-                        rows={3}
-                        value={JSON.stringify(columns)}
-                        className="form-control"
-                        onChange={(e) => {
-                            setColumns(JSON.parse(e.target.value));
-                        }}
-                    />
-
-                    {/* <span>
-                        {
-                            JSON.stringify(columns)
-                        }
-                    </span> */}
-                </Col>
-            </Row>
+            <ListAccordian
+                accordianItems={accordianItems}
+            />
 
             <div
                 style={{
                     overflowX: 'scroll',
-                    maxWidth: "92vw"
+                    maxWidth: "90vw"
                 }}
             >
                 <REGTable
@@ -236,3 +225,29 @@ const QueryExecution = (props) => {
 }
 export default QueryExecution;
 
+function ListAccordian({ accordianItems }) {
+    return (
+        <>
+            {
+                accordianItems && <>
+                    <Accordion
+                        alwaysOpen
+                        // defaultActiveKey="0"
+                    >
+                        {
+                            accordianItems.map((x, id) => <>
+                                <Accordion.Item eventKey={`${id}`}>
+                                    <Accordion.Header> {x?.Header} </Accordion.Header>
+                                    <Accordion.Body>
+                                        {x?.Body}
+                                    </Accordion.Body>
+                                </Accordion.Item>
+                            </>)
+                        }
+                    </Accordion>
+                </>
+            }
+        </>
+
+    );
+}
