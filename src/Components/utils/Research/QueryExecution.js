@@ -59,7 +59,6 @@ const QueryExecution = (props) => {
         headers.map(x => {
             types[x] = typeData
         })
-        // console.log('xyz', types);
     }
 
     const runQuery = (query) => {
@@ -73,8 +72,7 @@ const QueryExecution = (props) => {
             var queryData = res.data.queryData
             var tempTypeData = res.data.typeData
             var typeMap = {}
-            Object.keys(tempTypeData[0]).map(x => {
-                console.log('xyz', tempTypeData[0][x]?.value);
+            Object.keys(tempTypeData[0]).forEach(x => {
                 typeMap[x] = tempTypeData[0][x]?.value;
             });
             setTypeData(typeMap)
