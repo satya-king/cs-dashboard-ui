@@ -181,13 +181,15 @@ const QueryExecution = (props) => {
                             <div className='daitable'>
                                 <Table className="table table-bordered table-hover" size="xl" >
                                     <thead>
-                                        <th>Field Name</th>
+                                        <th>DB Column Name</th>
                                         <th>Field Name</th>
                                         <th>Field Type</th>
+                                        <th>Projection</th>
                                     </thead>
                                     <tbody>
                                         {
                                             Object.keys(typeData).map(x => <tr>
+                                                <td>{`x_${(x)}`}</td>
                                                 <td>{`a_${snakeToCamel(x)}`}</td>
                                                 <td>{`b_${mapDataType(typeData[x] || 'error')}`}</td>
                                                 <td>{`c_${snakeToCamel("get_" + x + "();")}`}</td>
