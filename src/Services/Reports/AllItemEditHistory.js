@@ -31,6 +31,7 @@ const AllItemEditHistory = ({ isModal }) => {
     const getData = () => {
         console.log('xyz', updatedDate);
         masterService.getAllItemChangeHistory(updatedDate).then((res) => {
+            setCurrentPageDate(updatedDate)
             transformData(res.data)
         })
     }
@@ -63,6 +64,7 @@ const AllItemEditHistory = ({ isModal }) => {
     }
 
     const [updatedDate, setUpdatedDate] = useState(moment(new Date()).tz("Asia/Kolkata").format("yyyy-MM-DD"));
+    const [currentPageDate, setCurrentPageDate] = useState(moment(new Date()).tz("Asia/Kolkata").format("yyyy-MM-DD"));
     return (<>
         {
             isModal ? <></> : <>
@@ -92,6 +94,7 @@ const AllItemEditHistory = ({ isModal }) => {
                         type="date"
                         value={updatedDate}
                         className="form-control"
+                        max={moment(new Date()).tz("Asia/Kolkata").format("yyyy-MM-DD")}
                         onChange={(e) => {
                             setUpdatedDate(e.target.value)
                         }}
@@ -102,55 +105,72 @@ const AllItemEditHistory = ({ isModal }) => {
                 </Col>
             </Row>
 
-            <div className='daitable'>
-                <Table className="table table-bordered table-hover" size="xl" >
-                    <thead>
-                        <tr>
-                            <th style={{ textAlign: 'center', width: "5%" }}>Sl. No.</th>
-                            <th style={{ textAlign: 'center', width: "85%" }}>Department</th>
-                            <th style={{ textAlign: 'center', width: "10%" }}>Update Count</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {
-                            itemDesc.map(x => <>
-                                <tr>
-                                    <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "left" }} colSpan={2}> {data[x][0]?.item + " - " + x} </td>
-                                    <td style={{ backgroundColor: "rgb(185, 185, 189)", textAlign: "center" }}>
-                                        <span
-                                            className='hover-color'
-                                            onClick={() => {
-                                                openModal(data[x][0], 0)
-                                            }}
-                                        >
-                                            {data[x].map(x => (parseInt(x?.noOfUpdated))).reduce((a, b) => a + b, 0)}
-                                        </span>
-
-                                    </td>
-                                </tr>
-                                {
-                                    data[x].map((y, id) => <>
+            <Row>
+                {
+                    itemDesc.length == 0 ? <>
+                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                            <h1
+                                className='text-danger p-5'
+                                style={{ textAlign: "center" }
+                                }>No Data Found</h1>
+                        </Col>
+                    </> : <>
+                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                            <div className='daitable'>
+                                <Table className="table table-bordered table-hover" size="xl" >
+                                    <thead>
                                         <tr>
-                                            <td style={{ textAlign: 'center' }}>{id + 1}</td>
-                                            <td style={{ textAlign: 'left' }}>{y?.deptName}</td>
-                                            <td style={{ textAlign: 'center' }}>
-                                                <span
-                                                    className='hover-color'
-                                                    onClick={() => {
-                                                        openModal(y, y?.deptId)
-                                                    }}
-                                                >
-                                                    {y?.noOfUpdated}
-                                                </span>
-                                            </td>
+                                            <th style={{ textAlign: 'center', width: "5%" }}>Sl. No.</th>
+                                            <th style={{ textAlign: 'center', width: "85%" }}>Department</th>
+                                            <th style={{ textAlign: 'center', width: "10%" }}>Update Count</th>
                                         </tr>
-                                    </>)
-                                }
-                            </>)
-                        }
-                    </tbody>
-                </Table>
-            </div>
+                                    </thead>
+                                    <tbody>
+                                        {
+                                            itemDesc.map(x => <>
+                                                <tr>
+                                                    <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "left" }} colSpan={2}> {data[x][0]?.item + " - " + x} </td>
+                                                    <td style={{ backgroundColor: "rgb(185, 185, 189)", textAlign: "center" }}>
+                                                        <span
+                                                            className='hover-color'
+                                                            onClick={() => {
+                                                                openModal(data[x][0], 0)
+                                                            }}
+                                                        >
+                                                            {data[x].map(x => (parseInt(x?.noOfUpdated))).reduce((a, b) => a + b, 0)}
+                                                        </span>
+
+                                                    </td>
+                                                </tr>
+                                                {
+                                                    data[x].map((y, id) => <>
+                                                        <tr>
+                                                            <td style={{ textAlign: 'center' }}>{id + 1}</td>
+                                                            <td style={{ textAlign: 'left' }}>{y?.deptName}</td>
+                                                            <td style={{ textAlign: 'center' }}>
+                                                                <span
+                                                                    className='hover-color'
+                                                                    onClick={() => {
+                                                                        openModal(y, y?.deptId)
+                                                                    }}
+                                                                >
+                                                                    {y?.noOfUpdated}
+                                                                </span>
+                                                            </td>
+                                                        </tr>
+                                                    </>)
+                                                }
+                                            </>)
+                                        }
+                                    </tbody>
+                                </Table>
+                            </div>
+                        </Col>
+                    </>
+                }
+            </Row>
+
+
 
             <AllItemModal
                 show={showItemModal}
@@ -158,7 +178,7 @@ const AllItemEditHistory = ({ isModal }) => {
                 modalTitle={modalTitle}
                 itemId={itemIdForModal}
                 historyDeptCode={historyDeptCode}
-                updatedDate={updatedDate}
+                updatedDate={currentPageDate}
             />
 
         </Container>
