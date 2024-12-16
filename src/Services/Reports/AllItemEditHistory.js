@@ -62,7 +62,7 @@ const AllItemEditHistory = ({ isModal }) => {
         setItemIdForModal(element?.item)
     }
 
-    const [updatedDate, setUpdatedDate] = useState(moment(new Date()).tz("Asia/Kolkata").format("yyyy-MM-DD")); 
+    const [updatedDate, setUpdatedDate] = useState(moment(new Date()).tz("Asia/Kolkata").format("yyyy-MM-DD"));
     return (<>
         {
             isModal ? <></> : <>
@@ -115,7 +115,7 @@ const AllItemEditHistory = ({ isModal }) => {
                         {
                             itemDesc.map(x => <>
                                 <tr>
-                                    <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "left" }} colSpan={2}> {x} </td>
+                                    <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "left" }} colSpan={2}> {data[x][0]?.item + " - " + x} </td>
                                     <td style={{ backgroundColor: "rgb(185, 185, 189)", textAlign: "center" }}>
                                         <span
                                             className='hover-color'
@@ -178,7 +178,7 @@ const AllItemModal = ({ show, setShow, modalTitle, itemId, historyDeptCode, upda
             case "2A":
             case "2B":
             case "2C":
-                component = <SchemeMasterSimple historyDeptCode={historyDeptCode} updatedDate={updatedDate} isHistoryModal={true} />;
+                component = <SchemeMasterSimple historyDeptCode={historyDeptCode} historyItemId={itemId} updatedDate={updatedDate} isHistoryModal={true} />;
                 break;
             case "3":
                 component = <EarlierProgramsMaster historyDeptCode={historyDeptCode} updatedDate={updatedDate} isHistoryModal={true} />;
@@ -191,11 +191,11 @@ const AllItemModal = ({ show, setShow, modalTitle, itemId, historyDeptCode, upda
                 break;
             case "6A":
             case "6B":
-                component = <ItemSixBileteralIssuesMaster code={itemId} heading={"TEST"} isNotModal={true} historyDeptCode={historyDeptCode} updatedDate={updatedDate} isHistoryModal={true} />;
+                component = <ItemSixBileteralIssuesMaster code={itemId} heading={"TEST"} isNotModal={true} historyItemId={itemId} historyDeptCode={historyDeptCode} updatedDate={updatedDate} isHistoryModal={true} />;
                 break;
             case "7A":
             case "7B":
-                component = <ItemSevenEducatInstitMaster code={itemId} heading={"TEST"} isNotModal={true} historyDeptCode={historyDeptCode} updatedDate={updatedDate} isHistoryModal={true} />;
+                component = <ItemSevenEducatInstitMaster code={itemId} heading={"TEST"} isNotModal={true} historyItemId={itemId} historyDeptCode={historyDeptCode} updatedDate={updatedDate} isHistoryModal={true} />;
                 break;
             case "8(i)":
                 component = <Item8iService isModal={true} historyDeptCode={historyDeptCode} updatedDate={updatedDate} isHistoryModal={true} />;
@@ -206,8 +206,11 @@ const AllItemModal = ({ show, setShow, modalTitle, itemId, historyDeptCode, upda
             case "9":
                 component = <ItemNineMst historyDeptCode={historyDeptCode} updatedDate={updatedDate} isHistoryModal={true} />;
                 break;
+            case "10A":
+            case "10B":
             case "10C":
-                component = <ItemTenMstServiceScreen isModal={true} historyDeptCode={historyDeptCode} updatedDate={updatedDate} isHistoryModal={true} />;
+            case "10D":
+                component = <ItemTenMstServiceScreen historyItemId={itemId} isModal={true} historyDeptCode={historyDeptCode} updatedDate={updatedDate} isHistoryModal={true} />;
                 break;
             case "12":
                 component = <Item12Service isModal={true} />;

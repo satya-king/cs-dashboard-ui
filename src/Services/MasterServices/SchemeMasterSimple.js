@@ -16,7 +16,7 @@ import SortTable from '../Tables/SortTable';
 
 
 
-const SchemeMasterSimple = ({ isHistoryModal, historyDeptCode, updatedDate }) => {
+const SchemeMasterSimple = ({ historyItemId, isHistoryModal, historyDeptCode, updatedDate }) => {
     const [roleMasterData, setRoleMasterData] = useState([]);
     const [show, setShow] = useState(false);
     const [showModal, setshowModal] = useState(false);
@@ -499,7 +499,7 @@ const SchemeMasterSimple = ({ isHistoryModal, historyDeptCode, updatedDate }) =>
 
     const getRoleMst = () => {
         if (isHistoryModal) {
-            masterService.getItemChangeHistory('2A', historyDeptCode, updatedDate).then(res => {
+            masterService.getItemChangeHistory(historyItemId, historyDeptCode, updatedDate).then(res => {
                 setRoleMasterData(res.data)
                 sortDataLoaded(task, dept, "all", res?.data)
                 setStatus("all")
