@@ -11,8 +11,9 @@ import REGTable from '../Tables/RegularTable';
 import { MdClose } from 'react-icons/md';
 import { FiFilter } from 'react-icons/fi';
 import ConfirmationModal from '../CommonServices/ConfirmationDialog';
+import { BsFillPlusCircleFill } from 'react-icons/bs';
 
-const ItemSevenEducatInstitMaster = (props) => {
+const ItemSevenEducatInstitMaster = ({ historyItemId, isHistoryModal, historyDeptCode, updatedDate }) => {
     const [show, setShow] = useState(false);
     const [educatInstituteList, setEducatInstituteList] = useState([]);
     const [showModal, setshowModal] = useState(false);
@@ -305,43 +306,47 @@ const ItemSevenEducatInstitMaster = (props) => {
             ),
             button: true,
         },
-        {
-            id: 'Edit',
-            width: "5%",
-            Header: () => (<div style={{ textAlign: "center" }}>Edit</div>),
-            accessor: (originalRow, index) =>
-                <div style={{ textAlign: "center" }}>
+        ...(
+            isHistoryModal ? [] : [
+                {
+                    id: 'Edit',
+                    width: "5%",
+                    Header: () => (<div style={{ textAlign: "center" }}>Edit</div>),
+                    accessor: (originalRow, index) =>
+                        <div style={{ textAlign: "center" }}>
 
-                    <EDIT_ICON size="20" className="text-success" 
-                    
-                    onClick={() => {
-                        onEditClick(originalRow)
-                        setCsTxnId(originalRow?.cxTxnId)
-                        console.log("Alli++++++++++++++++++++===", originalRow?.csTxnId)
-                    }} />
+                            <EDIT_ICON size="20" className="text-success"
 
-
-                </div>,
-            button: true,
-        },
-        {
-            id: 'Delete',
-            width: "5%",
-            Header: () => (<div style={{ textAlign: "center" }}>Delete</div>),
-            accessor: (originalRow, index) =>
-                <div style={{ textAlign: "center" }}>
-
-                    <DeleteConfirmationPopupWithIcon component={<>
-                        <DELETE_ICON size="20" className="text-danger" /></>} 
-                        
-                        confirm={() => {
-                        onClickDeleteData(originalRow?.cxTxnId)
-                    }} />
+                                onClick={() => {
+                                    onEditClick(originalRow)
+                                    setCsTxnId(originalRow?.cxTxnId)
+                                    console.log("Alli++++++++++++++++++++===", originalRow?.csTxnId)
+                                }} />
 
 
-                </div>,
-            button: true,
-        },
+                        </div>,
+                    button: true,
+                },
+                {
+                    id: 'Delete',
+                    width: "5%",
+                    Header: () => (<div style={{ textAlign: "center" }}>Delete</div>),
+                    accessor: (originalRow, index) =>
+                        <div style={{ textAlign: "center" }}>
+
+                            <DeleteConfirmationPopupWithIcon component={<>
+                                <DELETE_ICON size="20" className="text-danger" /></>}
+
+                                confirm={() => {
+                                    onClickDeleteData(originalRow?.cxTxnId)
+                                }} />
+
+
+                        </div>,
+                    button: true,
+                },
+            ]
+        )
     ]
 
 
@@ -351,15 +356,28 @@ const ItemSevenEducatInstitMaster = (props) => {
 
 
     const geteducatInstituteList = () => {
-        masterService.getEducationalInstitItemSevenMst().then(res => {
-            setEducatInstituteList(res?.data)
-            console.log('getdata', res?.data);
-            getFilters(res?.data)
-            if (deptCode == 0)
-                sortDataLoaded(dept, res?.data)
-            else
-                sortDataLoaded(deptCode, res?.data)
-        })
+        if (isHistoryModal) {
+            masterService.getItemChangeHistory(historyItemId, historyDeptCode, updatedDate).then(res => {
+                setEducatInstituteList(res?.data)
+                console.log('getdata', res?.data);
+                getFilters(res?.data)
+                if (deptCode == 0)
+                    sortDataLoaded(dept, res?.data)
+                else
+                    sortDataLoaded(deptCode, res?.data)
+            })
+        } else {
+            masterService.getEducationalInstitItemSevenMst().then(res => {
+                setEducatInstituteList(res?.data)
+                console.log('getdata', res?.data);
+                getFilters(res?.data)
+                if (deptCode == 0)
+                    sortDataLoaded(dept, res?.data)
+                else
+                    sortDataLoaded(deptCode, res?.data)
+            })
+        }
+
     }
 
     const getDeptListForItemSixMst = () => {
@@ -459,18 +477,31 @@ const ItemSevenEducatInstitMaster = (props) => {
     return (
         <>
             <div>
-                <FormHeader />
-                <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
-                    <Row className='mb-5'>
-                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
-                            <div className="inner-herbpage-service-title-menu m-0">
-                                <h1 className=''>AP Reorg Act on Educational Institutions & Infrastructure Projects Master</h1>
-                            </div>
-                        </Col>
-                    </Row>
-                </Container>
-                <Container className="outer-page-content-container-big-large">
-                    <StickyRowTopStrip />
+                {
+                    isHistoryModal ? <>
+
+                    </> : <>
+                        <FormHeader />
+                        <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
+                            <Row className='mb-5'>
+                                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
+                                    <div className="inner-herbpage-service-title-menu m-0">
+                                        <h1 className=''>AP Reorg Act on Educational Institutions & Infrastructure Projects Master</h1>
+                                    </div>
+                                </Col>
+                            </Row>
+                        </Container>
+                    </>
+                }
+
+                <Container className={isHistoryModal ? "" : "outer-page-content-container-big-large "}>
+                    {
+                        isHistoryModal ? <>
+
+                        </> : <>
+                            <StickyRowTopStrip />
+                        </>
+                    }
                     <Row className="mb-2">
                         <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                             <label class="fw-bold" htmlFor="filter2"> Department: </label>
@@ -514,14 +545,18 @@ const ItemSevenEducatInstitMaster = (props) => {
                                     <option value="Not resolved">Not resolved</option>
                                 </select >
                             </div>
+                            {
+                                isHistoryModal ? <>
 
-                            <Button
-                                variant="warning"
-                                onClick={() => {
-                                    onClickAdd()
-                                }}> <BiPlusCircle />Add
-                            </Button>&nbsp;
-
+                                </> : <>
+                                    <Button
+                                        variant="warning"
+                                        onClick={() => {
+                                            onClickAdd()
+                                        }}> <BsFillPlusCircleFill />Add
+                                    </Button>&nbsp;
+                                </>
+                            }
                         </Col>
                     </Row>
 
@@ -547,7 +582,7 @@ const ItemSevenEducatInstitMaster = (props) => {
                                         }
                                         enableStickyHeader={true}
                                         hiddenColumns={hiddenColumns}
-                                        /> </>
+                                    /> </>
 
                             }
                         </div>

@@ -10,7 +10,7 @@ import { changeDateFormatForUpdatedOn, dateFormatStringWithoutTimeStamp, DETAILS
 import masterService from '../CommonServices/masterService'
 import REGTable from '../Tables/RegularTable'
 
-function ItemNineMst() {
+function ItemNineMst({ isHistoryModal, historyDeptCode, updatedDate }) {
     const [showModal, setshowModal] = useState(false);
     const [updateHistoryModal, setUpdateHistoryModal] = useState(false);
     const [departments, setDepartments] = useState([]);
@@ -298,6 +298,12 @@ function ItemNineMst() {
             //     </div>),
             // },
             {
+                Header: 'Last Update On',
+                width: "10%",
+                accessor: 'updatedOn',
+                Cell: ({ cell: { value } }) => (< div style={{ textAlign: 'left' }}>{changeDateFormatForUpdatedOn(value)} </div>),
+            },
+            {
                 id: "View",
                 width: "6%",
                 Header: () => <div style={{ textAlign: "center" }}>Action</div>,
@@ -312,14 +318,20 @@ function ItemNineMst() {
                                 }}
                             />
                         </Button>
-                        <Button size='sm' variant='warning'>
-                            <EDIT_ICON
-                                onClick={() => {
-                                    onClickEditData(originalRow);
-                                    setItemIdData(originalRow?.itemId)
-                                }}
-                            />
-                        </Button>
+                        {
+                            isHistoryModal ? <>
+
+                            </> : <>
+                                <Button size='sm' variant='warning'>
+                                    <EDIT_ICON
+                                        onClick={() => {
+                                            onClickEditData(originalRow);
+                                            setItemIdData(originalRow?.itemId)
+                                        }}
+                                    />
+                                </Button>
+                            </>
+                        }
                     </div>
                 ),
                 button: true,
@@ -411,29 +423,48 @@ function ItemNineMst() {
 
     const getItemNineTotalData = () => {
 
-        console.log("deprAlliiiiiiiiii", dept, itemIdData)
-        masterService.getItemNineTotalData(dept, itemIdData).then((res) => {
-            setItemNineTotalData(res?.data);
-            setFilteredData(res?.data)
-            if (itemIdData == "9A") {
-                setHiddenColumns(['Agreement Signing', 'Project Completion (%)', 'Scheduled Completion Date', 'Targetted Bidding Completion Date', 'Proposed Project Timeline'])
-            }
-            else if (itemIdData == "9B") {
-                setHiddenColumns(['Completion Date', 'Targetted Bidding Completion Date', 'Proposed Project Timeline'])
-            }
-            else if (itemIdData == "9C") {
-                setHiddenColumns(['Completion Date', 'Agreement Signing', 'Project Completion (%)', 'Scheduled Completion Date'])
-            }
-            else {
-                setHiddenColumns(['Completion Date', 'Agreement Signing', 'Project Completion (%)', 'Scheduled Completion Date', 'Targetted Bidding Completion Date', 'Proposed Project Timeline'])
-            }
+        if (isHistoryModal) {
+            masterService.getItemChangeHistory('9', historyDeptCode, updatedDate).then(res => {
+                setItemNineTotalData(res?.data);
+                setFilteredData(res?.data)
+                if (itemIdData == "9A") {
+                    setHiddenColumns(['Agreement Signing', 'Project Completion (%)', 'Scheduled Completion Date', 'Targetted Bidding Completion Date', 'Proposed Project Timeline'])
+                }
+                else if (itemIdData == "9B") {
+                    setHiddenColumns(['Completion Date', 'Targetted Bidding Completion Date', 'Proposed Project Timeline'])
+                }
+                else if (itemIdData == "9C") {
+                    setHiddenColumns(['Completion Date', 'Agreement Signing', 'Project Completion (%)', 'Scheduled Completion Date'])
+                }
+                else {
+                    setHiddenColumns(['Completion Date', 'Agreement Signing', 'Project Completion (%)', 'Scheduled Completion Date', 'Targetted Bidding Completion Date', 'Proposed Project Timeline'])
+                }
+            })
+        } else {
+            masterService.getItemNineTotalData(dept, itemIdData).then((res) => {
+                setItemNineTotalData(res?.data);
+                setFilteredData(res?.data)
+                if (itemIdData == "9A") {
+                    setHiddenColumns(['Agreement Signing', 'Project Completion (%)', 'Scheduled Completion Date', 'Targetted Bidding Completion Date', 'Proposed Project Timeline'])
+                }
+                else if (itemIdData == "9B") {
+                    setHiddenColumns(['Completion Date', 'Targetted Bidding Completion Date', 'Proposed Project Timeline'])
+                }
+                else if (itemIdData == "9C") {
+                    setHiddenColumns(['Completion Date', 'Agreement Signing', 'Project Completion (%)', 'Scheduled Completion Date'])
+                }
+                else {
+                    setHiddenColumns(['Completion Date', 'Agreement Signing', 'Project Completion (%)', 'Scheduled Completion Date', 'Targetted Bidding Completion Date', 'Proposed Project Timeline'])
+                }
 
-        });
+            });
 
-        masterService.getMaxNoOfSubItemIdForNine(dept, itemIdData).then((res) => {
-            const newSubItemId = (res?.data || 0);
-            setSubItemIdData(newSubItemId);
-        });
+            masterService.getMaxNoOfSubItemIdForNine(dept, itemIdData).then((res) => {
+                const newSubItemId = (res?.data || 0);
+                setSubItemIdData(newSubItemId);
+            });
+        }
+
     };
 
 
@@ -572,20 +603,32 @@ function ItemNineMst() {
 
     return (
         <>
-            <FormHeader />
+            {
+                isHistoryModal ? <>
 
-            <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
-                <Row className='mb-4'>
-                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
-                        <div className="inner-herbpage-service-title-menu m-0">
-                            <h1>{title}</h1>
-                        </div>
-                    </Col>
-                </Row>
-            </Container>
+                </> : <>
+                    <FormHeader />
 
-            <Container className="outer-page-content-container-big-large ">
-                <StickyRowTopStrip />
+                    <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
+                        <Row className='mb-4'>
+                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
+                                <div className="inner-herbpage-service-title-menu m-0">
+                                    <h1>{title}</h1>
+                                </div>
+                            </Col>
+                        </Row>
+                    </Container>
+                </>
+            }
+
+            <Container className={isHistoryModal ? "" : "outer-page-content-container-big-large "}>
+                {
+                    isHistoryModal ? <>
+
+                    </> : <>
+                        <StickyRowTopStrip />
+                    </>
+                }
 
                 <Row className="mb-3">
                     <Col xs={12} sm={12} md={3} lg={3} xl={3} xxl={3}>
@@ -647,21 +690,26 @@ function ItemNineMst() {
                             onClick={() => { getItemNinePdf() }}><PDF_ICON />
                             &nbsp; Detailed
                         </Button> */}
+                        {
+                            isHistoryModal ? <>
 
-                        <Button
-                            variant='warning'
-                            disabled={((dept == 'all' || dept == 0 || itemIdData == 0) && (departments.length > 1))}
-                            onClick={() => {
-                                // if (validationCheckDeptIdItemIds == true) {
-                                //     showNotification("error", "Data Already Existed")
-                                // }
-                                // else {
-                                onAddClick()
-                                // }
+                            </> : <>
+                                <Button
+                                    variant='warning'
+                                    disabled={((dept == 'all' || dept == 0 || itemIdData == 0) && (departments.length > 1))}
+                                    onClick={() => {
+                                        // if (validationCheckDeptIdItemIds == true) {
+                                        //     showNotification("error", "Data Already Existed")
+                                        // }
+                                        // else {
+                                        onAddClick()
+                                        // }
 
-                            }}>
-                            <BsFillPlusCircleFill className='me-2 fs-6' />Add
-                        </Button>
+                                    }}>
+                                    <BsFillPlusCircleFill className='me-2 fs-6' />Add
+                                </Button>
+                            </>
+                        }
                     </Col>
                 </Row>
 

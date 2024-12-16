@@ -14,7 +14,7 @@ import REGTable from '../Tables/RegularTable';
 import { FiFilter } from 'react-icons/fi';
 
 
-const EarlierProgramsMaster = (props) => {
+const EarlierProgramsMaster = ({ isHistoryModal, historyDeptCode, updatedDate }) => {
     const [show, setShow] = useState(false);
     const [showModal, setshowModal] = useState(false);
     const [cancelIndex, setCancelIndex] = useState('')
@@ -300,6 +300,12 @@ const EarlierProgramsMaster = (props) => {
         //     </div>),
         // },
         {
+            Header: 'Last Update On',
+            width: "10%",
+            accessor: 'updatedOn',
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: 'left' }}>{changeDateFormatForUpdatedOn(value)} </div>),
+        },
+        {
             id: "View",
             width: "5%",
             Header: () => <div style={
@@ -322,50 +328,55 @@ const EarlierProgramsMaster = (props) => {
             ),
             button: true,
         },
-        {
-            id: "Edit",
-            width: "5%",
-            Header: () => <div style={{ textAlign: "center" }}
-            >Edit
-            </div>,
+        ...(
+            isHistoryModal ? [] : [
+                {
+                    id: "Edit",
+                    width: "5%",
+                    Header: () => <div style={{ textAlign: "center" }}
+                    >Edit
+                    </div>,
 
-            accessor: (originalRow, index) => (
-                <div
-                    style={{ textAlign: "center" }}
-                >
-                    <EDIT_ICON
-                        size="20"
-                        className="text-success"
-                        onClick={() => {
-                            onClickEditData(originalRow);
-                        }}
-                    />
+                    accessor: (originalRow, index) => (
+                        <div
+                            style={{ textAlign: "center" }}
+                        >
+                            <EDIT_ICON
+                                size="20"
+                                className="text-success"
+                                onClick={() => {
+                                    onClickEditData(originalRow);
+                                }}
+                            />
 
 
-                </div>
-            ),
-            button: true,
-        },
-        {
-            id: "Delete",
-            Header: () => <div style={
-                { textAlign: "center" }}>Delete</div>,
-            width: "5%",
-            accessor: (originalRow, index) => (
-                <div style={{ textAlign: "center" }
-                }>
-                    <DeleteConfirmationPopupWithIcon component={<>
-                        <DELETE_ICON size="20"
-                            className="text-danger" /></>}
-                        confirm={() => {
-                            onClickDeleteData(originalRow?.csTxnId)
-                        }}
-                    />
+                        </div>
+                    ),
+                    button: true,
+                },
+                {
+                    id: "Delete",
+                    Header: () => <div style={
+                        { textAlign: "center" }}>Delete</div>,
+                    width: "5%",
+                    accessor: (originalRow, index) => (
+                        <div style={{ textAlign: "center" }
+                        }>
+                            <DeleteConfirmationPopupWithIcon component={<>
+                                <DELETE_ICON size="20"
+                                    className="text-danger" /></>}
+                                confirm={() => {
+                                    onClickDeleteData(originalRow?.csTxnId)
+                                }}
+                            />
 
-                </div>
-            ),
-            button: true,
-        },
+                        </div>
+                    ),
+                    button: true,
+                },
+            ]
+        )
+
     ]
 
     const getDeptListMaster = () => {
@@ -426,12 +437,21 @@ const EarlierProgramsMaster = (props) => {
     }
 
     const getEarlierData = () => {
-        masterService.getEarlierMstData().then((res) => {
-            setEarlierData(res?.data);
-            console.log('getdata', res?.data);
-            getFilters(res?.data)
-            sortDataLoaded(dept, res?.data)
-        });
+        if (isHistoryModal) {
+            masterService.getItemChangeHistory('3', historyDeptCode, updatedDate).then(res => {
+                setEarlierData(res?.data);
+                console.log('getdata', res?.data);
+                getFilters(res?.data)
+                sortDataLoaded(dept, res?.data)
+            })
+        } else {
+            masterService.getEarlierMstData().then((res) => {
+                setEarlierData(res?.data);
+                console.log('getdata', res?.data);
+                getFilters(res?.data)
+                sortDataLoaded(dept, res?.data)
+            });
+        }
     };
     const getEarlyMaxIdId = () => {
         masterService.getEarlierMaxIdMst().then((res) => {
@@ -551,19 +571,32 @@ const EarlierProgramsMaster = (props) => {
 
     return (
         <>
-            <FormHeader />
-            <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
-                <Row className='mb-4'>
-                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
-                        <div className="inner-herbpage-service-title-menu m-0">
-                            <h1>Review of Earlier Programs</h1>
-                        </div>
-                    </Col>
-                </Row>
-            </Container>
+            {
+                isHistoryModal ? <>
 
-            <Container className="outer-page-content-container-big-large">
-                <StickyRowTopStrip />
+                </> : <>
+                    <FormHeader />
+                    <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
+                        <Row className='mb-4'>
+                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
+                                <div className="inner-herbpage-service-title-menu m-0">
+                                    <h1>Review of Earlier Programs</h1>
+                                </div>
+                            </Col>
+                        </Row>
+                    </Container>
+                </>
+            }
+
+
+            <Container className={isHistoryModal ? "" : "outer-page-content-container-big-large "}>
+                {
+                    isHistoryModal ? <>
+
+                    </> : <>
+                        <StickyRowTopStrip />
+                    </>
+                }
 
                 <Row className="mb-3">
                     <Col
@@ -613,9 +646,15 @@ const EarlierProgramsMaster = (props) => {
                             </select >
                         </div>
 
-                        <Button variant='warning' onClick={() => { onAddClick() }} >
-                            <BsFillPlusCircleFill className='fs-6' />&nbsp;Add Program
-                        </Button>
+                        {
+                            isHistoryModal ? <>
+
+                            </> : <>
+                                <Button variant='warning' onClick={() => { onAddClick() }} >
+                                    <BsFillPlusCircleFill className='fs-6' />&nbsp;Add Program
+                                </Button>
+                            </>
+                        }
                     </Col>
                 </Row>
 

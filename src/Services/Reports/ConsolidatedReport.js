@@ -171,7 +171,7 @@ const ConsolidatedReport = () => {
             accessor: (originalRow) => (<>
                 <div style={{ textAlign: "center" }}>
                     {
-                        ['1', '2A', '2B', '2C', '3', '4', '5', '6A', '6B', '7A', '7B', '8(i)', '8(ii)', '9', '10(i)', '11A', '11B', '11C', '12'].includes(originalRow?.itemName) ? <>
+                        ['1', '2A', '2B', '2C', '3', '4', '5', '6A', '6B', '7A', '7B', '8(i)', '8(ii)', '9', '10(i)', '11A', '11B', '11C'].includes(originalRow?.itemName) ? <>
                             <Button size='sm' data-tip="View" variant="primary"
                                 onClick={() => {
                                     if (originalRow?.itemId === 11) {

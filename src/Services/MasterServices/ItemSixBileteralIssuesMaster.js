@@ -10,8 +10,9 @@ import * as Yup from 'yup';
 import { MdClose } from 'react-icons/md';
 import React, { useEffect, useState } from 'react';
 import { FiFilter } from 'react-icons/fi';
+import { BsFillPlusCircleFill } from 'react-icons/bs';
 
-const ItemSixBileteralIssuesMaster = (props) => {
+const ItemSixBileteralIssuesMaster = ({ historyItemId, isHistoryModal, historyDeptCode, updatedDate }) => {
     const [bileteralIssuesList, setBileteralIssuesList] = useState([]);
     const [showModal, setshowModal] = useState(false);
     const [csTxIdData, setCsTxnId] = useState("");
@@ -375,68 +376,84 @@ const ItemSixBileteralIssuesMaster = (props) => {
                         className="text-primary"
                         onClick={() => {
                             getUpdatedHistoryDetails(
-                                originalRow?.csTxnId, 
+                                originalRow?.csTxnId,
                                 originalRow?.priorityItemDesc)
                             setUpdateHistoryModal(true);
-                        }}/>
+                        }} />
                 </div>),
 
             button: true,
         },
-        {
-            id: 'Edit',
-            width: "5%",
-            Header: () => (<div style={{ textAlign: "center" }}>Edit</div>),
-            accessor: (originalRow, index) =>
-                <div style={{ textAlign: "center" }}>
+        ...(
+            isHistoryModal ? [] : [
+                {
+                    id: 'Edit',
+                    width: "5%",
+                    Header: () => (<div style={{ textAlign: "center" }}>Edit</div>),
+                    accessor: (originalRow, index) =>
+                        <div style={{ textAlign: "center" }}>
 
-                    <EDIT_ICON size="20" 
-                    className="text-success" onClick={() => {
-                        onEditClick(originalRow)
+                            <EDIT_ICON size="20"
+                                className="text-success" onClick={() => {
+                                    onEditClick(originalRow)
 
-                        setCsTxnId(originalRow?.csTxnId)
+                                    setCsTxnId(originalRow?.csTxnId)
 
-                    }}
-                    />
+                                }}
+                            />
 
-                    {/* <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON size="20" className="text-danger" /></>} confirm={() => {
-                        onClickDeleteData(originalRow?.csTxnId)
-                    }} /> */}
-                </div>,
-            button: true,
-        },
-         {
-            id: 'Delete',
-            width: "5%",
-            Header: () => (<div style={{ textAlign: "center" }}>Delete</div>),
-            accessor: (originalRow, index) =>
-                <div style={{ textAlign: "center" }}>
+                            {/* <DeleteConfirmationPopupWithIcon component={<><DELETE_ICON size="20" className="text-danger" /></>} confirm={() => {
+                                onClickDeleteData(originalRow?.csTxnId)
+                            }} /> */}
+                        </div>,
+                    button: true,
+                },
+                {
+                    id: 'Delete',
+                    width: "5%",
+                    Header: () => (<div style={{ textAlign: "center" }}>Delete</div>),
+                    accessor: (originalRow, index) =>
+                        <div style={{ textAlign: "center" }}>
 
-                    <DeleteConfirmationPopupWithIcon component={<>
-                        <DELETE_ICON 
-                        size="20" 
-                        className="text-danger" /></>}
-                        confirm={() => {
-                            onClickDeleteData(originalRow?.csTxnId)
-                        }} />
+                            <DeleteConfirmationPopupWithIcon component={<>
+                                <DELETE_ICON
+                                    size="20"
+                                    className="text-danger" /></>}
+                                confirm={() => {
+                                    onClickDeleteData(originalRow?.csTxnId)
+                                }} />
 
 
-                </div>,
-            button: true,
-        },
+                        </div>,
+                    button: true,
+                },
+            ]
+        )
     ]
 
 
     const getBileteralIssuesList = () => {
-        masterService.getBileratalIssuesItemSixMst().then(res => {
-            setBileteralIssuesList(res?.data)
-            console.log('getdata == > ', res?.data);
-            getFilters(res?.data)
-            if (deptCode == 0)
-                sortDataLoaded(dept, res?.data)
-            else
-                sortDataLoaded(deptCode, res?.data)
-        })
+        if (isHistoryModal) {
+            masterService.getItemChangeHistory(historyItemId, historyDeptCode, updatedDate).then(res => {
+                setBileteralIssuesList(res?.data)
+                console.log('getdata == > ', res?.data);
+                getFilters(res?.data)
+                if (deptCode == 0)
+                    sortDataLoaded(dept, res?.data)
+                else
+                    sortDataLoaded(deptCode, res?.data)
+            })
+        } else {
+            masterService.getBileratalIssuesItemSixMst().then(res => {
+                setBileteralIssuesList(res?.data)
+                console.log('getdata == > ', res?.data);
+                getFilters(res?.data)
+                if (deptCode == 0)
+                    sortDataLoaded(dept, res?.data)
+                else
+                    sortDataLoaded(deptCode, res?.data)
+            })
+        }
     }
 
     const getDeptListForItemSixMst = () => {
@@ -541,19 +558,31 @@ const ItemSixBileteralIssuesMaster = (props) => {
     return (
         <>
             <div>
-                <FormHeader />
-                <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
-                    <Row className='mb-4'>
-                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
-                            <div className="inner-herbpage-service-title-menu m-0">
-                                <h1 className=''>Follow-up action on Bilateral Issues with Telangana Master </h1>
-                            </div>
-                        </Col>
-                    </Row>
-                </Container>
+                {
+                    isHistoryModal ? <>
 
-                <Container className="outer-page-content-container-big-large">
-                    <StickyRowTopStrip />
+                    </> : <>
+                        <FormHeader />
+                        <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
+                            <Row className='mb-4'>
+                                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="page-titlespacing mb-0 ">
+                                    <div className="inner-herbpage-service-title-menu m-0">
+                                        <h1 className=''>Follow-up action on Bilateral Issues with Telangana Master </h1>
+                                    </div>
+                                </Col>
+                            </Row>
+                        </Container>
+                    </>
+                }
+
+                <Container className={isHistoryModal ? "" : "outer-page-content-container-big-large "}>
+                    {
+                        isHistoryModal ? <>
+
+                        </> : <>
+                            <StickyRowTopStrip />
+                        </>
+                    }
                     <Row className="mb-2">
                         <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
                             <label class="fw-bold" >Department: </label>
@@ -584,9 +613,9 @@ const ItemSixBileteralIssuesMaster = (props) => {
                             <label className='mt-2 fw-6'><FiFilter size={18} />&nbsp;&nbsp;Status:</label>
                             <div className='mx-2'>
                                 <select className={"form-control"}
-                         value={status  
-                            
-                         }
+                                    value={status
+
+                                    }
                                     onChange={(e) => {
                                         setStatus(e.target.value)
                                         sortData(dept, e.target.value)
@@ -601,13 +630,18 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                 </select >
                             </div>
 
-                            <Button
-                                variant="warning"
-                                onClick={() => {
-                                    onClickAdd()
-                                }}> <BiPlusCircle />Add
-                            </Button>&nbsp;
+                            {
+                                isHistoryModal ? <>
 
+                                </> : <>
+                                    <Button
+                                        variant="warning"
+                                        onClick={() => {
+                                            onClickAdd()
+                                        }}> <BsFillPlusCircleFill />Add
+                                    </Button>&nbsp;
+                                </>
+                            }
                         </Col>
                     </Row>
 
@@ -638,7 +672,7 @@ const ItemSixBileteralIssuesMaster = (props) => {
                                                 persistTableHead={true}
                                                 enableStickyHeader={true}
                                                 hiddenColumns={hiddenColumns}
-                                                /> </>
+                                            /> </>
 
                                 }
                             </Col> </div>
