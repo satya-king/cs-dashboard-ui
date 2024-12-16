@@ -13,7 +13,7 @@ import masterService from '../CommonServices/masterService'
 import REGTable from '../Tables/RegularTable'
 import { Del } from 'glamorous'
 
-function NewVisionMst({ isHistoryModal, historyDeptCode }) {
+function NewVisionMst({ isHistoryModal, historyDeptCode, updatedDate }) {
     const [showModal, setshowModal] = useState(false);
     const [itemSlNoData, setItemSlNoData] = useState("");
     const [enterNoOfFieldsModal, setEnterNoOfFieldsModal] = useState(false);
@@ -460,7 +460,7 @@ function NewVisionMst({ isHistoryModal, historyDeptCode }) {
     };
     const getVisionDataMst = (deptId) => {
         if (isHistoryModal) {
-            masterService.getItemChangeHistory('1', historyDeptCode).then(res => {
+            masterService.getItemChangeHistory('1', historyDeptCode, updatedDate).then(res => {
                 setVisionDataALL(res?.data);
                 sortDataLoaded('all', res?.data)
                 console.log('getvisiondataall', res?.data);

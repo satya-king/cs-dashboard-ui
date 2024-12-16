@@ -12,7 +12,7 @@ import React, { useEffect, useState } from 'react';
 import { FiFilter } from 'react-icons/fi';
 import { BsFillPlusCircleFill } from 'react-icons/bs';
 
-const ItemSixBileteralIssuesMaster = ({ isHistoryModal, historyDeptCode }) => {
+const ItemSixBileteralIssuesMaster = ({ isHistoryModal, historyDeptCode, updatedDate }) => {
     const [bileteralIssuesList, setBileteralIssuesList] = useState([]);
     const [showModal, setshowModal] = useState(false);
     const [csTxIdData, setCsTxnId] = useState("");
@@ -434,7 +434,7 @@ const ItemSixBileteralIssuesMaster = ({ isHistoryModal, historyDeptCode }) => {
 
     const getBileteralIssuesList = () => {
         if (isHistoryModal) {
-            masterService.getItemChangeHistory('6', historyDeptCode).then(res => {
+            masterService.getItemChangeHistory('6', historyDeptCode, updatedDate).then(res => {
                 setBileteralIssuesList(res?.data)
                 console.log('getdata == > ', res?.data);
                 getFilters(res?.data)

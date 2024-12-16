@@ -10,7 +10,7 @@ import { changeDateFormatForUpdatedOn, dateFormatStringWithoutTimeStamp, EDIT_IC
 import masterService from '../CommonServices/masterService'
 import REGTable from '../Tables/RegularTable'
 
-function ItemTenMstServiceScreen({ isModal, isHistoryModal, historyDeptCode }) {
+function ItemTenMstServiceScreen({ isModal, isHistoryModal, historyDeptCode, updatedDate }) {
     const [showModal, setshowModal] = useState(false);
     const [updateHistoryModal, setUpdateHistoryModal] = useState(false);
     const [departments, setDepartments] = useState([]);
@@ -572,7 +572,7 @@ function ItemTenMstServiceScreen({ isModal, isHistoryModal, historyDeptCode }) {
 
     const getItemTenTotalData = () => {
         if (isHistoryModal) {
-            masterService.getItemChangeHistory('10', historyDeptCode).then(res => {
+            masterService.getItemChangeHistory('10', historyDeptCode, updatedDate).then(res => {
                 setItemTenTotalData(res?.data);
                 // setHiddenColumns(['Category'])
                 setFilteredData(res?.data)

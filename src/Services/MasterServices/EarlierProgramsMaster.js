@@ -14,7 +14,7 @@ import REGTable from '../Tables/RegularTable';
 import { FiFilter } from 'react-icons/fi';
 
 
-const EarlierProgramsMaster = ({ isHistoryModal, historyDeptCode }) => {
+const EarlierProgramsMaster = ({ isHistoryModal, historyDeptCode, updatedDate }) => {
     const [show, setShow] = useState(false);
     const [showModal, setshowModal] = useState(false);
     const [cancelIndex, setCancelIndex] = useState('')
@@ -438,7 +438,7 @@ const EarlierProgramsMaster = ({ isHistoryModal, historyDeptCode }) => {
 
     const getEarlierData = () => {
         if (isHistoryModal) {
-            masterService.getItemChangeHistory('3', historyDeptCode).then(res => {
+            masterService.getItemChangeHistory('3', historyDeptCode, updatedDate).then(res => {
                 setEarlierData(res?.data);
                 console.log('getdata', res?.data);
                 getFilters(res?.data)

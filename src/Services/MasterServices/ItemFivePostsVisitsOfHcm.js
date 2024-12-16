@@ -12,7 +12,7 @@ import ConfirmationModal from '../CommonServices/ConfirmationDialog';
 import { MdClose } from 'react-icons/md';
 import { FiFilter } from 'react-icons/fi';
 
-function ItemFivePostsVisitsOfHcm({ isHistoryModal, historyDeptCode }) {
+function ItemFivePostsVisitsOfHcm({ isHistoryModal, historyDeptCode, updatedDate }) {
     const [filters, setFilters] = useState([]);
     const [task, setTask] = useState('all');
 
@@ -427,7 +427,7 @@ function ItemFivePostsVisitsOfHcm({ isHistoryModal, historyDeptCode }) {
 
     const getItemFiveData = () => {
         if (isHistoryModal) {
-            masterService.getItemChangeHistory('5', historyDeptCode).then(res => {
+            masterService.getItemChangeHistory('5', historyDeptCode, updatedDate).then(res => {
                 setItemFiveData(res?.data);
                 console.log('getFIVEdata', res?.data);
                 getFilters(res?.data)
