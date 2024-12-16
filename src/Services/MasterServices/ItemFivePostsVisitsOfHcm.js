@@ -447,7 +447,7 @@ function ItemFivePostsVisitsOfHcm({ isHistoryModal, historyDeptCode }) {
                     sortDataLoaded(deptCode, res?.data)
             });
         }
-        
+
     };
 
     const getItemFiveMaxIdId = () => {

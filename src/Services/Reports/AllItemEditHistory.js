@@ -3,7 +3,6 @@ import masterService from '../CommonServices/masterService';
 import { Button, Col, Container, Modal, Row, Table } from "react-bootstrap";
 import FormHeader from '../../Components/Header/FormHeader';
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
-import REGTable from '../Tables/RegularTable';
 import NewVisionMst from '../MasterServices/NewVisionMst';
 import SchemeMasterSimple from '../MasterServices/SchemeMasterSimple';
 import EarlierProgramsMaster from '../MasterServices/EarlierProgramsMaster';
@@ -78,20 +77,15 @@ const AllItemEditHistory = ({ isModal }) => {
 
         <Container className={isModal ? "" : "outer-page-content-container-big-large"}>
             {isModal ? <></> : <StickyRowTopStrip
-                title={"Update Log"}
+                title={"Update Log Report"}
             />}
 
             <div className='daitable'>
                 <Table className="table table-bordered table-hover" size="xl" >
                     <thead>
                         <tr>
-                            {/* <th style={{ textAlign: 'center' }}>deptid</th> */}
                             <th style={{ textAlign: 'center', width: "5%" }}>Sl. No.</th>
                             <th style={{ textAlign: 'center', width: "85%" }}>Department</th>
-                            {/* <th style={{ textAlign: 'center' }}>secdeptname</th>
-                        <th style={{ textAlign: 'center' }}>itemid</th>
-                        <th style={{ textAlign: 'center' }}>item</th>
-                        <th style={{ textAlign: 'center' }}>itemdesc</th> */}
                             <th style={{ textAlign: 'center', width: "10%" }}>Update Count</th>
                         </tr>
                     </thead>
@@ -115,13 +109,8 @@ const AllItemEditHistory = ({ isModal }) => {
                                 {
                                     data[x].map((y, id) => <>
                                         <tr>
-                                            {/* <td style={{ textAlign: 'center' }}>{y?.deptId}</td> */}
                                             <td style={{ textAlign: 'center' }}>{id + 1}</td>
-                                            <td style={{ textAlign: 'left' }}>{y?.item + " " + y?.deptName}</td>
-                                            {/* <td style={{ textAlign: 'center' }}>{y?.secDeptName}</td>
-                                        <td style={{ textAlign: 'center' }}>{y?.itemId}</td>
-                                        <td style={{ textAlign: 'center' }}>{y?.item}</td>
-                                        <td style={{ textAlign: 'center' }}>{y?.itemDesc}</td> */}
+                                            <td style={{ textAlign: 'left' }}>{y?.deptName}</td>
                                             <td style={{ textAlign: 'center' }}>
                                                 <span
                                                     className='hover-color'

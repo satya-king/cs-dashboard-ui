@@ -281,6 +281,12 @@ const WhitePapersMst = ({ isHistoryModal, historyDeptCode }) => {
         //     </div>),
         // },
         {
+            Header: 'Last Update On',
+            width: "10%",
+            accessor: 'updatedOn',
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: 'left' }}>{changeDateFormatForUpdatedOn(value)} </div>),
+        },
+        {
             id: "View",
             width: "5%",
             Header: () => <div style={
@@ -510,7 +516,7 @@ const WhitePapersMst = ({ isHistoryModal, historyDeptCode }) => {
                     sortDataLoaded(deptCode, res?.data)
             });
         }
-        
+
     };
 
     const getDeptListMaster = () => {

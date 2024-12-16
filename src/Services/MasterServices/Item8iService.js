@@ -133,7 +133,7 @@ const Item8iService = ({ isModal, isHistoryModal, historyDeptCode }) => {
                 setData(res.data)
             })
         }
-        
+
     }
 
     const columns = [
@@ -235,7 +235,12 @@ const Item8iService = ({ isModal, isHistoryModal, historyDeptCode }) => {
         //         {changeDateFormatForUpdatedOn(value)}
         //     </div>),
         // },
-
+        {
+            Header: 'Last Update On',
+            width: "10%",
+            accessor: 'updatedOn',
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: 'left' }}>{changeDateFormatForUpdatedOn(value)} </div>),
+        },
         {
             id: "View",
             Header: () => <div style={{ textAlign: "center" }}>Action</div>,

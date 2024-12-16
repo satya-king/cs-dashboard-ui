@@ -6,7 +6,7 @@ import { MdClose } from 'react-icons/md'
 import * as Yup from 'yup'
 import FormHeader from '../../Components/Header/FormHeader'
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip'
-import { dateFormatStringWithoutTimeStamp, EDIT_ICON, isValidNumberWithZero, isValidRate4Decimals, MORE_DETAILS_OF_WORK_LENGTH, PDF_ICON, remaininCharacters, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions'
+import { changeDateFormatForUpdatedOn, dateFormatStringWithoutTimeStamp, EDIT_ICON, isValidNumberWithZero, isValidRate4Decimals, MORE_DETAILS_OF_WORK_LENGTH, PDF_ICON, remaininCharacters, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions'
 import masterService from '../CommonServices/masterService'
 import REGTable from '../Tables/RegularTable'
 
@@ -360,7 +360,12 @@ function ItemTenMstServiceScreen({ isModal, isHistoryModal, historyDeptCode }) {
                         {value || '-'}</div>
                 ),
             },
-
+            {
+                Header: 'Last Update On',
+                width: "10%",
+                accessor: 'updatedOn',
+                Cell: ({ cell: { value } }) => (< div style={{ textAlign: 'left' }}>{changeDateFormatForUpdatedOn(value)} </div>),
+            },
             {
                 id: "View",
                 width: "8%",
@@ -581,7 +586,7 @@ function ItemTenMstServiceScreen({ isModal, isHistoryModal, historyDeptCode }) {
                 getHiddenColumns(itemIdData)
             });
         }
-        
+
     };
 
 

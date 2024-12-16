@@ -8,7 +8,7 @@ import { useHistory } from 'react-router-dom'
 import * as Yup from 'yup'
 import FormHeader from '../../Components/Header/FormHeader'
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip'
-import { ADD_ICON, dateFormatStringWithoutTimeStamp, DELETE_ICON, DeleteConfirmationPopupWithIcon, DETAILS_OF_WORK_LENGTH, EDIT_ICON, isValidNumber, isValidNumberWithZero, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions'
+import { ADD_ICON, changeDateFormatForUpdatedOn, dateFormatStringWithoutTimeStamp, DELETE_ICON, DeleteConfirmationPopupWithIcon, DETAILS_OF_WORK_LENGTH, EDIT_ICON, isValidNumber, isValidNumberWithZero, MORE_DETAILS_OF_WORK_LENGTH, remaininCharacters, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions'
 import masterService from '../CommonServices/masterService'
 import REGTable from '../Tables/RegularTable'
 import { Del } from 'glamorous'
@@ -201,6 +201,12 @@ function NewVisionMst({ isHistoryModal, historyDeptCode }) {
                 );
             },
 
+        },
+        {
+            Header: 'Last Update On',
+            width: "10%",
+            accessor: 'updatedOn',
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: 'left' }}>{changeDateFormatForUpdatedOn(value)} </div>),
         },
         {
             id: "View",

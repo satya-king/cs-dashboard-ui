@@ -377,7 +377,7 @@ const ItemSevenEducatInstitMaster = ({ isHistoryModal, historyDeptCode }) => {
                     sortDataLoaded(deptCode, res?.data)
             })
         }
-        
+
     }
 
     const getDeptListForItemSixMst = () => {

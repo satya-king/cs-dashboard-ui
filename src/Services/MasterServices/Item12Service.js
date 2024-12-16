@@ -5,7 +5,7 @@ import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip';
 import { BsFillPlusCircleFill } from 'react-icons/bs';
 import masterService from '../CommonServices/masterService';
 import REGTable from '../Tables/RegularTable';
-import { dateFormatStringWithoutTimeStamp, EDIT_ICON, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
+import { changeDateFormatForUpdatedOn, dateFormatStringWithoutTimeStamp, EDIT_ICON, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions';
 import * as Yup from 'yup'
 import { Field, Formik } from 'formik';
 
@@ -79,6 +79,12 @@ const Item12Service = ({ isModal }) => {
             id: "proposed_value_improvements_in_governance",
             Header: () => <div style={{ textAlign: "center" }}>Proposed Value Improvements In Governance</div>,
             accessor: "proposedValueImpInGov"
+        },
+        {
+            Header: 'Last Update On',
+            width: "10%",
+            accessor: 'updatedOn',
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: 'left' }}>{changeDateFormatForUpdatedOn(value)} </div>),
         },
         {
             id: "View",
