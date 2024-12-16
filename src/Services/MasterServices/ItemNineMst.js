@@ -10,7 +10,7 @@ import { changeDateFormatForUpdatedOn, dateFormatStringWithoutTimeStamp, DETAILS
 import masterService from '../CommonServices/masterService'
 import REGTable from '../Tables/RegularTable'
 
-function ItemNineMst({ isHistoryModal, historyDeptCode }) {
+function ItemNineMst({ isHistoryModal, historyDeptCode, updatedDate }) {
     const [showModal, setshowModal] = useState(false);
     const [updateHistoryModal, setUpdateHistoryModal] = useState(false);
     const [departments, setDepartments] = useState([]);
@@ -298,6 +298,12 @@ function ItemNineMst({ isHistoryModal, historyDeptCode }) {
             //     </div>),
             // },
             {
+                Header: 'Last Update On',
+                width: "10%",
+                accessor: 'updatedOn',
+                Cell: ({ cell: { value } }) => (< div style={{ textAlign: 'left' }}>{changeDateFormatForUpdatedOn(value)} </div>),
+            },
+            {
                 id: "View",
                 width: "6%",
                 Header: () => <div style={{ textAlign: "center" }}>Action</div>,
@@ -418,7 +424,7 @@ function ItemNineMst({ isHistoryModal, historyDeptCode }) {
     const getItemNineTotalData = () => {
 
         if (isHistoryModal) {
-            masterService.getItemChangeHistory('9', historyDeptCode).then(res => {
+            masterService.getItemChangeHistory('9', historyDeptCode, updatedDate).then(res => {
                 setItemNineTotalData(res?.data);
                 setFilteredData(res?.data)
                 if (itemIdData == "9A") {
@@ -450,15 +456,15 @@ function ItemNineMst({ isHistoryModal, historyDeptCode }) {
                 else {
                     setHiddenColumns(['Completion Date', 'Agreement Signing', 'Project Completion (%)', 'Scheduled Completion Date', 'Targetted Bidding Completion Date', 'Proposed Project Timeline'])
                 }
-    
+
             });
-    
+
             masterService.getMaxNoOfSubItemIdForNine(dept, itemIdData).then((res) => {
                 const newSubItemId = (res?.data || 0);
                 setSubItemIdData(newSubItemId);
             });
         }
-        
+
     };
 
 

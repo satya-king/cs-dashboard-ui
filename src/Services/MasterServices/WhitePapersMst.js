@@ -13,7 +13,7 @@ import { MdClose } from "react-icons/md";
 import { FiFilter } from "react-icons/fi";
 import { BsFillPlusCircleFill } from "react-icons/bs";
 
-const WhitePapersMst = ({ isHistoryModal, historyDeptCode }) => {
+const WhitePapersMst = ({ isHistoryModal, historyDeptCode, updatedDate }) => {
     const [show, setShow] = useState(false);
     const [showModal, setshowModal] = useState(false);
     const [cancelIndex, setCancelIndex] = useState('')
@@ -281,6 +281,12 @@ const WhitePapersMst = ({ isHistoryModal, historyDeptCode }) => {
         //     </div>),
         // },
         {
+            Header: 'Last Update On',
+            width: "10%",
+            accessor: 'updatedOn',
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: 'left' }}>{changeDateFormatForUpdatedOn(value)} </div>),
+        },
+        {
             id: "View",
             width: "5%",
             Header: () => <div style={
@@ -490,7 +496,7 @@ const WhitePapersMst = ({ isHistoryModal, historyDeptCode }) => {
     }
     const getAnnexMstData = () => {
         if (isHistoryModal) {
-            masterService.getItemChangeHistory('4', historyDeptCode).then(res => {
+            masterService.getItemChangeHistory('4', historyDeptCode, updatedDate).then(res => {
                 setAnnexureMstData(res?.data);
                 console.log('getdata', res?.data);
                 getFilters(res?.data)
@@ -510,7 +516,7 @@ const WhitePapersMst = ({ isHistoryModal, historyDeptCode }) => {
                     sortDataLoaded(deptCode, res?.data)
             });
         }
-        
+
     };
 
     const getDeptListMaster = () => {

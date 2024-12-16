@@ -9,7 +9,7 @@ import REGTable from '../Tables/RegularTable';
 import masterService from '../CommonServices/masterService';
 import { changeDateFormatForUpdatedOn, EDIT_ICON, VIEW_ICON } from '../CommonServices/commonFunctions';
 
-const Item8iService = ({ isModal, isHistoryModal, historyDeptCode }) => {
+const Item8iService = ({ isModal, isHistoryModal, historyDeptCode, updatedDate }) => {
 
     const [title, setTitle] = useState("Review of Financial Position along with FPS");
     const [showModal, setShowModal] = useState(false);
@@ -125,7 +125,7 @@ const Item8iService = ({ isModal, isHistoryModal, historyDeptCode }) => {
 
     const getItem8MainData = () => {
         if (isHistoryModal) {
-            masterService.getItemChangeHistory('8', historyDeptCode).then(res => {
+            masterService.getItemChangeHistory('8', historyDeptCode, updatedDate).then(res => {
                 setData(res.data)
             })
         } else {
@@ -133,7 +133,7 @@ const Item8iService = ({ isModal, isHistoryModal, historyDeptCode }) => {
                 setData(res.data)
             })
         }
-        
+
     }
 
     const columns = [
@@ -235,7 +235,12 @@ const Item8iService = ({ isModal, isHistoryModal, historyDeptCode }) => {
         //         {changeDateFormatForUpdatedOn(value)}
         //     </div>),
         // },
-
+        {
+            Header: 'Last Update On',
+            width: "10%",
+            accessor: 'updatedOn',
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: 'left' }}>{changeDateFormatForUpdatedOn(value)} </div>),
+        },
         {
             id: "View",
             Header: () => <div style={{ textAlign: "center" }}>Action</div>,

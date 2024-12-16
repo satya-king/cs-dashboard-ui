@@ -6,11 +6,11 @@ import { MdClose } from 'react-icons/md'
 import * as Yup from 'yup'
 import FormHeader from '../../Components/Header/FormHeader'
 import StickyRowTopStrip from '../../Components/utils/StickyRowTopStrip'
-import { dateFormatStringWithoutTimeStamp, EDIT_ICON, isValidNumberWithZero, isValidRate4Decimals, MORE_DETAILS_OF_WORK_LENGTH, PDF_ICON, remaininCharacters, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions'
+import { changeDateFormatForUpdatedOn, dateFormatStringWithoutTimeStamp, EDIT_ICON, isValidNumberWithZero, isValidRate4Decimals, MORE_DETAILS_OF_WORK_LENGTH, PDF_ICON, remaininCharacters, showNotification, VIEW_ICON } from '../CommonServices/commonFunctions'
 import masterService from '../CommonServices/masterService'
 import REGTable from '../Tables/RegularTable'
 
-function ItemTenMstServiceScreen({ isModal, isHistoryModal, historyDeptCode }) {
+function ItemTenMstServiceScreen({ historyItemId, isModal, isHistoryModal, historyDeptCode, updatedDate }) {
     const [showModal, setshowModal] = useState(false);
     const [updateHistoryModal, setUpdateHistoryModal] = useState(false);
     const [departments, setDepartments] = useState([]);
@@ -360,7 +360,12 @@ function ItemTenMstServiceScreen({ isModal, isHistoryModal, historyDeptCode }) {
                         {value || '-'}</div>
                 ),
             },
-
+            {
+                Header: 'Last Update On',
+                width: "10%",
+                accessor: 'updatedOn',
+                Cell: ({ cell: { value } }) => (< div style={{ textAlign: 'left' }}>{changeDateFormatForUpdatedOn(value)} </div>),
+            },
             {
                 id: "View",
                 width: "8%",
@@ -508,129 +513,80 @@ function ItemTenMstServiceScreen({ isModal, isHistoryModal, historyDeptCode }) {
         });
     };
 
+    const getHiddenColumns = (itemIdData) => {
+        switch (itemIdData) {
+            case '10A':
+                setHiddenColumns([
+                    'company_unit_name',
+                    'sector',
+                    'Investment_in_cr',
+                    'source_of_lead',
+                    'point_of_contact',
+                    'category',
+                    'discussions_ongoing',
+                    'committed_remarks'
+                ])
+                break;
+            case '10B':
+                setHiddenColumns([
+                    'company_unit_name',
+                    'sector',
+                    'investment_type',
+                    'Investment_in_cr',
+                    'source_of_lead',
+                    'point_of_contact',
+                    'project_size',
+                    'discussions_ongoing',
+                    'committed_remarks'
+                ])
+                break;
+            case '10C':
+                setHiddenColumns([
+                    'company_unit_name',
+                    'investment_type',
+                    'line_of_activity ',
+                    'Investment_in_cr',
+                    'source_of_lead',
+                    'point_of_contact',
+                    'project_size',
+                    'discussions_ongoing',
+                    'committed_remarks'
+                ])
+                break;
+            case '10D':
+                setHiddenColumns([
+                    'investment_type',
+                    'line_of_activity ',
+                    'district_code',
+                    'employment',
+                    'project_size',
+                    'category',
+                    'Status_remarks'
+                ])
+                break;
+            default:
+                setHiddenColumns([])
+                break;
+        }
+    }
+
     const getItemTenTotalData = () => {
         if (isHistoryModal) {
-            masterService.getItemChangeHistory('10', historyDeptCode).then(res => {
+            masterService.getItemChangeHistory(historyItemId, historyDeptCode, updatedDate).then(res => {
                 setItemTenTotalData(res?.data);
                 // setHiddenColumns(['Category'])
                 setFilteredData(res?.data)
-                switch (itemIdData) {
-                    case '10A':
-                        setHiddenColumns([
-                            'company_unit_name',
-                            'sector',
-                            'Investment_in_cr',
-                            'source_of_lead',
-                            'point_of_contact',
-                            'category',
-                            'discussions_ongoing',
-                            'committed_remarks'
-                        ])
-                        break;
-                    case '10B':
-                        setHiddenColumns([
-                            'company_unit_name',
-                            'sector',
-                            'investment_type',
-                            'Investment_in_cr',
-                            'source_of_lead',
-                            'point_of_contact',
-                            'project_size',
-                            'discussions_ongoing',
-                            'committed_remarks'
-                        ])
-                        break;
-                    case '10C':
-                        setHiddenColumns([
-                            'company_unit_name',
-                            'investment_type',
-                            'line_of_activity ',
-                            'Investment_in_cr',
-                            'source_of_lead',
-                            'point_of_contact',
-                            'project_size',
-                            'discussions_ongoing',
-                            'committed_remarks'
-                        ])
-                        break;
-                    case '10D':
-                        setHiddenColumns([
-                            'investment_type',
-                            'line_of_activity ',
-                            'district_code',
-                            'employment',
-                            'project_size',
-                            'category',
-                            'Status_remarks'
-                        ])
-                        break;
-                    default:
-                        setHiddenColumns([])
-                        break;
-                }
+                getHiddenColumns(itemIdData)
             })
         } else {
             masterService.getItemTenTotalData(dept, itemIdData).then((res) => {
                 setItemTenTotalData(res?.data);
                 // setHiddenColumns(['Category'])
                 setFilteredData(res?.data)
-                switch (itemIdData) {
-                    case '10A':
-                        setHiddenColumns([
-                            'company_unit_name',
-                            'sector',
-                            'Investment_in_cr',
-                            'source_of_lead',
-                            'point_of_contact',
-                            'category',
-                            'discussions_ongoing',
-                            'committed_remarks'
-                        ])
-                        break;
-                    case '10B':
-                        setHiddenColumns([
-                            'company_unit_name',
-                            'sector',
-                            'investment_type',
-                            'Investment_in_cr',
-                            'source_of_lead',
-                            'point_of_contact',
-                            'project_size',
-                            'discussions_ongoing',
-                            'committed_remarks'
-                        ])
-                        break;
-                    case '10C':
-                        setHiddenColumns([
-                            'company_unit_name',
-                            'investment_type',
-                            'line_of_activity ',
-                            'Investment_in_cr',
-                            'source_of_lead',
-                            'point_of_contact',
-                            'project_size',
-                            'discussions_ongoing',
-                            'committed_remarks'
-                        ])
-                        break;
-                    case '10D':
-                        setHiddenColumns([
-                            'investment_type',
-                            'line_of_activity ',
-                            'district_code',
-                            'employment',
-                            'project_size',
-                            'category',
-                            'Status_remarks'
-                        ])
-                        break;
-                    default:
-                        setHiddenColumns([])
-                        break;
-                }
+                getHiddenColumns(itemIdData)
             });
         }
-        
+
     };
 
 

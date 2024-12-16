@@ -16,7 +16,7 @@ import SortTable from '../Tables/SortTable';
 
 
 
-const SchemeMasterSimple = ({ isHistoryModal, historyDeptCode }) => {
+const SchemeMasterSimple = ({ historyItemId, isHistoryModal, historyDeptCode, updatedDate }) => {
     const [roleMasterData, setRoleMasterData] = useState([]);
     const [show, setShow] = useState(false);
     const [showModal, setshowModal] = useState(false);
@@ -121,14 +121,18 @@ const SchemeMasterSimple = ({ isHistoryModal, historyDeptCode }) => {
                 return (
                     <OverlayTrigger
                         placement="right"
+
                         width='10rem'
+
                         overlay={
                             <Tooltip id={`tooltip-${value}`}>
                                 {value}
                             </Tooltip>
                         }
                     >
-                        <div className="d-flex align-items-center">
+                        <div
+                            className="d-flex align-items-center"
+                        >
                             {displayDescription || '-'}
                         </div>
                     </OverlayTrigger>
@@ -239,6 +243,12 @@ const SchemeMasterSimple = ({ isHistoryModal, historyDeptCode }) => {
         //         {changeDateFormatForUpdatedOn(value)}
         //     </div>),
         // },
+        {
+            Header: 'Last Update On',
+            width: "10%",
+            accessor: 'updatedOn',
+            Cell: ({ cell: { value } }) => (< div style={{ textAlign: 'left' }}>{changeDateFormatForUpdatedOn(value)} </div>),
+        },
         {
             id: "View",
             width: "5%",
@@ -489,7 +499,7 @@ const SchemeMasterSimple = ({ isHistoryModal, historyDeptCode }) => {
 
     const getRoleMst = () => {
         if (isHistoryModal) {
-            masterService.getItemChangeHistory('2A', historyDeptCode).then(res => {
+            masterService.getItemChangeHistory(historyItemId, historyDeptCode, updatedDate).then(res => {
                 setRoleMasterData(res.data)
                 sortDataLoaded(task, dept, "all", res?.data)
                 setStatus("all")
@@ -796,8 +806,12 @@ const SchemeMasterSimple = ({ isHistoryModal, historyDeptCode }) => {
                     (filteredData.length == 0) ? <>
                         <Row>
                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                <h1 className='text-danger p-5' style={{ textAlign: "center" }
-                                }>No Data Found</h1>
+                                <h1
+                                    className='text-danger p-5'
+                                    style={{ textAlign: "center" }
+                                    }>
+
+                                    No Data Found</h1>
                             </Col>
                         </Row>
                     </> : <>
@@ -1080,18 +1094,25 @@ const SchemeMasterSimple = ({ isHistoryModal, historyDeptCode }) => {
 
                                             <Row className='mb-3'>
                                                 <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4} className='mb-2'>
-                                                    <label className='fw-6' htmlFor='status'>Status :<span className="text-danger">*</span></label>
+                                                    <label className='fw-6' htmlFor='status'>
+
+                                                        Status :
+                                                        <span className="text-danger">*</span></label>
                                                     <Field name="status">
                                                         {({ field, form }) => (
                                                             <Form.Select
                                                                 {...field}
                                                                 onChange={(e) => {
+
                                                                     setFieldValue("status", e.target.value)
+
                                                                 }}
                                                             >
                                                                 <option value="">--Select--</option>
                                                                 <option value="0">Not Started</option>
+
                                                                 <option value="1">Work in progress</option>
+
                                                                 <option value="9">Completed</option>
 
                                                             </Form.Select>
@@ -1208,13 +1229,23 @@ const SchemeMasterSimple = ({ isHistoryModal, historyDeptCode }) => {
                             >
                                 Close
                             </Button>
+
                         </Col>
+
                     </Modal.Header>
+
+
                     <Modal.Body>
-                        <Container className='outer-page-content-container-big-large-withoutstyle'>
+                        <Container
+
+                            className='outer-page-content-container-big-large-withoutstyle'>
                             {
                                 updateHistoryData?.length > 0 ?
-                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                    <Col xs={12}
+                                        sm={12} md={12}
+
+                                        lg={12}
+                                        xl={12} xxl={12}>
                                         <REGTable
                                             columns={updateHistoryColumns}
                                             data={updateHistoryData}
@@ -1224,7 +1255,11 @@ const SchemeMasterSimple = ({ isHistoryModal, historyDeptCode }) => {
                                         />
                                     </Col>
                                     :
-                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                    <Col xs={12}
+
+                                        sm={12} md={12} lg={12} xl={12}
+
+                                        xxl={12}>
                                         <h5 style={{ textAlign: 'center' }}>There is No History Available For Priority Subjects</h5>
                                     </Col>}
                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="my-3 text-end">
