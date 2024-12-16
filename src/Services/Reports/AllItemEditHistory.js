@@ -31,6 +31,7 @@ const AllItemEditHistory = ({ isModal }) => {
     const getData = () => {
         console.log('xyz', updatedDate);
         masterService.getAllItemChangeHistory(updatedDate).then((res) => {
+            setCurrentPageDate(updatedDate)
             transformData(res.data)
         })
     }
@@ -63,6 +64,7 @@ const AllItemEditHistory = ({ isModal }) => {
     }
 
     const [updatedDate, setUpdatedDate] = useState(moment(new Date()).tz("Asia/Kolkata").format("yyyy-MM-DD"));
+    const [currentPageDate, setCurrentPageDate] = useState(moment(new Date()).tz("Asia/Kolkata").format("yyyy-MM-DD"));
     return (<>
         {
             isModal ? <></> : <>
@@ -158,7 +160,7 @@ const AllItemEditHistory = ({ isModal }) => {
                 modalTitle={modalTitle}
                 itemId={itemIdForModal}
                 historyDeptCode={historyDeptCode}
-                updatedDate={updatedDate}
+                updatedDate={currentPageDate}
             />
 
         </Container>
