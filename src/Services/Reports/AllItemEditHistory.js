@@ -93,8 +93,9 @@ const AllItemEditHistory = ({ isModal }) => {
 
             <Row className='d-flex align-items-center justify-content-center mb-4'>
                 <Col xs={5} sm={5} md={5} lg={5} xl={5} xxl={5}>
+                    <label className='fw-6' htmlFor="fromDate">From Date :</label>
                     <input
-                        name="activityDate"
+                        name="fromDate"
                         type="date"
                         value={fromDate}
                         className="form-control"
@@ -105,8 +106,9 @@ const AllItemEditHistory = ({ isModal }) => {
                     />
                 </Col>
                 <Col xs={5} sm={5} md={5} lg={5} xl={5} xxl={5}>
+                    <label className='fw-6' htmlFor="toDate">To Date :</label>
                     <input
-                        name="activityDate"
+                        name="toDate"
                         type="date"
                         value={toDate}
                         className="form-control"
@@ -116,7 +118,7 @@ const AllItemEditHistory = ({ isModal }) => {
                         }}
                     />
                 </Col>
-                <Col xs={2} sm={2} md={2} lg={2} xl={2} xxl={2}>
+                <Col xs={2} sm={2} md={2} lg={2} xl={2} xxl={2} className='d-flex align-items-center justify-content-start'>
                     <Button variant="primary" size="sm" style={{ marginTop: '0px' }} onClick={() => getData()}>Get</Button>
                 </Col>
             </Row>
