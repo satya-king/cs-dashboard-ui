@@ -13,7 +13,7 @@ import { MdClose } from "react-icons/md";
 import { FiFilter } from "react-icons/fi";
 import { BsFillPlusCircleFill } from "react-icons/bs";
 
-const WhitePapersMst = ({ isHistoryModal, historyDeptCode, updatedDate }) => {
+const WhitePapersMst = ({ isHistoryModal, historyDeptCode, fromDate, toDate }) => {
     const [show, setShow] = useState(false);
     const [showModal, setshowModal] = useState(false);
     const [cancelIndex, setCancelIndex] = useState('')
@@ -496,7 +496,7 @@ const WhitePapersMst = ({ isHistoryModal, historyDeptCode, updatedDate }) => {
     }
     const getAnnexMstData = () => {
         if (isHistoryModal) {
-            masterService.getItemChangeHistory('4', historyDeptCode, updatedDate).then(res => {
+            masterService.getItemChangeHistory('4', historyDeptCode, fromDate, toDate).then(res => {
                 setAnnexureMstData(res?.data);
                 console.log('getdata', res?.data);
                 getFilters(res?.data)

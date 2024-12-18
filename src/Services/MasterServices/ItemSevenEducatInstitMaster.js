@@ -13,7 +13,7 @@ import { FiFilter } from 'react-icons/fi';
 import ConfirmationModal from '../CommonServices/ConfirmationDialog';
 import { BsFillPlusCircleFill } from 'react-icons/bs';
 
-const ItemSevenEducatInstitMaster = ({ historyItemId, isHistoryModal, historyDeptCode, updatedDate }) => {
+const ItemSevenEducatInstitMaster = ({ historyItemId, isHistoryModal, historyDeptCode, fromDate, toDate }) => {
     const [show, setShow] = useState(false);
     const [educatInstituteList, setEducatInstituteList] = useState([]);
     const [showModal, setshowModal] = useState(false);
@@ -357,7 +357,7 @@ const ItemSevenEducatInstitMaster = ({ historyItemId, isHistoryModal, historyDep
 
     const geteducatInstituteList = () => {
         if (isHistoryModal) {
-            masterService.getItemChangeHistory(historyItemId, historyDeptCode, updatedDate).then(res => {
+            masterService.getItemChangeHistory(historyItemId, historyDeptCode, fromDate, toDate).then(res => {
                 setEducatInstituteList(res?.data)
                 console.log('getdata', res?.data);
                 getFilters(res?.data)
