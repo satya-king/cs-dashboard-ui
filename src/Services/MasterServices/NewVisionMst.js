@@ -177,10 +177,10 @@ function NewVisionMst({ isHistoryModal, historyDeptCode, fromDate, toDate }) {
                                 &nbsp;-&nbsp;
                                 <span className={(row?.original?.indicatorsList == '-' ? 0 : (row?.original.noOfIndicators || 0)) == 0 ? "" : "hover-color"}
                                     onClick={() => {
-                                        // onStatusChange(row?.original.itemSlNo, row?.original.deptId)
-                                        console.log('xyz', row?.original);
-                                        setIndicatorsForShow(row?.original?.indicatorsList.split("###"))
-                                        setShowIndicators(true)
+                                        if((row?.original?.indicatorsList == '-' ? 0 : (row?.original.noOfIndicators || 0)) != 0){
+                                            setIndicatorsForShow(row?.original?.indicatorsList.split("###"))
+                                            setShowIndicators(true)    
+                                        }
                                     }}
                                 >
                                     {(row?.original?.indicatorsList == '-' ? 0 : (row?.original.noOfIndicators || 0))}

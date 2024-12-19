@@ -98,7 +98,7 @@ const AllItemEditHistory = ({ isModal }) => {
                         type="date"
                         value={fromDate}
                         className="form-control"
-                        max={moment(new Date()).tz("Asia/Kolkata").format("yyyy-MM-DD")}
+                        // max={moment(new Date()).tz("Asia/Kolkata").format("yyyy-MM-DD")}
                         onChange={(e) => {
                             setFromDate(e.target.value)
                         }}
@@ -111,7 +111,7 @@ const AllItemEditHistory = ({ isModal }) => {
                         type="date"
                         value={toDate}
                         className="form-control"
-                        max={moment(new Date()).tz("Asia/Kolkata").format("yyyy-MM-DD")}
+                        // max={moment(new Date()).tz("Asia/Kolkata").format("yyyy-MM-DD")}
                         onChange={(e) => {
                             setToDate(e.target.value)
                         }}
