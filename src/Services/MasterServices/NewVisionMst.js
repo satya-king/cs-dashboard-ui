@@ -175,13 +175,15 @@ function NewVisionMst({ isHistoryModal, historyDeptCode, fromDate, toDate }) {
                         {((row?.original.itemSlNo == 5) || (row?.original.itemSlNo == 6)) ?
                             <>
                                 &nbsp;-&nbsp;
-                                <span className='hover-color'
+                                <span className={(row?.original?.indicatorsList == '-' ? 0 : (row?.original.noOfIndicators || 0)) == 0 ? "" : "hover-color"}
                                     onClick={() => {
-                                        onStatusChange(row?.original.itemSlNo, row?.original.deptId)
+                                        // onStatusChange(row?.original.itemSlNo, row?.original.deptId)
+                                        console.log('xyz', row?.original);
+                                        setIndicatorsForShow(row?.original?.indicatorsList.split("###"))
                                         setShowIndicators(true)
                                     }}
                                 >
-                                    {(row?.original.noOfIndicators || 0)}
+                                    {(row?.original?.indicatorsList == '-' ? 0 : (row?.original.noOfIndicators || 0))}
                                 </span>
                             </>
                             :
@@ -754,7 +756,7 @@ function NewVisionMst({ isHistoryModal, historyDeptCode, fromDate, toDate }) {
             setNoOfIndicatorsData(noOfIndicators);
             console.log(" state-----------------:", res?.data?.rows[0]?.noOfFields);
             console.log(" state-----------------:", res?.data?.rows[0]?.noOfFields);
-            setIndicatorsForShow(res?.data?.rows[0]?.noOfFields)
+            // setIndicatorsForShow(res?.data?.rows[0]?.noOfFields)
             setInitialValuesForEnterNoOfFields(res?.data)
         });
 
@@ -1690,7 +1692,8 @@ function NewVisionMst({ isHistoryModal, historyDeptCode, fromDate, toDate }) {
                                     <thead>
                                         <tr>
                                             <th style={{ textAlign: 'center', width: '5%' }}>S.No.</th>
-                                            <th style={{ textAlign: 'center', width: '95%' }}>Indicator</th>
+                                            <th style={{ textAlign: 'center', width: '55%' }}>Indicator</th>
+                                            <th style={{ textAlign: 'center', width: '40%' }}>Updated On</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -1698,7 +1701,8 @@ function NewVisionMst({ isHistoryModal, historyDeptCode, fromDate, toDate }) {
                                             indicatorsForShow.map((x, id) => <>
                                                 <tr>
                                                     <td style={{ textAlign: 'center' }}>{id + 1}</td>
-                                                    <td style={{ textAlign: 'left' }}>{x}</td>
+                                                    <td style={{ textAlign: 'left' }}>{x.split("##@##")[0] || "-"}</td>
+                                                    <td style={{ textAlign: 'left' }}>{x.split("##@##")[1] || "-"}</td>
                                                 </tr>
                                             </>)
                                         }
