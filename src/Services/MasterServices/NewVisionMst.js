@@ -19,6 +19,8 @@ function NewVisionMst({ isHistoryModal, historyDeptCode, fromDate, toDate }) {
     const [enterNoOfFieldsModal, setEnterNoOfFieldsModal] = useState(false);
     const [showEditModal, setShowEditModal] = useState(false);
     const [updateHistoryModal, setUpdateHistoryModal] = useState(false);
+    const [showIndicators, setShowIndicators] = useState(false);
+    const [indicatorsForShow, setIndicatorsForShow] = useState([]);
     const [visionData, setVisionData] = useState([]);
     const [itemSlNoDesc, setItemSlNoDesc] = useState([]);
     const [departments, setDepartments] = useState([]);
@@ -166,8 +168,26 @@ function NewVisionMst({ isHistoryModal, historyDeptCode, fromDate, toDate }) {
             Header: ' Description Status',
             width: "10%",
             accessor: 'descStatus',
-            Cell: ({ cell: { value } }) => (< div className="" style={{ textAlign: "center" }}>
-                {value == true ? "Yes" :
+            Cell: ({ cell: { value }, row }) => (< div className="" style={{ textAlign: "center" }}>
+                {value == true ?
+                    <>
+                        Yes
+                        {((row?.original.itemSlNo == 5) || (row?.original.itemSlNo == 6)) ?
+                            <>
+                                &nbsp;-&nbsp;
+                                <span className='hover-color'
+                                    onClick={() => {
+                                        onStatusChange(row?.original.itemSlNo, row?.original.deptId)
+                                        setShowIndicators(true)
+                                    }}
+                                >
+                                    {(row?.original.noOfIndicators || 0)}
+                                </span>
+                            </>
+                            :
+                            <></>}
+                    </>
+                    :
                     "No"}
             </div>),
         },
@@ -177,7 +197,7 @@ function NewVisionMst({ isHistoryModal, historyDeptCode, fromDate, toDate }) {
             accessor: 'annexRemarks',
             Cell: ({ cell: { value } }) => {
                 const words = value ? value?.split(' ') : [];
-                const shortDescription = words?.slice(0, 2).join(' ');
+                const shortDescription = words?.slice(0, 8).join(' ');
                 const displayDescription = words?.length > 3 ?
                     `${shortDescription}...` :
                     shortDescription;
@@ -733,7 +753,8 @@ function NewVisionMst({ isHistoryModal, historyDeptCode, fromDate, toDate }) {
             const noOfIndicators = res?.data?.noOfIndicators || 0;
             setNoOfIndicatorsData(noOfIndicators);
             console.log(" state-----------------:", res?.data?.rows[0]?.noOfFields);
-
+            console.log(" state-----------------:", res?.data?.rows[0]?.noOfFields);
+            setIndicatorsForShow(res?.data?.rows[0]?.noOfFields)
             setInitialValuesForEnterNoOfFields(res?.data)
         });
 
@@ -1640,7 +1661,53 @@ function NewVisionMst({ isHistoryModal, historyDeptCode, fromDate, toDate }) {
                     </Modal.Body>
                 </Modal>
 
+                <Modal
+                    size="lg"
+                    aria-labelledby="contained-modal-title-vcenter"
+                    centered
+                    show={showIndicators}
+                // onHide={() => setShowIndicators(false)}
+                >
+                    <Modal.Header>
+                        <Col xs={12} sm={12} md={11} lg={11} xl={11} xxl={11}>
+                            <Modal.Title>Indicators</Modal.Title>
+                        </Col>
+                        <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1} className='text-end'>
+                            <Button
+                                variant="danger"
+                                onClick={() => {
+                                    setShowIndicators(false);
+                                }}
+                            > Close
+                            </Button>
+                        </Col>
+                    </Modal.Header>
 
+                    <Modal.Body>
+                        <Container className="outer-page-content-container-big-large-withoutstyle">
+                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                <Table className='table table-bordered table-hover' size='xl' >
+                                    <thead>
+                                        <tr>
+                                            <th style={{ textAlign: 'center', width: '5%' }}>S.No.</th>
+                                            <th style={{ textAlign: 'center', width: '95%' }}>Indicator</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {
+                                            indicatorsForShow.map((x, id) => <>
+                                                <tr>
+                                                    <td style={{ textAlign: 'center' }}>{id + 1}</td>
+                                                    <td style={{ textAlign: 'left' }}>{x}</td>
+                                                </tr>
+                                            </>)
+                                        }
+                                    </tbody>
+                                </Table>
+                            </Col>
+                        </Container>
+                    </Modal.Body>
+                </Modal>
 
 
                 <Modal

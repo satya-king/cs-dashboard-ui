@@ -15,7 +15,6 @@ import Item8iiService from '../MasterServices/Item8iiService';
 import Item12Service from '../MasterServices/Item12Service';
 import ItemNineMst from '../MasterServices/ItemNineMst';
 import ItemTenMstServiceScreen from '../MasterServices/ItemTenMstServiceScreen';
-import { DatePicker } from 'antd';
 import moment from 'moment';
 
 const AllItemEditHistory = ({ isModal }) => {
