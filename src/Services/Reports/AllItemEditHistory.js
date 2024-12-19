@@ -252,7 +252,7 @@ const AllItemModal = ({ show, setShow, modalTitle, itemId, historyDeptCode, from
                 break;
             case "12A":
             case "12B":
-                component = <Item12Service isModal={true} />;
+                component = <Item12Service historyItemId={itemId} isModal={true} historyDeptCode={historyDeptCode} fromDate={fromDate} toDate={toDate} isHistoryModal={true} />;
                 break;
             default:
                 component = <></>;
