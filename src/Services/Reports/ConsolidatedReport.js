@@ -179,7 +179,7 @@ const ConsolidatedReport = () => {
                                             "11A": "https://sspensions.ap.gov.in/SSP/Home/DashBoard",
                                             "11B": "https://sand.ap.gov.in/#/auth/dashboardfive",
                                             "11C": "https://annacanteenstrust.ap.gov.in/#/publicdashboard",
-                                            "11D": "https://epds2.ap.gov.in/lpgDeepam/epds/publicepdsDashBoard.epds",
+                                            "11D": "https://epds2.ap.gov.in/lpgDeepam/epds",
                                         }
                                         const url = urlMap[originalRow?.itemName] || "";
                                         window.open(url, '_blank');
