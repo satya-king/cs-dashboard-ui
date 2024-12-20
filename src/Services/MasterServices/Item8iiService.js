@@ -7,7 +7,7 @@ import * as Yup from 'yup';
 import { useState } from "react";
 import masterService from "../CommonServices/masterService";
 import REGTable from "../Tables/RegularTable";
-import { dateFormatWithoutTime, DELETE_ICON, DeleteConfirmationPopupWithIcon, EDIT_ICON, roundAmount, showNotification } from "../CommonServices/commonFunctions";
+import { dateFormatWithoutTime, DELETE_ICON, DeleteConfirmationPopupWithIcon, EDIT_ICON, remaininCharacters, roundAmount, showNotification } from "../CommonServices/commonFunctions";
 import { MdClose } from "react-icons/md";
 import { FiFilter } from "react-icons/fi";
 
@@ -29,7 +29,8 @@ const Item8iiService = ({ isModal }) => {
     const [detailsDataForC, setDetailsDataForC] = useState([])
     const [detailsDataForCii, setDetailsDataForCii] = useState([])
     const [departments, setDepartments] = useState([])
-    const datePrefix = '31.11';
+    const [previousDate, setPreviousDate] = useState('30.11.2023');
+    const [currentDate, setCurrentDate] = useState('30.11.2024');
     const [initialValues, setInitialValues] = useState({
         csTxnId: '',
         previousYearAchievementInCr: 0.0,
@@ -90,14 +91,14 @@ const Item8iiService = ({ isModal }) => {
 
         },
         {
-            Header: `Previous Year Achievement till ${datePrefix}.2023 `,
+            Header: `Previous Year Achievement till ${previousDate} `,
             width: "12%",
             accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{roundAmount(originalRow?.previousYearAchievementTillDateInCr)}</div>,
 
 
         },
         {
-            Header: `Current Year Achievement till ${datePrefix}.2024(Rs. In Cr )`,
+            Header: `Current Year Achievement till ${currentDate}(Rs. In Cr )`,
             width: "10%",
             accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{roundAmount(originalRow?.currentYearAchievementTillDateInCr)}</div>,
 
@@ -530,6 +531,36 @@ const Item8iiService = ({ isModal }) => {
 
                         <Row className='mt-3'  >
                             <div className='d-flex justify-content-end'>
+                                <Col xs={3} sm={3} md={3} lg={3} xl={3} xxl={3}>
+                                    <label class='fw-bold' htmlFor='currentDate'>
+                                        Current Date:  <span className='text-danger'>*</span>{remaininCharacters(15, currentDate)}
+                                    </label>
+                                    <input
+                                        type='text'
+                                        name='currentDate'
+                                        value={currentDate}
+                                        // max={15}
+                                        className='form-control'
+                                        onChange={(e) => {
+                                            setCurrentDate(e.target.value);
+                                        }}
+                                    />
+                                </Col>
+                                <Col xs={3} sm={3} md={3} lg={3} xl={3} xxl={3}>
+                                    <label class='fw-bold' htmlFor='previousDate'>
+                                        Previous Date:<span className='text-danger'>*</span>
+                                    </label>
+                                    <input
+                                        type='text'
+                                        name='previousDate'
+                                        value={previousDate}
+                                        // max={15}
+                                        className='form-control'
+                                        onChange={(e) => {
+                                            setPreviousDate(e.target.value);
+                                        }}
+                                    />
+                                </Col>
                                 <Col xs={12} sm={12} md={4} lg={4} xl={4}
                                     xxl={4}  >
                                     <label htmlFor="deptName" className="fw-bold"><FiFilter size={14} />&nbsp;Department: </label>
@@ -726,7 +757,7 @@ const Item8iiService = ({ isModal }) => {
                                         </Col>
                                         <Col xs={12} sm={12} md={5} lg={5} xl={5} xxl={5}>
                                             <label className='fw-bold' htmlFor="previousYearAchievementTillDateInCr">
-                                                Previous Year Achievement till {datePrefix}.2023(Rs.Cr):<span className="text-danger">*</span>
+                                                Previous Year Achievement till {previousDate}(Rs.Cr):<span className="text-danger">*</span>
                                             </label>
                                             <Field
                                                 type="number"
@@ -749,7 +780,7 @@ const Item8iiService = ({ isModal }) => {
                                     <Row className="mb-3">
                                         <Col xs={12} sm={12} md={5} lg={5} xl={5} xxl={5}>
                                             <label className='fw-bold' htmlFor="currentYearAchievementTillDateInCr">
-                                                Current Year Achievement till {datePrefix}.2024(Rs. In Cr ):<span className="text-danger">*</span>
+                                                Current Year Achievement till {currentDate}(Rs. In Cr ):<span className="text-danger">*</span>
                                             </label>
                                             <Field
                                                 type="number"
