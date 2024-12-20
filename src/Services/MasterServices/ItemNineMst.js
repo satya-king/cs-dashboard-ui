@@ -10,7 +10,7 @@ import { changeDateFormatForUpdatedOn, dateFormatStringWithoutTimeStamp, DETAILS
 import masterService from '../CommonServices/masterService'
 import REGTable from '../Tables/RegularTable'
 
-function ItemNineMst({ isHistoryModal, historyDeptCode, updatedDate }) {
+function ItemNineMst({ isHistoryModal, historyDeptCode, fromDate, toDate }) {
     const [showModal, setshowModal] = useState(false);
     const [updateHistoryModal, setUpdateHistoryModal] = useState(false);
     const [departments, setDepartments] = useState([]);
@@ -424,7 +424,7 @@ function ItemNineMst({ isHistoryModal, historyDeptCode, updatedDate }) {
     const getItemNineTotalData = () => {
 
         if (isHistoryModal) {
-            masterService.getItemChangeHistory('9', historyDeptCode, updatedDate).then(res => {
+            masterService.getItemChangeHistory('9', historyDeptCode, fromDate, toDate).then(res => {
                 setItemNineTotalData(res?.data);
                 setFilteredData(res?.data)
                 if (itemIdData == "9A") {

@@ -135,7 +135,7 @@ order by 1 desc`)
                                             <td>{`x_${(x)}`}</td>
                                             <td>{`a_${snakeToCamel(x)}`}</td>
                                             <td>{`b_${mapDataType(typeData[x] || 'error')}`}</td>
-                                            <td>{`c_${snakeToCamel("get_" + x + "();")}`}</td>
+                                            <td>{`c_${snakeToCamel("get_" + snakeToCamel(x) + "();")}`}</td>
                                         </tr>)
                                     }
                                 </tbody>

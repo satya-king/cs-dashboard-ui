@@ -9,7 +9,7 @@ import { changeDateFormatForUpdatedOn, dateFormatStringWithoutTimeStamp, EDIT_IC
 import * as Yup from 'yup'
 import { Field, Formik } from 'formik';
 
-const Item12Service = ({ isModal }) => {
+const Item12Service = ({ historyItemId, isModal, isHistoryModal, historyDeptCode, fromDate, toDate }) => {
 
     const [data, setData] = useState([]);
     const [mainData, setMainData] = useState([]);
@@ -39,12 +39,21 @@ const Item12Service = ({ isModal }) => {
     }
 
     const getAll = () => {
-        masterService.getAll('12').then(res => {
-            setFilter('all')
-            setShowModal(false)
-            setMainData(res.data)
-            setData(res.data)
-        })
+        if (isHistoryModal) {
+            masterService.getItemChangeHistory(historyItemId, historyDeptCode, fromDate, toDate).then(res => {
+                setFilter('all')
+                setShowModal(false)
+                setMainData(res.data)
+                setData(res.data)
+            })
+        } else {
+            masterService.getAll('12').then(res => {
+                setFilter('all')
+                setShowModal(false)
+                setMainData(res.data)
+                setData(res.data)
+            })
+        }
     }
 
     const getUpdatedHistoryDetails = (csTxnId) => {
