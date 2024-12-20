@@ -911,11 +911,11 @@ class masterService {
   item12MaxId(itemId) {
     return axiosLoaderServices.get(ITEM_12_MAX_ID, { params: { itemId: itemId } })
   }
-  getAllItemChangeHistory(updatedDate) {
-    return axiosLoaderServices.get(GET_ALL_ITEM_CHANGE_HISTORY, { params: { updatedDate: updatedDate } })
+  getAllItemChangeHistory(fromDate, toDate) {
+    return axiosLoaderServices.get(GET_ALL_ITEM_CHANGE_HISTORY, { params: { fromDate, toDate } })
   }
-  getItemChangeHistory(itemName, historyDeptCode, updatedDate) {
-    return axiosLoaderServices.get(GET_ITEM_CHANGE_HISTORY, { params: { itemName: itemName, historyDeptCode: historyDeptCode, updatedDate: updatedDate } })
+  getItemChangeHistory(itemName, historyDeptCode, fromDate, toDate) {
+    return axiosLoaderServices.get(GET_ITEM_CHANGE_HISTORY, { params: { itemName: itemName, historyDeptCode: historyDeptCode, fromDate: fromDate, toDate: toDate } })
   }
 
 }

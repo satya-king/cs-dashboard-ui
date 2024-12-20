@@ -15,7 +15,6 @@ import Item8iiService from '../MasterServices/Item8iiService';
 import Item12Service from '../MasterServices/Item12Service';
 import ItemNineMst from '../MasterServices/ItemNineMst';
 import ItemTenMstServiceScreen from '../MasterServices/ItemTenMstServiceScreen';
-import { DatePicker } from 'antd';
 import moment from 'moment';
 
 const AllItemEditHistory = ({ isModal }) => {
@@ -29,9 +28,11 @@ const AllItemEditHistory = ({ isModal }) => {
 
 
     const getData = () => {
-        console.log('xyz', updatedDate);
-        masterService.getAllItemChangeHistory(updatedDate).then((res) => {
-            setCurrentPageDate(updatedDate)
+        console.log('xyz', fromDate);
+        console.log('xyz', toDate);
+        masterService.getAllItemChangeHistory(fromDate, toDate).then((res) => {
+            setCurrentPageFromDate(fromDate)
+            setCurrentPageToDate(toDate)
             transformData(res.data)
         })
     }
@@ -63,8 +64,10 @@ const AllItemEditHistory = ({ isModal }) => {
         setItemIdForModal(element?.item)
     }
 
-    const [updatedDate, setUpdatedDate] = useState(moment(new Date()).tz("Asia/Kolkata").format("yyyy-MM-DD"));
-    const [currentPageDate, setCurrentPageDate] = useState(moment(new Date()).tz("Asia/Kolkata").format("yyyy-MM-DD"));
+    const [fromDate, setFromDate] = useState(moment(new Date()).tz("Asia/Kolkata").format("yyyy-MM-DD"));
+    const [toDate, setToDate] = useState(moment(new Date()).tz("Asia/Kolkata").format("yyyy-MM-DD"));
+    const [currentPageFromDate, setCurrentPageFromDate] = useState(moment(new Date()).tz("Asia/Kolkata").format("yyyy-MM-DD"));
+    const [currentPageToDate, setCurrentPageToDate] = useState(moment(new Date()).tz("Asia/Kolkata").format("yyyy-MM-DD"));
     return (<>
         {
             isModal ? <></> : <>
@@ -88,19 +91,33 @@ const AllItemEditHistory = ({ isModal }) => {
             />}
 
             <Row className='d-flex align-items-center justify-content-center mb-4'>
-                <Col xs={6} sm={6} md={6} lg={6} xl={6} xxl={6}>
+                <Col xs={5} sm={5} md={5} lg={5} xl={5} xxl={5}>
+                    <label className='fw-6' htmlFor="fromDate">From Date :</label>
                     <input
-                        name="activityDate"
+                        name="fromDate"
                         type="date"
-                        value={updatedDate}
+                        value={fromDate}
                         className="form-control"
                         max={moment(new Date()).tz("Asia/Kolkata").format("yyyy-MM-DD")}
                         onChange={(e) => {
-                            setUpdatedDate(e.target.value)
+                            setFromDate(e.target.value)
                         }}
                     />
                 </Col>
-                <Col xs={6} sm={6} md={6} lg={6} xl={6} xxl={6}>
+                <Col xs={5} sm={5} md={5} lg={5} xl={5} xxl={5}>
+                    <label className='fw-6' htmlFor="toDate">To Date :</label>
+                    <input
+                        name="toDate"
+                        type="date"
+                        value={toDate}
+                        className="form-control"
+                        max={moment(new Date()).tz("Asia/Kolkata").format("yyyy-MM-DD")}
+                        onChange={(e) => {
+                            setToDate(e.target.value)
+                        }}
+                    />
+                </Col>
+                <Col xs={2} sm={2} md={2} lg={2} xl={2} xxl={2} className='d-flex align-items-center justify-content-start'>
                     <Button variant="primary" size="sm" style={{ marginTop: '0px' }} onClick={() => getData()}>Get</Button>
                 </Col>
             </Row>
@@ -178,7 +195,8 @@ const AllItemEditHistory = ({ isModal }) => {
                 modalTitle={modalTitle}
                 itemId={itemIdForModal}
                 historyDeptCode={historyDeptCode}
-                updatedDate={currentPageDate}
+                fromDate={currentPageFromDate}
+                toDate={currentPageToDate}
             />
 
         </Container>
@@ -187,53 +205,54 @@ const AllItemEditHistory = ({ isModal }) => {
 }
 export default AllItemEditHistory;
 
-const AllItemModal = ({ show, setShow, modalTitle, itemId, historyDeptCode, updatedDate }) => {
+const AllItemModal = ({ show, setShow, modalTitle, itemId, historyDeptCode, fromDate, toDate }) => {
 
     const getItemHistoryComponent = (itemId) => {
         let component = <></>;
         switch (itemId) {
             case "1":
-                component = <NewVisionMst historyDeptCode={historyDeptCode} updatedDate={updatedDate} isHistoryModal={true} />;
+                component = <NewVisionMst historyDeptCode={historyDeptCode} fromDate={fromDate} toDate={toDate} isHistoryModal={true} />;
                 break;
             case "2A":
             case "2B":
             case "2C":
-                component = <SchemeMasterSimple historyDeptCode={historyDeptCode} historyItemId={itemId} updatedDate={updatedDate} isHistoryModal={true} />;
+                component = <SchemeMasterSimple historyDeptCode={historyDeptCode} historyItemId={itemId} fromDate={fromDate} toDate={toDate} isHistoryModal={true} />;
                 break;
             case "3":
-                component = <EarlierProgramsMaster historyDeptCode={historyDeptCode} updatedDate={updatedDate} isHistoryModal={true} />;
+                component = <EarlierProgramsMaster historyDeptCode={historyDeptCode} fromDate={fromDate} toDate={toDate} isHistoryModal={true} />;
                 break;
             case "4":
-                component = <WhitePapersMst historyDeptCode={historyDeptCode} updatedDate={updatedDate} isHistoryModal={true} />;
+                component = <WhitePapersMst historyDeptCode={historyDeptCode} fromDate={fromDate} toDate={toDate} isHistoryModal={true} />;
                 break;
             case "5":
-                component = <ItemFivePostsVisitsOfHcm historyDeptCode={historyDeptCode} updatedDate={updatedDate} isHistoryModal={true} />;
+                component = <ItemFivePostsVisitsOfHcm historyDeptCode={historyDeptCode} fromDate={fromDate} toDate={toDate} isHistoryModal={true} />;
                 break;
             case "6A":
             case "6B":
-                component = <ItemSixBileteralIssuesMaster code={itemId} heading={"TEST"} isNotModal={true} historyItemId={itemId} historyDeptCode={historyDeptCode} updatedDate={updatedDate} isHistoryModal={true} />;
+                component = <ItemSixBileteralIssuesMaster code={itemId} heading={"TEST"} isNotModal={true} historyItemId={itemId} historyDeptCode={historyDeptCode} fromDate={fromDate} toDate={toDate} isHistoryModal={true} />;
                 break;
             case "7A":
             case "7B":
-                component = <ItemSevenEducatInstitMaster code={itemId} heading={"TEST"} isNotModal={true} historyItemId={itemId} historyDeptCode={historyDeptCode} updatedDate={updatedDate} isHistoryModal={true} />;
+                component = <ItemSevenEducatInstitMaster code={itemId} heading={"TEST"} isNotModal={true} historyItemId={itemId} historyDeptCode={historyDeptCode} fromDate={fromDate} toDate={toDate} isHistoryModal={true} />;
                 break;
             case "8(i)":
-                component = <Item8iService isModal={true} historyDeptCode={historyDeptCode} updatedDate={updatedDate} isHistoryModal={true} />;
+                component = <Item8iService isModal={true} historyDeptCode={historyDeptCode} fromDate={fromDate} toDate={toDate} isHistoryModal={true} />;
                 break;
             case "8(ii)":
                 component = <Item8iiService isModal={true} />;
                 break;
             case "9":
-                component = <ItemNineMst historyDeptCode={historyDeptCode} updatedDate={updatedDate} isHistoryModal={true} />;
+                component = <ItemNineMst historyDeptCode={historyDeptCode} fromDate={fromDate} toDate={toDate} isHistoryModal={true} />;
                 break;
             case "10A":
             case "10B":
             case "10C":
             case "10D":
-                component = <ItemTenMstServiceScreen historyItemId={itemId} isModal={true} historyDeptCode={historyDeptCode} updatedDate={updatedDate} isHistoryModal={true} />;
+                component = <ItemTenMstServiceScreen historyItemId={itemId} isModal={true} historyDeptCode={historyDeptCode} fromDate={fromDate} toDate={toDate} isHistoryModal={true} />;
                 break;
-            case "12":
-                component = <Item12Service isModal={true} />;
+            case "12A":
+            case "12B":
+                component = <Item12Service historyItemId={itemId} isModal={true} historyDeptCode={historyDeptCode} fromDate={fromDate} toDate={toDate} isHistoryModal={true} />;
                 break;
             default:
                 component = <></>;

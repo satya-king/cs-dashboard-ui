@@ -9,7 +9,7 @@ import REGTable from '../Tables/RegularTable';
 import masterService from '../CommonServices/masterService';
 import { changeDateFormatForUpdatedOn, EDIT_ICON, VIEW_ICON } from '../CommonServices/commonFunctions';
 
-const Item8iService = ({ isModal, isHistoryModal, historyDeptCode, updatedDate }) => {
+const Item8iService = ({ isModal, isHistoryModal, historyDeptCode, fromDate, toDate }) => {
 
     const [title, setTitle] = useState("Review of Financial Position along with FPS");
     const [showModal, setShowModal] = useState(false);
@@ -125,7 +125,7 @@ const Item8iService = ({ isModal, isHistoryModal, historyDeptCode, updatedDate }
 
     const getItem8MainData = () => {
         if (isHistoryModal) {
-            masterService.getItemChangeHistory('8', historyDeptCode, updatedDate).then(res => {
+            masterService.getItemChangeHistory('8', historyDeptCode, fromDate, toDate).then(res => {
                 setData(res.data)
             })
         } else {
