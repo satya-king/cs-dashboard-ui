@@ -177,9 +177,9 @@ function NewVisionMst({ isHistoryModal, historyDeptCode, fromDate, toDate }) {
                                 &nbsp;-&nbsp;
                                 <span className={(row?.original?.indicatorsList == '-' ? 0 : (row?.original.noOfIndicators || 0)) == 0 ? "" : "hover-color"}
                                     onClick={() => {
-                                        if((row?.original?.indicatorsList == '-' ? 0 : (row?.original.noOfIndicators || 0)) != 0){
+                                        if ((row?.original?.indicatorsList == '-' ? 0 : (row?.original.noOfIndicators || 0)) != 0) {
                                             setIndicatorsForShow(row?.original?.indicatorsList.split("###"))
-                                            setShowIndicators(true)    
+                                            setShowIndicators(true)
                                         }
                                     }}
                                 >
@@ -1688,26 +1688,28 @@ function NewVisionMst({ isHistoryModal, historyDeptCode, fromDate, toDate }) {
                     <Modal.Body>
                         <Container className="outer-page-content-container-big-large-withoutstyle">
                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                <Table className='table table-bordered table-hover' size='xl' >
-                                    <thead>
-                                        <tr>
-                                            <th style={{ textAlign: 'center', width: '5%' }}>S.No.</th>
-                                            <th style={{ textAlign: 'center', width: '55%' }}>Indicator</th>
-                                            <th style={{ textAlign: 'center', width: '40%' }}>Updated On</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {
-                                            indicatorsForShow.map((x, id) => <>
-                                                <tr>
-                                                    <td style={{ textAlign: 'center' }}>{id + 1}</td>
-                                                    <td style={{ textAlign: 'left' }}>{x.split("##@##")[0] || "-"}</td>
-                                                    <td style={{ textAlign: 'left' }}>{x.split("##@##")[1] || "-"}</td>
-                                                </tr>
-                                            </>)
-                                        }
-                                    </tbody>
-                                </Table>
+                                <div className='daitable'>
+                                    <Table className='table table-bordered table-hover' size='xl' >
+                                        <thead>
+                                            <tr>
+                                                <th style={{ textAlign: 'center', width: '5%' }}>S.No.</th>
+                                                <th style={{ textAlign: 'center', width: '55%' }}>Indicator</th>
+                                                <th style={{ textAlign: 'center', width: '40%' }}>Updated On</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {
+                                                indicatorsForShow.map((x, id) => <>
+                                                    <tr>
+                                                        <td style={{ textAlign: 'center' }}>{id + 1}</td>
+                                                        <td style={{ textAlign: 'left' }}>{x.split("##@##")[0] || "-"}</td>
+                                                        <td style={{ textAlign: 'left' }}>{changeDateFormatForUpdatedOn(x.split("##@##")[1]) || "-"}</td>
+                                                    </tr>
+                                                </>)
+                                            }
+                                        </tbody>
+                                    </Table>
+                                </div>
                             </Col>
                         </Container>
                     </Modal.Body>
