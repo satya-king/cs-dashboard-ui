@@ -29,7 +29,7 @@ const Item8iiService = ({ isModal }) => {
     const [detailsDataForC, setDetailsDataForC] = useState([])
     const [detailsDataForCii, setDetailsDataForCii] = useState([])
     const [departments, setDepartments] = useState([])
-    const datePrefix = '31.11';
+    const datePrefix = '30.11';
     const [initialValues, setInitialValues] = useState({
         csTxnId: '',
         previousYearAchievementInCr: 0.0,
