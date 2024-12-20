@@ -352,6 +352,9 @@ export const GET_WHITE_PAPER_MST_MAX_ID = API_URL + '/getMaxWhitePaperMstDataId'
 
 //Item 8(ii)
 export const REVIEW_OF_FINANCIAL_POSITION_WITH_FPS=API_URL +"/getReviewOfFinancialPosition"
+export const getItem8iiALabels=API_URL +"/getItem8iiALabels"
+export const saveItem8iiALabels=API_URL +"/saveItem8iiALabels"
+
 export const REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_A=API_URL +"/getReviewOfFinancialPositionWithFPSDetails"
 export const REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_B=API_URL +"/getReviewOfFinancialPositionWithFPSDetailsForB"
 export const REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_C=API_URL +"/getReviewOfFinancialPositionWithFPSDetailsForC"
