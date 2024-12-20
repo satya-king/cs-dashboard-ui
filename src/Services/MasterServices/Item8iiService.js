@@ -18,7 +18,7 @@ const Item8iiService = ({ isModal }) => {
     const [categoryList2, setCategoryList2] = useState([])
     const [category, setCategory] = useState(null)
     const [category2, setCategory2] = useState(null)
-    const [review, setReview] = useState([])
+    const [review, setReview] = useState('8(ii).a')
     const [categoryId, setCategoryId] = useState('')
     const [department, setDepartment] = useState(null)
     const [showModal, setShowModal] = useState(false)
@@ -29,8 +29,10 @@ const Item8iiService = ({ isModal }) => {
     const [detailsDataForC, setDetailsDataForC] = useState([])
     const [detailsDataForCii, setDetailsDataForCii] = useState([])
     const [departments, setDepartments] = useState([])
-    const [previousDate, setPreviousDate] = useState('30.11.2023');
-    const [currentDate, setCurrentDate] = useState('30.11.2024');
+    const [previousDate, setPreviousDate] = useState('30-11-2023');
+    const [currentDate, setCurrentDate] = useState('30-11-2024');
+    const [previousUiDate, setPreviousUiDate] = useState('30-11-2023');
+    const [currentUiDate, setCurrentUiDate] = useState('30-11-2024');
     const [initialValues, setInitialValues] = useState({
         csTxnId: '',
         previousYearAchievementInCr: 0.0,
@@ -40,6 +42,7 @@ const Item8iiService = ({ isModal }) => {
         percentageOfAnnualTarget: 0.0
 
     })
+    const deptCode = localStorage.getItem("deptCode")
 
     const [initialValuesB, setInitialValuesB] = useState({
         csTxnId: '',
@@ -91,14 +94,14 @@ const Item8iiService = ({ isModal }) => {
 
         },
         {
-            Header: `Previous Year Achievement till ${previousDate} `,
+            Header: `Previous Year Achievement till ${previousUiDate} `,
             width: "12%",
             accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{roundAmount(originalRow?.previousYearAchievementTillDateInCr)}</div>,
 
 
         },
         {
-            Header: `Current Year Achievement till ${currentDate}(Rs. In Cr )`,
+            Header: `Current Year Achievement till ${currentUiDate}(Rs. In Cr )`,
             width: "10%",
             accessor: (originalRow, index) => <div style={{ textAlign: "right" }}>{roundAmount(originalRow?.currentYearAchievementTillDateInCr)}</div>,
 
@@ -306,22 +309,48 @@ const Item8iiService = ({ isModal }) => {
         masterService.getReviewOfFinancialPositionWithFps().then(res => {
             setReviewData(res?.data);
         })
+        getItem8iiALabels();
+        onChangeData("8(ii).a", null)
     }, [])
 
+    const getItem8iiALabels = () => {
+        masterService.getItem8iiALabels().then(res => {
+            console.log('xyz', res.data);
+            setCurrentDate(res?.data?.current)
+            setPreviousDate(res?.data?.previous)
+            setCurrentUiDate(res?.data?.current)
+            setPreviousUiDate(res?.data?.previous)
+        })
+    }
+
+    const saveItem8iiALabels = () => {
+        masterService.saveItem8iiALabels(currentDate, previousDate).then(res => {
+            getItem8iiALabels();
+        })
+    };
 
     const onChangeData = (review, filterValue) => {
         if (review === "8(ii).a") {
             masterService.getReviewOfFinancialPositionWithFpsDetails_A().then(res => {
                 if (filterValue === null) {
-                    setDetailsData(res?.data);
+                    if (deptCode == 0) {
+                        setDetailsData(res?.data);
+                    } else {
+                        setDetailsData(res?.data.filter(x => x?.departmentId == deptCode));
+                    }
                 }
                 else {
                     let filteredData = res?.data?.filter(item => item?.deptName === filterValue)
                     console.log("filteredData", filteredData)
                     setDetailsData(filteredData);
                 }
+                let departments = []
+                if (deptCode == 0) {
+                    departments = [... new Set(res?.data?.map(item => item?.deptName))];
+                } else {
+                    departments = [... new Set(res?.data?.filter(x => x?.departmentId == deptCode).map(item => item?.deptName))];
+                }
 
-                let departments = [... new Set(res?.data?.map(item => item?.deptName))];
                 setDepartments(departments)
             })
         }
@@ -508,11 +537,11 @@ const Item8iiService = ({ isModal }) => {
                         <label htmlFor="review" className="fw-bold">Review of Financial Position along with FPS: <span className="text-danger">*</span>
                         </label>
                         <select className={"form-control"} value={review}
+                            disabled={deptCode != 0}
                             onChange={(e) => {
                                 const { name, value } = e.target
                                 setReview(e.target.value)
                                 onChangeData(e?.target?.value, null)
-
                             }}
                         >
                             <option value="">Select</option>
@@ -528,38 +557,52 @@ const Item8iiService = ({ isModal }) => {
                 </Row>
                 {review === "8(ii).a" &&
                     <>
-
                         <Row className='mt-3'  >
+
                             <div className='d-flex justify-content-end'>
-                                <Col xs={3} sm={3} md={3} lg={3} xl={3} xxl={3}>
-                                    <label class='fw-bold' htmlFor='currentDate'>
-                                        Current Date:  <span className='text-danger'>*</span>{remaininCharacters(15, currentDate)}
-                                    </label>
-                                    <input
-                                        type='text'
-                                        name='currentDate'
-                                        value={currentDate}
-                                        // max={15}
-                                        className='form-control'
-                                        onChange={(e) => {
-                                            setCurrentDate(e.target.value);
-                                        }}
-                                    />
-                                </Col>
-                                <Col xs={3} sm={3} md={3} lg={3} xl={3} xxl={3}>
-                                    <label class='fw-bold' htmlFor='previousDate'>
-                                        Previous Date:<span className='text-danger'>*</span>
-                                    </label>
-                                    <input
-                                        type='text'
-                                        name='previousDate'
-                                        value={previousDate}
-                                        // max={15}
-                                        className='form-control'
-                                        onChange={(e) => {
-                                            setPreviousDate(e.target.value);
-                                        }}
-                                    />
+                                <Col xs={8} sm={8} md={8} lg={8} xl={8} xxl={8}>
+                                    {
+                                        deptCode == 0 ? <>
+                                            <div className='d-flex justify-content-between align-items-center'>
+                                                <Col xs={5} sm={5} md={5} lg={5} xl={5} xxl={5}>
+                                                    <label class='fw-bold' htmlFor='currentDate'>
+                                                        Current Date:  <span className='text-danger'>*</span>{remaininCharacters(15, currentDate)}
+                                                    </label>
+                                                    <input
+                                                        type='text'
+                                                        name='currentDate'
+                                                        value={currentDate}
+                                                        maxLength={15}
+                                                        className='form-control'
+                                                        onChange={(e) => {
+                                                            setCurrentDate(e.target.value);
+                                                        }}
+                                                    />
+                                                </Col>
+                                                &nbsp;&nbsp;
+                                                <Col xs={5} sm={5} md={5} lg={5} xl={5} xxl={5}>
+                                                    <label class='fw-bold' htmlFor='previousDate'>
+                                                        Previous Date:<span className='text-danger'>*</span>{remaininCharacters(15, previousDate)}
+                                                    </label>
+                                                    <input
+                                                        type='text'
+                                                        name='previousDate'
+                                                        value={previousDate}
+                                                        maxLength={15}
+                                                        className='form-control'
+                                                        onChange={(e) => {
+                                                            setPreviousDate(e.target.value);
+                                                        }}
+                                                    />
+                                                </Col>
+                                                <Col xs={2} sm={2} md={2} lg={2} xl={2} xxl={2} className='d-flex justify-content-center align-items-center'>
+                                                    <Button size='md' variant="outline-success" onClick={() => {
+                                                        saveItem8iiALabels()
+                                                    }}>Save</Button>
+                                                </Col>
+                                            </div>
+                                        </> : <></>
+                                    }
                                 </Col>
                                 <Col xs={12} sm={12} md={4} lg={4} xl={4}
                                     xxl={4}  >
@@ -757,7 +800,7 @@ const Item8iiService = ({ isModal }) => {
                                         </Col>
                                         <Col xs={12} sm={12} md={5} lg={5} xl={5} xxl={5}>
                                             <label className='fw-bold' htmlFor="previousYearAchievementTillDateInCr">
-                                                Previous Year Achievement till {previousDate}(Rs.Cr):<span className="text-danger">*</span>
+                                                Previous Year Achievement till {previousUiDate}(Rs.Cr):<span className="text-danger">*</span>
                                             </label>
                                             <Field
                                                 type="number"
@@ -780,7 +823,7 @@ const Item8iiService = ({ isModal }) => {
                                     <Row className="mb-3">
                                         <Col xs={12} sm={12} md={5} lg={5} xl={5} xxl={5}>
                                             <label className='fw-bold' htmlFor="currentYearAchievementTillDateInCr">
-                                                Current Year Achievement till {currentDate}(Rs. In Cr ):<span className="text-danger">*</span>
+                                                Current Year Achievement till {currentUiDate}(Rs. In Cr ):<span className="text-danger">*</span>
                                             </label>
                                             <Field
                                                 type="number"
