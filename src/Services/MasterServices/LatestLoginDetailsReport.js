@@ -21,6 +21,33 @@ const LatestLoginDetailsReport = () => {
     const filterData = (role, data) => {
         setLoginDetailsData(data.filter(x => x?.roleId == role))
     }
+
+    const columns = [
+        {
+            Header: 'S.No',
+            accessor: (originalRow, index) => index + 1,
+            width: '5%',
+            Cell: ({ cell: { value } }) => (<div className='' style={{ textAlign: 'center' }}>{value}</div>),
+        },
+        {
+            Header: 'User Name',
+            accessor: (originalRow, index) => originalRow?.userName,
+            width: '10%',
+            Cell: ({ cell: { value } }) => (<div className='' style={{ textAlign: 'center' }}>{value}</div>),
+        },
+        {
+            Header: 'Department / Officer Name ',
+            accessor: (originalRow, index) => originalRow?.departmentOrOfficer,
+            width: '70%',
+            Cell: ({ cell: { value } }) => (<div className=''>{value}</div>),
+        },
+        {
+            Header: 'Latest Logged On',
+            accessor: (originalRow, index) => originalRow?.loggedOn,
+            width: '15%',
+            Cell: ({ cell: { value } }) => (<div className=''>{value}</div>),
+        },
+    ]
     return (
         <>
             <FormHeader />
@@ -59,30 +86,10 @@ const LatestLoginDetailsReport = () => {
                         </Col>
                     </Row>
 
-                    <div className='daitable'>
-                        < Table className="table table-striped table-bordered table-hover ">
-                            <thead>
-                                <tr>
-                                    <th style={{ width: "100px" }}>S.No</th>
-                                    <th style={{ width: "260px" }}>User Name</th>
-                                    <th style={{ width: "450px" }}>Department / Officer Name </th>
-                                    <th style={{ width: "200px" }}>Latest Logged On</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {loginDetailsData?.map((item, i) => (
-
-                                    <tr key={i}>
-                                        <td style={{ textAlign: 'center', width: '7%' }}>{i + 1}</td>
-                                        <td style={{ textAlign: 'left', width: '7%' }}> <span style={{ textTransform: "lowercase" }}> {item?.userName}</span></td>
-                                        <td style={{ textAlign: 'left', width: '50%' }}>{item?.departmentOrOfficer}</td>
-                                        <td style={{ textAlign: 'center' }}>{item?.loggedOn}
-                                        </td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </Table>
-                    </div>
+                    <REGTable
+                        data={loginDetailsData}
+                        columns={columns}
+                    />
 
 
                 </Row>
