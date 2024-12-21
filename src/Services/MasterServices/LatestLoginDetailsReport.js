@@ -46,6 +46,11 @@ const LatestLoginDetailsReport = () => {
             accessor: (originalRow, index) => originalRow?.loggedOn,
             width: '15%',
             Cell: ({ cell: { value } }) => (<div className=''>{value}</div>),
+            sortType: (rowA, rowB, columnId) => {
+                const dateA = new Date(rowA.values[columnId]);
+                const dateB = new Date(rowB.values[columnId]);
+                return dateA - dateB;
+            },
         },
     ]
     return (
