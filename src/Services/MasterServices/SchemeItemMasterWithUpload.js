@@ -39,7 +39,8 @@ const SchemeItemMasterWithUpload = ({ props, homeScreen }) => {
         summaryFile: '',
         summaryDynamicUrl: '',
         detailsDynamicUrl: '',
-
+        isHavingDashboardUrl: 'N',
+        dashboardUrl: ''
     });
 
     const columns = [
@@ -154,6 +155,8 @@ const SchemeItemMasterWithUpload = ({ props, homeScreen }) => {
             summaryFile: '',
             detailsDynamicUrl: '',
             summaryDynamicUrl: '',
+            isHavingDashboardUrl: 'N',
+            dashboardUrl: ''
         });
         setshowModal(true);
     };
@@ -227,6 +230,8 @@ const SchemeItemMasterWithUpload = ({ props, homeScreen }) => {
             summaryDynamicUrl: originalRow?.summaryDynamicUrl,
             isDetailsDynamic: originalRow?.isDetailsDynamic == true ? "true" : "false",
             isSummaryDynamic: originalRow?.isSummaryDynamic == true ? "true" : "false",
+            isHavingDashboardUrl: originalRow?.isHavingDashboardUrl,
+            dashboardUrl: originalRow?.dashboardUrl,
             isEdit: true,
         });
         setshowModal(true);
@@ -647,6 +652,47 @@ const SchemeItemMasterWithUpload = ({ props, homeScreen }) => {
                                                     </Row>
                                                 }
                                             </>
+                                        }
+
+                                        {localStorage?.getItem("roleId") == 9 &&
+                                            <Row className='my-3'>
+                                                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                                    <label class='fw-bold' htmlFor='isHavingDashboardUrl'>View / Dashboard:
+                                                        <span className='text-danger'>*</span>
+                                                    </label>
+                                                    <Form.Select
+                                                        name='isHavingDashboardUrl'
+                                                        value={values?.isHavingDashboardUrl}
+                                                        onChange={(e) => {
+                                                            const { name, value } = e.target
+                                                            handleChange(e)
+                                                            // setFieldValue('isHavingDashboardUrl', e.target.value)
+                                                        }}
+                                                    >
+                                                        <option value='N'>None</option>
+                                                        <option value='V'>View</option>
+                                                        <option value='D'>Dashboard</option>
+                                                    </Form.Select>
+                                                </Col>
+                                                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                                    {
+                                                        values?.isHavingDashboardUrl == "D" ? <>
+                                                            <label class="fw-bold" htmlFor="dashboardUrl">
+                                                                Dashboard Url:
+                                                                {/* {remaininCharacters(DETAILS_OF_WORK_LENGTH, values?.dashboardUrl)} */}
+                                                            </label>
+                                                            <Form.Control as="textarea" name="dashboardUrl"
+                                                                value={values?.dashboardUrl}
+                                                                className="form-control"
+                                                                // maxLength={DETAILS_OF_WORK_LENGTH}
+                                                                onChange={(e) => {
+                                                                    handleChange(e);
+                                                                }}
+                                                            />
+                                                        </> : <></>
+                                                    }
+                                                </Col>
+                                            </Row>
                                         }
 
                                         <Row className='my-3'>
