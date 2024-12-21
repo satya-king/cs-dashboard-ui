@@ -58,7 +58,7 @@ const ItemFourWhitePapersMstData = (props) => {
         },
         {
             id: "Dispaly Order",
-            Header: () => <div style={{ textAlign: "left" }}>Dispaly Order
+            Header: () => <div style={{ textAlign: "left" }}>Display Order
             </div>,
             Footer: "",
             accessor: (originalRow, index) => originalRow?.displayOrder,
