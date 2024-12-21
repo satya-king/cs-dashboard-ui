@@ -11,7 +11,7 @@ import { dateFormatWithoutTime, DELETE_ICON, DeleteConfirmationPopupWithIcon, ED
 import { MdClose } from "react-icons/md";
 import { FiFilter } from "react-icons/fi";
 
-const Item8iiService = ({ isModal }) => {
+const Item8iiService = ({ isModal, isHistoryModal }) => {
     const [reviewData, setReviewData] = useState([])
     const [detailsData, setDetailsData] = useState([])
     const [categoryList, setCategoryList] = useState([])
@@ -562,7 +562,7 @@ const Item8iiService = ({ isModal }) => {
                             <div className='d-flex justify-content-end'>
                                 <Col xs={8} sm={8} md={8} lg={8} xl={8} xxl={8}>
                                     {
-                                        deptCode == 0 ? <>
+                                        ((!isModal) && (deptCode == 0)) ? <>
                                             <div className='d-flex justify-content-between align-items-center'>
                                                 <Col xs={5} sm={5} md={5} lg={5} xl={5} xxl={5}>
                                                     <label class='fw-bold' htmlFor='currentDate'>
