@@ -66,7 +66,7 @@ const RoleMaster = (props) => {
 
         {
             id: "Dispaly Order",
-            Header: () => <div style={{ textAlign: "left" }}>Dispaly Order</div>,
+            Header: () => <div style={{ textAlign: "left" }}>Display Order</div>,
             width: '9%',
             Footer: "",
             accessor: (originalRow, index) => originalRow?.displayOrder,
