@@ -238,8 +238,10 @@ const AllItemModal = ({ show, setShow, modalTitle, itemId, historyDeptCode, from
             case "8(i)":
                 component = <Item8iService isModal={true} historyDeptCode={historyDeptCode} fromDate={fromDate} toDate={toDate} isHistoryModal={true} />;
                 break;
-            case "8(ii)":
-                component = <Item8iiService isModal={true} />;
+            case "8(ii).a":
+            case "8(ii).b":
+            case "8(ii).c":
+                component = <Item8iiService isModal={true} isHistoryModal={true} />;
                 break;
             case "9":
                 component = <ItemNineMst historyDeptCode={historyDeptCode} fromDate={fromDate} toDate={toDate} isHistoryModal={true} />;
