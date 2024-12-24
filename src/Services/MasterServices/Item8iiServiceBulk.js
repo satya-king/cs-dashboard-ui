@@ -1252,7 +1252,7 @@ const TableForA = ({ review, data, previousUiDate, currentUiDate, onChangeData, 
         masterService.updateReviewOfFinancialPositionWithFpsDetailsFor_A_Bulk(formData).then(res => {
             console.log('xyz', res.data);
             setIsEdit(false)
-            onChangeData("8(ii).a", null)
+            onChangeData(review, null)
         })
     };
 
@@ -1438,7 +1438,7 @@ const TableForB = ({ review, data, onChangeData, onClickEditData }) => {
         masterService.updateReviewOfFinancialPositionWithFpsDetailsFor_A_Bulk(formData).then(res => {
             console.log('xyz', res.data);
             setIsEdit(false)
-            onChangeData("8(ii).a", null)
+            onChangeData(review, null)
         })
     };
 
@@ -1615,7 +1615,7 @@ const TableForC = ({ review, data, onChangeData, onClickEditData }) => {
         masterService.updateReviewOfFinancialPositionWithFpsDetailsFor_A_Bulk(formData).then(res => {
             console.log('xyz', res.data);
             setIsEdit(false)
-            onChangeData("8(ii).a", null)
+            onChangeData(review, null)
         })
     };
 
@@ -1667,24 +1667,24 @@ const TableForC = ({ review, data, onChangeData, onClickEditData }) => {
                                         {
                                             values?.typeC?.map((x, id) => <>
                                                 <tr>
-                                                    <td style={{ textAlign: 'center' }}>{id + 1}</td>
-                                                    <td style={{ textAlign: 'left' }}>{(x?.categoryName)}</td>
+                                                    <td style={{ textAlign: 'center' }} className={x?.canEdit ? "" : "fw-bold"}>{(x?.slNo)}</td>
+                                                    <td style={{ textAlign: 'left' }} className={x?.canEdit ? "" : "fw-bold"}>{(x?.categoryName)}</td>
                                                     {
                                                         isEdit ? <>
-                                                            <td style={{ textAlign: 'right' }}>{MyTextBox(values, 'june2023', id, setFieldValue)}</td>
-                                                            <td style={{ textAlign: 'right' }}>{MyTextBox(values, 'june2024', id, setFieldValue)}</td>
-                                                            <td style={{ textAlign: 'right' }}>{MyTextBox(values, 'july2023', id, setFieldValue)}</td>
-                                                            <td style={{ textAlign: 'right' }}>{MyTextBox(values, 'july2024', id, setFieldValue)}</td>
-                                                            <td style={{ textAlign: 'right' }}>{MyTextBox(values, 'aug2023', id, setFieldValue)}</td>
+                                                            <td style={{ textAlign: 'right' }}>{x?.canEdit ? MyTextBox(values, 'june2023', id, setFieldValue) : ""}</td>
+                                                            <td style={{ textAlign: 'right' }}>{x?.canEdit ? MyTextBox(values, 'june2024', id, setFieldValue) : ""}</td>
+                                                            <td style={{ textAlign: 'right' }}>{x?.canEdit ? MyTextBox(values, 'july2023', id, setFieldValue) : ""}</td>
+                                                            <td style={{ textAlign: 'right' }}>{x?.canEdit ? MyTextBox(values, 'july2024', id, setFieldValue) : ""}</td>
+                                                            <td style={{ textAlign: 'right' }}>{x?.canEdit ? MyTextBox(values, 'aug2023', id, setFieldValue) : ""}</td>
 
-                                                            <td style={{ textAlign: 'right' }}>{MyTextBox(values, 'aug2024', id, setFieldValue)}</td>
-                                                            <td style={{ textAlign: 'right' }}>{MyTextBox(values, 'sept2023', id, setFieldValue)}</td>
-                                                            <td style={{ textAlign: 'right' }}>{MyTextBox(values, 'sept2024', id, setFieldValue)}</td>
-                                                            <td style={{ textAlign: 'right' }}>{MyTextBox(values, 'oct2023', id, setFieldValue)}</td>
-                                                            <td style={{ textAlign: 'right' }}>{MyTextBox(values, 'oct2024', id, setFieldValue)}</td>
+                                                            <td style={{ textAlign: 'right' }}>{x?.canEdit ? MyTextBox(values, 'aug2024', id, setFieldValue) : ""}</td>
+                                                            <td style={{ textAlign: 'right' }}>{x?.canEdit ? MyTextBox(values, 'sept2023', id, setFieldValue) : ""}</td>
+                                                            <td style={{ textAlign: 'right' }}>{x?.canEdit ? MyTextBox(values, 'sept2024', id, setFieldValue) : ""}</td>
+                                                            <td style={{ textAlign: 'right' }}>{x?.canEdit ? MyTextBox(values, 'oct2023', id, setFieldValue) : ""}</td>
+                                                            <td style={{ textAlign: 'right' }}>{x?.canEdit ? MyTextBox(values, 'oct2024', id, setFieldValue) : ""}</td>
 
-                                                            <td style={{ textAlign: 'right' }}>{MyTextBox(values, 'total202324', id, setFieldValue)}</td>
-                                                            <td style={{ textAlign: 'right' }}>{MyTextBox(values, 'total202425', id, setFieldValue)}</td>
+                                                            <td style={{ textAlign: 'right' }}>{x?.canEdit ? roundAmount(x?.total202324) : ""}</td>
+                                                            <td style={{ textAlign: 'right' }}>{x?.canEdit ? roundAmount(x?.total202425) : ""}</td>
                                                         </> : <>
 
                                                             <td style={{ textAlign: 'right' }}>{roundAmount(x?.june2023)}</td>
@@ -1703,12 +1703,16 @@ const TableForC = ({ review, data, onChangeData, onClickEditData }) => {
                                                             <td style={{ textAlign: 'right' }}>{roundAmount(x?.total202425)}</td>
 
                                                             <td style={{ textAlign: 'center' }}>
-                                                                <Button size="sm" variant="success" className="me-2" onClick={() => {
-                                                                    onClickEditData(x?.categoryId);
-                                                                }}>
-                                                                    <EDIT_ICON
-                                                                    />
-                                                                </Button>
+                                                                {
+                                                                    x?.canEdit ? <>
+                                                                        <Button size="sm" variant="success" className="me-2" onClick={() => {
+                                                                            onClickEditData(x);
+                                                                        }}>
+                                                                            <EDIT_ICON
+                                                                            />
+                                                                        </Button>
+                                                                    </> : <></>
+                                                                }
                                                             </td>
                                                         </>
                                                     }
