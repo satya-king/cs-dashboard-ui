@@ -397,6 +397,7 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
     }
 
     const onClickChangeDataC = (originalRow) => {
+        console.log('xyz', originalRow);
         setCategoryId(originalRow);
         masterService.getReviewOfFinancialPositionWithFpsDetailsFor_C_ii(originalRow).then(res => {
             setDetailsDataForCii(res?.data);
@@ -631,13 +632,17 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
                                 <span className="text-danger fw-bold">* Amount in Cr.</span>
                             </Col>
                             <TableForA
+                                review={review}
                                 data={detailsData}
                                 currentUiDate={currentUiDate}
                                 previousUiDate={previousUiDate}
                                 onChangeData={onChangeData}
                                 onClickEditData={onClickEditData}
                             />
-
+                            {/* <REGTable
+                                columns={columns}
+                                data={detailsData}
+                            /> */}
                         </Row>
                     </>
                 }
@@ -671,10 +676,17 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="d-flex justify-content-end">
                                 <span className="text-danger fw-bold">* Amount in Cr.</span>
                             </Col>
-                            <REGTable
+
+                            <TableForB
+                                review={review}
+                                data={detailsDataForB}
+                                onChangeData={onChangeData}
+                                onClickEditData={onClickEditDataB}
+                            />
+                            {/* <REGTable
                                 columns={columnsB}
                                 data={detailsDataForB}
-                            />
+                            /> */}
                         </Row>
                     </>
                 }
@@ -710,10 +722,16 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="d-flex justify-content-end">
                                 <span className="text-danger fw-bold">* Amount in Cr.</span>
                             </Col>
-                            <REGTable
+                            <TableForC
+                                review={review}
+                                data={detailsDataForC}
+                                onChangeData={onChangeData}
+                                onClickEditData={onClickChangeDataC}
+                            />
+                            {/* <REGTable
                                 columns={columnsC}
                                 data={detailsDataForC}
-                            />
+                            /> */}
 
                         </Row>
                     </>
@@ -874,8 +892,6 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
                         </Container>
                     </Modal.Body>
                 </Modal>
-
-
 
                 <Modal size="xl"
                     aria-labelledby="contained-modal-title-vcenter"
@@ -1087,7 +1103,6 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
                     </Modal.Body>
                 </Modal>
 
-
                 <Modal size="sm"
                     aria-labelledby="contained-modal-title-vcenter"
                     centered
@@ -1214,23 +1229,27 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
 }
 export default Item8iiServiceBulk;
 
-const TableForA = ({ data, previousUiDate, currentUiDate, onChangeData, onClickEditData }) => {
+const TableForA = ({ review, data, previousUiDate, currentUiDate, onChangeData, onClickEditData }) => {
 
     const [initialValues, setInitialValues] = useState({
-        typeArray: data,
+        typeA: data,
     })
 
     const [isEdit, setIsEdit] = useState(false);
 
     useEffect(() => {
         setInitialValues({
-            typeArray: data,
+            typeA: data,
         })
     }, [data])
 
     const onClickSave = (values) => {
         console.log('xyz', values);
-        masterService.updateReviewOfFinancialPositionWithFpsDetailsFor_A_Bulk(values).then(res => {
+        const formData = {
+            review,
+            ...values
+        }
+        masterService.updateReviewOfFinancialPositionWithFpsDetailsFor_A_Bulk(formData).then(res => {
             console.log('xyz', res.data);
             setIsEdit(false)
             onChangeData("8(ii).a", null)
@@ -1252,129 +1271,478 @@ const TableForA = ({ data, previousUiDate, currentUiDate, onChangeData, onClickE
 
                 <form noValidate onSubmit={handleSubmit} >
                     <div className="daitable">
-                    <Table className='table table-bordered table-hover' size='xl' >
-                        <thead>
-                            <tr>
-                                <th style={{ textAlign: 'center', width: '2%' }}>S.No</th>
-                                <th style={{ textAlign: 'center', width: '5%' }}>Department/HOD</th>
-                                <th style={{ textAlign: 'center', width: '6%' }}>Source of Revenue</th>
-                                <th style={{ textAlign: 'center', width: '3%' }}>Previous Year Achievement </th>
-                                <th style={{ textAlign: 'center', width: '3%' }}>Current Year Target </th>
-                                <th style={{ textAlign: 'center', width: '3%' }}>Previous Year Achievement till {previousUiDate} </th>
-                                <th style={{ textAlign: 'center', width: '3%' }}>Current Year Achievement till {currentUiDate}(Rs. In Cr )</th>
-                                <th style={{ textAlign: 'center', width: '3%' }}>% of Annual Target </th>
-                                {isEdit ? <></> : <>
-                                    <th style={{ textAlign: 'center', width: '1%' }}>Edit</th>
-                                </>}
+                        <Table className='table table-bordered table-hover' size='xl' >
+                            <thead>
+                                <tr>
+                                    <th style={{ textAlign: 'center', width: '2%' }}>S.No</th>
+                                    <th style={{ textAlign: 'center', width: '5%' }}>Department/HOD</th>
+                                    <th style={{ textAlign: 'center', width: '6%' }}>Source of Revenue</th>
+                                    <th style={{ textAlign: 'center', width: '3%' }}>Previous Year Achievement </th>
+                                    <th style={{ textAlign: 'center', width: '3%' }}>Current Year Target </th>
+                                    <th style={{ textAlign: 'center', width: '3%' }}>Previous Year Achievement till {previousUiDate} </th>
+                                    <th style={{ textAlign: 'center', width: '3%' }}>Current Year Achievement till {currentUiDate}(Rs. In Cr )</th>
+                                    <th style={{ textAlign: 'center', width: '3%' }}>% of Annual Target </th>
+                                    {isEdit ? <></> : <>
+                                        <th style={{ textAlign: 'center', width: '1%' }}>Edit</th>
+                                    </>}
 
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <FieldArray name="data">
-                                {({ push, remove }) => <>
-                                    {
-                                        values?.typeArray?.map((x, id) => <>
-                                            <tr>
-                                                <td style={{ textAlign: 'center' }}>{id + 1}</td>
-                                                <td style={{ textAlign: 'left' }}>{x?.deptName}</td>
-                                                <td style={{ textAlign: 'left' }}>{x?.sourceOfRevenueName}</td>
-                                                {
-                                                    isEdit ? <>
-                                                        <td style={{ textAlign: 'left' }}>
-                                                            <Field
-                                                                type="number"
-                                                                value={values?.typeArray[id].previousYearAchievementInCr}
-                                                                name={`typeArray[${id}].previousYearAchievementInCr`}
-                                                                className="form-control"
-                                                                onChange={(e) => {
-                                                                    setFieldValue(e.target.name, e.target.value);
-                                                                }}
-                                                            />
-                                                        </td>
-
-
-                                                        <td style={{ textAlign: 'left' }}>
-                                                            <Field
-                                                                type="number"
-                                                                value={values?.typeArray[id].currentYearTargetInCr}
-                                                                name={`typeArray[${id}].currentYearTargetInCr`}
-                                                                className="form-control"
-                                                                onChange={(e) => {
-                                                                    setFieldValue(e.target.name, e.target.value);
-                                                                }}
-                                                            />
-                                                        </td>
-                                                        <td style={{ textAlign: 'left' }}>
-                                                            <Field
-                                                                type="number"
-                                                                value={values?.typeArray[id].previousYearAchievementTillDateInCr}
-                                                                name={`typeArray[${id}].previousYearAchievementTillDateInCr`}
-                                                                className="form-control"
-                                                                onChange={(e) => {
-                                                                    setFieldValue(e.target.name, e.target.value);
-                                                                }}
-                                                            />
-                                                        </td>
-                                                        <td style={{ textAlign: 'left' }}>
-                                                            <Field
-                                                                type="number"
-                                                                value={values?.typeArray[id].currentYearAchievementTillDateInCr}
-                                                                name={`typeArray[${id}].currentYearAchievementTillDateInCr`}
-                                                                className="form-control"
-                                                                onChange={(e) => {
-                                                                    setFieldValue(e.target.name, e.target.value);
-                                                                }}
-                                                            />
-                                                        </td>
-                                                        <td style={{ textAlign: 'left' }}>{roundAmount((values?.typeArray[id]?.currentYearAchievementTillDateInCr / values?.typeArray[id]?.currentYearTargetInCr) * 100)}</td>
-                                                    </> : <>
-                                                        <td style={{ textAlign: 'right' }}>{roundAmount(x?.previousYearAchievementInCr)}</td>
-
-                                                        <td style={{ textAlign: 'right' }}>{roundAmount(x?.currentYearTargetInCr)}</td>
-                                                        <td style={{ textAlign: 'right' }}>{roundAmount(x?.previousYearAchievementTillDateInCr)}</td>
-                                                        <td style={{ textAlign: 'right' }}>{roundAmount(x?.currentYearAchievementTillDateInCr)}</td>
-                                                        <td style={{ textAlign: 'right' }}>{roundAmount(x?.percentageOfAnnualTarget)}</td>
-                                                        <td style={{ textAlign: 'center' }}>
-                                                            <Button size="sm" variant="success" className="me-2" onClick={() => {
-                                                                onClickEditData(x);
-                                                            }}>
-                                                                <EDIT_ICON
-                                                                />
-                                                            </Button>
-                                                        </td>
-                                                    </>
-                                                }
-
-                                            </tr>
-                                        </>)
-                                    }
-                                </>}
-                            </FieldArray>
-                            <tr>
-                                <td colSpan={isEdit ? 8 : 9}>
-                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='d-flex justify-content-end align-items-center'>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <FieldArray name="data">
+                                    {({ push, remove }) => <>
                                         {
-                                            isEdit ? <>
-                                                <Button variant="primary"
-                                                    //  type="submit"
-                                                    onClick={() => onClickSave(values)}
-                                                >Save</Button>
-                                                &nbsp;&nbsp;&nbsp;
-                                                <Button variant="warning"
-                                                    onClick={() => { setIsEdit(!isEdit) }}
-                                                >Cancel</Button>
-                                            </> : <>
-                                                <Button variant="danger"
-                                                    onClick={() => { setIsEdit(!isEdit) }}
-                                                >BULK EDIT</Button>
-                                            </>
-                                        }
+                                            values?.typeA?.map((x, id) => <>
+                                                <tr>
+                                                    <td style={{ textAlign: 'center' }}>{id + 1}</td>
+                                                    <td style={{ textAlign: 'left' }}>{x?.deptName}</td>
+                                                    <td style={{ textAlign: 'left' }}>{x?.sourceOfRevenueName}</td>
+                                                    {
+                                                        isEdit ? <>
+                                                            <td style={{ textAlign: 'left' }}>
+                                                                <Field
+                                                                    type="number"
+                                                                    value={values?.typeA[id].previousYearAchievementInCr}
+                                                                    name={`typeA[${id}].previousYearAchievementInCr`}
+                                                                    className="form-control"
+                                                                    onChange={(e) => {
+                                                                        setFieldValue(e.target.name, e.target.value);
+                                                                    }}
+                                                                />
+                                                            </td>
 
-                                    </Col>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </Table>
+
+                                                            <td style={{ textAlign: 'left' }}>
+                                                                <Field
+                                                                    type="number"
+                                                                    value={values?.typeA[id].currentYearTargetInCr}
+                                                                    name={`typeA[${id}].currentYearTargetInCr`}
+                                                                    className="form-control"
+                                                                    onChange={(e) => {
+                                                                        setFieldValue(e.target.name, e.target.value);
+                                                                    }}
+                                                                />
+                                                            </td>
+                                                            <td style={{ textAlign: 'left' }}>
+                                                                <Field
+                                                                    type="number"
+                                                                    value={values?.typeA[id].previousYearAchievementTillDateInCr}
+                                                                    name={`typeA[${id}].previousYearAchievementTillDateInCr`}
+                                                                    className="form-control"
+                                                                    onChange={(e) => {
+                                                                        setFieldValue(e.target.name, e.target.value);
+                                                                    }}
+                                                                />
+                                                            </td>
+                                                            <td style={{ textAlign: 'left' }}>
+                                                                <Field
+                                                                    type="number"
+                                                                    value={values?.typeA[id].currentYearAchievementTillDateInCr}
+                                                                    name={`typeA[${id}].currentYearAchievementTillDateInCr`}
+                                                                    className="form-control"
+                                                                    onChange={(e) => {
+                                                                        setFieldValue(e.target.name, e.target.value);
+                                                                    }}
+                                                                />
+                                                            </td>
+                                                            <td style={{ textAlign: 'left' }}>{roundAmount((values?.typeA[id]?.currentYearAchievementTillDateInCr / values?.typeA[id]?.currentYearTargetInCr) * 100)}</td>
+                                                        </> : <>
+                                                            <td style={{ textAlign: 'right' }}>{roundAmount(x?.previousYearAchievementInCr)}</td>
+
+                                                            <td style={{ textAlign: 'right' }}>{roundAmount(x?.currentYearTargetInCr)}</td>
+                                                            <td style={{ textAlign: 'right' }}>{roundAmount(x?.previousYearAchievementTillDateInCr)}</td>
+                                                            <td style={{ textAlign: 'right' }}>{roundAmount(x?.currentYearAchievementTillDateInCr)}</td>
+                                                            <td style={{ textAlign: 'right' }}>{roundAmount(x?.percentageOfAnnualTarget)}</td>
+                                                            <td style={{ textAlign: 'center' }}>
+                                                                <Button size="sm" variant="success" className="me-2" onClick={() => {
+                                                                    onClickEditData(x);
+                                                                }}>
+                                                                    <EDIT_ICON
+                                                                    />
+                                                                </Button>
+                                                            </td>
+                                                        </>
+                                                    }
+
+                                                </tr>
+                                            </>)
+                                        }
+                                    </>}
+                                </FieldArray>
+                                <tr>
+                                    <td colSpan={isEdit ? 8 : 9}>
+                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='d-flex justify-content-end align-items-center'>
+                                            {
+                                                isEdit ? <>
+                                                    <Button variant="primary"
+                                                        //  type="submit"
+                                                        onClick={() => onClickSave(values)}
+                                                    >Save</Button>
+                                                    &nbsp;&nbsp;&nbsp;
+                                                    <Button variant="warning"
+                                                        onClick={() => { setIsEdit(!isEdit) }}
+                                                    >Cancel</Button>
+                                                </> : <>
+                                                    <Button variant="danger"
+                                                        onClick={() => { setIsEdit(!isEdit) }}
+                                                    >Bulk Upload</Button>
+                                                </>
+                                            }
+
+                                        </Col>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </Table>
+                    </div>
+                </form>
+            )}
+        </Formik >
+    </>)
+}
+
+const TableForB = ({ review, data, onChangeData, onClickEditData }) => {
+
+    const [initialValues, setInitialValues] = useState({
+        typeB: data,
+    })
+
+    const [isEdit, setIsEdit] = useState(false);
+
+    useEffect(() => {
+        setInitialValues({
+            typeB: data,
+        })
+    }, [data])
+
+    const MyTextBox = (values, key, id, setFieldValue) => {
+        return (
+            <Field
+                type="number"
+                value={values?.typeB[id][key]}
+                name={`typeB[${id}].${key}`}
+                className="form-control"
+                onChange={(e) => {
+                    setFieldValue(e.target.name, e.target.value);
+                }}
+            />
+        );
+    }
+
+    const onClickSave = (values) => {
+        console.log('xyz', values);
+        const formData = {
+            review,
+            ...values
+        }
+        masterService.updateReviewOfFinancialPositionWithFpsDetailsFor_A_Bulk(formData).then(res => {
+            console.log('xyz', res.data);
+            setIsEdit(false)
+            onChangeData("8(ii).a", null)
+        })
+    };
+
+    return (<>
+        <Formik initialValues={initialValues}
+            enableReinitialize={true}
+            validationSchema={Yup.object().shape({
+
+            })}
+
+            onSubmit={(values, { resetForm }) => {
+                // onClickSave(values)
+            }}
+        >
+            {({ errors, handleSubmit, touched, values, setFieldValue, handleChange, setValues }) => (
+
+                <form noValidate onSubmit={handleSubmit} >
+                    <div className="daitable">
+                        <Table className='table table-bordered table-hover' size='xl' >
+                            <thead>
+                                <tr>
+                                    <th style={{ textAlign: 'center', width: '2%' }}>S.No</th>
+
+                                    <th style={{ textAlign: 'center', width: '10%' }}>Category </th>
+                                    <th style={{ textAlign: 'center', width: '3%' }}>Upto Previous Year Month Tax Deduction </th>
+                                    <th style={{ textAlign: 'center', width: '3%' }}>Upto Current Year Month Tax Deduction  </th>
+
+                                    <th style={{ textAlign: 'center', width: '3%' }}>Prev Year Tax Deduction  </th>
+                                    <th style={{ textAlign: 'center', width: '3%' }}>Current Year Tax Deduction   </th>
+                                    <th style={{ textAlign: 'center', width: '3%' }}>Curr Year Target Tax Deduction  </th>
+
+                                    {isEdit ? <></> : <>
+                                        <th style={{ textAlign: 'center', width: '1%' }}>Edit</th>
+                                    </>}
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <FieldArray name="data">
+                                    {({ push, remove }) => <>
+                                        {
+                                            values?.typeB?.map((x, id) => <>
+                                                <tr>
+                                                    <td style={{ textAlign: 'left' }} className={x?.canEdit ? "" : "fw-bold"}>{x?.slNo}</td>
+                                                    <td style={{ textAlign: 'left' }} className={x?.canEdit ? "" : "fw-bold"}>{(x?.categoryName)}</td>
+                                                    {
+                                                        isEdit ? <>
+                                                            <td style={{ textAlign: 'right' }}>{x?.canEdit ? MyTextBox(values, 'uptoPrevYearMonthTaxDeduction', id, setFieldValue) : ""}</td>
+                                                            <td style={{ textAlign: 'right' }}>{x?.canEdit ? MyTextBox(values, 'uptoCurrYearMonthTaxDeduction', id, setFieldValue) : ""}</td>
+
+                                                            <td style={{ textAlign: 'right' }}>{x?.canEdit ? MyTextBox(values, 'prevYearTaxDeduction', id, setFieldValue) : ""}</td>
+                                                            <td style={{ textAlign: 'right' }}>{x?.canEdit ? MyTextBox(values, 'currYearTaxDeduction', id, setFieldValue) : ""}</td>
+                                                            <td style={{ textAlign: 'right' }}>{x?.canEdit ? MyTextBox(values, 'currYearTargetTaxDeduction', id, setFieldValue) : ""}</td>
+                                                        </> : <>
+                                                            <td style={{ textAlign: 'right' }}>{roundAmount(x?.uptoPrevYearMonthTaxDeduction)}</td>
+                                                            <td style={{ textAlign: 'right' }}>{roundAmount(x?.uptoCurrYearMonthTaxDeduction)}</td>
+
+                                                            <td style={{ textAlign: 'right' }}>{roundAmount(x?.prevYearTaxDeduction)}</td>
+                                                            <td style={{ textAlign: 'right' }}>{roundAmount(x?.currYearTaxDeduction)}</td>
+                                                            <td style={{ textAlign: 'right' }}>{roundAmount(x?.currYearTargetTaxDeduction)}</td>
+
+                                                            <td style={{ textAlign: 'center' }}>
+                                                                {
+                                                                    x?.canEdit ? <>
+                                                                        <Button size="sm" variant="success" className="me-2" onClick={() => {
+                                                                            onClickEditData(x);
+                                                                        }}>
+                                                                            <EDIT_ICON
+                                                                            />
+                                                                        </Button>
+                                                                    </> : <></>
+                                                                }
+                                                            </td>
+                                                        </>
+                                                    }
+
+                                                </tr>
+                                            </>)
+                                        }
+                                    </>}
+                                </FieldArray>
+                                <tr>
+                                    <td colSpan={isEdit ? 7 : 8}>
+                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='d-flex justify-content-end align-items-center'>
+                                            {
+                                                isEdit ? <>
+                                                    <Button variant="primary"
+                                                        //  type="submit"
+                                                        onClick={() => onClickSave(values)}
+                                                    >Save</Button>
+                                                    &nbsp;&nbsp;&nbsp;
+                                                    <Button variant="warning"
+                                                        onClick={() => { setIsEdit(!isEdit) }}
+                                                    >Cancel</Button>
+                                                </> : <>
+                                                    <Button variant="danger"
+                                                        onClick={() => { setIsEdit(!isEdit) }}
+                                                    >Bulk Upload</Button>
+                                                </>
+                                            }
+
+                                        </Col>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </Table>
+                    </div>
+                </form>
+            )}
+        </Formik >
+    </>)
+}
+
+const TableForC = ({ review, data, onChangeData, onClickEditData }) => {
+
+    const [initialValues, setInitialValues] = useState({
+        typeC: data,
+    })
+
+    const [isEdit, setIsEdit] = useState(false);
+
+    useEffect(() => {
+        setInitialValues({
+            typeC: data,
+        })
+    }, [data])
+
+    const MyTextBox = (values, key, id, setFieldValue) => {
+        return (
+            <Field
+                type="number"
+                value={values?.typeC[id][key]}
+                name={`typeC[${id}].${key}`}
+                className="form-control"
+                onChange={(e) => {
+                    setFieldValue(e.target.name, e.target.value);
+                }}
+            />
+        );
+    }
+
+    const onClickSave = (values) => {
+
+
+        const keyMap = [
+            { amount: 'june2023', id: 'june2023Id' },
+            { amount: 'june2024', id: 'june2024Id' },
+            { amount: 'july2023', id: 'july2023Id' },
+            { amount: 'july2024', id: 'july2024Id' },
+            { amount: 'aug2023', id: 'aug2023Id' },
+            { amount: 'aug2024', id: 'aug2024Id' },
+            { amount: 'sept2023', id: 'sept2023Id' },
+            { amount: 'sept2024', id: 'sept2024Id' },
+            { amount: 'oct2023', id: 'oct2023Id' },
+            { amount: 'oct2024', id: 'oct2024Id' },
+            { amount: 'total202324', id: 'total202324Id' },
+            { amount: 'total202425', id: 'total202425Id' },
+        ]
+        var res = [];
+        values.typeC.forEach(x => {
+            keyMap.forEach(y => {
+                res.push({
+                    csTxnId: x[y?.id],
+                    amount: x[y?.amount]
+                })
+            })
+        })
+
+        const formData = {
+            review,
+            typeC: res
+        }
+        console.log('xyz', formData);
+        masterService.updateReviewOfFinancialPositionWithFpsDetailsFor_A_Bulk(formData).then(res => {
+            console.log('xyz', res.data);
+            setIsEdit(false)
+            onChangeData("8(ii).a", null)
+        })
+    };
+
+    return (<>
+        <Formik initialValues={initialValues}
+            enableReinitialize={true}
+            validationSchema={Yup.object().shape({
+
+            })}
+
+            onSubmit={(values, { resetForm }) => {
+                // onClickSave(values)
+            }}
+        >
+            {({ errors, handleSubmit, touched, values, setFieldValue, handleChange, setValues }) => (
+
+                <form noValidate onSubmit={handleSubmit} >
+                    <div className="daitable">
+                        <Table className='table table-bordered table-hover' size='xl' >
+                            <thead>
+                                <tr>
+                                    <th style={{ textAlign: 'center', width: '1.5%' }}>S.No</th>
+
+                                    <th style={{ textAlign: 'center', width: '5%' }}>Category  </th>
+                                    <th style={{ textAlign: 'center', width: '1.5%' }}>June 2023 </th>
+                                    <th style={{ textAlign: 'center', width: '1.5%' }}>June 2024  </th>
+                                    <th style={{ textAlign: 'center', width: '1.5%' }}>July 2023  </th>
+                                    <th style={{ textAlign: 'center', width: '1.5%' }}>July 2024  </th>
+
+                                    <th style={{ textAlign: 'center', width: '1.5%' }}>Aug 2023 </th>
+                                    <th style={{ textAlign: 'center', width: '1.5%' }}>Aug 2024  </th>
+                                    <th style={{ textAlign: 'center', width: '1.5%' }}>Sept 2023  </th>
+                                    <th style={{ textAlign: 'center', width: '1.5%' }}>Sept 2024 </th>
+                                    <th style={{ textAlign: 'center', width: '1.5%' }}>Oct 2023  </th>
+
+                                    <th style={{ textAlign: 'center', width: '1.5%' }}>Oct 2024  </th>
+                                    <th style={{ textAlign: 'center', width: '1.5%' }}>Total 2023-24 </th>
+                                    <th style={{ textAlign: 'center', width: '1.5%' }}>Total 2024-25  </th>
+
+                                    {isEdit ? <></> : <>
+                                        <th style={{ textAlign: 'center', width: '1.5%' }}>Edit</th>
+                                    </>}
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <FieldArray name="data">
+                                    {({ push, remove }) => <>
+                                        {
+                                            values?.typeC?.map((x, id) => <>
+                                                <tr>
+                                                    <td style={{ textAlign: 'center' }}>{id + 1}</td>
+                                                    <td style={{ textAlign: 'left' }}>{(x?.categoryName)}</td>
+                                                    {
+                                                        isEdit ? <>
+                                                            <td style={{ textAlign: 'right' }}>{MyTextBox(values, 'june2023', id, setFieldValue)}</td>
+                                                            <td style={{ textAlign: 'right' }}>{MyTextBox(values, 'june2024', id, setFieldValue)}</td>
+                                                            <td style={{ textAlign: 'right' }}>{MyTextBox(values, 'july2023', id, setFieldValue)}</td>
+                                                            <td style={{ textAlign: 'right' }}>{MyTextBox(values, 'july2024', id, setFieldValue)}</td>
+                                                            <td style={{ textAlign: 'right' }}>{MyTextBox(values, 'aug2023', id, setFieldValue)}</td>
+
+                                                            <td style={{ textAlign: 'right' }}>{MyTextBox(values, 'aug2024', id, setFieldValue)}</td>
+                                                            <td style={{ textAlign: 'right' }}>{MyTextBox(values, 'sept2023', id, setFieldValue)}</td>
+                                                            <td style={{ textAlign: 'right' }}>{MyTextBox(values, 'sept2024', id, setFieldValue)}</td>
+                                                            <td style={{ textAlign: 'right' }}>{MyTextBox(values, 'oct2023', id, setFieldValue)}</td>
+                                                            <td style={{ textAlign: 'right' }}>{MyTextBox(values, 'oct2024', id, setFieldValue)}</td>
+
+                                                            <td style={{ textAlign: 'right' }}>{MyTextBox(values, 'total202324', id, setFieldValue)}</td>
+                                                            <td style={{ textAlign: 'right' }}>{MyTextBox(values, 'total202425', id, setFieldValue)}</td>
+                                                        </> : <>
+
+                                                            <td style={{ textAlign: 'right' }}>{roundAmount(x?.june2023)}</td>
+                                                            <td style={{ textAlign: 'right' }}>{roundAmount(x?.june2024)}</td>
+                                                            <td style={{ textAlign: 'right' }}>{roundAmount(x?.july2023)}</td>
+                                                            <td style={{ textAlign: 'right' }}>{roundAmount(x?.july2024)}</td>
+                                                            <td style={{ textAlign: 'right' }}>{roundAmount(x?.aug2023)}</td>
+
+                                                            <td style={{ textAlign: 'right' }}>{roundAmount(x?.aug2024)}</td>
+                                                            <td style={{ textAlign: 'right' }}>{roundAmount(x?.sept2023)}</td>
+                                                            <td style={{ textAlign: 'right' }}>{roundAmount(x?.sept2024)}</td>
+                                                            <td style={{ textAlign: 'right' }}>{roundAmount(x?.oct2023)}</td>
+                                                            <td style={{ textAlign: 'right' }}>{roundAmount(x?.oct2024)}</td>
+
+                                                            <td style={{ textAlign: 'right' }}>{roundAmount(x?.total202324)}</td>
+                                                            <td style={{ textAlign: 'right' }}>{roundAmount(x?.total202425)}</td>
+
+                                                            <td style={{ textAlign: 'center' }}>
+                                                                <Button size="sm" variant="success" className="me-2" onClick={() => {
+                                                                    onClickEditData(x?.categoryId);
+                                                                }}>
+                                                                    <EDIT_ICON
+                                                                    />
+                                                                </Button>
+                                                            </td>
+                                                        </>
+                                                    }
+
+                                                </tr>
+                                            </>)
+                                        }
+                                    </>}
+                                </FieldArray>
+                                <tr>
+                                    <td colSpan={isEdit ? 14 : 15}>
+                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='d-flex justify-content-end align-items-center'>
+                                            {
+                                                isEdit ? <>
+                                                    <Button variant="primary"
+                                                        //  type="submit"
+                                                        onClick={() => onClickSave(values)}
+                                                    >Save</Button>
+                                                    &nbsp;&nbsp;&nbsp;
+                                                    <Button variant="warning"
+                                                        onClick={() => { setIsEdit(!isEdit) }}
+                                                    >Cancel</Button>
+                                                </> : <>
+                                                    <Button variant="danger"
+                                                        onClick={() => { setIsEdit(!isEdit) }}
+                                                    >Bulk Upload</Button>
+                                                </>
+                                            }
+
+                                        </Col>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </Table>
                     </div>
                 </form>
             )}
