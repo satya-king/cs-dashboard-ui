@@ -9,7 +9,7 @@ import { RiFileExcel2Fill } from "react-icons/ri";
 
 function REGTable({
     children, sectionId, columns, data, skipReset, hiddenColumns,
-    isFooter, fileName, sheetName, tableBorder, backgroundColor, hideExcel, hideSearch
+    isFooter, fileName, sheetName, tableBorder, backgroundColor, hideExcel, hideSearch, hideScrollBar
 }) {
     const {
         getTableProps,
@@ -97,7 +97,7 @@ function REGTable({
             </Row>
 
             <Row className="mb-3">
-                <Col xs={12} className="daitable">
+                <Col xs={12} className={hideScrollBar ? "" : "daitable"} style={hideScrollBar ? { maxWidth: "92vw", overflow: "scroll", overflowX: "scroll" } : {}} >
                     <table className="table table-bordered table-hover" size="xl" {...getTableProps()}>
                         <thead>
                             {headerGroups.map(headerGroup => (
@@ -106,7 +106,7 @@ function REGTable({
                                         <th
                                             // {...column.getHeaderProps()}
                                             {...column.getHeaderProps(column.getSortByToggleProps)}
-                                            style={{ width: column.width || 'auto' }}
+                                            style={{ width: column.width || 'auto', background: "#603913", color: "#fff" }}
                                             key={column.id}
                                         >
                                             <div style={{ display: "flex", alignItems: "center" }}>

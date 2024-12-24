@@ -369,7 +369,7 @@ function ItemTenMstServiceScreen({ historyItemId, isModal, isHistoryModal, histo
             {
                 id: "View",
                 width: "8%",
-                Header: () => <div style={{ textAlign: "center" }}>Action</div>,
+                Header: () => <div style={{ textAlign: "center", width: "5rem" }}>Action</div>,
                 accessor: (originalRow, index) => (
                     <div style={{ textAlign: "center" }}>
                         <Button size='sm' variant='primary' className='me-2'>
@@ -843,11 +843,14 @@ function ItemTenMstServiceScreen({ historyItemId, isModal, isHistoryModal, histo
                 </Row>
 
                 {filteredData?.length > 0 ?
-                    <REGTable
-                        data={filteredData}
-                        columns={columns}
-                        hiddenColumns={hiddenColumns}
-                    />
+                    <div>
+                        <REGTable
+                            data={filteredData}
+                            columns={columns}
+                            hiddenColumns={hiddenColumns}
+                            hideScrollBar={true}
+                        />
+                    </div>
                     : <Row>
                         <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
                             <h1 className='text-danger p-5' style={{ textAlign: "center" }}>No Data Found

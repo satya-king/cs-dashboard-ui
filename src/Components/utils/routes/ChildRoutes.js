@@ -65,6 +65,7 @@ import LatestLoginDetailsReport from '../../../Services/MasterServices/LatestLog
 import QueryExecution from '../Research/QueryExecution'
 import Item12Service from '../../../Services/MasterServices/Item12Service'
 import AllItemEditHistory from '../../../Services/Reports/AllItemEditHistory'
+import Item8iiServiceBulk from '../../../Services/MasterServices/Item8iiServiceBulk'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -161,6 +162,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/CSActivitiesColours"><CSActivitiesColours /></Route>
             <Route path="/NodalOfficersAndServiceMapping"><NodalOfficersAndServiceMapping /></Route>
             <Route path="/ItemEightiiService"><Item8iiService /></Route>
+            <Route path="/ItemEightiiServiceBulk"><Item8iiServiceBulk /></Route>
             <Route path="/ItemEightiiServiceModal"><Item8iiService isModal={true} /></Route>
             <Route path="/WhitePapersAndDepartmentsMapping"><WhitePapersAndDepartmentsMapping /></Route>
             <Route path="/ConsolidatedReport"><ConsolidatedReport /></Route>
