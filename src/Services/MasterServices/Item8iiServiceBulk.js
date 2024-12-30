@@ -1385,7 +1385,7 @@ const TableForA = ({ review, data, previousUiDate, currentUiDate, onChangeData, 
                                                 </> : <>
                                                     <Button variant="danger"
                                                         onClick={() => { setIsEdit(!isEdit) }}
-                                                    >Bulk Upload</Button>
+                                                    >Bulk Update</Button>
                                                 </>
                                             }
 
@@ -1536,7 +1536,7 @@ const TableForB = ({ review, data, onChangeData, onClickEditData }) => {
                                                 </> : <>
                                                     <Button variant="danger"
                                                         onClick={() => { setIsEdit(!isEdit) }}
-                                                    >Bulk Upload</Button>
+                                                    >Bulk Update</Button>
                                                 </>
                                             }
 
@@ -1706,7 +1706,7 @@ const TableForC = ({ review, data, onChangeData, onClickEditData }) => {
                                                                 {
                                                                     x?.canEdit ? <>
                                                                         <Button size="sm" variant="success" className="me-2" onClick={() => {
-                                                                            onClickEditData(x);
+                                                                            onClickEditData(x?.categoryId);
                                                                         }}>
                                                                             <EDIT_ICON
                                                                             />
@@ -1738,7 +1738,7 @@ const TableForC = ({ review, data, onChangeData, onClickEditData }) => {
                                                 </> : <>
                                                     <Button variant="danger"
                                                         onClick={() => { setIsEdit(!isEdit) }}
-                                                    >Bulk Upload</Button>
+                                                    >Bulk Update</Button>
                                                 </>
                                             }
 
