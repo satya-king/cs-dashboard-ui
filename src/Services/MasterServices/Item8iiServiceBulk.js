@@ -638,6 +638,7 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
                                 previousUiDate={previousUiDate}
                                 onChangeData={onChangeData}
                                 onClickEditData={onClickEditData}
+                                isModal={isModal}
                             />
                             {/* <REGTable
                                 columns={columns}
@@ -682,6 +683,7 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
                                 data={detailsDataForB}
                                 onChangeData={onChangeData}
                                 onClickEditData={onClickEditDataB}
+                                isModal={isModal}
                             />
                             {/* <REGTable
                                 columns={columnsB}
@@ -727,6 +729,7 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
                                 data={detailsDataForC}
                                 onChangeData={onChangeData}
                                 onClickEditData={onClickChangeDataC}
+                                isModal={isModal}
                             />
                             {/* <REGTable
                                 columns={columnsC}
@@ -1229,7 +1232,7 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
 }
 export default Item8iiServiceBulk;
 
-const TableForA = ({ review, data, previousUiDate, currentUiDate, onChangeData, onClickEditData }) => {
+const TableForA = ({ review, data, previousUiDate, currentUiDate, onChangeData, onClickEditData, isModal }) => {
 
     const [initialValues, setInitialValues] = useState({
         typeA: data,
@@ -1369,29 +1372,32 @@ const TableForA = ({ review, data, previousUiDate, currentUiDate, onChangeData, 
                                         }
                                     </>}
                                 </FieldArray>
-                                <tr>
-                                    <td colSpan={isEdit ? 8 : 9}>
-                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='d-flex justify-content-end align-items-center'>
-                                            {
-                                                isEdit ? <>
-                                                    <Button variant="primary"
-                                                        //  type="submit"
-                                                        onClick={() => onClickSave(values)}
-                                                    >Save</Button>
-                                                    &nbsp;&nbsp;&nbsp;
-                                                    <Button variant="warning"
-                                                        onClick={() => { setIsEdit(!isEdit) }}
-                                                    >Cancel</Button>
-                                                </> : <>
-                                                    <Button variant="danger"
-                                                        onClick={() => { setIsEdit(!isEdit) }}
-                                                    >Bulk Update</Button>
-                                                </>
-                                            }
-
-                                        </Col>
-                                    </td>
-                                </tr>
+                                {
+                                    isModal ? <></> : <>
+                                        <tr>
+                                            <td colSpan={isEdit ? 8 : 9}>
+                                                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='d-flex justify-content-end align-items-center'>
+                                                    {
+                                                        isEdit ? <>
+                                                            <Button variant="primary"
+                                                                //  type="submit"
+                                                                onClick={() => onClickSave(values)}
+                                                            >Save</Button>
+                                                            &nbsp;&nbsp;&nbsp;
+                                                            <Button variant="warning"
+                                                                onClick={() => { setIsEdit(!isEdit) }}
+                                                            >Cancel</Button>
+                                                        </> : <>
+                                                            <Button variant="danger"
+                                                                onClick={() => { setIsEdit(!isEdit) }}
+                                                            >Bulk Update</Button>
+                                                        </>
+                                                    }
+                                                </Col>
+                                            </td>
+                                        </tr>
+                                    </>
+                                }
                             </tbody>
                         </Table>
                     </div>
@@ -1401,7 +1407,7 @@ const TableForA = ({ review, data, previousUiDate, currentUiDate, onChangeData, 
     </>)
 }
 
-const TableForB = ({ review, data, onChangeData, onClickEditData }) => {
+const TableForB = ({ review, data, onChangeData, onClickEditData, isModal }) => {
 
     const [initialValues, setInitialValues] = useState({
         typeB: data,
@@ -1520,29 +1526,32 @@ const TableForB = ({ review, data, onChangeData, onClickEditData }) => {
                                         }
                                     </>}
                                 </FieldArray>
-                                <tr>
-                                    <td colSpan={isEdit ? 7 : 8}>
-                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='d-flex justify-content-end align-items-center'>
-                                            {
-                                                isEdit ? <>
-                                                    <Button variant="primary"
-                                                        //  type="submit"
-                                                        onClick={() => onClickSave(values)}
-                                                    >Save</Button>
-                                                    &nbsp;&nbsp;&nbsp;
-                                                    <Button variant="warning"
-                                                        onClick={() => { setIsEdit(!isEdit) }}
-                                                    >Cancel</Button>
-                                                </> : <>
-                                                    <Button variant="danger"
-                                                        onClick={() => { setIsEdit(!isEdit) }}
-                                                    >Bulk Update</Button>
-                                                </>
-                                            }
-
-                                        </Col>
-                                    </td>
-                                </tr>
+                                {
+                                    isModal ? <></> : <>
+                                        <tr>
+                                            <td colSpan={isEdit ? 7 : 8}>
+                                                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='d-flex justify-content-end align-items-center'>
+                                                    {
+                                                        isEdit ? <>
+                                                            <Button variant="primary"
+                                                                //  type="submit"
+                                                                onClick={() => onClickSave(values)}
+                                                            >Save</Button>
+                                                            &nbsp;&nbsp;&nbsp;
+                                                            <Button variant="warning"
+                                                                onClick={() => { setIsEdit(!isEdit) }}
+                                                            >Cancel</Button>
+                                                        </> : <>
+                                                            <Button variant="danger"
+                                                                onClick={() => { setIsEdit(!isEdit) }}
+                                                            >Bulk Update</Button>
+                                                        </>
+                                                    }
+                                                </Col>
+                                            </td>
+                                        </tr>
+                                    </>
+                                }
                             </tbody>
                         </Table>
                     </div>
@@ -1552,7 +1561,7 @@ const TableForB = ({ review, data, onChangeData, onClickEditData }) => {
     </>)
 }
 
-const TableForC = ({ review, data, onChangeData, onClickEditData }) => {
+const TableForC = ({ review, data, onChangeData, onClickEditData, isModal }) => {
 
     const [initialValues, setInitialValues] = useState({
         typeC: data,
@@ -1722,29 +1731,32 @@ const TableForC = ({ review, data, onChangeData, onClickEditData }) => {
                                         }
                                     </>}
                                 </FieldArray>
-                                <tr>
-                                    <td colSpan={isEdit ? 14 : 15}>
-                                        <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='d-flex justify-content-end align-items-center'>
-                                            {
-                                                isEdit ? <>
-                                                    <Button variant="primary"
-                                                        //  type="submit"
-                                                        onClick={() => onClickSave(values)}
-                                                    >Save</Button>
-                                                    &nbsp;&nbsp;&nbsp;
-                                                    <Button variant="warning"
-                                                        onClick={() => { setIsEdit(!isEdit) }}
-                                                    >Cancel</Button>
-                                                </> : <>
-                                                    <Button variant="danger"
-                                                        onClick={() => { setIsEdit(!isEdit) }}
-                                                    >Bulk Update</Button>
-                                                </>
-                                            }
-
-                                        </Col>
-                                    </td>
-                                </tr>
+                                {
+                                    isModal ? <></> : <>
+                                        <tr>
+                                            <td colSpan={isEdit ? 14 : 15}>
+                                                <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className='d-flex justify-content-end align-items-center'>
+                                                    {
+                                                        isEdit ? <>
+                                                            <Button variant="primary"
+                                                                //  type="submit"
+                                                                onClick={() => onClickSave(values)}
+                                                            >Save</Button>
+                                                            &nbsp;&nbsp;&nbsp;
+                                                            <Button variant="warning"
+                                                                onClick={() => { setIsEdit(!isEdit) }}
+                                                            >Cancel</Button>
+                                                        </> : <>
+                                                            <Button variant="danger"
+                                                                onClick={() => { setIsEdit(!isEdit) }}
+                                                            >Bulk Update</Button>
+                                                        </>
+                                                    }
+                                                </Col>
+                                            </td>
+                                        </tr>
+                                    </>
+                                }
                             </tbody>
                         </Table>
                     </div>
