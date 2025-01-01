@@ -1436,34 +1436,38 @@ const TableForB = ({ review, data, onChangeData, onClickEditData, isModal }) => 
     }
 
     const onClickSave = (values) => {
-        console.log('xyz', values);
         const formData = {
             review,
             ...values
         }
         masterService.updateReviewOfFinancialPositionWithFpsDetailsFor_A_Bulk(formData).then(res => {
-            console.log('xyz', res.data);
             setIsEdit(false)
             onChangeData(review, null)
         })
     };
 
     return (<>
-        <Formik initialValues={initialValues}
+        <Formik
+
+            initialValues={initialValues}
+
             enableReinitialize={true}
-            validationSchema={Yup.object().shape({
 
-            })}
+            validationSchema={Yup.object().shape({})}
 
-            onSubmit={(values, { resetForm }) => {
-                // onClickSave(values)
-            }}
+            onSubmit={(values, { resetForm }) => { }}
         >
-            {({ errors, handleSubmit, touched, values, setFieldValue, handleChange, setValues }) => (
+            {({ errors,
+                handleSubmit, touched, values, setFieldValue,
+                handleChange, setValues }) => (
 
-                <form noValidate onSubmit={handleSubmit} >
-                    <div className="daitable">
-                        <Table className='table table-bordered table-hover' size='xl' >
+                <form noValidate
+                    onSubmit={handleSubmit} >
+                    <div
+                        className="daitable">
+                        <Table
+                            className='table table-bordered table-hover'
+                            size='xl' >
                             <thead>
                                 <tr>
                                     <th style={{ textAlign: 'center', width: '2%' }}>S.No</th>
@@ -1536,15 +1540,22 @@ const TableForB = ({ review, data, onChangeData, onClickEditData, isModal }) => 
                                                             <Button variant="primary"
                                                                 //  type="submit"
                                                                 onClick={() => onClickSave(values)}
-                                                            >Save</Button>
+                                                            >
+                                                                
+                                                                Save</Button>
                                                             &nbsp;&nbsp;&nbsp;
                                                             <Button variant="warning"
                                                                 onClick={() => { setIsEdit(!isEdit) }}
-                                                            >Cancel</Button>
+                                                            >Cancel
+                                                            
+                                                            </Button>
                                                         </> : <>
                                                             <Button variant="danger"
                                                                 onClick={() => { setIsEdit(!isEdit) }}
-                                                            >Bulk Update</Button>
+                                                            >
+                                                                Bulk Update
+                                                                
+                                                                </Button>
                                                         </>
                                                     }
                                                 </Col>
@@ -1620,30 +1631,40 @@ const TableForC = ({ review, data, onChangeData, onClickEditData, isModal }) => 
             review,
             typeC: res
         }
-        console.log('xyz', formData);
-        masterService.updateReviewOfFinancialPositionWithFpsDetailsFor_A_Bulk(formData).then(res => {
-            console.log('xyz', res.data);
+
+
+        masterService.updateReviewOfFinancialPositionWithFpsDetailsFor_A_Bulk(formData)
+        .then(res => {
+
             setIsEdit(false)
+
             onChangeData(review, null)
         })
     };
 
     return (<>
-        <Formik initialValues={initialValues}
+        <Formik 
+        initialValues={initialValues}
             enableReinitialize={true}
-            validationSchema={Yup.object().shape({
-
-            })}
+            validationSchema={Yup.object().shape({})}
 
             onSubmit={(values, { resetForm }) => {
-                // onClickSave(values)
+
             }}
         >
-            {({ errors, handleSubmit, touched, values, setFieldValue, handleChange, setValues }) => (
+            {({ errors, handleSubmit, 
+            touched, values, 
+            setFieldValue, handleChange, setValues }) => (
 
-                <form noValidate onSubmit={handleSubmit} >
-                    <div className="daitable">
-                        <Table className='table table-bordered table-hover' size='xl' >
+                <form noValidate onSubmit={handleSubmit} 
+                
+                >
+                    <div className="daitable"
+                    
+                    >
+                        <Table className='table table-bordered table-hover' size='xl' 
+                        
+                        >
                             <thead>
                                 <tr>
                                     <th style={{ textAlign: 'center', width: '1.5%' }}>S.No</th>
@@ -1739,17 +1760,26 @@ const TableForC = ({ review, data, onChangeData, onClickEditData, isModal }) => 
                                                     {
                                                         isEdit ? <>
                                                             <Button variant="primary"
+
                                                                 //  type="submit"
                                                                 onClick={() => onClickSave(values)}
                                                             >Save</Button>
                                                             &nbsp;&nbsp;&nbsp;
-                                                            <Button variant="warning"
+
+                                                            
+                                                            <Button 
+                                                            
+                                                            variant="warning"
                                                                 onClick={() => { setIsEdit(!isEdit) }}
                                                             >Cancel</Button>
                                                         </> : <>
-                                                            <Button variant="danger"
+                                                            <Button 
+                                                            
+                                                            variant="danger"
                                                                 onClick={() => { setIsEdit(!isEdit) }}
-                                                            >Bulk Update</Button>
+                                                            >Bulk Update
+                                                            
+                                                            </Button>
                                                         </>
                                                     }
                                                 </Col>
