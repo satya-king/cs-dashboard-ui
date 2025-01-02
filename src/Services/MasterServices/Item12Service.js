@@ -154,17 +154,26 @@ const Item12Service = ({ historyItemId, isModal, isHistoryModal, historyDeptCode
         },
         {
             id: "name_of_the_institute",
+
             Header: () => <div style={{ textAlign: "center" }}>Name of Institute</div>,
+
             accessor: "nameOfTheInstitute"
         },
         {
             id: "area_of_expertise",
+
+
             Header: () => <div style={{ textAlign: "center" }}>Area of Expertise</div>,
+
+
             accessor: "areaOfExpertise"
         },
         {
             id: "proposed_value_improvements_in_governance",
+
             Header: () => <div style={{ textAlign: "center" }}>Proposed Value Improvements In Governance</div>,
+
+
             accessor: "proposedValueImpInGov"
         },
         {
@@ -493,47 +502,84 @@ const Item12Service = ({ historyItemId, isModal, isHistoryModal, historyDeptCode
 
             <Modal
                 size="xl"
+
+
                 centered
                 aria-labelledby="contained-modal-title-vcenter"
+
+
                 show={updateHistoryModal}
             >
                 <Modal.Header>
                     <Col
                         xs={12} sm={12} md={11} lg={11} xl={11} xxl={11}>
-                        <Modal.Title> Change History </Modal.Title>
+
+                        <Modal.Title>
+                            Change History
+
+                        </Modal.Title>
+
+
                     </Col>
                     <Col xs={12} sm={12} md={1} lg={1} xl={1}
                         xxl={1} className='text-end'>
-                        <Button variant="danger" onClick={() => { setUpdateHistoryModal(false); }} > Close  </Button>
+                        <Button
+                            variant="danger"
+                            onClick={() => { setUpdateHistoryModal(false); }} >
+
+
+                            Close
+
+                        </Button>
                     </Col>
                 </Modal.Header>
 
                 <Modal.Body>
-                    <Container className='outer-page-content-container-big-large-withoutstyle'>
+
+
+                    <Container
+                        className='outer-page-content-container-big-large-withoutstyle'
+
+                    >
                         {
                             updateHistoryData?.length > 0 ?
                                 <Col
-                                    xs={12} sm={12} md={12}
-                                    lg={12} xl={12} xxl={12}>
+                                    xs={12}
+                                    sm={12} md={12}
+                                    lg={12} xl={12}
+                                    xxl={12}>
                                     <REGTable
                                         data={updateHistoryData}
+
+
                                         columns={updateHistoryColumns}
                                         paginationPerPage="10"
                                         pagination={true}
+
+
                                         persistTableHead={true}
                                     />
                                 </Col>
                                 :
-                                <Col xs={12} sm={12} md={12} lg={12}
+                                <Col xs={12}
+                                    sm={12} md={12} lg={12}
                                     xl={12} xxl={12}>
-                                    <h5 style={{ textAlign: 'center' }}>There is No History Available For Priority Subjects</h5>
+                                    <h5 style={{ textAlign: 'center' }}>
+                                        There is No History Available For Priority Subjects
+
+                                    </h5>
                                 </Col>}
                         <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="d-flex justify-content-end">
                             <Button
                                 size='sm'
+
                                 variant="warning"
+
                                 onClick={() => {
+
                                     setUpdateHistoryModal(false);
+
+
                                 }}
                             >
                                 Cancel
