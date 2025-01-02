@@ -331,7 +331,7 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
     const onChangeData = (review, filterValue) => {
         if (review === "8(ii).a") {
             masterService.getReviewOfFinancialPositionWithFpsDetails_A(localStorage.getItem("deptCode")).then(res => {
-                if (filterValue === null) {
+                if (filterValue == "all") {
                     setDetailsData(res?.data);
                 }
                 else {
@@ -344,9 +344,9 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
                 setDepartments(departments)
             })
         }
-        else if (review === "8(ii).b") {
+        else if (review == "8(ii).b") {
             masterService.getReviewOfFinancialPositionWithFpsDetails_B().then(res => {
-                if (filterValue === null) {
+                if (filterValue === "all") {
                     setDetailsDataForB(res?.data);
                 }
                 else {
@@ -371,7 +371,7 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
         else {
 
             masterService.getReviewOfFinancialPositionWithFpsDetailsFor_C().then(res => {
-                if (filterValue === null) {
+                if (filterValue == "all") {
                     setDetailsDataForC(res?.data);
                 }
                 else {
@@ -602,14 +602,10 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
                                         onChange={(e) => {
                                             const { name, value } = e.target
                                             setDepartment(e.target.value)
-                                            if (value == "") {
-                                                onChangeData(review, null)
-                                            } else {
-                                                onChangeData(review, e?.target.value)
-                                            }
+                                            onChangeData(review, e?.target.value)
                                         }}
                                     >
-                                        <option value="">Select</option>
+                                        <option value="all">ALL</option>
                                         {departments?.map((option, i) => (
                                             <option key={i} value={option}>{option}</option>
                                         ))}
@@ -654,7 +650,7 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
 
                                         }}
                                     >
-                                        <option value="">Select</option>
+                                        <option value="all">ALL</option>
                                         {categoryList?.map((option, i) => (
                                             <option key={i} value={option}>{option}</option>
                                         ))}
@@ -701,7 +697,7 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
 
                                         }}
                                     >
-                                        <option value="">Select</option>
+                                        <option value="all">ALL</option>
                                         {categoryList2?.map((option, i) => (
                                             <option key={i} value={option}>{option}</option>
                                         ))}
