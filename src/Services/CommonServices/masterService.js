@@ -878,8 +878,8 @@ class masterService {
   }
 
 
-  getReviewOfFinancialPositionWithFpsDetails_A() {
-    return axiosLoaderServices.get(REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_A)
+  getReviewOfFinancialPositionWithFpsDetails_A(deptId) {
+    return axiosLoaderServices.get(REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_A, { params: { deptId } })
   }
   getReviewOfFinancialPositionWithFpsDetails_B() {
     return axiosLoaderServices.get(REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_B)

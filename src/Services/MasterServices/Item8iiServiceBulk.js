@@ -330,13 +330,9 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
 
     const onChangeData = (review, filterValue) => {
         if (review === "8(ii).a") {
-            masterService.getReviewOfFinancialPositionWithFpsDetails_A().then(res => {
+            masterService.getReviewOfFinancialPositionWithFpsDetails_A(localStorage.getItem("deptCode")).then(res => {
                 if (filterValue === null) {
-                    if (deptCode == 0) {
-                        setDetailsData(res?.data);
-                    } else {
-                        setDetailsData(res?.data.filter(x => x?.departmentId == deptCode));
-                    }
+                    setDetailsData(res?.data);
                 }
                 else {
                     let filteredData = res?.data?.filter(item => item?.deptName === filterValue)
@@ -344,12 +340,7 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
                     setDetailsData(filteredData);
                 }
                 let departments = []
-                if (deptCode == 0) {
-                    departments = [... new Set(res?.data?.map(item => item?.deptName))];
-                } else {
-                    departments = [... new Set(res?.data?.filter(x => x?.departmentId == deptCode).map(item => item?.deptName))];
-                }
-
+                departments = [... new Set(res?.data?.map(item => item?.deptName))];
                 setDepartments(departments)
             })
         }
