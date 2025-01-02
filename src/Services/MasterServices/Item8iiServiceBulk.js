@@ -936,7 +936,7 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
                                                     Upto Previous Year Month Tax Deduction(Rs.Cr):<span className="text-danger">*</span>
                                                 </label>
                                                 <Field
-                                                    type="text"
+                                                    type="number"
                                                     name="uptoPrevYearMonthTaxDeduction"
                                                     value={values?.uptoPrevYearMonthTaxDeduction}
                                                     className="form-control"
@@ -960,7 +960,7 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
                                                     Upto Current Year Month Tax Deduction(Rs.Cr):<span className="text-danger">*</span>
                                                 </label>
                                                 <Field
-                                                    type="text"
+                                                    type="number"
                                                     name="uptoCurrYearMonthTaxDeduction"
                                                     value={values?.uptoCurrYearMonthTaxDeduction}
                                                     className="form-control"
@@ -984,7 +984,7 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
                                                     Prev Year Tax Deduction(Rs.Cr):<span className="text-danger">*</span>
                                                 </label>
                                                 <Field
-                                                    type="text"
+                                                    type="number"
                                                     name="prevYearTaxDeduction"
                                                     value={values?.prevYearTaxDeduction}
                                                     className="form-control"
@@ -1004,7 +1004,7 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
                                                     Current Year Tax Deduction(Rs.Cr):<span className="text-danger">*</span>
                                                 </label>
                                                 <Field
-                                                    type="text"
+                                                    type="number"
                                                     name="currYearTaxDeduction"
                                                     value={values?.currYearTaxDeduction}
                                                     className="form-control"
@@ -1024,7 +1024,7 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
                                                     Curr Year Target Tax Deduction(Rs.Cr):<span className="text-danger">*</span>
                                                 </label>
                                                 <Field
-                                                    type="text"
+                                                    type="number"
                                                     name="currYearTargetTaxDeduction"
                                                     value={values?.currYearTargetTaxDeduction}
                                                     className="form-control"
@@ -1192,7 +1192,7 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
                                                     Amount(Rs.Cr):<span className="text-danger">*</span>
                                                 </label>
                                                 <Field
-                                                    type="text"
+                                                    type="number"
                                                     name="amount"
                                                     value={values?.amount}
                                                     className="form-control"
