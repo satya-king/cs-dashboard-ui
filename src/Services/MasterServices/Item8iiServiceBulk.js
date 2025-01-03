@@ -310,7 +310,7 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
             setReviewData(res?.data);
         })
         getItem8iiALabels();
-        onChangeData("8(ii).a", null)
+        onChangeData("8(ii).a", 'all')
     }, [])
 
     const getItem8iiALabels = () => {
@@ -532,7 +532,7 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
                             onChange={(e) => {
                                 const { name, value } = e.target
                                 setReview(e.target.value)
-                                onChangeData(e?.target?.value, null)
+                                onChangeData(e?.target?.value, 'all')
                             }}
                         >
                             <option value="">Select</option>
