@@ -32,6 +32,16 @@ const Item8iiService = ({ isModal, isHistoryModal }) => {
     const [currentDeptFilter, setCurrentDeptFilter] = useState('all')
     const [currentCatFilter, setCurrentCatFilter] = useState('all')
 
+    const headerBCNameMap = {
+        1: "Tax Deductions Previous Year Previous month",
+        2: "Tax Deductions Current Year Previous month",
+        3: "Tax Deductions Previous Year Current month",
+
+        4: "Tax Deductions Current Year Current Month",
+        5: "Previous Year Tax Deductions",
+        6: "Current Year Tax Deductions",
+    }
+
     const [headerInit, setHeaderInit] = useState({
         header1: "",
         header2: "",
@@ -348,64 +358,64 @@ const Item8iiService = ({ isModal, isHistoryModal }) => {
                         </Row>
                     </> : <>
                         <Row className='mt-3'  >
-                            <div className='d-flex justify-content-end'>
-                                <Col xs={8} sm={8} md={8} lg={8} xl={8} xxl={8}>
-                                    {
-                                        ((!isModal) && (deptCode == 0)) ? <>
-                                            <div className='d-flex justify-content-between align-items-center'>
-                                                {
-                                                    [1, 2, 3, 4, 5, 6].map(x => <>
-                                                        <Col xs={1} sm={1} md={1} lg={1} xl={1} xxl={1}>
-                                                            <label class='fw-bold' htmlFor={`header${x}`}>
-                                                                Header {x}:  <span className='text-danger'>*</span>{remaininCharacters(15, headerInit[`header${x}`])}
-                                                            </label>
-                                                            <input
-                                                                type='text'
-                                                                name={`header${x}`}
-                                                                value={headerInit[`header${x}`]}
-                                                                maxLength={15}
-                                                                className='form-control'
-                                                                onChange={(e) => {
-                                                                    setHeaderInit({
-                                                                        ...headerInit,
-                                                                        [`header${x}`]: e.target.value
-                                                                    });
-                                                                }}
-                                                            />
-                                                        </Col>
-                                                        &nbsp;&nbsp;
-                                                    </>)
-                                                }
-                                                &nbsp;&nbsp;
-
-                                                <Col xs={2} sm={2} md={2} lg={2} xl={2} xxl={2} className='d-flex justify-content-center align-items-center'>
-                                                    <Button size='md' variant="outline-success" onClick={() => {
-                                                        console.log('xyz', headerInit);
-                                                        saveHeadersBC(headerInit)
-                                                    }}>Save</Button>
-                                                </Col>
-                                            </div>
-                                        </> : <></>
-                                    }
-                                </Col>
-                                <Col xs={12} sm={12} md={4} lg={4} xl={4}
-                                    xxl={4}  >
-                                    <label htmlFor="categoryName" className="fw-bold"><FiFilter size={14} />&nbsp;Category: </label>
-                                    <select className={"form-control"}
-                                        value={currentCatFilter}
-                                        onChange={(e) => {
-                                            const { name, value } = e.target
-                                            setCurrentCatFilter(value)
-                                            getData(itemName, 'all', value)
-                                        }}
-                                    >
-                                        <option value="all">ALL</option>
-                                        {categoryFilter?.map((option, i) => (
-                                            <option key={i} value={option}>{option}</option>
-                                        ))}
-                                    </select>
-                                </Col>
-                            </div>
+                            {
+                                ((!isModal) && (deptCode == 0)) ? <>
+                                    <div className='d-flex justify-content-between align-items-center'>
+                                        <Col xs={11} sm={11} md={11} lg={11} xl={11} xxl={11} className='d-flex justify-content-between align-items-center'>
+                                            {
+                                                [1, 2, 3, 4, 5, 6].map(x => <>
+                                                    <div className="mx-2">
+                                                        <label class='fw-bold' htmlFor={`header${x}`}>
+                                                            {headerBCNameMap[x] || "Label"}:  <span className='text-danger'>*</span>
+                                                            {/* {remaininCharacters(15, headerInit[`header${x}`])} */}
+                                                        </label>
+                                                        <input
+                                                            type='text'
+                                                            name={`header${x}`}
+                                                            value={headerInit[`header${x}`]}
+                                                            maxLength={50}
+                                                            className='form-control'
+                                                            onChange={(e) => {
+                                                                setHeaderInit({
+                                                                    ...headerInit,
+                                                                    [`header${x}`]: e.target.value
+                                                                });
+                                                            }}
+                                                        />
+                                                    </div>
+                                                </>)
+                                            }
+                                        </Col>
+                                        <Col xs={1} sm={1} md={1} lg={1} xl={1} xxl={1} className='d-flex justify-content-center align-items-center'>
+                                            <Button size='md' variant="outline-success" onClick={() => {
+                                                console.log('xyz', headerInit);
+                                                saveHeadersBC(headerInit)
+                                            }}>Save</Button>
+                                        </Col>
+                                    </div>
+                                </> : <></>
+                            }
+                            <Row className='mt-3' >
+                                <div className='d-flex justify-content-end'>
+                                    <Col xs={12} sm={12} md={4} lg={4} xl={4}
+                                        xxl={4}  >
+                                        <label htmlFor="categoryName" className="fw-bold"><FiFilter size={14} />&nbsp;Category: </label>
+                                        <select className={"form-control"}
+                                            value={currentCatFilter}
+                                            onChange={(e) => {
+                                                const { name, value } = e.target
+                                                setCurrentCatFilter(value)
+                                                getData(itemName, 'all', value)
+                                            }}
+                                        >
+                                            <option value="all">ALL</option>
+                                            {categoryFilter?.map((option, i) => (
+                                                <option key={i} value={option}>{option}</option>
+                                            ))}
+                                        </select>
+                                    </Col>
+                                </div>
+                            </Row>
                         </Row>
                         <Row className='mt-3'>
                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
@@ -457,8 +467,8 @@ const Item8iiService = ({ isModal, isHistoryModal }) => {
                                                                                     values?.type?.map((y, id) => <>
                                                                                         <tr>
 
-                                                                                            <td style={{ textAlign: 'left' }}>{y?.sno}</td>
-                                                                                            <td style={{ textAlign: 'left' }}>{y?.categoryName}</td>
+                                                                                            <td className={y?.canEdit ? "" : "fw-bold"} style={{ textAlign: 'left' }}>{y?.sno}</td>
+                                                                                            <td className={y?.canEdit ? "" : "fw-bold"} style={{ textAlign: 'left' }}>{y?.categoryName}</td>
 
                                                                                             <td style={{ textAlign: 'right' }}>{y?.canEdit ? MyTextBoxBulk(values, 'prevMonthPrevYearAmount', id, setFieldValue) : ""}</td>
                                                                                             <td style={{ textAlign: 'right' }}>{y?.canEdit ? MyTextBoxBulk(values, 'prevMonthCurrYearAmount', id, setFieldValue) : ""}</td>
@@ -478,18 +488,23 @@ const Item8iiService = ({ isModal, isHistoryModal }) => {
                                                                         {
                                                                             data.map(y => <>
                                                                                 <tr>
+                                                                                    {
+                                                                                        y?.sno == "0" ? <>
+                                                                                            <td className={y?.canEdit ? "" : "fw-bold"} style={{ textAlign: 'center' }} colSpan={2}>{y?.categoryName}</td>
+                                                                                        </> : <>
+                                                                                            <td className={y?.canEdit ? "" : "fw-bold"} style={{ textAlign: 'left' }}>{y?.sno}</td>
+                                                                                            <td className={y?.canEdit ? "" : "fw-bold"} style={{ textAlign: 'left' }}>{y?.categoryName}</td>
+                                                                                        </>
+                                                                                    }
 
-                                                                                    <td style={{ textAlign: 'left' }}>{y?.sno}</td>
-                                                                                    <td style={{ textAlign: 'left' }}>{y?.categoryName}</td>
+                                                                                    <td className={y?.canEdit ? "" : "fw-bold"} style={{ textAlign: 'right' }}>{y?.prevMonthPrevYearAmount}</td>
+                                                                                    <td className={y?.canEdit ? "" : "fw-bold"} style={{ textAlign: 'right' }}>{y?.prevMonthCurrYearAmount}</td>
 
-                                                                                    <td style={{ textAlign: 'right' }}>{y?.prevMonthPrevYearAmount}</td>
-                                                                                    <td style={{ textAlign: 'right' }}>{y?.prevMonthCurrYearAmount}</td>
+                                                                                    <td className={y?.canEdit ? "" : "fw-bold"} style={{ textAlign: 'right' }}>{y?.currMonthPrevYearAmount}</td>
+                                                                                    <td className={y?.canEdit ? "" : "fw-bold"} style={{ textAlign: 'right' }}>{y?.currMonthCurrYearAmount}</td>
 
-                                                                                    <td style={{ textAlign: 'right' }}>{y?.currMonthPrevYearAmount}</td>
-                                                                                    <td style={{ textAlign: 'right' }}>{y?.currMonthCurrYearAmount}</td>
-
-                                                                                    <td style={{ textAlign: 'right' }}>{y?.prevYearAmount}</td>
-                                                                                    <td style={{ textAlign: 'right' }}>{y?.currYearAmount}</td>
+                                                                                    <td className={y?.canEdit ? "" : "fw-bold"} style={{ textAlign: 'right' }}>{y?.prevYearAmount}</td>
+                                                                                    <td className={y?.canEdit ? "" : "fw-bold"} style={{ textAlign: 'right' }}>{y?.currYearAmount}</td>
 
                                                                                     {
                                                                                         isEdit ? <></> : <>
