@@ -497,14 +497,14 @@ const Item8iiService = ({ isModal, isHistoryModal }) => {
                                                                                         </>
                                                                                     }
 
-                                                                                    <td className={y?.canEdit ? "" : "fw-bold"} style={{ textAlign: 'right' }}>{y?.prevMonthPrevYearAmount}</td>
-                                                                                    <td className={y?.canEdit ? "" : "fw-bold"} style={{ textAlign: 'right' }}>{y?.prevMonthCurrYearAmount}</td>
+                                                                                    <td className={y?.canEdit ? "" : "fw-bold"} style={{ textAlign: 'right' }}>{parseFloat(y?.prevMonthPrevYearAmount).toFixed(2)}</td>
+                                                                                    <td className={y?.canEdit ? "" : "fw-bold"} style={{ textAlign: 'right' }}>{parseFloat(y?.prevMonthCurrYearAmount).toFixed(2)}</td>
 
-                                                                                    <td className={y?.canEdit ? "" : "fw-bold"} style={{ textAlign: 'right' }}>{y?.currMonthPrevYearAmount}</td>
-                                                                                    <td className={y?.canEdit ? "" : "fw-bold"} style={{ textAlign: 'right' }}>{y?.currMonthCurrYearAmount}</td>
+                                                                                    <td className={y?.canEdit ? "" : "fw-bold"} style={{ textAlign: 'right' }}>{parseFloat(y?.currMonthPrevYearAmount).toFixed(2)}</td>
+                                                                                    <td className={y?.canEdit ? "" : "fw-bold"} style={{ textAlign: 'right' }}>{parseFloat(y?.currMonthCurrYearAmount).toFixed(2)}</td>
 
-                                                                                    <td className={y?.canEdit ? "" : "fw-bold"} style={{ textAlign: 'right' }}>{y?.prevYearAmount}</td>
-                                                                                    <td className={y?.canEdit ? "" : "fw-bold"} style={{ textAlign: 'right' }}>{y?.currYearAmount}</td>
+                                                                                    <td className={y?.canEdit ? "" : "fw-bold"} style={{ textAlign: 'right' }}>{parseFloat(y?.prevYearAmount).toFixed(2)}</td>
+                                                                                    <td className={y?.canEdit ? "" : "fw-bold"} style={{ textAlign: 'right' }}>{parseFloat(y?.currYearAmount).toFixed(2)}</td>
 
                                                                                     {
                                                                                         isEdit ? <></> : <>
