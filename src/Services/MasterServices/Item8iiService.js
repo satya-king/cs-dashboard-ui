@@ -460,10 +460,10 @@ const Item8iiService = ({ isModal, isHistoryModal }) => {
                                                                                             <td style={{ textAlign: 'left' }}>{y?.sno}</td>
                                                                                             <td style={{ textAlign: 'left' }}>{y?.categoryName}</td>
 
-                                                                                            <td style={{ textAlign: 'right' }}>{y?.canEdit ? MyTextBoxBulk(values, 'currMonthPrevYearAmount', id, setFieldValue) : ""}</td>
+                                                                                            <td style={{ textAlign: 'right' }}>{y?.canEdit ? MyTextBoxBulk(values, 'prevMonthPrevYearAmount', id, setFieldValue) : ""}</td>
                                                                                             <td style={{ textAlign: 'right' }}>{y?.canEdit ? MyTextBoxBulk(values, 'prevMonthCurrYearAmount', id, setFieldValue) : ""}</td>
 
-                                                                                            <td style={{ textAlign: 'right' }}>{y?.canEdit ? MyTextBoxBulk(values, 'prevMonthPrevYearAmount', id, setFieldValue) : ""}</td>
+                                                                                            <td style={{ textAlign: 'right' }}>{y?.canEdit ? MyTextBoxBulk(values, 'currMonthPrevYearAmount', id, setFieldValue) : ""}</td>
                                                                                             <td style={{ textAlign: 'right' }}>{y?.canEdit ? MyTextBoxBulk(values, 'currMonthCurrYearAmount', id, setFieldValue) : ""}</td>
 
                                                                                             <td style={{ textAlign: 'right' }}></td>
@@ -482,14 +482,14 @@ const Item8iiService = ({ isModal, isHistoryModal }) => {
                                                                                     <td style={{ textAlign: 'left' }}>{y?.sno}</td>
                                                                                     <td style={{ textAlign: 'left' }}>{y?.categoryName}</td>
 
-                                                                                    <td style={{ textAlign: 'right' }}>{y?.currMonthPrevYearAmount}</td>
+                                                                                    <td style={{ textAlign: 'right' }}>{y?.prevMonthPrevYearAmount}</td>
                                                                                     <td style={{ textAlign: 'right' }}>{y?.prevMonthCurrYearAmount}</td>
 
-                                                                                    <td style={{ textAlign: 'right' }}>{y?.prevMonthPrevYearAmount}</td>
+                                                                                    <td style={{ textAlign: 'right' }}>{y?.currMonthPrevYearAmount}</td>
                                                                                     <td style={{ textAlign: 'right' }}>{y?.currMonthCurrYearAmount}</td>
 
-                                                                                    <td style={{ textAlign: 'right' }}>{y?.currYearAmount}</td>
                                                                                     <td style={{ textAlign: 'right' }}>{y?.prevYearAmount}</td>
+                                                                                    <td style={{ textAlign: 'right' }}>{y?.currYearAmount}</td>
 
                                                                                     {
                                                                                         isEdit ? <></> : <>
@@ -733,13 +733,13 @@ const Item8iiService = ({ isModal, isHistoryModal }) => {
                                         <Row className="mb-3">
                                             <Col xs={12} sm={12}
                                                 md={4} lg={4} xl={4} xxl={4}>
-                                                <label className='fw-bold' htmlFor="currMonthPrevYearAmount">
+                                                <label className='fw-bold' htmlFor="prevMonthPrevYearAmount">
                                                     {headers?.header1}:<span className="text-danger">*</span>
                                                 </label>
                                                 <Field
                                                     type="number"
-                                                    name="currMonthPrevYearAmount"
-                                                    value={values?.currMonthPrevYearAmount}
+                                                    name="prevMonthPrevYearAmount"
+                                                    value={values?.prevMonthPrevYearAmount}
                                                     className="form-control"
 
 
@@ -749,9 +749,9 @@ const Item8iiService = ({ isModal, isHistoryModal }) => {
 
                                                     }}
                                                 />
-                                                {touched.currMonthPrevYearAmount && errors.currMonthPrevYearAmount && (
+                                                {touched.prevMonthPrevYearAmount && errors.prevMonthPrevYearAmount && (
                                                     <small className="text-danger form-text">
-                                                        {errors.currMonthPrevYearAmount}
+                                                        {errors.prevMonthPrevYearAmount}
                                                     </small>
                                                 )}
 
@@ -783,13 +783,13 @@ const Item8iiService = ({ isModal, isHistoryModal }) => {
                                             </Col>
                                             <Col xs={12} sm={12}
                                                 md={4} lg={4} xl={4} xxl={4}>
-                                                <label className='fw-bold' htmlFor="prevMonthPrevYearAmount">
+                                                <label className='fw-bold' htmlFor="currMonthPrevYearAmount">
                                                     {headers?.header3}:<span className="text-danger">*</span>
                                                 </label>
                                                 <Field
                                                     type="number"
-                                                    name="prevMonthPrevYearAmount"
-                                                    value={values?.prevMonthPrevYearAmount}
+                                                    name="currMonthPrevYearAmount"
+                                                    value={values?.currMonthPrevYearAmount}
                                                     className="form-control"
 
 
@@ -799,9 +799,9 @@ const Item8iiService = ({ isModal, isHistoryModal }) => {
 
                                                     }}
                                                 />
-                                                {touched.prevMonthPrevYearAmount && errors.prevMonthPrevYearAmount && (
+                                                {touched.currMonthPrevYearAmount && errors.currMonthPrevYearAmount && (
                                                     <small className="text-danger form-text">
-                                                        {errors.prevMonthPrevYearAmount}
+                                                        {errors.currMonthPrevYearAmount}
                                                     </small>
                                                 )}
 
