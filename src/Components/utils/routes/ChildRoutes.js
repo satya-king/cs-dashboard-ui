@@ -58,7 +58,7 @@ import ItemFourWhitePapersMstData from '../../../Services/MasterServices/ItemFou
 import CSActivtiesVenues from '../../../Services/MasterServices/CSActivtiesVenues'
 import CSActivitiesColours from '../../../Services/MasterServices/CSActivitiesColours'
 import SchemeItemMasterWithUpload from '../../../Services/MasterServices/SchemeItemMasterWithUpload'
-// import Item8iiService from '../../../Services/MasterServices/Item8iiService'
+import Item8iiService from '../../../Services/MasterServices/Item8iiService'
 import WhitePapersAndDepartmentsMapping from '../../../Services/MasterServices/WhitePapersAndDepartmentsMapping'
 import ConsolidatedReport from '../../../Services/Reports/ConsolidatedReport'
 import LatestLoginDetailsReport from '../../../Services/MasterServices/LatestLoginDetailsReport'
@@ -161,7 +161,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/CSActivitiesVenues"><CSActivtiesVenues /></Route>
             <Route path="/CSActivitiesColours"><CSActivitiesColours /></Route>
             <Route path="/NodalOfficersAndServiceMapping"><NodalOfficersAndServiceMapping /></Route>
-            {/* <Route path="/ItemEightiiService"><Item8iiService /></Route> */}
+            <Route path="/ItemEightiiService"><Item8iiService /></Route>
             <Route path="/ItemEightiiServiceBulk"><Item8iiServiceBulk /></Route>
             {/* <Route path="/ItemEightiiServiceModal"><Item8iiService isModal={true} /></Route> */}
             <Route path="/WhitePapersAndDepartmentsMapping"><WhitePapersAndDepartmentsMapping /></Route>
