@@ -205,15 +205,15 @@ const Item8iiService = ({ isModal, isHistoryModal }) => {
     }
 
     const onClickSave = (values) => {
-        const formData = values?.type?.map(x => {
-            return {
-                ...x,
-                prevYearAmount: parseFloat(x?.prevMonthPrevYearAmount) + parseFloat(x?.prevMonthCurrYearAmount),
-                currYearAmount: parseFloat(x?.currMonthPrevYearAmount) + parseFloat(x?.currMonthCurrYearAmount)
-            }
-        })
+        // const formData = values?.type?.map(x => {
+        //     return {
+        //         ...x,
+        //         prevYearAmount: parseFloat(x?.prevMonthPrevYearAmount) + parseFloat(x?.prevMonthCurrYearAmount),
+        //         currYearAmount: parseFloat(x?.currMonthPrevYearAmount) + parseFloat(x?.currMonthCurrYearAmount)
+        //     }
+        // })
         // console.log('xyz', formData);
-        onClickUpdateDataBC(formData)
+        onClickUpdateDataBC(values)
         setIsEdit(false)
     };
 
@@ -476,8 +476,8 @@ const Item8iiService = ({ isModal, isHistoryModal }) => {
                                                                                             <td style={{ textAlign: 'right' }}>{y?.canEdit ? MyTextBoxBulk(values, 'currMonthPrevYearAmount', id, setFieldValue) : ""}</td>
                                                                                             <td style={{ textAlign: 'right' }}>{y?.canEdit ? MyTextBoxBulk(values, 'currMonthCurrYearAmount', id, setFieldValue) : ""}</td>
 
-                                                                                            <td style={{ textAlign: 'right' }}></td>
-                                                                                            <td style={{ textAlign: 'right' }}></td>
+                                                                                            <td style={{ textAlign: 'right' }}>{y?.canEdit ? MyTextBoxBulk(values, 'prevYearAmount', id, setFieldValue) : ""}</td>
+                                                                                            <td style={{ textAlign: 'right' }}>{y?.canEdit ? MyTextBoxBulk(values, 'currYearAmount', id, setFieldValue) : ""}</td>
 
                                                                                         </tr>
                                                                                     </>)}
@@ -725,14 +725,14 @@ const Item8iiService = ({ isModal, isHistoryModal }) => {
 
                                 })}
                                 onSubmit={(values, { resetForm }) => {
-                                    const formData = [values].map(x => {
-                                        return {
-                                            ...x,
-                                            prevYearAmount: x?.prevMonthPrevYearAmount + x?.prevMonthCurrYearAmount,
-                                            currYearAmount: x?.currMonthPrevYearAmount + x?.currMonthCurrYearAmount
-                                        }
-                                    })
-                                    onClickUpdateDataBC(formData)
+                                    // const formData = [values].map(x => {
+                                    //     return {
+                                    //         ...x,
+                                    //         prevYearAmount: x?.prevMonthPrevYearAmount + x?.prevMonthCurrYearAmount,
+                                    //         currYearAmount: x?.currMonthPrevYearAmount + x?.currMonthCurrYearAmount
+                                    //     }
+                                    // })
+                                    onClickUpdateDataBC([values])
                                 }}
                             >
                                 {({
@@ -854,9 +854,13 @@ const Item8iiService = ({ isModal, isHistoryModal }) => {
                                                 <Field
                                                     type="number"
                                                     name="prevYearAmount"
-                                                    value={values?.prevMonthPrevYearAmount + values?.prevMonthCurrYearAmount}
+                                                    value={values?.prevYearAmount}
                                                     className="form-control"
-                                                    disabled={true}
+                                                    onChange={(e) => {
+
+                                                        handleChange(e)
+
+                                                    }}
                                                 />
                                                 {touched.prevYearAmount && errors.prevYearAmount && (
                                                     <small className="text-danger form-text">
@@ -873,9 +877,13 @@ const Item8iiService = ({ isModal, isHistoryModal }) => {
                                                 <Field
                                                     type="number"
                                                     name="currYearAmount"
-                                                    value={values?.currMonthPrevYearAmount + values?.currMonthCurrYearAmount}
+                                                    value={values?.currYearAmount}
                                                     className="form-control"
-                                                    disabled={true}
+                                                    onChange={(e) => {
+
+                                                        handleChange(e)
+
+                                                    }}
                                                 />
                                                 {touched.currYearAmount && errors.currYearAmount && (
                                                     <small className="text-danger form-text">
