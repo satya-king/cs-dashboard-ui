@@ -450,7 +450,8 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
         masterService.updateReviewOfFinancialPositionWithFpsDetailsFor_A(csTxnId, formData).then(res => {
             if (res?.data?.status === "success") {
                 showNotification("success", res?.data?.message);
-                onChangeData(review, department);
+                setDepartment('all')
+                onChangeData(review, 'all');
                 setShowModal(false)
             } else {
                 showNotification("warning", res?.data?.message);
@@ -469,7 +470,8 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
         masterService.updateReviewOfFinancialPositionWithFpsDetailsFor_B(csTxnId, formData).then(res => {
             if (res?.data?.status === "success") {
                 showNotification("success", res?.data?.message);
-                onChangeData(review, category);
+                setCategory('all')
+                onChangeData(review, 'all');
                 setShowModalB(false)
             } else {
                 showNotification("warning", res?.data?.message);
@@ -486,7 +488,8 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
             if (res?.data?.status === "success") {
                 showNotification("success", res?.data?.message);
                 onClickChangeDataC(categoryId);
-                onChangeData(review, category2)
+                setCategory2('all')
+                onChangeData(review, 'all');
                 setShowModalCii(false)
             } else {
                 showNotification("warning", res?.data?.message);
@@ -532,6 +535,9 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
                             onChange={(e) => {
                                 const { name, value } = e.target
                                 setReview(e.target.value)
+                                setDepartment('all')
+                                setCategory('all')
+                                setCategory2('all')
                                 onChangeData(e?.target?.value, 'all')
                             }}
                         >
@@ -624,6 +630,7 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
                                 currentUiDate={currentUiDate}
                                 previousUiDate={previousUiDate}
                                 onChangeData={onChangeData}
+                                filterValue={department}
                                 onClickEditData={onClickEditData}
                                 isModal={isModal}
                             />
@@ -669,6 +676,7 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
                                 review={review}
                                 data={detailsDataForB}
                                 onChangeData={onChangeData}
+                                filterValue={category}
                                 onClickEditData={onClickEditDataB}
                                 isModal={isModal}
                             />
@@ -715,6 +723,7 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
                                 review={review}
                                 data={detailsDataForC}
                                 onChangeData={onChangeData}
+                                filterValue={category2}
                                 onClickEditData={onClickChangeDataC}
                                 isModal={isModal}
                             />
@@ -1219,7 +1228,7 @@ const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
 }
 export default Item8iiServiceBulk;
 
-const TableForA = ({ review, data, previousUiDate, currentUiDate, onChangeData, onClickEditData, isModal }) => {
+const TableForA = ({ review, data, previousUiDate, currentUiDate, onChangeData, filterValue, onClickEditData, isModal }) => {
 
     const [initialValues, setInitialValues] = useState({
         typeA: data,
@@ -1242,7 +1251,7 @@ const TableForA = ({ review, data, previousUiDate, currentUiDate, onChangeData, 
         masterService.updateReviewOfFinancialPositionWithFpsDetailsFor_A_Bulk(formData).then(res => {
             console.log('xyz', res.data);
             setIsEdit(false)
-            onChangeData(review, null)
+            onChangeData(review, filterValue)
         })
     };
 
@@ -1394,7 +1403,7 @@ const TableForA = ({ review, data, previousUiDate, currentUiDate, onChangeData, 
     </>)
 }
 
-const TableForB = ({ review, data, onChangeData, onClickEditData, isModal }) => {
+const TableForB = ({ review, data, onChangeData, filterValue, onClickEditData, isModal }) => {
 
     const [initialValues, setInitialValues] = useState({
         typeB: data,
@@ -1429,7 +1438,7 @@ const TableForB = ({ review, data, onChangeData, onClickEditData, isModal }) => 
         }
         masterService.updateReviewOfFinancialPositionWithFpsDetailsFor_A_Bulk(formData).then(res => {
             setIsEdit(false)
-            onChangeData(review, null)
+            onChangeData(review, filterValue)
         })
     };
 
@@ -1528,21 +1537,21 @@ const TableForB = ({ review, data, onChangeData, onClickEditData, isModal }) => 
                                                                 //  type="submit"
                                                                 onClick={() => onClickSave(values)}
                                                             >
-                                                                
+
                                                                 Save</Button>
                                                             &nbsp;&nbsp;&nbsp;
                                                             <Button variant="warning"
                                                                 onClick={() => { setIsEdit(!isEdit) }}
                                                             >Cancel
-                                                            
+
                                                             </Button>
                                                         </> : <>
                                                             <Button variant="danger"
                                                                 onClick={() => { setIsEdit(!isEdit) }}
                                                             >
                                                                 Bulk Update
-                                                                
-                                                                </Button>
+
+                                                            </Button>
                                                         </>
                                                     }
                                                 </Col>
@@ -1559,7 +1568,7 @@ const TableForB = ({ review, data, onChangeData, onClickEditData, isModal }) => 
     </>)
 }
 
-const TableForC = ({ review, data, onChangeData, onClickEditData, isModal }) => {
+const TableForC = ({ review, data, onChangeData, filterValue, onClickEditData, isModal }) => {
 
     const [initialValues, setInitialValues] = useState({
         typeC: data,
@@ -1621,17 +1630,17 @@ const TableForC = ({ review, data, onChangeData, onClickEditData, isModal }) => 
 
 
         masterService.updateReviewOfFinancialPositionWithFpsDetailsFor_A_Bulk(formData)
-        .then(res => {
+            .then(res => {
 
-            setIsEdit(false)
+                setIsEdit(false)
 
-            onChangeData(review, null)
-        })
+                onChangeData(review, filterValue)
+            })
     };
 
     return (<>
-        <Formik 
-        initialValues={initialValues}
+        <Formik
+            initialValues={initialValues}
             enableReinitialize={true}
             validationSchema={Yup.object().shape({})}
 
@@ -1639,18 +1648,18 @@ const TableForC = ({ review, data, onChangeData, onClickEditData, isModal }) => 
 
             }}
         >
-            {({ errors, handleSubmit, 
-            touched, values, 
-            setFieldValue, handleChange, setValues }) => (
+            {({ errors, handleSubmit,
+                touched, values,
+                setFieldValue, handleChange, setValues }) => (
 
-                <form noValidate onSubmit={handleSubmit} 
-                
+                <form noValidate onSubmit={handleSubmit}
+
                 >
                     <div className="daitable"
-                    
+
                     >
-                        <Table className='table table-bordered table-hover' size='xl' 
-                        
+                        <Table className='table table-bordered table-hover' size='xl'
+
                         >
                             <thead>
                                 <tr>
@@ -1753,19 +1762,19 @@ const TableForC = ({ review, data, onChangeData, onClickEditData, isModal }) => 
                                                             >Save</Button>
                                                             &nbsp;&nbsp;&nbsp;
 
-                                                            
-                                                            <Button 
-                                                            
-                                                            variant="warning"
+
+                                                            <Button
+
+                                                                variant="warning"
                                                                 onClick={() => { setIsEdit(!isEdit) }}
                                                             >Cancel</Button>
                                                         </> : <>
-                                                            <Button 
-                                                            
-                                                            variant="danger"
+                                                            <Button
+
+                                                                variant="danger"
                                                                 onClick={() => { setIsEdit(!isEdit) }}
                                                             >Bulk Update
-                                                            
+
                                                             </Button>
                                                         </>
                                                     }
