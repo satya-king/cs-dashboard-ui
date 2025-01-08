@@ -360,6 +360,7 @@ export const REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_B=API_URL +"/getRevie
 export const REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_C=API_URL +"/getReviewOfFinancialPositionWithFPSDetailsForC"
 export const REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_Cii=API_URL +"/getReviewOfFinancialPositionWithFPSDetailsForCii"
 export const UPDATE_REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_A=API_URL +"/updateReviewOfFinancialPositionWithFPSDetails_A/"
+export const UPDATE_REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_A_Bulk=API_URL +"/updateReviewOfFinancialPositionWithFPSDetails_A_Bulk"
 export const UPDATE_REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_B=API_URL +"/updateReviewOfFinancialPositionWithFPSDetails_B/"
 export const UPDATE_REVIEW_OF_FINANCIAL_POSITION_WITH_FPS_Details_C=API_URL +"/updateReviewOfFinancialPositionWithFPSDetails_C/"
 
@@ -375,3 +376,7 @@ export const SAVE_ITEM = API_URL + '/saveItem'
 export const ITEM_12_MAX_ID = API_URL + '/item12MaxId'
 export const GET_ALL_ITEM_CHANGE_HISTORY = API_URL + '/getAllItemChangeHistory'
 export const GET_ITEM_CHANGE_HISTORY = API_URL + '/getItemChangeHistory'
+export const GET_EIGHT_II_B_C_DATA = API_URL + '/get8iiBCData'
+export const GET_HEIGHT_II_B_C_DATA = API_URL + '/get8iiBCHeaders'
+export const SAVE_EIGHT_II_B_C_DATA = API_URL + '/save8iiBCData'
+export const SAVE_HEADERS_EIGHT_II_B_C_DATA = API_URL + '/save8iiBCHeaders'

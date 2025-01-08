@@ -36,42 +36,64 @@ const Item7SummaryModal = ({ show, setShow, code, heading, isNotModal, isModal }
 
 
     const getSummaryPdf = (key) => {
-        masterService.viewItemSevenSummaryPdf(key).then(res => {
+
+        masterService.viewItemSevenSummaryPdf(key)
+        .then(res => {
+
             if (res.data) {
+
                 const url = window.URL.createObjectURL(new Blob([res.data],
                     { type: "application/pdf" }));
                 let tab = window.open();
+
                 tab.location.href = url;
             }
         });
 
     };
     const getDetailsPdf = (key) => {
+
         masterService.viewItemSevenDetailsPdf(key).then(res => {
             if (res.data) {
                 const url = window.URL.createObjectURL(new Blob([res.data],
                     { type: "application/pdf" }));
+
+
                 let tab = window.open();
+
+
                 tab.location.href = url;
             }
         });
     };
 
+
     return (
         <>
             {
                 isNotModal ? <>
+
                     {
                         isModal ? <></> : <>
+
                             <FormHeader formHeading=""
-                                className=""></FormHeader>
-                            <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
+                                className="">
+
+                                </FormHeader>
+                            <Container fluid 
+                            className='outer-page-content-container-big-large-withoutstyle'
+                            
+                            >
                                 <Row className='mb-4'>
-                                    <Col xs={12} sm={12} md={12} lg={12}
+                                    <Col xs={12} 
+                                    sm={12} md={12} lg={12}
                                         xl={12} xxl={12}
                                         className="page-titlespacing mb-0 ">
                                         <div className="inner-herbpage-service-title-menu m-0">
-                                            <h1 className=''>{title1}
+                                            <h1
+                                             className=''>
+                                                
+                                                {title1}
                                             </h1>
                                         </div>
                                     </Col>
@@ -82,39 +104,61 @@ const Item7SummaryModal = ({ show, setShow, code, heading, isNotModal, isModal }
 
                     <Container className={isModal ? "" : "outer-page-content-container-big-large"}>
                         {
-                            isModal ? <></> : <StickyRowTopStrip />
+
+                            isModal ? <>
+                            
+                            </> : <StickyRowTopStrip />
                         }
                         {
-                            isModal ? <></> : <>
+                            isModal ? <>
+                            
+                            </> : <>
                                 <>
                                     <Row className='mb-2'>
-                                        <Col xs={12} sm={12}
-                                            md={10} lg={10} xl={10} xxl={10}
+                                        <Col xs={12} 
+                                        sm={12}
+                                            md={10} lg={10} 
+                                            xl={10} xxl={10}
                                         >
                                         </Col>
 
-                                        <Col xs={12} sm={12}
-                                            md={1} lg={1} xl={1} xxl={1}>
+                                        <Col 
+                                        
+                                        xs={12} sm={12}
+                                            md={1} lg={1} 
+                                            xl={1} xxl={1}>
                                             <div
                                                 className='d-flex justify-content-end align-items-center'>
                                                 <Button
-                                                    variant="warning" size='sm'
+                                                    variant="warning" 
+                                                    size='sm'
                                                     onClick={() => {
+
+
                                                         getSummaryPdf(code)
+
+
                                                     }}
                                                 >
                                                     <PDF_ICON /> &nbsp;
+
                                                     Summary
                                                 </Button>
                                             </div>
                                         </Col>
                                         <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1}>
-                                            <div className='d-flex justify-content-end align-items-center'>
+                                            <div 
+                                            
+                                            className='d-flex justify-content-end align-items-center'>
                                                 <Button
-                                                    variant="warning" size='sm'
+                                                    variant="warning"
+                                                    
+                                                    size='sm'
+
                                                     onClick={() => { getDetailsPdf(code) }}
                                                 >
                                                     <PDF_ICON /> &nbsp;
+
                                                     Detailed
                                                 </Button>
                                             </div>

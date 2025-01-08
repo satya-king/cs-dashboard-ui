@@ -291,25 +291,26 @@ const EarlierProgramsMaster = ({ isHistoryModal, historyDeptCode, fromDate, toDa
                 {value == "X" ? "scheme Discontinued" : value == "Y" ? "scheme Continued With SameName" : value == "N" ? "continued With Change Of Name" : value}
             </div>),
         },
-        // {
-        //     Header: 'Last Update On',
-        //     width: "10%",
-        //     accessor: 'updatedOn',
-        //     Cell: ({ cell: { value } }) => (< div className="">
-        //         {changeDateFormatForUpdatedOn(value)}
-        //     </div>),
-        // },
         {
             Header: 'Last Update On',
+
+
             width: "10%",
+
             accessor: 'updatedOn',
             Cell: ({ cell: { value } }) => (< div style={{ textAlign: 'left' }}>{changeDateFormatForUpdatedOn(value)} </div>),
         },
         {
             id: "View",
             width: "5%",
-            Header: () => <div style={
-                { textAlign: "center" }}>View</div>,
+            Header: () => <div
+
+                style={
+                    { textAlign: "center" }}
+
+            >View
+
+            </div>,
 
             accessor: (originalRow, index) => (
                 <div style={{ textAlign: "center" }}
@@ -651,7 +652,12 @@ const EarlierProgramsMaster = ({ isHistoryModal, historyDeptCode, fromDate, toDa
 
                             </> : <>
                                 <Button variant='warning' onClick={() => { onAddClick() }} >
-                                    <BsFillPlusCircleFill className='fs-6' />&nbsp;Add Program
+
+
+                                    <BsFillPlusCircleFill className='fs-6' />
+
+
+                                    &nbsp;Add Program
                                 </Button>
                             </>
                         }
@@ -663,17 +669,31 @@ const EarlierProgramsMaster = ({ isHistoryModal, historyDeptCode, fromDate, toDa
                         {
                             (filteredData.length == 0) ? <>
                                 <Row>
-                                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                    <Col xs={12}
+                                        sm={12} md={12} lg={12} xl={12}
+                                        xxl={12}>
                                         <h1 className='text-danger p-5' style={{ textAlign: "center" }
-                                        }>No Data Found</h1>
+                                        }>
+
+                                            No Data Found
+
+                                        </h1>
                                     </Col>
                                 </Row>
                             </> : <>
-
                                 <REGTable
+
+
                                     columns={columns}
+
+
                                     data={filteredData}
+
+
                                     hiddenColumns={hiddenColumns}
+
+
+
                                 />
                             </>
                         }
@@ -713,30 +733,42 @@ const EarlierProgramsMaster = ({ isHistoryModal, historyDeptCode, fromDate, toDa
                             >
                                 {({
                                     errors,
-                                    handleSubmit,
-                                    setFieldValue,
-                                    touched,
-                                    values,
-                                    handleChange,
+                                    handleSubmit, setFieldValue, touched,
+                                    values, handleChange,
                                     setValues,
                                 }) => (
-                                    <form noValidate onSubmit={handleSubmit}>
+                                    <form noValidate
+                                        onSubmit={handleSubmit}
+                                    >
                                         <Row className='mb-3'>
-                                            <Col xs={12} sm={12} md={4} lg={4} xl={4} xxl={4}>
+                                            <Col
+
+                                                xs={12} sm={12}
+                                                md={4} lg={4} xl={4}
+                                                xxl={4}>
                                                 <label htmlFor="deptId">Department :<span className="text-danger">*</span> </label>
                                                 <Field name="deptId">
                                                     {({ field, form }) => (
+
                                                         <Form.Select
                                                             {...field}
                                                             onChange={(e) => {
+
+
                                                                 handleChange(e)
+
+
+
                                                             }}
                                                             disabled={(departments.length == 1 || initialValues?.isEdit)}
                                                         >
+
                                                             <option value="">Select </option>
+
                                                             {departments?.map((option, i) => (
                                                                 <option key={i} value={option?.deptId}>{option?.descriptionLong} </option>
                                                             ))}
+
                                                         </Form.Select>
                                                     )}
                                                 </Field>
@@ -875,18 +907,32 @@ const EarlierProgramsMaster = ({ isHistoryModal, historyDeptCode, fromDate, toDa
                                                 <label class="fw-bold" htmlFor='actionReviewstatus'>Status :<span className="text-danger">*</span></label>
                                                 <Field name="status">
                                                     {({ field, form }) => (
+
+
                                                         <Form.Select
+
                                                             {...field}
                                                             onChange={(e) => {
+
+
                                                                 setFieldValue("status", e.target.value)
+
+
                                                             }}
                                                         >
                                                             <option value="">--Select--</option>
+
                                                             <option value="0">Not Started</option>
+
+
                                                             <option value="1">Work in progress</option>
+
                                                             <option value="9">Completed</option>
 
                                                         </Form.Select>
+
+
+
                                                     )}
                                                 </Field>
                                                 {touched.actionReviewstatus && errors.actionReviewstatus && <small className="text-danger form-text">{errors.actionReviewstatus}</small>}
@@ -982,47 +1028,93 @@ const EarlierProgramsMaster = ({ isHistoryModal, historyDeptCode, fromDate, toDa
                     </Modal.Body>
                 </Modal>
 
+
+
                 <Modal
+
                     size="xl"
+
                     centered
+
                     aria-labelledby="contained-modal-title-vcenter"
+
+
                     show={updateHistoryModal}
+
                 >
                     <Modal.Header>
                         <Col
-                            xs={12} sm={12} md={11} lg={11} xl={11} xxl={11}>
+                            xs={12}
+                            sm={12}
+                            md={11} lg={11} xl={11} xxl={11}
+                        >
+
                             <Modal.Title> Change History </Modal.Title>
+
                         </Col>
-                        <Col xs={12} sm={12} md={1} lg={1} xl={1}
+                        <Col
+                            xs={12} sm={12} md={1} lg={1}
+                            xl={1}
                             xxl={1} className='text-end'>
-                            <Button variant="danger" onClick={() => { setUpdateHistoryModal(false); }} > Close  </Button>
+                            <Button variant="danger" onClick={() => { setUpdateHistoryModal(false); }} >
+                                Close
+
+                            </Button>
                         </Col>
                     </Modal.Header>
 
                     <Modal.Body>
-                        <Container className='outer-page-content-container-big-large-withoutstyle'>
+
+
+                        <Container 
+                        className='outer-page-content-container-big-large-withoutstyle'
+                        
+                        >
                             {
                                 updateHistoryData?.length > 0 ?
                                     <Col
-                                        xs={12} sm={12} md={12}
+                                        xs={12} 
+                                        
+                                        sm={12} 
+                                        md={12}
                                         lg={12} xl={12} xxl={12}>
                                         <REGTable
                                             data={updateHistoryData}
+
                                             columns={updateHistoryColumns}
+
                                             paginationPerPage="10"
+
+
                                             pagination={true}
+
                                             persistTableHead={true}
+
+
+
                                         />
                                     </Col>
                                     :
-                                    <Col xs={12} sm={12} md={12} lg={12}
+                                    <Col xs={12} 
+                                    sm={12} md={12} 
+                                    lg={12}
                                         xl={12} xxl={12}>
-                                        <h5 style={{ textAlign: 'center' }}>There is No History Available For Priority Subjects</h5>
+                                        <h5 style={{ textAlign: 'center' }}>
+                                            There is No History Available For Priority Subjects
+                                            
+                                            </h5>
                                     </Col>}
-                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12} className="d-flex justify-content-end">
+                            <Col xs={12} sm={12} 
+                            
+                            md={12} lg={12} xl={12} xxl={12} 
+                            className="d-flex justify-content-end">
                                 <Button
+
+
                                     size='sm'
                                     variant="warning"
+
+
                                     onClick={() => {
                                         setUpdateHistoryModal(false);
                                     }}

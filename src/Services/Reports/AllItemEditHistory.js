@@ -11,11 +11,12 @@ import ItemFivePostsVisitsOfHcm from '../MasterServices/ItemFivePostsVisitsOfHcm
 import ItemSixBileteralIssuesMaster from '../MasterServices/ItemSixBileteralIssuesMaster';
 import ItemSevenEducatInstitMaster from '../MasterServices/ItemSevenEducatInstitMaster';
 import Item8iService from '../MasterServices/Item8iService';
-import Item8iiService from '../MasterServices/Item8iiService';
+// import Item8iiService from '../MasterServices/Item8iiService';
 import Item12Service from '../MasterServices/Item12Service';
 import ItemNineMst from '../MasterServices/ItemNineMst';
 import ItemTenMstServiceScreen from '../MasterServices/ItemTenMstServiceScreen';
 import moment from 'moment';
+import Item8iiServiceBulk from '../MasterServices/Item8iiServiceBulk';
 
 const AllItemEditHistory = ({ isModal }) => {
 
@@ -241,7 +242,7 @@ const AllItemModal = ({ show, setShow, modalTitle, itemId, historyDeptCode, from
             case "8(ii).a":
             case "8(ii).b":
             case "8(ii).c":
-                component = <Item8iiService isModal={true} isHistoryModal={true} />;
+                component = <Item8iiServiceBulk isModal={true} isHistoryModal={true} />;
                 break;
             case "9":
                 component = <ItemNineMst historyDeptCode={historyDeptCode} fromDate={fromDate} toDate={toDate} isHistoryModal={true} />;

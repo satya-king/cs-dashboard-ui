@@ -30,7 +30,7 @@ import WhitePapersMst from '../../../Services/MasterServices/WhitePapersMst'
 import FollowUpActionOfBileteralIssues from '../../../Services/Reports/FollowUpActionOfBileteralIssues'
 import Scheme5Report from '../../../Services/Reports/Scheme5Report'
 import ItemSixBileteralIssuesMaster from '../../../Services/MasterServices/ItemSixBileteralIssuesMaster'
-import ContextOfItemsReport from '../../../Services/Reports/ContextOfItemsReport'
+// import ContextOfItemsReport from '../../../Services/Reports/ContextOfItemsReport'
 import Item7Report from '../../../Services/Reports/Item7Report'
 import Item1Report from '../../../Services/Reports/Item1Report'
 import ItemSevenEducatInstitMaster from '../../../Services/MasterServices/ItemSevenEducatInstitMaster'
@@ -65,6 +65,7 @@ import LatestLoginDetailsReport from '../../../Services/MasterServices/LatestLog
 import QueryExecution from '../Research/QueryExecution'
 import Item12Service from '../../../Services/MasterServices/Item12Service'
 import AllItemEditHistory from '../../../Services/Reports/AllItemEditHistory'
+import Item8iiServiceBulk from '../../../Services/MasterServices/Item8iiServiceBulk'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -136,7 +137,7 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/UploadDocumentReport"><UploadDocumentReport /></Route>
             {/* <Route path="/ItemSixReport"><FollowUpActionOfBileteralIssues /></Route> */}
             <Route path="/ItemFiveReport"><Scheme5Report /></Route>
-            <Route path="/ContextOfItemsReport"><ContextOfItemsReport /></Route>
+            {/* <Route path="/ContextOfItemsReport"><ContextOfItemsReport /></Route> */}
             <Route path="/ItemSevenReport"><Item7Report /></Route>
             <Route path="/ItemOneReport"><Item1Report /></Route>
             <Route path="/ItemOneStatusReport"><Item1StatusReport /></Route>
@@ -161,7 +162,8 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/CSActivitiesColours"><CSActivitiesColours /></Route>
             <Route path="/NodalOfficersAndServiceMapping"><NodalOfficersAndServiceMapping /></Route>
             <Route path="/ItemEightiiService"><Item8iiService /></Route>
-            <Route path="/ItemEightiiServiceModal"><Item8iiService isModal={true} /></Route>
+            <Route path="/ItemEightiiServiceBulk"><Item8iiServiceBulk /></Route>
+            {/* <Route path="/ItemEightiiServiceModal"><Item8iiService isModal={true} /></Route> */}
             <Route path="/WhitePapersAndDepartmentsMapping"><WhitePapersAndDepartmentsMapping /></Route>
             <Route path="/ConsolidatedReport"><ConsolidatedReport /></Route>
             <Route path="/ConsolidatedHistoryReport"><ConsolidatedReport isTypeTwo={true} /></Route>
