@@ -11,7 +11,7 @@ import { dateFormatWithoutTime, DELETE_ICON, DeleteConfirmationPopupWithIcon, ED
 import { MdClose } from "react-icons/md";
 import { FiFilter } from "react-icons/fi";
 
-const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {
+const Item8iiServiceBulk = ({ isModal, isHistoryModal }) => {  
     const [reviewData, setReviewData] = useState([])
     const [detailsData, setDetailsData] = useState([])
     const [categoryList, setCategoryList] = useState([])
