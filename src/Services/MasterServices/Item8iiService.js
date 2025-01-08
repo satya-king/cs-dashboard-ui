@@ -197,6 +197,7 @@ const Item8iiService = ({ isModal, isHistoryModal }) => {
             if (res?.data?.status === "success") {
                 showNotification("success", res?.data?.message);
                 setShowModalBC(false)
+                setIsEdit(false)
                 getData(itemName, 'all', 'all');
             } else {
                 showNotification("error", res?.data?.message);
@@ -213,8 +214,7 @@ const Item8iiService = ({ isModal, isHistoryModal }) => {
         //     }
         // })
         // console.log('xyz', formData);
-        onClickUpdateDataBC(values)
-        setIsEdit(false)
+        onClickUpdateDataBC(values?.type)
     };
 
     const saveHeadersBC = (headerInitVar) => {
