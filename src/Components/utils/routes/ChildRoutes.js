@@ -66,6 +66,7 @@ import QueryExecution from '../Research/QueryExecution'
 import Item12Service from '../../../Services/MasterServices/Item12Service'
 import AllItemEditHistory from '../../../Services/Reports/AllItemEditHistory'
 import Item8iiServiceBulk from '../../../Services/MasterServices/Item8iiServiceBulk'
+import Item8iiiService from '../../../Services/MasterServices/Item8iiiService'
 
 
 const ChildRoutes = ({ AdminRoute }) => {
@@ -170,6 +171,8 @@ const ChildRoutes = ({ AdminRoute }) => {
             <Route path="/LatestLoginDetailsReport"><LatestLoginDetailsReport /></Route>
             <Route path="/ItemTwelveService"><Item12Service /></Route>            
             <Route path="/AllItemEditHistory"><AllItemEditHistory /></Route>            
+            <Route path="/ItemEightiiiService"><Item8iiiService /></Route>            
+            
         </>
     )
 }
