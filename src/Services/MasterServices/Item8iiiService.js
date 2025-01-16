@@ -41,7 +41,7 @@ const Item8iiiService = ({ isModal, isHistoryModal }) => {
         },
         {
             id: 'button-excel',
-            Header: () => <div style={{ textAlign: 'center' }}>Link</div>,
+            Header: () => <div style={{ textAlign: 'center' }}>Excel</div>,
             accessor: (originalRow, index) => originalRow,
             Cell: ({ cell: { value } }) => (<div style={{ textAlign: 'center' }}>
                 <EXECEL_ICON
@@ -62,7 +62,7 @@ const Item8iiiService = ({ isModal, isHistoryModal }) => {
         },
         {
             id: 'button-pdf',
-            Header: () => <div style={{ textAlign: 'center' }}>Link</div>,
+            Header: () => <div style={{ textAlign: 'center' }}>Pdf</div>,
             accessor: (originalRow, index) => originalRow,
             Cell: ({ cell: { value } }) => (<div style={{ textAlign: 'center' }}>
                 <PDF_ICON
