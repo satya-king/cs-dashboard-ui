@@ -17,7 +17,7 @@ import Item8iService from '../MasterServices/Item8iService';
 // import Item8iiService from '../MasterServices/Item8iiService';
 import ItemTenMstServiceScreen from '../MasterServices/ItemTenMstServiceScreen';
 import Item12Service from '../MasterServices/Item12Service';
-import Item8iiServiceBulk from '../MasterServices/Item8iiServiceBulk';
+import Item8iiService from '../MasterServices/Item8iiService';
 
 const ConsolidatedReport = () => {
     const [data, setData] = useState([]);
@@ -342,7 +342,7 @@ const AllItemModal = ({ show, setShow, modalTitle, itemId }) => {
                 component = <Item8iService isModal={true} />;
                 break;
             case "8(ii)":
-                component = <Item8iiServiceBulk isModal={true} />;
+                component = <Item8iiService isModal={true} />;
                 break;
             case "9":
                 component = <ItemNineReport isModal={true} />;

@@ -12,17 +12,17 @@
 
 
 // Dev URL's
-export const LOGIN_API_URL = 'https://api.dev.nidhi.apcfss.in/'
-export const API_URL = 'https://api.dev.nidhi.apcfss.in/csdash';
-export const REFRESH_TOKEN_URL = 'https://api.dev.nidhi.apcfss.in/login/genratetoken'
-export const LOGIN_API = 'https://api.dev.nidhi.apcfss.in/'
+// export const LOGIN_API_URL = 'https://api.dev.nidhi.apcfss.in/'
+// export const API_URL = 'https://api.dev.nidhi.apcfss.in/csdash';
+// export const REFRESH_TOKEN_URL = 'https://api.dev.nidhi.apcfss.in/login/genratetoken'
+// export const LOGIN_API = 'https://api.dev.nidhi.apcfss.in/'
 
 
 // Test URL's
-// export const LOGIN_API_URL = 'https://api.test.herb.apcfss.in/'
-// export const API_URL = 'https://api.test.nidhi.apcfss.in/csdash';
-// export const REFRESH_TOKEN_URL = 'https://api.test.herb.apcfss.in/login/genratetoken'
-// export const LOGIN_API = 'https://api.test.herb.apcfss.in/'
+export const LOGIN_API_URL = 'https://api.test.herb.apcfss.in/'
+export const API_URL = 'https://api.test.nidhi.apcfss.in/csdash';
+export const REFRESH_TOKEN_URL = 'https://api.test.herb.apcfss.in/login/genratetoken'
+export const LOGIN_API = 'https://api.test.herb.apcfss.in/'
 
 export const SUPERSET_DOMAIN_URL = 'https://superset3.dev.nidhi.apcfss.in/'
 export const SUPERSET_DOMAIN_ID = 'eac88efd-bda7-4b3d-85da-02414184cb8d'
