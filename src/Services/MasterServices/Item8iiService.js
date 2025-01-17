@@ -455,8 +455,12 @@ const Item8iiService = ({ isModal, isHistoryModal }) => {
                                                                     <th style={{ textAlign: 'center', width: '7%' }}>{headers?.header5}</th>
                                                                     <th style={{ textAlign: 'center', width: '7%' }}>{headers?.header6}</th>
                                                                     {
-                                                                        isEdit ? <></> : <>
-                                                                            <th style={{ textAlign: 'center', width: '4%' }}>Edit</th>
+                                                                        isModal ? <></> : <>
+                                                                            {
+                                                                                isEdit ? <></> : <>
+                                                                                    <th style={{ textAlign: 'center', width: '4%' }}>Edit</th>
+                                                                                </>
+                                                                            }
                                                                         </>
                                                                     }
                                                                 </tr>
@@ -510,18 +514,22 @@ const Item8iiService = ({ isModal, isHistoryModal }) => {
                                                                                     <td className={y?.canEdit ? "" : "fw-bold"} style={{ textAlign: 'right' }}>{parseFloat(y?.currYearAmount).toFixed(2)}</td>
 
                                                                                     {
-                                                                                        isEdit ? <></> : <>
-                                                                                            <td style={{ textAlign: 'center' }}>
-                                                                                                {
-                                                                                                    y?.canEdit && <EDIT_ICON
-                                                                                                        size="20"
-                                                                                                        className="text-primary"
-                                                                                                        onClick={() => {
-                                                                                                            onClickEditDataBC(y);
-                                                                                                        }}
-                                                                                                    />
-                                                                                                }
-                                                                                            </td>
+                                                                                        isModal ? <></> : <>
+                                                                                            {
+                                                                                                isEdit ? <></> : <>
+                                                                                                    <td style={{ textAlign: 'center' }}>
+                                                                                                        {
+                                                                                                            y?.canEdit && <EDIT_ICON
+                                                                                                                size="20"
+                                                                                                                className="text-primary"
+                                                                                                                onClick={() => {
+                                                                                                                    onClickEditDataBC(y);
+                                                                                                                }}
+                                                                                                            />
+                                                                                                        }
+                                                                                                    </td>
+                                                                                                </>
+                                                                                            }
                                                                                         </>
                                                                                     }
                                                                                 </tr>
@@ -971,10 +979,13 @@ const TableForA = ({ review, data, previousUiDate, currentUiDate, onChangeData, 
                                     <th style={{ textAlign: 'center', width: '3%' }}>Previous Year Achievement till {previousUiDate} </th>
                                     <th style={{ textAlign: 'center', width: '3%' }}>Current Year Achievement till {currentUiDate}(Rs. In Cr )</th>
                                     <th style={{ textAlign: 'center', width: '3%' }}>% of Annual Target </th>
-                                    {isEdit ? <></> : <>
-                                        <th style={{ textAlign: 'center', width: '1%' }}>Edit</th>
-                                    </>}
-
+                                    {
+                                        isModal ? <></> : <>
+                                            {isEdit ? <></> : <>
+                                                <th style={{ textAlign: 'center', width: '1%' }}>Edit</th>
+                                            </>}
+                                        </>
+                                    }
                                 </tr>
                             </thead>
                             <tbody>
@@ -1042,15 +1053,19 @@ const TableForA = ({ review, data, previousUiDate, currentUiDate, onChangeData, 
                                                             <td style={{ textAlign: 'right' }}>{roundAmount(x?.previousYearAchievementTillDateInCr)}</td>
                                                             <td style={{ textAlign: 'right' }}>{roundAmount(x?.currentYearAchievementTillDateInCr)}</td>
                                                             <td style={{ textAlign: 'right' }}>{roundAmount(x?.percentageOfAnnualTarget)}</td>
-                                                            <td style={{ textAlign: 'center' }}>
-                                                                <EDIT_ICON
-                                                                    size="20"
-                                                                    className="text-primary"
-                                                                    onClick={() => {
-                                                                        onClickEditData(x);
-                                                                    }}
-                                                                />
-                                                            </td>
+                                                            {
+                                                                isModal ? <></> : <>
+                                                                    <td style={{ textAlign: 'center' }}>
+                                                                        <EDIT_ICON
+                                                                            size="20"
+                                                                            className="text-primary"
+                                                                            onClick={() => {
+                                                                                onClickEditData(x);
+                                                                            }}
+                                                                        />
+                                                                    </td>
+                                                                </>
+                                                            }
                                                         </>
                                                     }
 

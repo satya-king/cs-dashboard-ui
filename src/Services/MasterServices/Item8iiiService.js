@@ -41,7 +41,7 @@ const Item8iiiService = ({ isModal, isHistoryModal }) => {
             Header: () => <div style={{ textAlign: 'center' }}>Name</div>,
             accessor: (originalRow, index) => originalRow,
             Cell: ({ cell: { value } }) => (<div className=''>{value?.title}</div>),
-            width: "85%",
+            width: "75%",
         },
         {
             id: 'button-excel',
@@ -66,7 +66,7 @@ const Item8iiiService = ({ isModal, isHistoryModal }) => {
         },
         {
             id: 'button-pdf',
-            Header: () => <div style={{ textAlign: 'center' }}>Pdf</div>,
+            Header: () => <div style={{ textAlign: 'center' }}>PDF</div>,
             accessor: (originalRow, index) => originalRow,
             Cell: ({ cell: { value } }) => (<div style={{ textAlign: 'center' }}>
                 <PDF_ICON
@@ -88,6 +88,19 @@ const Item8iiiService = ({ isModal, isHistoryModal }) => {
         },
 
     ]
+
+        const [title, setTitle] = useState("8(ii) - Review of Financial Position along with FPS");
+    
+        const getItemNameBySchemeName = (code) => {
+            masterService.getItemNameBySchemeName(code).then(res => {
+                setTitle(res.data)
+            })
+        }
+
+        useEffect(() => {
+            getItemNameBySchemeName("8(iii)");
+        }, [])
+    
     return (
         <>
             {
@@ -98,9 +111,9 @@ const Item8iiiService = ({ isModal, isHistoryModal }) => {
                         <Row className='mb-4'>
                             <Col xs={12} sm={12} md={12} lg={12} xl={12}
                                 xxl={12} className="page-titlespacing mb-0 ">
-                                <div className="inner-herbpage-service-title-menu m-0">
+                                {/* <div className="inner-herbpage-service-title-menu m-0">
                                     <h1>8(iii) Review of Financial Position along with FPS - Details</h1>
-                                </div>
+                                </div> */}
                             </Col>
                         </Row>
                     </Container>
@@ -112,7 +125,9 @@ const Item8iiiService = ({ isModal, isHistoryModal }) => {
                     isModal ? <>
 
                     </> : <>
-                        <StickyRowTopStrip />
+                        <StickyRowTopStrip
+                            title={title    }
+                        />
                     </>
                 }
 
@@ -122,12 +137,6 @@ const Item8iiiService = ({ isModal, isHistoryModal }) => {
                             columns={columns}
                             data={data}
                         />
-                    </Col>
-                </Row>
-
-                <Row>
-                    <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-
                     </Col>
                 </Row>
             </Container >
