@@ -13,18 +13,22 @@ const Item8iiiService = ({ isModal, isHistoryModal }) => {
         {
             title: "All Data",
             type: "all",
+            fileName: "Loans Data"
         },
         {
             title: "Department wise Excel",
             type: "dept",
+            fileName: "Department wise Loans Data"
         },
         {
-            title: "Lenderwise Excel",
+            title: "Lender wise Excel",
             type: "lender",
+            fileName: "Lender wise Loans Data"
         },
         {
-            title: "Borrower Excel",
+            title: "Borrower wise Excel",
             type: "borrow",
+            fileName: "Borrower wise Loans Data"
         }
     ]
 
@@ -56,7 +60,7 @@ const Item8iiiService = ({ isModal, isHistoryModal }) => {
                             const blob = new Blob([res.data], {
                                 type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                             });
-                            FileSaver.saveAs(blob, `GCInfo Data.xlsx`);
+                            FileSaver.saveAs(blob, `${value?.fileName}.xlsx`);
                         })
                     }}
 
@@ -89,18 +93,18 @@ const Item8iiiService = ({ isModal, isHistoryModal }) => {
 
     ]
 
-        const [title, setTitle] = useState("8(ii) - Review of Financial Position along with FPS");
-    
-        const getItemNameBySchemeName = (code) => {
-            masterService.getItemNameBySchemeName(code).then(res => {
-                setTitle(res.data)
-            })
-        }
+    const [title, setTitle] = useState("8(ii) - Review of Financial Position along with FPS");
 
-        useEffect(() => {
-            getItemNameBySchemeName("8(iii)");
-        }, [])
-    
+    const getItemNameBySchemeName = (code) => {
+        masterService.getItemNameBySchemeName(code).then(res => {
+            setTitle(res.data)
+        })
+    }
+
+    useEffect(() => {
+        getItemNameBySchemeName("8(iii)");
+    }, [])
+
     return (
         <>
             {
@@ -126,7 +130,7 @@ const Item8iiiService = ({ isModal, isHistoryModal }) => {
 
                     </> : <>
                         <StickyRowTopStrip
-                            title={title    }
+                            title={title}
                         />
                     </>
                 }
