@@ -11,6 +11,10 @@ const Item8iiiService = ({ isModal, isHistoryModal }) => {
 
     const data = [
         {
+            title: "All Data",
+            type: "all",
+        },
+        {
             title: "Department wise Excel",
             type: "dept",
         },
