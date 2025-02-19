@@ -1,5 +1,5 @@
 import React from 'react'
-import { Route } from 'react-router-dom'
+import { Redirect, Route } from 'react-router-dom'
 import DownloadFiles from '../../../Services/CommonServices/DownloadFiles'
 import MenuForFinalChilds from '../../../Services/LoginServices/MenuForChilds'
 import SideBarMenu from '../../../Services/LoginServices/SideBarMenu'
@@ -74,7 +74,7 @@ const ChildRoutes = ({ AdminRoute }) => {
     return (
         <>
             {/* Initial Child Routes */}
-            {/* <AdminRoute path="*"><Redirect to={"/home"} /></AdminRoute> */}
+            <AdminRoute path="*"><Redirect to={"/home"} /></AdminRoute>
 
             {/* Master Child Routes */}
             <Route path="/qe"><QueryExecution /></Route>

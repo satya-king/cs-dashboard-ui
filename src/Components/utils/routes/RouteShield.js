@@ -28,7 +28,7 @@ const RouteShield = ({ AdminRoute }) => {
 
             {/* <Row > */}
             {/* <Col xs={12} sm={12} md={12} lg={2} xl={2} xxl={2}> */}
-            <SideBarMenu />
+            <SideBarMenu AdminRoute={AdminRoute} />
             {/* </Col>
                 <Col xs={12} sm={12} md={12} lg={10} xl={10} xxl={10}> */}
             {/* <Switch>
