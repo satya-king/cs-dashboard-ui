@@ -20,6 +20,7 @@ import masterService from "../CommonServices/masterService";
 import { LOGIN_DASHBOARD_URL } from "../../Components/utils/URL/UIURLS";
 import { OnlyNumbers, showNotification } from "../CommonServices/commonFunctions";
 import { API_URL } from "../CommonServices/ConfigService";
+import Loader from "../Loader";
 
 export default function ForgetPassword() {
     const ref = useRef(null);
@@ -53,8 +54,9 @@ export default function ForgetPassword() {
         }
         if (otpflag === false) {
             // CommonAjaxPostRequest(LOGIN_API_URL + 'forgotpasswordverification/submit', params, dispatch).then(res => {
-
+            dispatch({ type: 'SHOW_SPINNER' });
             masterService.SaveForgotpasswordverification(formData).then(res => {
+                dispatch({ type: 'HIDE_SPINNER' });
                 if (res) {
                     if (res?.data?.status === "success") {
                         Swal.fire({ text: res?.data?.message, icon: 'success', confirmButtonColor: '#3085d6', });
@@ -72,7 +74,9 @@ export default function ForgetPassword() {
             let params = { userId: values.userId, otp: values.enteredOtp, secureKey: values.secureKey }
             // CommonAjaxPostRequest(LOGIN_API_URL + 'forgotpasswordverification/otp/submit', params, dispatch).then(res => {
             let SaveOtpForgotpasswordverification = axios.create()
+            dispatch({ type: 'SHOW_SPINNER' });
             SaveOtpForgotpasswordverification.post(API_URL + '/forgotpasswordverification/otp/submit', params)?.then(res => {
+                dispatch({ type: 'HIDE_SPINNER' });
                 // masterService.SaveOtpForgotpasswordverification(params).then(res => {
                 if (res) {
                     if (res?.data?.SCODE === "01") {
@@ -105,7 +109,9 @@ export default function ForgetPassword() {
             // if (regex.test(e.target.value)) {
             // CommonAjaxPostRequest(API_URL + "/forgotpassworddetailsverification", params, dispatch).then(res => {
             let forgetPasswordCheck = axios.create()
+            dispatch({ type: 'SHOW_SPINNER' });
             forgetPasswordCheck.post(API_URL + '/forgotpassworddetailsverification', params)?.then(res => {
+                dispatch({ type: 'HIDE_SPINNER' });
                 // masterService.forgetPasswordCheck(params).then(res => {
                 if (res?.data?.SCODE === "01") {
                     setForgotPasswordInitialValues({ ...forgotPasswordInitialValues, userId: e.target.value, name: res?.data?.name, mobileNo: res?.data?.mobileNo, email: res?.data?.email })
@@ -156,37 +162,36 @@ export default function ForgetPassword() {
     return (
         <>
 
-            <div className="main_section"> </div>
-
             <Container fluid className="total-body">
                 <div className='dispatch mt-5'>
-                    <h1>Forgot Password</h1>
+                    <h1>{" "}</h1>
                 </div>
             </Container>
-            <Container fluid className="p-3 p-md-4 p-lg-5  form-container">
-                <HERBUI.Col xs={12} sm={12} md={12} lg={6} xl={6} xxl={6}>
-                    <Formik
-                        initialValues={forgotPasswordInitialValues} enableReinitialize={true}
-                        validationSchema={Yup.object().shape({
-                            // userId: Yup.string().required('required'),
-                            userId: Yup.string().required('Required'),
-                            showOtp: Yup.boolean(),
-                            enteredOtp: Yup.string().when('showOtp', {
-                                is: true,
-                                then: Yup.string().required('required')
-                            }),
-                        })}
-                        onSubmit={(values) => {
-                            SaveUpdateMobileNumber(values);
-                        }}>
-                        {({ errors, values, touched, handleChange, handleBlur, handleSubmit, setFieldValue }) => {
-                            return (
-                                <div className="empDiv">
-                                    <form noValidate name="customForm" onSubmit={handleSubmit}>
-                                        <HERBUI.Row>
-                                            <HERBUI.Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                                <HERBUI.InputGroup className="mb-4p5">
-                                                    <span className="label-text-style"><b>User Id:</b><span className="text-danger">*</span></span>
+            <div className="forgot-pwd-container mt-5">
+                <div className="forgot-pwd-centered mt-5">
+                    <div>
+                        <Formik
+                            initialValues={forgotPasswordInitialValues} enableReinitialize={true}
+                            validationSchema={Yup.object().shape({
+                                // userId: Yup.string().required('required'),
+                                userId: Yup.string().required('Required'),
+                                showOtp: Yup.boolean(),
+                                enteredOtp: Yup.string().when('showOtp', {
+                                    is: true,
+                                    then: Yup.string().max(6).min(6).required('required')
+                                }),
+                            })}
+                            onSubmit={(values) => {
+                                SaveUpdateMobileNumber(values);
+                            }}>
+                            {({ errors, values, touched, handleChange, handleBlur, handleSubmit, setFieldValue }) => {
+                                return (
+                                    <div className="empDiv mt-5">
+                                        <form noValidate name="customForm" onSubmit={handleSubmit}>
+                                            <div>
+                                                <h1>Forgot Password</h1>
+                                                <Form.Group className="mb-4p5">
+                                                    <span className="label-text-style2"><b>User ID</b><span className="text-danger">*</span></span>
                                                     <Field type="text" placeholder="User Id" name="userId"
                                                         value={values?.userId}
 
@@ -207,22 +212,18 @@ export default function ForgetPassword() {
                                                     {touched.userId && errors.userId ? (
                                                         <div className="invalid-feedback">{errors.userId}</div>
                                                     ) : null}
-                                                </HERBUI.InputGroup>
-                                            </HERBUI.Col>
-                                            <HERBUI.Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                                <HERBUI.InputGroup className="mb-4p5">
-                                                    <span className="label-text-style"><b>Employee Name:</b></span>
+                                                </Form.Group>
+                                                <Form.Group className="mb-4p5">
+                                                    <span className="label-text-style2"><b>Employee Name</b></span>
                                                     <Field type="text" placeholder="User Name" name="name"
                                                         value={values?.name} maxLength="35" disabled={true}
                                                         className={(touched.name && errors.name) ? 'form-control is-invalid' : 'form-control'} />
                                                     {touched.name && errors.name ? (
                                                         <div className="invalid-feedback">{errors.name}</div>
                                                     ) : null}
-                                                </HERBUI.InputGroup>
-                                            </HERBUI.Col>
-                                            <HERBUI.Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                                <HERBUI.InputGroup className="mb-4p5">
-                                                    <span className="label-text-style"><b>Mobile No:</b></span>
+                                                </Form.Group>
+                                                <Form.Group className="mb-4p5">
+                                                    <span className="label-text-style2"><b>Mobile No</b></span>
                                                     <Field type="text" placeholder="User Mobile No" name="mobileNo"
                                                         value={values?.mobileNo}
                                                         maxLength="10" disabled={true}
@@ -230,83 +231,71 @@ export default function ForgetPassword() {
                                                     {touched.mobileNo && errors.mobileNo ? (
                                                         <div className="invalid-feedback">{errors.mobileNo}</div>
                                                     ) : null}
-                                                </HERBUI.InputGroup>
-                                            </HERBUI.Col>
-
-                                            {/* <HERBUI.Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                                    <HERBUI.InputGroup className="mb-4p5">
-                                                        <span className="label-text-style"><b>Email Id:</b></span>
-                                                        <Field type="text" placeholder="Email Id" name="email"
-                                                            value={values?.email}
-                                                            maxLength="50"
-                                                            disabled={true}
-                                                            className={(touched.email && errors.email) ? 'form-control is-invalid' : 'form-control'} />
-                                                        {touched.email && errors.email ? (
-                                                            <div className="invalid-feedback">{errors.email}</div>
+                                                </Form.Group>
+                                                <Field type="hidden" name="showOtp" value={otpflag}></Field>
+                                                {otpflag && <>
+                                                    <Form.Group className="mb-4p5">
+                                                        <span className="label-text-style2"><b>OTP</b></span>
+                                                        <input type="text" placeholder="Enter OTP" name="enteredOtp" id="enteredOtp" maxLength="6"
+                                                            value={values?.enteredOtp}
+                                                            onChange={(e) => {
+                                                                if (OnlyNumbers(e.target.value)) {
+                                                                    handleChange(e)
+                                                                }
+                                                            }}
+                                                            ref={ref} //value={document.getElementById("enteredOtp").value} 
+                                                            className={(touched.enteredOtp && errors.enteredOtp) ? 'form-control is-invalid' : 'form-control'} />
+                                                        {touched.enteredOtp && errors.enteredOtp ? (
+                                                            <div className="invalid-feedback">{errors.enteredOtp}</div>
                                                         ) : null}
-                                                    </HERBUI.InputGroup>
-                                                </HERBUI.Col> */}
-                                            <Field type="hidden" name="showOtp" value={otpflag}>
-                                            </Field>
-                                            {otpflag && <HERBUI.Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                                <HERBUI.InputGroup className="mb-4p5">
-                                                    <span className="label-text-style"><b>OTP:</b></span>
-                                                    <input type="text" placeholder="Enter OTP" name="enteredOtp" id="enteredOtp" maxLength="6"
+                                                    </Form.Group>
+                                                </>}
+                                            </div>
 
-                                                        onChange={(e) => {
-                                                            if (OnlyNumbers(e.target.value)) {
-                                                                handleChange(e)
-                                                            }
-                                                        }}
-                                                        ref={ref} //value={document.getElementById("enteredOtp").value} 
-                                                        className={(touched.enteredOtp && errors.enteredOtp) ? 'form-control is-invalid' : 'form-control'} />
-                                                    {touched.enteredOtp && errors.enteredOtp ? (
-                                                        <div className="invalid-feedback">{errors.enteredOtp}</div>
-                                                    ) : null}
-                                                </HERBUI.InputGroup>
-                                            </HERBUI.Col>}
-                                        </HERBUI.Row>
-
-                                        <Field type="hidden" value="userId" />
-                                        <HERBUI.Row className=" mb-5"></HERBUI.Row>
-                                        <>
-                                            {
-                                                disabledFlags.save === true &&
-                                                <HERBUI.Row className=" mb-3">
-                                                    {/* <HERBUI.Col xs={12} sm={12} md={12} lg={8} xl={8} xxl={8}>
+                                            <Field type="hidden" value="userId" />
+                                            <HERBUI.Row className=" mb-5"></HERBUI.Row>
+                                            <>
+                                                {
+                                                    disabledFlags.save === true &&
+                                                    <HERBUI.Row className=" mb-3">
+                                                        {/* <HERBUI.Col xs={12} sm={12} md={12} lg={8} xl={8} xxl={8}>
                                                         &nbsp;
                                                     </HERBUI.Col> */}
-                                                    {
-                                                        zeroCheck.mobileNo === true &&
-                                                        <HERBUI.Col xs={12} sm={12} md={12} lg={4} xl={4} xxl={4}>
-                                                            <div className="d-grid gap-2">
-                                                                <button type="submit" className="btn btn-success">{name}</button>
-                                                            </div>
-                                                        </HERBUI.Col>
+                                                        {
+                                                            zeroCheck.mobileNo === true &&
+                                                            <>
+                                                                <HERBUI.Col xs={12} sm={12} md={12} lg={2} xl={2} xxl={2}></HERBUI.Col>
+                                                                <HERBUI.Col xs={12} sm={12} md={12} lg={8} xl={8} xxl={8}>
+                                                                    <div className="d-grid gap-2">
+                                                                        <button type="submit" className="btn btn-success">{name}</button>
+                                                                    </div>
+                                                                </HERBUI.Col>
+                                                            </>
+                                                        }
+                                                        {
+                                                            parseInt(forgotPasswordInitialValues.mobileNo) === 0 &&
+                                                            <HERBUI.Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                                                <div className="alert alert-success2">
+                                                                    <p><strong>Please Update Mobile Number &amp; Email Id <br />
+                                                                    </strong></p>
+                                                                </div>
+                                                            </HERBUI.Col>
 
-                                                    }
-                                                    {
-                                                        parseInt(forgotPasswordInitialValues.mobileNo) === 0 &&
-                                                        <HERBUI.Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                                            <div className="alert alert-success2">
-                                                                <p><strong>Please Update Mobile Number &amp; Email Id <br />
-                                                                </strong></p>
-                                                            </div>
-                                                        </HERBUI.Col>
+                                                        }
+                                                    </HERBUI.Row>}
+                                            </>
 
-                                                    }
-                                                </HERBUI.Row>}
-                                        </>
-
-                                    </form>
-                                </div>
-                            );
-                        }}
-                    </Formik>
-
-                </HERBUI.Col>
-            </Container>
+                                        </form>
+                                    </div>
+                                );
+                            }}
+                        </Formik>
+                    </div>
+                </div>
+            </div>
             {/* <Footer /> */}
+            <Loader />
         </>
+
     )
 }

@@ -2139,3 +2139,23 @@ main {
 }
 
 /* ****************************side bar css end************************************* */
+
+
+.forgot-pwd-container {
+  height: 100%; /* Make sure the body and html take up full height */
+  margin: 0;
+  display: flex;
+  justify-content: center; /* Centers horizontally */
+  align-items: center; /* Centers vertically */
+}
+
+.forgot-pwd-centered {
+  width: 30%; /* Adjust width as needed */
+  padding: 20px;
+  background-color: lightblue; /* Optional for visibility */
+  text-align: center;
+}
+
+.label-text-style2 {
+  font-size: 1.2rem;
+}
