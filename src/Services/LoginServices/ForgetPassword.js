@@ -69,7 +69,7 @@ export default function ForgetPassword() {
                     }
                 }
             })
-        } 
+        }
         else {
             let params = { userId: values.userId, otp: values.enteredOtp, secureKey: values.secureKey }
             // CommonAjaxPostRequest(LOGIN_API_URL + 'forgotpasswordverification/otp/submit', params, dispatch).then(res => {
@@ -178,7 +178,10 @@ export default function ForgetPassword() {
                                 showOtp: Yup.boolean(),
                                 enteredOtp: Yup.string().when('showOtp', {
                                     is: true,
-                                    then: Yup.string().max(6).min(6).required('required')
+                                    then: Yup.string()
+                                        .min(6, 'OTP must be at least 6 characters')
+                                        .max(6, 'OTP must be 6 characters')
+                                        .required('OTP is required')
                                 }),
                             })}
                             onSubmit={(values) => {
