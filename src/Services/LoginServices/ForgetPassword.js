@@ -69,7 +69,7 @@ export default function ForgetPassword() {
                     }
                 }
             })
-        }
+        } 
         else {
             let params = { userId: values.userId, otp: values.enteredOtp, secureKey: values.secureKey }
             // CommonAjaxPostRequest(LOGIN_API_URL + 'forgotpasswordverification/otp/submit', params, dispatch).then(res => {
