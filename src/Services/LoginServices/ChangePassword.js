@@ -73,12 +73,8 @@ const ChangePassword = () => {
                         validationSchema={Yup.object({
                             password: Yup.string().min(6).max(15).required("Required"),
                             newPassword: Yup.string().min(6).max(15)
-                                .required("Required").test('same-as-old', 'New password cannot be same as old password', function (value) {
-                                    return this.parent.password !== value
-                                }),
-                            confirmPassword: Yup.string().min(6).max(15).required("Required").test('passwords-match', 'Invalid  password! Passwords must match', function (value) {
-                                return this.parent.newPassword === value
-                            })
+                                .required("Required").test('same-as-old', 'New password cannot be same as old password', (value, { parent }) => parent.password !== value),
+                            confirmPassword: Yup.string().min(6).max(15).required("Required").test('passwords-match', 'Invalid  password! Passwords must match', (value, { parent }) => parent.newPassword === value)
                         })}
                         onSubmit={(values, { resetForm }) => {
                             SaveChangePassword(values)
@@ -96,16 +92,19 @@ const ChangePassword = () => {
                                                         className={(touched.password && errors.password) ? 'form-control is-invalid' : 'form-control'} />
                                                     &nbsp;
                                                     <InputGroup.Text>
-                                                        <span onClick={e => {
-                                                            if (oldpasswordInputType === 'text') {
-                                                                setOldPasswordInpuType('password')
-                                                            } else {
-                                                                setOldPasswordInpuType('text')
-                                                            }
-                                                        }}>
+                                                        <button
+                                                            type="button"
+                                                            style={{ border: "none", backgroundColor: "transparent" }}
+                                                            onClick={e => {
+                                                                if (oldpasswordInputType === 'text') {
+                                                                    setOldPasswordInpuType('password')
+                                                                } else {
+                                                                    setOldPasswordInpuType('text')
+                                                                }
+                                                            }}>
                                                             {oldpasswordInputType === 'password' ?
                                                                 <HiEyeOff /> : <HiEye />}
-                                                        </span> </InputGroup.Text>
+                                                        </button> </InputGroup.Text>
                                                     {touched.password && errors.password ? (
                                                         <div className="invalid-feedback">{errors.password}</div>
                                                     ) : null}
@@ -132,16 +131,19 @@ const ChangePassword = () => {
                                                     />
                                                     &nbsp;
                                                     <InputGroup.Text>
-                                                        <span onClick={e => {
-                                                            if (newpasswordInputType === 'text') {
-                                                                setNewPasswordInpuType('password')
-                                                            } else {
-                                                                setNewPasswordInpuType('text')
-                                                            }
-                                                        }}>
+                                                        <button
+                                                            type="button"
+                                                            style={{ border: "none", backgroundColor: "transparent" }}
+                                                            onClick={e => {
+                                                                if (newpasswordInputType === 'text') {
+                                                                    setNewPasswordInpuType('password')
+                                                                } else {
+                                                                    setNewPasswordInpuType('text')
+                                                                }
+                                                            }}>
                                                             {newpasswordInputType === 'password' ?
                                                                 <HiEyeOff /> : <HiEye />}
-                                                        </span> </InputGroup.Text>
+                                                        </button> </InputGroup.Text>
                                                     {touched.newPassword && errors.newPassword ? (
                                                         <div className="invalid-feedback">{errors.newPassword}</div>
                                                     ) : null}
@@ -157,16 +159,19 @@ const ChangePassword = () => {
                                                         className={(touched.confirmPassword && errors.confirmPassword) ? 'form-control is-invalid' : 'form-control'} type={confirmpasswordInputType} />
                                                     &nbsp;
                                                     <InputGroup.Text>
-                                                        <span onClick={e => {
-                                                            if (confirmpasswordInputType === 'text') {
-                                                                setConfirmPasswordInpuType('password')
-                                                            } else {
-                                                                setConfirmPasswordInpuType('text')
-                                                            }
-                                                        }}>
+                                                        <button
+                                                            type="button"
+                                                            style={{ border: "none", backgroundColor: "transparent" }}
+                                                            onClick={e => {
+                                                                if (confirmpasswordInputType === 'text') {
+                                                                    setConfirmPasswordInpuType('password')
+                                                                } else {
+                                                                    setConfirmPasswordInpuType('text')
+                                                                }
+                                                            }}>
                                                             {confirmpasswordInputType === 'password' ?
                                                                 <HiEyeOff /> : <HiEye />}
-                                                        </span> </InputGroup.Text>
+                                                        </button> </InputGroup.Text>
                                                     {touched.confirmPassword && errors.confirmPassword ? (
                                                         <div className="invalid-feedback">{errors.confirmPassword}</div>
                                                     ) : null}
@@ -175,11 +180,11 @@ const ChangePassword = () => {
                                         </Row>
 
                                         <Row>
-                                             <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
-                                           <h6 style={{color : 'red'}}><b>Note : </b> Allowed Special Characters are [ @$!%*?&^# ]<br/><br/>
-                                           Password Length Must be  Min 8 and Max 15 Characters
-                                           </h6>
-                                        </Col> 
+                                            <Col xs={12} sm={12} md={12} lg={12} xl={12} xxl={12}>
+                                                <h6 style={{ color: 'red' }}><b>Note : </b> Allowed Special Characters are [ @$!%*?&^# ]<br /><br />
+                                                    Password Length Must be  Min 8 and Max 15 Characters
+                                                </h6>
+                                            </Col>
                                         </Row>
 
                                         {/* <Col xs={12} sm={12} md={12} lg={4} xl={4} xxl={4}>

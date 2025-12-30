@@ -272,7 +272,7 @@ function UpdateCsOfficerDetailsMaster() {
                                                 okText="Yes"
                                                 cancelText="No"
                                             >
-                                                <Button type='button' disabled={(false && true)}
+                                                <Button type='button' disabled={(true)}
                                                     style={{ backgroundColor: "#4DB848", borderColor: "#4DB848" }}
                                                 >
                                                     Submit

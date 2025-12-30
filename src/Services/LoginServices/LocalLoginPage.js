@@ -232,16 +232,19 @@ const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
                                                                         style={{ borderRight: 'none' }}
                                                                     />
                                                                     <InputGroup.Text className='eye-box'>
-                                                                        <span onClick={e => {
-                                                                            if (passwordInputType === 'text') {
-                                                                                setPasswordInpuType('password')
-                                                                            } else {
-                                                                                setPasswordInpuType('text')
-                                                                            }
-                                                                        }}>
+                                                                        <button
+                                                                            type="button"
+                                                                            style={{ border: "none", backgroundColor: "transparent" }}
+                                                                            onClick={e => {
+                                                                                if (passwordInputType === 'text') {
+                                                                                    setPasswordInpuType('password')
+                                                                                } else {
+                                                                                    setPasswordInpuType('text')
+                                                                                }
+                                                                            }}>
                                                                             {passwordInputType === 'password' ?
                                                                                 <HiEyeOff /> : <HiEye />}
-                                                                        </span>
+                                                                        </button>
                                                                     </InputGroup.Text>
                                                                 </div>
                                                                 {touched.password && errors.password && <small className="text-danger form-text">{errors.password}</small>}

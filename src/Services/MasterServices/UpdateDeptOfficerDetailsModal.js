@@ -154,7 +154,7 @@ function UpdateDeptOfficerDetailsModal(props) {
                                                 cancelText="No"
                                             >
                                                 <Button 
-                                                type='button' disabled={(false && true)}
+                                                type='button' disabled={(true)}
                                                     style={{ backgroundColor: "#4DB848", 
                                                         borderColor: "#4DB848" }}
                                                 >

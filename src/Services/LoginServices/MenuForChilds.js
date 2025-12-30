@@ -82,12 +82,15 @@ const MenuForFinalChilds = ({ homeScreen }) => {
                                 //     </div>
                                 // </Col>
                                 <Col xs={12} sm={6} md={3} lg={3} xl={3} xxl={3} className='mb-3'>
-                                    <div className='naya-all' onClick={() => onClickTile(item?.serviceUrl)}>
+                                    <button
+                                        type="button"
+                                        style={{ border: "none", backgroundColor: "transparent" }}
+                                        className='naya-all' onClick={() => onClickTile(item?.serviceUrl)}>
                                         <div className='naya-icon'><GrDocumentText /></div>
                                         <div className='naya-card'>
                                             <h3>{item?.serviceName}</h3>
                                         </div>
-                                    </div>
+                                    </button>
                                 </Col>
                             ))}
                         {/* <Col xs={12} sm={6} md={3} lg={3} xl={3} xxl={3}>

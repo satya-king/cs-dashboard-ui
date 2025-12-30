@@ -63,8 +63,8 @@ const UploadFileAtDepartmentLogin = () => {
     const onClickSave = (values) => {
         console.log("values", values)
 
-        values["ItemId"] = (values?.items).split("-")[0]
-        values["ItemName"] = (values?.items).split("-")[1]
+        values["ItemId"] = (values?.items ?? "").split("-")[0]
+        values["ItemName"] = (values?.items ?? "").split("-")[1]
 
         let formData = new FormData();
         Object.keys(values).forEach(key => {

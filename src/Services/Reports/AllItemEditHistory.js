@@ -149,14 +149,16 @@ const AllItemEditHistory = ({ isModal }) => {
                                                 <tr>
                                                     <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "left" }} colSpan={2}> {data[x][0]?.item + " - " + x} </td>
                                                     <td style={{ backgroundColor: "rgb(185, 185, 189)", textAlign: "center" }}>
-                                                        <span
+                                                        <button
                                                             className='hover-color'
+                                                            type="button"
+                                                            style={{ border: "none", backgroundColor: "transparent" }}
                                                             onClick={() => {
                                                                 openModal(data[x][0], 0)
                                                             }}
                                                         >
                                                             {data[x].map(x => (parseInt(x?.noOfUpdated))).reduce((a, b) => a + b, 0)}
-                                                        </span>
+                                                        </button>
 
                                                     </td>
                                                 </tr>
@@ -166,14 +168,16 @@ const AllItemEditHistory = ({ isModal }) => {
                                                             <td style={{ textAlign: 'center' }}>{id + 1}</td>
                                                             <td style={{ textAlign: 'left' }}>{y?.deptName}</td>
                                                             <td style={{ textAlign: 'center' }}>
-                                                                <span
+                                                                <button
                                                                     className='hover-color'
+                                                                    type="button"
+                                                                    style={{ border: "none", backgroundColor: "transparent" }}
                                                                     onClick={() => {
                                                                         openModal(y, y?.deptId)
                                                                     }}
                                                                 >
                                                                     {y?.noOfUpdated}
-                                                                </span>
+                                                                </button>
                                                             </td>
                                                         </tr>
                                                     </>)

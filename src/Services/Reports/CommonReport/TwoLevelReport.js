@@ -42,8 +42,10 @@ const TwoLevelReport = ({ code, isModal }) => {
             {
                 tableKeys.map((_, id) => <>
                     <td style={cmoStyle}>
-                        <span
+                        <button
                             className='hover-color text-center'
+                            type="button"
+                            style={{ border: "none", backgroundColor: "transparent" }}
                             onClick={() => {
                                 getItemDetails({
                                     item: tempGTotal?.item,
@@ -54,7 +56,7 @@ const TwoLevelReport = ({ code, isModal }) => {
                             }}
                         >
                             {tempGTotal[`col${id + 1}`]}
-                        </span>
+                        </button>
                     </td>
                 </>)
             }
@@ -193,10 +195,10 @@ const TwoLevelReport = ({ code, isModal }) => {
                 <Container fluid className='outer-page-content-container-big-large-withoutstyle'>
                     <Row className='mb-4'>
                         <Col xs={12} sm={12}
-                         md={12} lg={12} xl={12} xxl={12} 
-                         className="page-titlespacing mb-0 ">
+                            md={12} lg={12} xl={12} xxl={12}
+                            className="page-titlespacing mb-0 ">
                             <div
-                             className="inner-herbpage-service-title-menu m-0">
+                                className="inner-herbpage-service-title-menu m-0">
                                 <h1>{title}</h1>
                             </div>
                         </Col>
@@ -218,7 +220,7 @@ const TwoLevelReport = ({ code, isModal }) => {
                             <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1}>
                                 <div className='d-flex justify-content-end align-items-center'>
                                     <Button
-                                        variant="warning" size='sm'
+                                        variant="warning"
                                         onClick={() => {
                                             getSummaryPdf(code)
                                         }}
@@ -293,8 +295,10 @@ const TwoLevelReport = ({ code, isModal }) => {
                                                 {
                                                     tableKeys.map((_, id) => <>
                                                         <td style={centerStyle}>
-                                                            <span
+                                                            <button
                                                                 className='hover-color text-center'
+                                                                type="button"
+                                                                style={{ border: "none", backgroundColor: "transparent" }}
                                                                 onClick={() => {
                                                                     console.log("xyz", x);
 
@@ -307,7 +311,7 @@ const TwoLevelReport = ({ code, isModal }) => {
                                                                 }}
                                                             >
                                                                 {x[`col${id + 1}`]}
-                                                            </span>
+                                                            </button>
                                                         </td>
                                                     </>)
                                                 }

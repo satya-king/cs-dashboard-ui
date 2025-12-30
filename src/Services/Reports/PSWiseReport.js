@@ -328,8 +328,10 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
     const getTotals = () => {
         return (<>
             <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                <span
+                <button
                     className='hover-color'
+                    type="button"
+                    style={{ border: "none", backgroundColor: "transparent" }}
                     onClick={() => {
                         getDetailsData({
                             scheme: code,
@@ -341,12 +343,14 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                     {
                         data?.names.map((x, index) => data.collect[x].map((y, index) => (y?.completed + y?.processedFoundFinancial + y?.workInProgress + y?.notStarted)).reduce((i, j) => parseFloat(i) + parseFloat(j))).reduce((i, j) => parseFloat(i) + parseFloat(j))
                     }
-                </span>
+                </button>
 
             </td>
             <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                <span
+                <button
                     className='hover-color'
+                    type="button"
+                    style={{ border: "none", backgroundColor: "transparent" }}
                     onClick={() => {
                         getDetailsData({
                             scheme: code,
@@ -358,12 +362,14 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                     {
                         data?.names.map((x, index) => data.collect[x].map((y, index) => y?.completed).reduce((i, j) => parseFloat(i) + parseFloat(j))).reduce((i, j) => parseFloat(i) + parseFloat(j))
                     }
-                </span>
+                </button>
 
             </td>
             <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                <span
+                <button
                     className='hover-color'
+                    type="button"
+                    style={{ border: "none", backgroundColor: "transparent" }}
                     onClick={() => {
                         getDetailsData({
                             scheme: code,
@@ -375,12 +381,14 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                     {
                         data?.names.map((x, index) => data.collect[x].map((y, index) => y?.processedFoundFinancial).reduce((i, j) => parseFloat(i) + parseFloat(j))).reduce((i, j) => parseFloat(i) + parseFloat(j))
                     }
-                </span>
+                </button>
 
             </td>
             <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                <span
+                <button
                     className='hover-color'
+                    type="button"
+                    style={{ border: "none", backgroundColor: "transparent" }}
                     onClick={() => {
                         getDetailsData({
                             scheme: code,
@@ -392,12 +400,14 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                     {
                         data?.names.map((x, index) => data.collect[x].map((y, index) => y?.workInProgress).reduce((i, j) => parseFloat(i) + parseFloat(j))).reduce((i, j) => parseFloat(i) + parseFloat(j))
                     }
-                </span>
+                </button>
 
             </td>
             <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                <span
+                <button
                     className='hover-color'
+                    type="button"
+                    style={{ border: "none", backgroundColor: "transparent" }}
                     onClick={() => {
                         getDetailsData({
                             scheme: code,
@@ -409,7 +419,7 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                     {
                         data?.names.map((x, index) => data.collect[x].map((y, index) => y?.notStarted).reduce((i, j) => parseFloat(i) + parseFloat(j))).reduce((i, j) => parseFloat(i) + parseFloat(j))
                     }
-                </span>
+                </button>
 
             </td>
         </>)
@@ -485,24 +495,15 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                                 <tr>
                                                     <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>{numberToLetter(index + 1)}</td>
                                                     <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "left" }}>
-                                                        <span
-                                                        // onClick={() => {
-                                                        //     // performAction(data.collect[x][0].deptId)
-                                                        //     getDetailsData({
-                                                        //         scheme: code,
-                                                        //         cmo: data.collect[x][0].cmo,
-                                                        //         status: [0, 1, 2, 9],
-                                                        //         deptId: null
-                                                        //     })
-                                                        // }}
-                                                        // className='fw-bold hover-color'
-                                                        >
+                                                        <span>
                                                             {x}
                                                         </span>
                                                     </td>
                                                     <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                                                        <span
+                                                        <button
                                                             className='hover-color'
+                                                            type="button"
+                                                            style={{ border: "none", backgroundColor: "transparent" }}
                                                             onClick={() => {
                                                                 getDetailsData({
                                                                     scheme: code,
@@ -512,11 +513,13 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                                                 })
                                                             }}>
                                                             {data.collect[x].map(y => (y?.completed + y?.processedFoundFinancial + y?.workInProgress + y?.notStarted)).reduce((i, j) => parseFloat(i) + parseFloat(j))}
-                                                        </span>
+                                                        </button>
                                                     </td>
                                                     <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                                                        <span
+                                                        <button
                                                             className='hover-color'
+                                                            type="button"
+                                                            style={{ border: "none", backgroundColor: "transparent" }}
                                                             onClick={() => {
                                                                 getDetailsData({
                                                                     scheme: code,
@@ -526,11 +529,13 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                                                 })
                                                             }}>
                                                             {data.collect[x].map(y => y?.completed).reduce((i, j) => parseFloat(i) + parseFloat(j))}
-                                                        </span>
+                                                        </button>
                                                     </td>
                                                     <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                                                        <span
+                                                        <button
                                                             className='hover-color'
+                                                            type="button"
+                                                            style={{ border: "none", backgroundColor: "transparent" }}
                                                             onClick={() => {
                                                                 getDetailsData({
                                                                     scheme: code,
@@ -540,11 +545,13 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                                                 })
                                                             }}>
                                                             {data.collect[x].map(y => y?.processedFoundFinancial).reduce((i, j) => parseFloat(i) + parseFloat(j))}
-                                                        </span>
+                                                        </button>
                                                     </td>
                                                     <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                                                        <span
+                                                        <button
                                                             className='hover-color'
+                                                            type="button"
+                                                            style={{ border: "none", backgroundColor: "transparent" }}
                                                             onClick={() => {
                                                                 getDetailsData({
                                                                     scheme: code,
@@ -554,11 +561,13 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                                                 })
                                                             }}>
                                                             {data.collect[x].map(y => y?.workInProgress).reduce((i, j) => parseFloat(i) + parseFloat(j))}
-                                                        </span>
+                                                        </button>
                                                     </td>
                                                     <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                                                        <span
+                                                        <button
                                                             className='hover-color'
+                                                            type="button"
+                                                            style={{ border: "none", backgroundColor: "transparent" }}
                                                             onClick={() => {
                                                                 getDetailsData({
                                                                     scheme: code,
@@ -568,7 +577,7 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                                                 })
                                                             }}>
                                                             {data.collect[x].map(y => y?.notStarted).reduce((i, j) => parseFloat(i) + parseFloat(j))}
-                                                        </span>
+                                                        </button>
                                                     </td>
                                                 </tr >
                                                 {
@@ -576,23 +585,15 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                                         <tr>
                                                             <td style={{ textAlign: "center" }}>{index + 1}</td>
                                                             <td style={{ textAlign: "left" }}>
-                                                                <span
-                                                                // className='hover-color'
-                                                                // onClick={() => {
-                                                                //     getDetailsData({
-                                                                //         scheme: code,
-                                                                //         cmo: null,
-                                                                //         status: [0, 1, 2, 9],
-                                                                //         deptId: y?.deptId
-                                                                //     })
-                                                                // }}
-                                                                >
+                                                                <span>
                                                                     {y?.deptName}
                                                                 </span>
                                                             </td>
                                                             <td style={{ textAlign: "center", fontWeight: "bold" }}>
-                                                                <span
+                                                                <button
                                                                     className='hover-color'
+                                                                    type="button"
+                                                                    style={{ border: "none", backgroundColor: "transparent" }}
                                                                     onClick={() => {
                                                                         getDetailsData({
                                                                             scheme: code,
@@ -605,11 +606,13 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                                                         y?.processedFoundFinancial +
                                                                         y?.workInProgress +
                                                                         y?.notStarted}
-                                                                </span>
+                                                                </button>
                                                             </td>
                                                             <td style={{ textAlign: "center" }}>
-                                                                <span
+                                                                <button
                                                                     className='hover-color'
+                                                                    type="button"
+                                                                    style={{ border: "none", backgroundColor: "transparent" }}
                                                                     onClick={() => {
                                                                         getDetailsData({
                                                                             scheme: code,
@@ -619,12 +622,14 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                                                         })
                                                                     }}>
                                                                     {y?.completed}
-                                                                </span>
+                                                                </button>
 
                                                             </td>
                                                             <td style={{ textAlign: "center" }}>
-                                                                <span
+                                                                <button
                                                                     className='hover-color'
+                                                                    type="button"
+                                                                    style={{ border: "none", backgroundColor: "transparent" }}
                                                                     onClick={() => {
                                                                         getDetailsData({
                                                                             scheme: code,
@@ -634,12 +639,14 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                                                         })
                                                                     }}>
                                                                     {y?.processedFoundFinancial}
-                                                                </span>
+                                                                </button>
 
                                                             </td>
                                                             <td style={{ textAlign: "center" }}>
-                                                                <span
+                                                                <button
                                                                     className='hover-color'
+                                                                    type="button"
+                                                                    style={{ border: "none", backgroundColor: "transparent" }}
                                                                     onClick={() => {
                                                                         getDetailsData({
                                                                             scheme: code,
@@ -649,12 +656,14 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                                                         })
                                                                     }}>
                                                                     {y?.workInProgress}
-                                                                </span>
+                                                                </button>
 
                                                             </td>
                                                             <td style={{ textAlign: "center" }}>
-                                                                <span
+                                                                <button
                                                                     className='hover-color'
+                                                                    type="button"
+                                                                    style={{ border: "none", backgroundColor: "transparent" }}
                                                                     onClick={() => {
                                                                         getDetailsData({
                                                                             scheme: code,
@@ -664,7 +673,7 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                                                         })
                                                                     }}>
                                                                     {y?.notStarted}
-                                                                </span>
+                                                                </button>
 
                                                             </td>
                                                         </tr>
@@ -678,18 +687,7 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                                 backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold",
                                                 textAlign: "center"
                                             }} colSpan={2}>
-                                                <span
-                                                // className='hover-color'
-                                                // onClick={() => {
-                                                //     getDetailsData({
-                                                //         scheme: code,
-                                                //         cmo: null,
-                                                //         status: [0, 1, 2, 9],
-                                                //         deptId: null
-                                                //     })
-
-                                                // }}
-                                                >
+                                                <span>
                                                     Grand Total
                                                 </span> </td>
 
@@ -700,11 +698,9 @@ const SummaryModal = ({ show, setShow, code, heading }) => {
                                     </tbody> </table>
 
                             }
-                            {
-                                true && <DetailsModal
-                                    show={showModal} setShow={setShowModal} codes={codes}
-                                    heading={heading} />
-                            }
+                            <DetailsModal
+                                show={showModal} setShow={setShowModal} codes={codes}
+                                heading={heading} />
                         </div>
                     </Container>
                 </Modal.Body> </Modal >

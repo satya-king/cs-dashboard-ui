@@ -52,8 +52,13 @@ const SideBarMenu = () => {
                     .sort((a, b) => a?.displayOrder - b?.displayOrder)
                     .map(item => (
                         <div className="menu-item" key={item?.id}>
-                            <ul className="submenu main-menu" onClick={() => handleItemClick(item)}>
-                                <span>{item?.serviceName}</span>
+                            <ul className="submenu main-menu">
+                                <button
+                                    type="button"
+                                    style={{ border: "none", backgroundColor: "transparent" }}
+                                    onClick={() => handleItemClick(item)}>
+                                    {item?.serviceName}
+                                </button>
                             </ul>
                         </div>
                     ))}

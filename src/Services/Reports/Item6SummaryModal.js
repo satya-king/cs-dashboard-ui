@@ -327,7 +327,9 @@ const Item6SummaryContent = ({ code, heading, data }) => {
                                                     {/* <td style={{ textAlign: "center" }}>{index + 1}</td> */}
                                                     <td>{`${y.deptName}`}</td>
                                                     <td style={{ textAlign: "center" }}>
-                                                        <span
+                                                        <button
+                                                            type="button"
+                                                            style={{ border: "none", backgroundColor: "transparent" }}
                                                             className='hover-color'
                                                             onClick={() => {
                                                                 getDetailsData({
@@ -341,11 +343,13 @@ const Item6SummaryContent = ({ code, heading, data }) => {
                                                             {y.completed +
                                                                 y.workInProgress +
                                                                 y.notStarted}
-                                                        </span>
+                                                        </button>
                                                     </td>
                                                     <td style={{ textAlign: "center" }}>
-                                                        <span
+                                                        <button
                                                             className='hover-color'
+                                                            type="button"
+                                                            style={{ border: "none", backgroundColor: "transparent" }}
                                                             onClick={() => {
                                                                 getDetailsData({
                                                                     scheme: code,
@@ -355,11 +359,13 @@ const Item6SummaryContent = ({ code, heading, data }) => {
                                                                 })
                                                             }}>
                                                             {y.completed}
-                                                        </span>
+                                                        </button>
                                                     </td>
                                                     <td style={{ textAlign: "center" }}>
-                                                        <span
+                                                        <button
                                                             className='hover-color'
+                                                            type="button"
+                                                            style={{ border: "none", backgroundColor: "transparent" }}
                                                             onClick={() => {
                                                                 getDetailsData({
                                                                     scheme: code,
@@ -369,11 +375,13 @@ const Item6SummaryContent = ({ code, heading, data }) => {
                                                                 })
                                                             }}>
                                                             {y.workInProgress}
-                                                        </span>
+                                                        </button>
                                                     </td>
                                                     <td style={{ textAlign: "center" }}>
-                                                        <span
+                                                        <button
                                                             className='hover-color'
+                                                            type="button"
+                                                            style={{ border: "none", backgroundColor: "transparent" }}
                                                             onClick={() => {
                                                                 getDetailsData({
                                                                     scheme: code,
@@ -383,7 +391,7 @@ const Item6SummaryContent = ({ code, heading, data }) => {
                                                                 })
                                                             }}>
                                                             {y.notStarted}
-                                                        </span>
+                                                        </button>
                                                     </td>
                                                 </tr>
                                             </>)
@@ -397,8 +405,10 @@ const Item6SummaryContent = ({ code, heading, data }) => {
 
 
                                             <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                                                <span
+                                                <button
                                                     className='hover-color'
+                                                    type="button"
+                                                    style={{ border: "none", backgroundColor: "transparent" }}
                                                     onClick={() => {
                                                         getDetailsData({
                                                             scheme: code,
@@ -412,12 +422,14 @@ const Item6SummaryContent = ({ code, heading, data }) => {
                                                         getGrandTotal(data, 'workInProgress') +
                                                         getGrandTotal(data, 'notStarted')
                                                     }
-                                                </span>
+                                                </button>
                                             </td>
 
                                             <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                                                <span
+                                                <button
                                                     className='hover-color'
+                                                    type="button"
+                                                    style={{ border: "none", backgroundColor: "transparent" }}
                                                     onClick={() => {
                                                         getDetailsData({
                                                             scheme: code,
@@ -429,11 +441,13 @@ const Item6SummaryContent = ({ code, heading, data }) => {
                                                     {
                                                         getGrandTotal(data, 'completed')
                                                     }
-                                                </span>
+                                                </button>
                                             </td>
                                             <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                                                <span
+                                                <button
                                                     className='hover-color'
+                                                    type="button"
+                                                    style={{ border: "none", backgroundColor: "transparent" }}
                                                     onClick={() => {
                                                         getDetailsData({
                                                             scheme: code,
@@ -445,12 +459,14 @@ const Item6SummaryContent = ({ code, heading, data }) => {
                                                     {
                                                         getGrandTotal(data, 'workInProgress')
                                                     }
-                                                </span>
+                                                </button>
                                             </td>
 
                                             <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                                                <span
+                                                <button
                                                     className='hover-color'
+                                                    type="button"
+                                                    style={{ border: "none", backgroundColor: "transparent" }}
                                                     onClick={() => {
                                                         getDetailsData({
                                                             scheme: code,
@@ -462,7 +478,7 @@ const Item6SummaryContent = ({ code, heading, data }) => {
                                                     {
                                                         getGrandTotal(data, 'notStarted')
                                                     }
-                                                </span>
+                                                </button>
                                             </td>
 
                                         </>

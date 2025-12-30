@@ -38,17 +38,17 @@ const Item7SummaryModal = ({ show, setShow, code, heading, isNotModal, isModal }
     const getSummaryPdf = (key) => {
 
         masterService.viewItemSevenSummaryPdf(key)
-        .then(res => {
+            .then(res => {
 
-            if (res.data) {
+                if (res.data) {
 
-                const url = window.URL.createObjectURL(new Blob([res.data],
-                    { type: "application/pdf" }));
-                let tab = window.open();
+                    const url = window.URL.createObjectURL(new Blob([res.data],
+                        { type: "application/pdf" }));
+                    let tab = window.open();
 
-                tab.location.href = url;
-            }
-        });
+                    tab.location.href = url;
+                }
+            });
 
     };
     const getDetailsPdf = (key) => {
@@ -79,20 +79,20 @@ const Item7SummaryModal = ({ show, setShow, code, heading, isNotModal, isModal }
                             <FormHeader formHeading=""
                                 className="">
 
-                                </FormHeader>
-                            <Container fluid 
-                            className='outer-page-content-container-big-large-withoutstyle'
-                            
+                            </FormHeader>
+                            <Container fluid
+                                className='outer-page-content-container-big-large-withoutstyle'
+
                             >
                                 <Row className='mb-4'>
-                                    <Col xs={12} 
-                                    sm={12} md={12} lg={12}
+                                    <Col xs={12}
+                                        sm={12} md={12} lg={12}
                                         xl={12} xxl={12}
                                         className="page-titlespacing mb-0 ">
                                         <div className="inner-herbpage-service-title-menu m-0">
                                             <h1
-                                             className=''>
-                                                
+                                                className=''>
+
                                                 {title1}
                                             </h1>
                                         </div>
@@ -106,31 +106,31 @@ const Item7SummaryModal = ({ show, setShow, code, heading, isNotModal, isModal }
                         {
 
                             isModal ? <>
-                            
+
                             </> : <StickyRowTopStrip />
                         }
                         {
                             isModal ? <>
-                            
+
                             </> : <>
                                 <>
                                     <Row className='mb-2'>
-                                        <Col xs={12} 
-                                        sm={12}
-                                            md={10} lg={10} 
+                                        <Col xs={12}
+                                            sm={12}
+                                            md={10} lg={10}
                                             xl={10} xxl={10}
                                         >
                                         </Col>
 
-                                        <Col 
-                                        
-                                        xs={12} sm={12}
-                                            md={1} lg={1} 
+                                        <Col
+
+                                            xs={12} sm={12}
+                                            md={1} lg={1}
                                             xl={1} xxl={1}>
                                             <div
                                                 className='d-flex justify-content-end align-items-center'>
                                                 <Button
-                                                    variant="warning" 
+                                                    variant="warning"
                                                     size='sm'
                                                     onClick={() => {
 
@@ -147,12 +147,12 @@ const Item7SummaryModal = ({ show, setShow, code, heading, isNotModal, isModal }
                                             </div>
                                         </Col>
                                         <Col xs={12} sm={12} md={1} lg={1} xl={1} xxl={1}>
-                                            <div 
-                                            
-                                            className='d-flex justify-content-end align-items-center'>
+                                            <div
+
+                                                className='d-flex justify-content-end align-items-center'>
                                                 <Button
                                                     variant="warning"
-                                                    
+
                                                     size='sm'
 
                                                     onClick={() => { getDetailsPdf(code) }}
@@ -295,8 +295,10 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                                     <td style={{ textAlign: "center" }}>{serialNumber++}</td>
                                                     <td>{`${x.institute}`}</td>
                                                     <td style={{ textAlign: "center" }}>
-                                                        <span
+                                                        <button
                                                             className='hover-color'
+                                                            type="button"
+                                                            style={{ border: "none", backgroundColor: "transparent" }}
                                                             onClick={() => {
                                                                 getDetailsData({
                                                                     scheme: code,
@@ -308,11 +310,13 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                                             {x.resolved +
                                                                 x.workInProgress +
                                                                 x.notResolved}
-                                                        </span>
+                                                        </button>
                                                     </td>
                                                     <td style={{ textAlign: "center" }}>
-                                                        <span
+                                                        <button
                                                             className='hover-color'
+                                                            type="button"
+                                                            style={{ border: "none", backgroundColor: "transparent" }}
                                                             onClick={() => {
                                                                 getDetailsData({
                                                                     scheme: code,
@@ -321,11 +325,13 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                                                 })
                                                             }}>
                                                             {x.resolved}
-                                                        </span>
+                                                        </button>
                                                     </td>
                                                     <td style={{ textAlign: "center" }}>
-                                                        <span
+                                                        <button
                                                             className='hover-color'
+                                                            type="button"
+                                                            style={{ border: "none", backgroundColor: "transparent" }}
                                                             onClick={() => {
                                                                 getDetailsData({
                                                                     scheme: code,
@@ -334,11 +340,13 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                                                 })
                                                             }}>
                                                             {x.workInProgress}
-                                                        </span>
+                                                        </button>
                                                     </td>
                                                     <td style={{ textAlign: "center" }}>
-                                                        <span
+                                                        <button
                                                             className='hover-color'
+                                                            type="button"
+                                                            style={{ border: "none", backgroundColor: "transparent" }}
                                                             onClick={() => {
                                                                 getDetailsData({
                                                                     scheme: code,
@@ -347,7 +355,7 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                                                 })
                                                             }}>
                                                             {x.notResolved}
-                                                        </span>
+                                                        </button>
                                                     </td>
                                                 </tr>
                                             </>)
@@ -360,8 +368,10 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                                     <td style={{ textAlign: "center" }}>{serialNumber++}</td>
                                                     <td>{`${x.project}`}</td>
                                                     <td style={{ textAlign: "center" }}>
-                                                        <span
+                                                        <button
                                                             className='hover-color'
+                                                            type="button"
+                                                            style={{ border: "none", backgroundColor: "transparent" }}
                                                             onClick={() => {
                                                                 getDetailsData({
                                                                     scheme: code,
@@ -373,11 +383,13 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                                             {x.started +
                                                                 x.pipeline +
                                                                 x.notStarted}
-                                                        </span>
+                                                        </button>
                                                     </td>
                                                     <td style={{ textAlign: "center" }}>
-                                                        <span
+                                                        <button
                                                             className='hover-color'
+                                                            type="button"
+                                                            style={{ border: "none", backgroundColor: "transparent" }}
                                                             onClick={() => {
                                                                 getDetailsData({
                                                                     scheme: code,
@@ -386,11 +398,13 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                                                 })
                                                             }}>
                                                             {x.started}
-                                                        </span>
+                                                        </button>
                                                     </td>
                                                     <td style={{ textAlign: "center" }}>
-                                                        <span
+                                                        <button
                                                             className='hover-color'
+                                                            type="button"
+                                                            style={{ border: "none", backgroundColor: "transparent" }}
                                                             onClick={() => {
                                                                 getDetailsData({
                                                                     scheme: code,
@@ -399,11 +413,13 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                                                 })
                                                             }}>
                                                             {x.pipeline}
-                                                        </span>
+                                                        </button>
                                                     </td>
                                                     <td style={{ textAlign: "center" }}>
-                                                        <span
+                                                        <button
                                                             className='hover-color'
+                                                            type="button"
+                                                            style={{ border: "none", backgroundColor: "transparent" }}
                                                             onClick={() => {
                                                                 getDetailsData({
                                                                     scheme: code,
@@ -412,7 +428,7 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                                                 })
                                                             }}>
                                                             {x.notStarted}
-                                                        </span>
+                                                        </button>
                                                     </td>
                                                 </tr>
                                             </>)
@@ -427,6 +443,8 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                                 <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
                                                     <span
                                                         className='hover-color'
+                                                        type="button"
+                                                        style={{ border: "none", backgroundColor: "transparent" }}
                                                         onClick={() => {
                                                             getDetailsData({
                                                                 scheme: code,
@@ -444,6 +462,8 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                                 <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
                                                     <span
                                                         className='hover-color'
+                                                        type="button"
+                                                        style={{ border: "none", backgroundColor: "transparent" }}
                                                         onClick={() => {
                                                             getDetailsData({
                                                                 scheme: code,
@@ -460,6 +480,8 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                                 <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
                                                     <span
                                                         className='hover-color'
+                                                        type="button"
+                                                        style={{ border: "none", backgroundColor: "transparent" }}
                                                         onClick={() => {
                                                             getDetailsData({
                                                                 scheme: code,
@@ -476,6 +498,8 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                                 <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
                                                     <span
                                                         className='hover-color'
+                                                        type="button"
+                                                        style={{ border: "none", backgroundColor: "transparent" }}
                                                         onClick={() => {
                                                             getDetailsData({
                                                                 scheme: code,
@@ -495,6 +519,8 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                                 <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
                                                     <span
                                                         className='hover-color'
+                                                        type="button"
+                                                        style={{ border: "none", backgroundColor: "transparent" }}
                                                         onClick={() => {
                                                             getDetailsData({
                                                                 scheme: code,
@@ -512,6 +538,8 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                                 <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
                                                     <span
                                                         className='hover-color'
+                                                        type="button"
+                                                        style={{ border: "none", backgroundColor: "transparent" }}
                                                         onClick={() => {
                                                             getDetailsData({
                                                                 scheme: code,
@@ -528,6 +556,8 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                                 <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
                                                     <span
                                                         className='hover-color'
+                                                        type="button"
+                                                        style={{ border: "none", backgroundColor: "transparent" }}
                                                         onClick={() => {
                                                             getDetailsData({
                                                                 scheme: code,
@@ -544,6 +574,8 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                                 <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
                                                     <span
                                                         className='hover-color'
+                                                        type="button"
+                                                        style={{ border: "none", backgroundColor: "transparent" }}
                                                         onClick={() => {
                                                             getDetailsData({
                                                                 scheme: code,
@@ -564,9 +596,7 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                             </tbody>
                         </table>
                     }
-                    {
-                        true && <DetailsModal show={showModal} setShow={setShowModal} codes={codes} heading={heading} />
-                    }
+                    <DetailsModal show={showModal} setShow={setShowModal} codes={codes} heading={heading} />
                 </div>
             </Container>
         </>

@@ -19,10 +19,10 @@ function RTableCustom({ columns, data, skipReset, hiddenColumns, isFooter, fileN
         prepareRow,
         setGlobalFilter,
 
-        page, 
-        
+        page,
+
         exportData,
-      
+
         canPreviousPage,
         canNextPage,
         pageOptions,
@@ -32,20 +32,21 @@ function RTableCustom({ columns, data, skipReset, hiddenColumns, isFooter, fileN
         nextPage,
         previousPage,
         setPageSize,
-        state: { pageIndex, 
+        state: { pageIndex,
             pageSize, globalFilter },
     } = useTable(
         {
-        columns,
-        data,
-        getExportFileBlob,
-        autoResetPage: false,
-        autoResetSelectedRows: false,
-        autoResetGlobalFilter: !skipReset,
-        initialState: { hiddenColumns: (hiddenColumns || []) 
+            columns,
+            data,
+            getExportFileBlob,
+            autoResetPage: false,
+            autoResetSelectedRows: false,
+            autoResetGlobalFilter: !skipReset,
+            initialState: {
+                hiddenColumns: (hiddenColumns || [])
 
-        }
-    },
+            }
+        },
         useGlobalFilter,
         useSortBy,
         usePagination,
@@ -58,8 +59,7 @@ function RTableCustom({ columns, data, skipReset, hiddenColumns, isFooter, fileN
     function getExportFileBlob({ columns, data, fileType }) {
 
 
-        if (fileType === "xlsx")
-             {
+        if (fileType === "xlsx") {
             // XLSX example
 
             const header = columns.filter(
@@ -71,19 +71,21 @@ function RTableCustom({ columns, data, skipReset, hiddenColumns, isFooter, fileN
 
                     obj[col] = row[index];
                 });
-                return obj; });
-           
+                return obj;
+            });
+
 
             let wb = XLSX.utils.book_new();
-            let ws1 = XLSX.utils.json_to_sheet(compatibleData, 
+            let ws1 = XLSX.utils.json_to_sheet(compatibleData,
                 { header });
             XLSX.utils.book_append_sheet(wb, ws1,
-                 sheetName);
-            XLSX.writeFile(wb, 
+                sheetName);
+            XLSX.writeFile(wb,
                 `${fileName || 'Data'}.xlsx`);
         }
-        return false; }
-   
+        return false;
+    }
+
 
 
 
@@ -158,17 +160,41 @@ function RTableCustom({ columns, data, skipReset, hiddenColumns, isFooter, fileN
                     </div>
 
                     <ul className="pagination" style={{ float: 'right', cursor: 'pointer', marginTop: '2em' }}>
-                        <li className="page-item" onClick={() => gotoPage(0)} disabled={!canPreviousPage}>
-                            <a className="page-link"><FIRST_ICON /></a>
+                        <li className="page-item" disabled={!canPreviousPage}>
+                            <button
+                                type="button"
+                                style={{ border: "none", backgroundColor: "transparent" }}
+                                onClick={() => gotoPage(0)}
+                            >
+                                <a className="page-link"><FIRST_ICON /></a>
+                            </button>
                         </li>
-                        <li className="page-item" onClick={() => previousPage()} disabled={!canPreviousPage}>
-                            <a className="page-link">Previous</a>
+                        <li className="page-item" disabled={!canPreviousPage}>
+                            <button
+                                type="button"
+                                style={{ border: "none", backgroundColor: "transparent" }}
+                                onClick={() => previousPage()}
+                            >
+                                <a className="page-link">Previous</a>
+                            </button>
                         </li>
-                        <li className="page-item" onClick={() => nextPage()} disabled={!canNextPage}>
-                            <a className="page-link">Next</a>
+                        <li className="page-item" disabled={!canNextPage}>
+                            <button
+                                type="button"
+                                style={{ border: "none", backgroundColor: "transparent" }}
+                                onClick={() => nextPage()}
+                            >
+                                <a className="page-link">Next</a>
+                            </button>
                         </li>
-                        <li className="page-item" onClick={() => gotoPage(pageCount - 1)} disabled={!canNextPage}>
-                            <a className="page-link"><LAST_ICON /></a>
+                        <li className="page-item" disabled={!canNextPage}>
+                            <button
+                                type="button"
+                                style={{ border: "none", backgroundColor: "transparent" }}
+                                onClick={() => gotoPage(pageCount - 1)}
+                            >
+                                <a className="page-link"><LAST_ICON /></a>
+                            </button>
                         </li>
                         <li>
                             <a className="page-link">

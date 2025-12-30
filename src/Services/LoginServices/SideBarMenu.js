@@ -121,18 +121,24 @@ const SideBarMenu = ({ AdminRoute }) => {
                                                 placement="right"
                                                 overlay={<Tooltip className="tooltip">{item?.serviceName}</Tooltip>}
                                             >
-                                                <ul className="submenu main-menu submenu-collapsed" onClick={() => handleItemClick(item)}>
-                                                    <span>
+                                                <ul className="submenu main-menu submenu-collapsed">
+                                                    <button
+                                                        type="button"
+                                                        style={{ border: "none", backgroundColor: "transparent" }}
+                                                        onClick={() => handleItemClick(item)}>
                                                         {IconComponent ? <IconComponent className="icon-collapsed" /> : null}
-                                                    </span>
+                                                    </button>
                                                 </ul>
                                             </OverlayTrigger>
                                         ) : (
                                             // Show service name when sidebar is expanded
-                                            <ul className="submenu main-menu" onClick={() => handleItemClick(item)}>
-                                                <span>
+                                            <ul className="submenu main-menu">
+                                                <button
+                                                    type="button"
+                                                    style={{ border: "none", backgroundColor: "transparent" }}
+                                                    onClick={() => handleItemClick(item)}>
                                                     {IconComponent ? <IconComponent className="icon-expanded" /> : null}&nbsp;&nbsp;{item?.serviceName}
-                                                </span>
+                                                </button>
                                             </ul>
                                         )}
                                     </div>

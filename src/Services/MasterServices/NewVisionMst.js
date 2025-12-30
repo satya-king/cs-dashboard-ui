@@ -175,7 +175,10 @@ function NewVisionMst({ isHistoryModal, historyDeptCode, fromDate, toDate }) {
                         {((row?.original.itemSlNo == 5) || (row?.original.itemSlNo == 6)) ?
                             <>
                                 &nbsp;-&nbsp;
-                                <span className={(row?.original?.indicatorsList == '-' ? 0 : (row?.original.noOfIndicators || 0)) == 0 ? "" : "hover-color"}
+                                <button
+                                    className={(row?.original?.indicatorsList == '-' ? 0 : (row?.original.noOfIndicators || 0)) == 0 ? "" : "hover-color"}
+                                    type="button"
+                                    style={{ border: "none", backgroundColor: "transparent" }}
                                     onClick={() => {
                                         if ((row?.original?.indicatorsList == '-' ? 0 : (row?.original.noOfIndicators || 0)) != 0) {
                                             setIndicatorsForShow(row?.original?.indicatorsList.split("###"))
@@ -184,7 +187,7 @@ function NewVisionMst({ isHistoryModal, historyDeptCode, fromDate, toDate }) {
                                     }}
                                 >
                                     {(row?.original?.indicatorsList == '-' ? 0 : (row?.original.noOfIndicators || 0))}
-                                </span>
+                                </button>
                             </>
                             :
                             <></>}

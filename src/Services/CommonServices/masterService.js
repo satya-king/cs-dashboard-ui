@@ -47,9 +47,9 @@ class masterService {
   getCSActvitiesMaster() {
     return axiosLoaderServices.get(GET_CSACTVITY_MST);
   }
-  getCSMaxId() {
-    return axiosLoaderServices.get(GET_CS_MAX_ID);
-  }
+  // getCSMaxId() {
+  //   return axiosLoaderServices.get(GET_CS_MAX_ID);
+  // }
 
   SaveCSACtivityMaster(formData) {
     return axiosLoaderServices.post(SAVE_CSACTIVITY_MST, formData);
@@ -735,9 +735,9 @@ class masterService {
   updateTenItemService(id, formData) {
     return axiosLoaderServices.put(UPDATE_TEN_ITEM_SERVICE, formData, { params: { csTxnId: id } });
   }
-  getItemNameBySchemeName(name) {
-    return axiosLoaderServices.get(GET_ITEM_NAME_BY_ITEM_ID + `?name=${name}`);
-  }
+  // getItemNameBySchemeName(name) {
+  //   return axiosLoaderServices.get(GET_ITEM_NAME_BY_ITEM_ID + `?name=${name}`);
+  // }
 
 
   //all report calls
