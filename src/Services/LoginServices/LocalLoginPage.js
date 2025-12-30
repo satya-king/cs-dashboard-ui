@@ -252,7 +252,7 @@ const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
                                                         <div className="d-flex justify-content-end mt-2">
                                                             <a href="#!" className="link-secondary text-decoration-none">
                                                                 <Popconfirm
-                                                                    title={"Are you sure want to submit?"}
+                                                                    title={"Proceed to Forgot Password?"}
                                                                     placement="bottom"
                                                                     onConfirm={() => {
                                                                         setForgotPassword(true)
