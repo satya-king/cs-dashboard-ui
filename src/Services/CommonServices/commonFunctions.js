@@ -455,7 +455,7 @@ export async function HandleFileRead(event) {
 export function isValidNumber(value) {
     if (value != "") {
         //var pattern = /^[1-9]\d*(\.\d+)?$/;
-        var pattern = /^[1-9]+(?:)?(\d+)?$/
+        var pattern = /^[1-9]\d*$/
         return pattern.test(value);
     } else {
         return true;
@@ -464,7 +464,7 @@ export function isValidNumber(value) {
 export function isValidNumberWithZero(value) {
     if (value != "") {
         //var pattern = /^[1-9]\d*(\.\d+)?$/;
-        var pattern = /^[0-9]+(?:)?(\d+)?$/
+        var pattern = /^(?:0|[1-9]\d*)$/
         return pattern.test(value);
     } else {
         return true;

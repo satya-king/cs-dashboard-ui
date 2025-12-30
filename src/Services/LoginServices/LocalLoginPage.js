@@ -262,7 +262,7 @@ const LocalLoginPage = ({ setLoggedIn, loggedIn }) => {
                                                                 >
                                                                     <div className='text-center'>
                                                                         <a className='forgot-pass' onClick={() => {
-                                                                        }} href='javascript:void(0)' style={{ textDecoration: 'none' }}>
+                                                                        }} href='#' style={{ textDecoration: 'none' }}>
                                                                             Forgot Password ?
                                                                         </a>
                                                                     </div>
