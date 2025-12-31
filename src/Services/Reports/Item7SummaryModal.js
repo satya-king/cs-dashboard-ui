@@ -441,7 +441,7 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                         code == '7A' ? <>
                                             <>
                                                 <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                                                    <span
+                                                    <button
                                                         className='hover-color'
                                                         type="button"
                                                         style={{ border: "none", backgroundColor: "transparent" }}
@@ -457,10 +457,10 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                                                 y?.workInProgress +
                                                                 y?.notResolved)).reduce((i, j) => parseFloat(i) + parseFloat(j))
                                                         }
-                                                    </span>
+                                                    </button>
                                                 </td>
                                                 <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                                                    <span
+                                                    <button
                                                         className='hover-color'
                                                         type="button"
                                                         style={{ border: "none", backgroundColor: "transparent" }}
@@ -475,10 +475,10 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                                         {
                                                             data.map((y, index) => y?.resolved).reduce((i, j) => parseFloat(i) + parseFloat(j))
                                                         }
-                                                    </span>
+                                                    </button>
                                                 </td>
                                                 <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                                                    <span
+                                                    <button
                                                         className='hover-color'
                                                         type="button"
                                                         style={{ border: "none", backgroundColor: "transparent" }}
@@ -493,10 +493,10 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                                         {
                                                             data.map((y, index) => y?.workInProgress).reduce((i, j) => parseFloat(i) + parseFloat(j))
                                                         }
-                                                    </span>
+                                                    </button>
                                                 </td>
                                                 <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                                                    <span
+                                                    <button
                                                         className='hover-color'
                                                         type="button"
                                                         style={{ border: "none", backgroundColor: "transparent" }}
@@ -511,13 +511,13 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                                         {
                                                             data.map((y, index) => y?.notResolved).reduce((i, j) => parseFloat(i) + parseFloat(j))
                                                         }
-                                                    </span>
+                                                    </button>
                                                 </td>
                                             </>
                                         </> : <>
                                             <>
                                                 <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                                                    <span
+                                                    <button
                                                         className='hover-color'
                                                         type="button"
                                                         style={{ border: "none", backgroundColor: "transparent" }}
@@ -533,10 +533,10 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                                                 y?.pipeline +
                                                                 y?.notStarted)).reduce((i, j) => parseFloat(i) + parseFloat(j))
                                                         }
-                                                    </span>
+                                                    </button>
                                                 </td>
                                                 <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                                                    <span
+                                                    <button
                                                         className='hover-color'
                                                         type="button"
                                                         style={{ border: "none", backgroundColor: "transparent" }}
@@ -551,10 +551,10 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                                         {
                                                             data.map((y, index) => y?.started).reduce((i, j) => parseFloat(i) + parseFloat(j))
                                                         }
-                                                    </span>
+                                                    </button>
                                                 </td>
                                                 <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                                                    <span
+                                                    <button
                                                         className='hover-color'
                                                         type="button"
                                                         style={{ border: "none", backgroundColor: "transparent" }}
@@ -569,10 +569,10 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                                         {
                                                             data.map((y, index) => y?.pipeline).reduce((i, j) => parseFloat(i) + parseFloat(j))
                                                         }
-                                                    </span>
+                                                    </button>
                                                 </td>
                                                 <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}>
-                                                    <span
+                                                    <button
                                                         className='hover-color'
                                                         type="button"
                                                         style={{ border: "none", backgroundColor: "transparent" }}
@@ -587,7 +587,7 @@ const Item7SummaryContent = ({ code, heading, data }) => {
                                                         {
                                                             data.map((y, index) => y?.notStarted).reduce((i, j) => parseFloat(i) + parseFloat(j))
                                                         }
-                                                    </span>
+                                                    </button>
                                                 </td>
                                             </>
                                         </>
