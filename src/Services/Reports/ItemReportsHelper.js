@@ -365,7 +365,7 @@ export const getItem_3_TotalColumns = (elements, cmoId, getDetailsData) => {
         {
             getItem_4_TotalColumns(elements, cmoId, getDetailsData)
         }
-        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center'
+        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><button className='hover-color text-center'
             type="button"
             style={{ border: "none", backgroundColor: "transparent" }}
             onClick={() => {
@@ -374,8 +374,8 @@ export const getItem_3_TotalColumns = (elements, cmoId, getDetailsData) => {
                     status: ['Y'],
                     deptId: null
                 })
-            }}>{elements.map((y, index) => (y?.schemeContinuedWithSameName)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
-        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center'
+            }}>{elements.map((y, index) => (y?.schemeContinuedWithSameName)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</button></td>
+        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><button className='hover-color text-center'
             type="button"
             style={{ border: "none", backgroundColor: "transparent" }}
             onClick={() => {
@@ -384,8 +384,8 @@ export const getItem_3_TotalColumns = (elements, cmoId, getDetailsData) => {
                     status: ['N'],
                     deptId: null
                 })
-            }}>{elements.map((y, index) => (y?.continuedWithChangeOfName)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
-        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center'
+            }}>{elements.map((y, index) => (y?.continuedWithChangeOfName)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</button></td>
+        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><button className='hover-color text-center'
             type="button"
             style={{ border: "none", backgroundColor: "transparent" }}
             onClick={() => {
@@ -394,7 +394,7 @@ export const getItem_3_TotalColumns = (elements, cmoId, getDetailsData) => {
                     status: ['X'],
                     deptId: null
                 })
-            }}>{elements.map((y, index) => (y?.schemeDiscontinued)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
+            }}>{elements.map((y, index) => (y?.schemeDiscontinued)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</button></td>
 
     </>
 }
@@ -405,7 +405,7 @@ export const getItem_3_GrandTotalsColumns = (data, getDetailsData) => {
         {
             getItem_4_GrandTotalsColumns(data, getDetailsData)
         }
-        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center'
+        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><button className='hover-color text-center'
             type="button"
             style={{ border: "none", backgroundColor: "transparent" }}
             onClick={() => {
@@ -414,8 +414,8 @@ export const getItem_3_GrandTotalsColumns = (data, getDetailsData) => {
                     status: ['Y'],
                     deptId: null
                 })
-            }}>{elements.map((y, index) => (y?.schemeContinuedWithSameName)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
-        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center'
+            }}>{elements.map((y, index) => (y?.schemeContinuedWithSameName)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</button></td>
+        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><button className='hover-color text-center'
             type="button"
             style={{ border: "none", backgroundColor: "transparent" }}
             onClick={() => {
@@ -424,8 +424,8 @@ export const getItem_3_GrandTotalsColumns = (data, getDetailsData) => {
                     status: ['N'],
                     deptId: null
                 })
-            }}>{elements.map((y, index) => (y?.continuedWithChangeOfName)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
-        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><span className='hover-color text-center'
+            }}>{elements.map((y, index) => (y?.continuedWithChangeOfName)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</button></td>
+        <td style={{ backgroundColor: "rgb(185, 185, 189)", fontWeight: "bold", textAlign: "center" }}><button className='hover-color text-center'
             type="button"
             style={{ border: "none", backgroundColor: "transparent" }}
             onClick={() => {
@@ -434,7 +434,7 @@ export const getItem_3_GrandTotalsColumns = (data, getDetailsData) => {
                     status: ['X'],
                     deptId: null
                 })
-            }}>{elements.map((y, index) => (y?.schemeDiscontinued)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</span></td>
+            }}>{elements.map((y, index) => (y?.schemeDiscontinued)).reduce((i, j) => parseFloat(i) + parseFloat(j))}</button></td>
 
     </>
 }
